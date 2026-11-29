@@ -352,3 +352,9 @@
 #chessRoot .qz-dot.b { background: #0f172a; }
 #chessRoot .qz-check { margin-left: auto; color: #6ee7b7; font-weight: 800; font-size: 13px; flex: 0 0 auto; }
 #chessRoot .qz-back { min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(148, 163, 184, 0.35); background: var(--surface); color: inherit; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer; }
+
+#chessRoot .qz-actionbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 18px; padding: 12px 14px; border: 1px solid rgba(148, 163, 184, 0.28); border-radius: 14px; background: var(--surface); }
+#chessRoot .qz-actionbar .btn { min-height: 44px; padding: 10px 18px; }
+#chessRoot .qz-allclear { font-weight: 800; color: #6ee7b7; }
+#chessRoot .qz-remain { font-size: 12px; font-weight: 700; color: var(--dim); }
+#chessRoot .qz-random-note { font-size: 12px; line-height: 1.6; color: var(--accent); flex: 1 1 100%; }

@@ -3042,6 +3042,7 @@ function ensureDrillData() {
   s.onload = function () {
     buildDrillIndex();
     renderQuizNav();
+    renderQuizActionBar();
     if (pendingDrillOpen) {
       const id = pendingDrillOpen;
       pendingDrillOpen = null;
@@ -3057,6 +3058,117 @@ function findQuizPuzzle(id) {
   if (legacy) return legacy;
   return DRILL_PUZZLES[id] || null;
 }
+
+/* ============================================================
+   BN-345 (2026-11-24): "次へ" (next unsolved) + "ランダム"
+   (random unsolved) for the chess quiz.
+   The universe is every known puzzle in a stable order: the
+   legacy course (PUZZLES, in catalog order) followed by the
+   theme drills (theme order -> band order -> rating order,
+   the same order buildDrillIndex sorts them into) once the
+   drill data is ready. Solved state comes ONLY from the
+   existing progress record (LS_QUIZ via getProgress) -- no
+   new record format is introduced.
+   - Next: the nearest unsolved puzzle AFTER the current one,
+     wrapping to the first unsolved one; never lands on a
+     solved puzzle. When nothing is unsolved it returns null
+     and the UI shows 全問クリア instead of a Next button.
+   - Random: one unsolved puzzle chosen at random (the current
+     one is excluded while other unsolved puzzles remain).
+     When nothing is unsolved it falls back to a random pick
+     from the whole universe and flags review=true so the UI
+     can say it is a review question.
+   ============================================================ */
+function quizUniverseIds() {
+  const ids = PUZZLES.map((p) => p.id);
+  if (drillState === "ready") {
+    for (const key of DRILL_THEME_ORDER) {
+      const bands = DRILL_BY_THEME[key] || {};
+      for (const b of DRILL_BANDS) (bands[b] || []).forEach((p) => ids.push(p.id));
+    }
+  }
+  return ids;
+}
+function quizUnsolvedIds() {
+  return quizUniverseIds().filter((id) => !getProgress(id).solved);
+}
+function nextUnsolvedId(currentId) {
+  const ids = quizUniverseIds();
+  if (!ids.length) return null;
+  const unsolved = {};
+  let any = false;
+  for (const id of ids) if (!getProgress(id).solved) { unsolved[id] = true; any = true; }
+  if (!any) return null;
+  const start = ids.indexOf(currentId);
+  for (let step = 1; step <= ids.length; step++) {
+    const cand = ids[(((start + step) % ids.length) + ids.length) % ids.length];
+    if (unsolved[cand]) return cand;
+  }
+  return null;
+}
+function randomQuizPick(rng) {
+  const all = quizUniverseIds();
+  if (!all.length) return null;
+  const rand = typeof rng === "function" ? rng : Math.random;
+  const unsolved = all.filter((id) => !getProgress(id).solved);
+  let pool = unsolved.filter((id) => id !== currentPuzzleId);
+  let review = false;
+  if (!pool.length) {
+    if (unsolved.length) pool = unsolved.slice();
+    else {
+      review = true;
+      pool = all.filter((id) => id !== currentPuzzleId);
+      if (!pool.length) pool = all.slice();
+    }
+  }
+  const idx = Math.min(pool.length - 1, Math.max(0, Math.floor(rand() * pool.length)));
+  return { id: pool[idx], review: review };
+}
+let quizRandomNote = "";
+function renderQuizActionBar() {
+  const bar = document.getElementById("quizActionBar");
+  if (!bar) return;
+  const all = quizUniverseIds();
+  const unsolved = quizUnsolvedIds();
+  const allClear = all.length > 0 && unsolved.length === 0;
+  const curSolved = currentPuzzleId ? !!getProgress(currentPuzzleId).solved : false;
+  const nextId = (!allClear && curSolved) ? nextUnsolvedId(currentPuzzleId) : null;
+  bar.innerHTML =
+    '<button type="button" class="btn qz-random-btn" id="qzRandomBtn">ランダム</button>'
+    + (nextId ? '<button type="button" class="btn primary qz-next-btn" id="qzNextBtn">次へ</button>' : "")
+    + (allClear ? '<span class="qz-allclear" id="qzAllClear">全問クリア</span>' : "")
+    + '<span class="qz-remain">' + (allClear ? "すべての問題を解きました" : "未解決 あと " + unsolved.length + " 問") + "</span>"
+    + (quizRandomNote ? '<span class="qz-random-note" id="qzRandomNote">' + esc(quizRandomNote) + "</span>" : "");
+  const rb = bar.querySelector("#qzRandomBtn");
+  if (rb) rb.addEventListener("click", goRandomQuiz);
+  const nb = bar.querySelector("#qzNextBtn");
+  if (nb) nb.addEventListener("click", goNextUnsolved);
+}
+function goNextUnsolved() {
+  const id = nextUnsolvedId(currentPuzzleId);
+  if (!id) { renderQuizActionBar(); return null; }
+  quizRandomNote = "";
+  openQuizPuzzle(id, null, true);
+  return id;
+}
+function goRandomQuiz() {
+  const pick = randomQuizPick();
+  if (!pick) return null;
+  quizRandomNote = pick.review ? "未解決の問題はありません。全問の中から復習として出題します。" : "";
+  openQuizPuzzle(pick.id, null, true);
+  renderQuizActionBar();
+  return pick.id;
+}
+window.__chessQuiz345 = {
+  universeIds: quizUniverseIds,
+  unsolvedIds: quizUnsolvedIds,
+  nextUnsolvedId: nextUnsolvedId,
+  randomPick: randomQuizPick,
+  goNext: goNextUnsolved,
+  goRandom: goRandomQuiz,
+  currentId: function () { return currentPuzzleId; },
+  open: function (id) { openQuizPuzzle(id, null, true); },
+};
 
 /* ---------- navigation rendering ---------- */
 /* Card-title auto-fit (house pattern): titles never break mid-word.
@@ -3256,10 +3368,11 @@ function openQuizPuzzle(id, containerKey, scroll) {
   if (rec.lineJudge) buildLineSolver(root, rec);
   else buildSolver(root, rec);
   renderQuizNav();
+  renderQuizActionBar();
   if (scroll && root) root.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 function buildQuiz() {
-  quizRoot.innerHTML = '<div id="quizNav"></div>' + '<div id="solverRoot" style="margin-top:24px"></div>';
+  quizRoot.innerHTML = '<div id="quizNav"></div>' + '<div id="quizActionBar" class="qz-actionbar"></div>' + '<div id="solverRoot" style="margin-top:24px"></div>';
   ensureDrillData();
   renderQuizNav();
   const initial = findQuizPuzzle(quizNav.openId) || PUZZLES[PUZZLES.length - 1];
@@ -3371,9 +3484,12 @@ function buildSolver(root, puzzle) {
         + puzzle.explanation.map((para) => '<p style="margin-top:12px;font-size:15px;line-height:1.75">' + esc(para) + "</p>").join("")
         + (puzzle.source ? '<p style="margin-top:16px;font-size:12px;line-height:1.7;color:var(--dim)">出典：' + esc(puzzle.source) + "</p>" : "")
         + (st.phase === "solved" ? '<button type="button" class="btn primary" id="qAgain" style="margin-top:16px">もう一度解く</button>' : "")
+        + (st.phase === "solved" ? (nextUnsolvedId(puzzle.id) ? '<button type="button" class="btn primary" id="qNext" style="margin-top:16px;margin-left:10px">次へ</button>' : '<span class="qz-allclear" id="qAllClear" style="margin-left:12px">全問クリア</span>') : "")
         + "</section>";
       const again = explainEl.querySelector("#qAgain");
       if (again) again.addEventListener("click", reset);
+      const nxt345 = explainEl.querySelector("#qNext");
+      if (nxt345) nxt345.addEventListener("click", () => goNextUnsolved());
     } else {
       explainEl.innerHTML = "";
     }
@@ -3607,9 +3723,12 @@ function buildLineSolver(root, puzzle) {
         + puzzle.explanation.map((para) => '<p style="margin-top:12px;font-size:15px;line-height:1.75">' + esc(para) + "</p>").join("")
         + (puzzle.source ? '<p style="margin-top:16px;font-size:12px;line-height:1.7;color:var(--dim)">出典：' + esc(puzzle.source) + "</p>" : "")
         + (st.phase === "solved" ? '<button type="button" class="btn primary" id="lAgain" style="margin-top:16px">もう一度解く</button>' : "")
+        + (st.phase === "solved" ? (nextUnsolvedId(puzzle.id) ? '<button type="button" class="btn primary" id="lNext" style="margin-top:16px;margin-left:10px">次へ</button>' : '<span class="qz-allclear" id="lAllClear" style="margin-left:12px">全問クリア</span>') : "")
         + "</section>";
       const again = explainEl.querySelector("#lAgain");
       if (again) again.addEventListener("click", reset);
+      const nxt345l = explainEl.querySelector("#lNext");
+      if (nxt345l) nxt345l.addEventListener("click", () => goNextUnsolved());
     } else {
       explainEl.innerHTML = "";
     }
@@ -3703,7 +3822,7 @@ function buildLineSolver(root, puzzle) {
   solver = { render };
   render();
 }
-function refreshQuizChips() { renderQuizNav(); }
+function refreshQuizChips() { renderQuizNav(); renderQuizActionBar(); }
 
 /* ============================================================
    VERSUS mode — full game vs the built-in engine, saved in
