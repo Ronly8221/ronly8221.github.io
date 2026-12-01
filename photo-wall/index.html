@@ -248,6 +248,26 @@
     font-size:10.5px; letter-spacing:.1em; color:var(--ink-soft); font-variant-numeric:tabular-nums;}
   .masonry .tile .cap b{color:var(--ink); font-weight:650;}
 
+  /* ---------- v7.3: THE GREEN is a grove — ink trees, photo leaves ----------
+     The chapter's 37 nature frames hang as foliage: stylised SVG trees
+     (trunk + branches + twigs, locked ink/anchor strokes only) carry the
+     prints in canopy clusters, a few rest on the ground as fallen leaves.
+     Prints keep their full frame and aspect — no leaf-shaped masks, no
+     cover-cropping. The canopy wrapper sways with the scroll (a pure
+     function of scroll position, set in applyScroll); reduced motion
+     flattens it. Captions step aside here — the lightbox still names
+     every frame. */
+  #greenSec .masonry{display:block;}
+  .grove-stage{position:relative; width:100%;}
+  .grove-ground{position:absolute; left:0; right:0; bottom:0; height:30px;
+    border-top:2px solid rgba(77,43,33,.30); background:rgba(77,43,33,.05);}
+  .grove-tree{position:absolute;}
+  .grove-wood{position:absolute; left:0; top:0; display:block;}
+  .grove-canopy{position:absolute; left:0; top:0; width:100%; height:100%; will-change:transform;}
+  #greenSec .tile{position:absolute; margin:0; padding:5px; border-radius:8px;}
+  #greenSec .tile .cap{display:none;}
+  #greenSec .tile .ph{border-radius:4px; box-shadow:0 10px 24px rgba(25,23,19,.13);}
+
   /* ---------- finale ---------- */
   .finale{padding:13svh 22px 15svh;}
   .finale .big{font-size:clamp(58px,17vw,170px); line-height:.92; font-weight:800; letter-spacing:-.01em;
@@ -849,6 +869,148 @@
       sums[best] += p.h/Math.max(1, p.w);
     });
   }
+  /* ---------- v7.3: THE GREEN grows as a grove ----------
+     3 trees (4 on very wide screens; stacked on phones) drawn as inline
+     SVG — trunk, branches, and a fine twig to every leaf — in the locked
+     ink/anchor strokes. The 37 nature prints are the foliage: seeded,
+     purely positional placement in each canopy (ellipse sampling + a
+     light separation pass), print rotation on .ph like the other
+     chapters, and three frames resting on the ground line as fallen
+     leaves. Canopy wrappers are collected in groveCanopies; applyScroll
+     sways them as a pure function of scroll position, so step mode
+     reproduces every sway exactly. */
+  var groveCanopies = [];
+  function groveRnd(seed){
+    var s = seed >>> 0;
+    return function(){
+      s = (s + 0x6D2B79F5) >>> 0;
+      var t = s;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function buildGrove(mz, list, sink){
+    var W = mz.clientWidth || (window.innerWidth - 44);
+    var rowMode = W >= 700;
+    var nTrees = rowMode ? (W >= 1600 ? 4 : 3) : 3;
+    var treeW = rowMode ? W / nTrees : W;
+    var treeH = rowMode ? Math.min(940, Math.max(640, W * 0.55)) : Math.round(W * 1.12);
+    var stageH = rowMode ? treeH : treeH * nTrees;
+    var stage = el("div", "grove-stage");
+    stage.style.height = stageH.toFixed(0) + "px";
+    var ground = el("div", "grove-ground");
+    stage.appendChild(ground);
+    mz.appendChild(stage);
+    // three frames rest on the ground as fallen leaves (spread picks)
+    var fallenIdx = [Math.floor(list.length * 0.27), Math.floor(list.length * 0.55), Math.floor(list.length * 0.82)];
+    var fallen = [], canopyList = [];
+    list.forEach(function(p, i){ (fallenIdx.indexOf(i) >= 0 ? fallen : canopyList).push(p); });
+    // contiguous chunks per tree — the grove reads left to right
+    var per = Math.ceil(canopyList.length / nTrees);
+    for(var ti = 0; ti < nTrees; ti++){
+      var chunk = canopyList.slice(ti * per, (ti + 1) * per);
+      if(!chunk.length) continue;
+      var rnd = groveRnd(7301 + ti * 131);
+      var tree = el("div", "grove-tree");
+      var tx = rowMode ? ti * treeW : 0, ty = rowMode ? 0 : ti * treeH;
+      tree.style.left = tx.toFixed(0) + "px"; tree.style.top = ty.toFixed(0) + "px";
+      tree.style.width = treeW.toFixed(0) + "px"; tree.style.height = treeH.toFixed(0) + "px";
+      var canopy = el("div", "grove-canopy");
+      var cx = treeW * 0.5, groundY = treeH - 26;
+      if(!rowMode){
+        var tg = el("div", "grove-ground");
+        tg.style.top = (ty + treeH - 30).toFixed(0) + "px"; tg.style.bottom = "auto";
+        stage.appendChild(tg);
+      }
+      var cy = treeH * 0.29, rx = treeW * 0.44, ry = treeH * 0.26;
+      canopy.style.transformOrigin = cx.toFixed(0) + "px " + groundY.toFixed(0) + "px";
+      tree.appendChild(canopy);
+      stage.appendChild(tree);
+      // leaf slots: ellipse sampling, centre-weighted sizes
+      var leaves = chunk.map(function(p){
+        var th = rnd() * Math.PI * 2, rho = 0.18 + 0.80 * Math.sqrt(rnd());
+        var w = treeW * (0.33 + 0.19 * rnd());
+        var h = w * (p.h / Math.max(1, p.w));
+        var maxH = treeH * 0.36;
+        if(h > maxH){ w = w * maxH / h; h = maxH; }
+        return { p: p, x: cx + Math.cos(th) * rho * rx, y: cy + Math.sin(th) * rho * ry, w: w, h: h, rot: (rnd() * 26 - 13) };
+      });
+      // light separation: neighbours ease apart, never out of the canopy
+      for(var pass = 0; pass < 3; pass++){
+        for(var a = 0; a < leaves.length; a++) for(var b = a + 1; b < leaves.length; b++){
+          var A = leaves[a], B = leaves[b];
+          var dx = B.x - A.x, dy = B.y - A.y;
+          var mx = (A.w + B.w) * 0.34, my = (A.h + B.h) * 0.34;
+          if(Math.abs(dx) < mx && Math.abs(dy) < my){
+            var px = (mx - Math.abs(dx)) / 2 + 1, py = (my - Math.abs(dy)) / 2 + 1;
+            if(px < py){ var sx = dx < 0 ? -px : px; A.x -= sx; B.x += sx; }
+            else { var sy = dy < 0 ? -py : py; A.y -= sy; B.y += sy; }
+          }
+        }
+        leaves.forEach(function(L2){
+          var ex = (L2.x - cx) / (rx + treeW * 0.10), ey = (L2.y - cy) / (ry + treeH * 0.10);
+          var e2 = ex * ex + ey * ey;
+          if(e2 > 1){ var k = 1 / Math.sqrt(e2); L2.x = cx + (L2.x - cx) * k; L2.y = cy + (L2.y - cy) * k; }
+          L2.y = Math.max(L2.h / 2 + 4, Math.min(groundY - L2.h * 0.28, L2.y));
+          // a leaf never crosses the stage's side edges (tree-local clamp)
+          L2.x = Math.max(L2.w / 2 - tx + 2, Math.min(W - tx - L2.w / 2 - 2, L2.x));
+        });
+      }
+      // wood: one SVG per tree — shadow, trunk, branches, and a twig
+      // ending at every leaf's top edge, so each print visibly hangs
+      var NS = "http://www.w3.org/2000/svg";
+      var svg = document.createElementNS(NS, "svg");
+      svg.setAttribute("class", "grove-wood");
+      svg.setAttribute("width", treeW.toFixed(0)); svg.setAttribute("height", treeH.toFixed(0));
+      svg.setAttribute("viewBox", "0 0 " + treeW.toFixed(0) + " " + treeH.toFixed(0));
+      var sw = treeW / 380; // stroke scale
+      var parts = [];
+      parts.push('<ellipse cx="' + cx.toFixed(1) + '" cy="' + (groundY + 14).toFixed(1) + '" rx="' + (treeW * 0.30).toFixed(1) + '" ry="9" fill="rgba(77,43,33,.13)"/>');
+      var topY = cy + ry * 0.30;
+      parts.push('<path d="M ' + cx.toFixed(1) + ' ' + groundY.toFixed(1) + ' C ' + (cx - 7 * sw).toFixed(1) + ' ' + (groundY - treeH * 0.22).toFixed(1) + ', ' + (cx + 6 * sw).toFixed(1) + ' ' + (groundY - treeH * 0.40).toFixed(1) + ', ' + cx.toFixed(1) + ' ' + topY.toFixed(1) + '" fill="none" stroke="#4D2B21" stroke-width="' + (13 * sw).toFixed(1) + '" stroke-linecap="round"/>');
+      var anchors = [];
+      for(var bi = 0; bi < 5; bi++){
+        var ba = Math.PI * (0.08 + 0.21 * bi) + (rnd() - 0.5) * 0.2;
+        var bx = cx + Math.cos(ba) * rx * 0.78, by = cy - Math.abs(Math.sin(ba)) * ry * 0.72 - ry * 0.08;
+        anchors.push([bx, by]);
+        var oy = groundY - treeH * (0.30 + 0.10 * rnd());
+        parts.push('<path d="M ' + cx.toFixed(1) + ' ' + oy.toFixed(1) + ' Q ' + ((cx + bx) / 2 + (rnd() - 0.5) * 22).toFixed(1) + ' ' + ((oy + by) / 2 - 12).toFixed(1) + ', ' + bx.toFixed(1) + ' ' + by.toFixed(1) + '" fill="none" stroke="#4D2B21" stroke-width="' + (5.5 * sw).toFixed(1) + '" stroke-linecap="round"/>');
+      }
+      leaves.forEach(function(L2){
+        var an = anchors[0], bd = 1e18;
+        anchors.forEach(function(an2){ var d = (an2[0] - L2.x) * (an2[0] - L2.x) + (an2[1] - L2.y) * (an2[1] - L2.y); if(d < bd){ bd = d; an = an2; } });
+        var mxp = an[0] + (L2.x - an[0]) * 0.55, myp = an[1] + (L2.y - L2.h / 2 - an[1]) * 0.55;
+        parts.push('<path d="M ' + an[0].toFixed(1) + ' ' + an[1].toFixed(1) + ' Q ' + mxp.toFixed(1) + ' ' + myp.toFixed(1) + ', ' + L2.x.toFixed(1) + ' ' + (L2.y - L2.h / 2).toFixed(1) + '" fill="none" stroke="rgba(77,43,33,.55)" stroke-width="' + (2 * sw).toFixed(1) + '" stroke-linecap="round"/>');
+      });
+      svg.innerHTML = parts.join("");
+      canopy.appendChild(svg);
+      leaves.forEach(function(L2){
+        var made = makeTile(L2.p, sink);
+        made.tile.style.width = L2.w.toFixed(0) + "px";
+        made.tile.style.left = (L2.x - L2.w / 2).toFixed(0) + "px";
+        made.tile.style.top = (L2.y - L2.h / 2).toFixed(0) + "px";
+        made.tile.style.zIndex = String(10 + Math.round(L2.y / 8));
+        made.ph.style.transform = "rotate(" + L2.rot.toFixed(1) + "deg)";
+        canopy.appendChild(made.tile);
+      });
+      groveCanopies.push({ el: canopy, phase: ti * 1.7, amp: 1.05 + (ti % 3) * 0.18 });
+    }
+    // fallen leaves rest along the ground line
+    var frnd = groveRnd(9917);
+    fallen.forEach(function(p, fi){
+      var w = Math.min(treeW * 0.52, 230), h = w * (p.h / Math.max(1, p.w));
+      if(h > 190){ w = w * 190 / h; h = 190; }
+      var made = makeTile(p, sink);
+      made.tile.style.width = w.toFixed(0) + "px";
+      var fx = W * (0.20 + 0.31 * fi) + (frnd() - 0.5) * 30;
+      made.tile.style.left = Math.max(4, Math.min(W - w - 4, fx - w / 2)).toFixed(0) + "px";
+      made.tile.style.top = (stageH - h - 8).toFixed(0) + "px";
+      made.tile.style.zIndex = "60";
+      made.ph.style.transform = "rotate(" + (frnd() * 44 - 22).toFixed(1) + "deg)";
+      stage.appendChild(made.tile);
+    });
+  }
   function buildShelves(mz, list, sink){
     var W = mz.clientWidth || window.innerWidth - 44;
     var target = window.innerWidth < 760 ? 168 : 238, gap = 10;
@@ -890,6 +1052,7 @@
   document.querySelectorAll(".masonry[data-genre]").forEach(function(mz){
     var gname = mz.getAttribute("data-genre");
     if(gname === "indoors") buildShelves(mz, byGenre[gname] || [], gTiles);
+    else if(gname === "nature") buildGrove(mz, byGenre[gname] || [], gTiles);
     else buildColumns(mz, byGenre[gname] || [], gTiles);
   });
 
@@ -1047,6 +1210,7 @@
       rvPast.push({ el: elm, top: elm.getBoundingClientRect().top + window.scrollY, h: elm.offsetHeight || 0 });
     });
     L = { vh: vh, maxY: maxY, rvPast: rvPast,
+      greenTop: document.getElementById("greenSec").offsetTop, greenH: document.getElementById("greenSec").offsetHeight,
       goldTop: document.getElementById("goldSec").offsetTop, goldH: document.getElementById("goldSec").offsetHeight,
       diveTop: diveWrap.offsetTop, riverTop: wrap.offsetTop, placesTop: placesSec.offsetTop,
       stillTop: stillSec.offsetTop, featTop: featSec.offsetTop, noirTop: noirWrap.offsetTop,
@@ -1123,6 +1287,18 @@
     if(goldMz){
       var gp = clamp01((y + vh - L.goldTop)/(L.goldH + vh));
       goldMz.style.transform = "translateY("+((0.5-gp)*22).toFixed(1)+"px)";
+    }
+    // v7.3 the grove: canopies sway as the chapter passes — a breeze
+    // written as a pure function of scroll position (step mode lands on
+    // the same sway for the same y); reduced motion keeps the air still
+    if(groveCanopies.length){
+      var wp = clamp01((y + vh - L.greenTop)/(L.greenH + vh));
+      for(var gci = 0; gci < groveCanopies.length; gci++){
+        var gc = groveCanopies[gci];
+        if(reduced){ gc.el.style.transform = "none"; continue; }
+        var gph = wp * Math.PI * 3 + gc.phase;
+        gc.el.style.transform = "rotate(" + (Math.sin(gph) * gc.amp).toFixed(2) + "deg) translateX(" + (Math.sin(gph * 0.9 + 1.3) * gc.amp * 2.4).toFixed(1) + "px)";
+      }
     }
     // noir: panels snap one at a time, like prints being flipped (Baum)
     var np = L.noirSpan>0 ? clamp01((y - L.noirTop)/L.noirSpan) : 0;
