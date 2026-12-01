@@ -103,8 +103,8 @@ window.__PHOTOS__ = [
  },
  {
   "file": "assets/025_book-and-apple_IMG_0142.jpg",
-  "w": 1200,
-  "h": 900,
+  "w": 900,
+  "h": 1200,
   "tag": "book-and-apple"
  },
  {
@@ -319,8 +319,8 @@ window.__PHOTOS__ = [
  },
  {
   "file": "assets/064_climbing-glass-wall_9FAD810B-7858-4DAC-AB51-DC5BEAF6FF15.jpg",
-  "w": 1200,
-  "h": 675,
+  "w": 675,
+  "h": 1200,
   "tag": "climbing-glass-wall"
  },
  {
@@ -601,8 +601,8 @@ window.__PHOTOS__ = [
  },
  {
   "file": "assets/113_colorful-signs-on-ground_IMG_7018.jpg",
-  "w": 900,
-  "h": 1200,
+  "w": 1200,
+  "h": 900,
   "tag": "colorful-signs-on-ground"
  },
  {
@@ -663,667 +663,667 @@ window.__PHOTOS__ = [
   "file": "assets/IMG_0023.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_0023"
+  "tag": "sticker-covered-wall"
  },
  {
   "file": "assets/IMG_0027.jpg",
   "w": 1200,
   "h": 1200,
-  "tag": "IMG_0027"
+  "tag": "neon-sign-sticker-wall"
  },
  {
   "file": "assets/IMG_0100.jpg",
   "w": 1200,
   "h": 755,
-  "tag": "IMG_0100"
+  "tag": "grand-library-hall"
  },
  {
   "file": "assets/IMG_0101.jpg",
   "w": 1200,
   "h": 1200,
-  "tag": "IMG_0101"
+  "tag": "pigeon-by-the-pond"
  },
  {
   "file": "assets/IMG_0554.jpg",
   "w": 1200,
   "h": 1200,
-  "tag": "IMG_0554"
+  "tag": "two-orange-jellyfish"
  },
  {
   "file": "assets/IMG_0559.jpg",
   "w": 904,
   "h": 1200,
-  "tag": "IMG_0559"
+  "tag": "country-road-to-sea"
  },
  {
   "file": "assets/IMG_0564.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_0564"
+  "tag": "sea-lions-on-platform"
  },
  {
   "file": "assets/IMG_0627.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_0627"
+  "tag": "axolotl-in-the-dark"
  },
  {
   "file": "assets/IMG_0636.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_0636"
+  "tag": "sea-lions-on-dock"
  },
  {
   "file": "assets/IMG_0661.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_0661"
+  "tag": "paper-sunflowers-window"
  },
  {
   "file": "assets/IMG_0787.jpg",
   "w": 1199,
   "h": 1200,
-  "tag": "IMG_0787"
+  "tag": "school-crossing-sign-night"
  },
  {
   "file": "assets/IMG_0796.jpg",
   "w": 1199,
   "h": 1200,
-  "tag": "IMG_0796"
+  "tag": "wrapped-goods-street-stall"
  },
  {
   "file": "assets/IMG_0945.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_0945"
+  "tag": "sunset-clouds-over-street"
  },
  {
   "file": "assets/IMG_1123.jpg",
   "w": 1200,
   "h": 1200,
-  "tag": "IMG_1123"
+  "tag": "empty-station-corridor"
  },
  {
   "file": "assets/IMG_1633.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_1633"
+  "tag": "cat-silhouette-wall-light"
  },
  {
   "file": "assets/IMG_1660.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_1660"
+  "tag": "words-on-a-rock"
  },
  {
   "file": "assets/IMG_1737.jpg",
   "w": 1200,
   "h": 1200,
-  "tag": "IMG_1737"
+  "tag": "goslings-at-night"
  },
  {
   "file": "assets/IMG_1741.jpg",
   "w": 1200,
   "h": 1200,
-  "tag": "IMG_1741"
+  "tag": "rock-tunnel-road"
  },
  {
   "file": "assets/IMG_1764.jpg",
   "w": 1200,
   "h": 1200,
-  "tag": "IMG_1764"
+  "tag": "stairs-through-trees"
  },
  {
   "file": "assets/IMG_1872.jpg",
   "w": 1109,
   "h": 1109,
-  "tag": "IMG_1872"
+  "tag": "playground-at-night"
  },
  {
   "file": "assets/IMG_2009.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_2009"
+  "tag": "spilled-ice-cream-pavement"
  },
  {
   "file": "assets/IMG_2031.jpg",
   "w": 1200,
   "h": 1200,
-  "tag": "IMG_2031"
+  "tag": "monster-graffiti-wall"
  },
  {
   "file": "assets/IMG_2039.jpg",
   "w": 1010,
   "h": 1010,
-  "tag": "IMG_2039"
+  "tag": "giant-sunglasses-sign"
  },
  {
   "file": "assets/IMG_2117.jpg",
   "w": 1199,
   "h": 1200,
-  "tag": "IMG_2117"
+  "tag": "white-mugs-grid"
  },
  {
   "file": "assets/IMG_2232.jpg",
   "w": 1200,
   "h": 1200,
-  "tag": "IMG_2232"
+  "tag": "green-mountain-valley"
  },
  {
   "file": "assets/IMG_2285.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_2285"
+  "tag": "cliff-canyon-vista"
  },
  {
   "file": "assets/IMG_2296.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_2296"
+  "tag": "grey-rabbit-on-grass"
  },
  {
   "file": "assets/IMG_2337.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_2337"
+  "tag": "crashing-wave-foam"
  },
  {
   "file": "assets/IMG_2634.jpg",
   "w": 1200,
   "h": 1200,
-  "tag": "IMG_2634"
+  "tag": "two-raccoons-huddled"
  },
  {
   "file": "assets/IMG_2681.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_2681"
+  "tag": "railway-through-dark-forest"
  },
  {
   "file": "assets/IMG_2682.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_2682"
+  "tag": "trail-signs-at-night"
  },
  {
   "file": "assets/IMG_2814.jpg",
   "w": 1200,
   "h": 1200,
-  "tag": "IMG_2814"
+  "tag": "tower-above-busy-street"
  },
  {
   "file": "assets/IMG_2871.jpg",
   "w": 1200,
   "h": 1200,
-  "tag": "IMG_2871"
+  "tag": "small-aquarium-tank"
  },
  {
   "file": "assets/IMG_2962.jpg",
   "w": 1200,
   "h": 1200,
-  "tag": "IMG_2962"
+  "tag": "piglet-close-up"
  },
  {
   "file": "assets/IMG_3066.jpg",
   "w": 1184,
   "h": 1200,
-  "tag": "IMG_3066"
+  "tag": "giant-christmas-tree"
  },
  {
   "file": "assets/IMG_3073.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_3073"
+  "tag": "star-dome-ceiling"
  },
  {
   "file": "assets/IMG_3137.jpg",
   "w": 900,
   "h": 1200,
-  "tag": "IMG_3137"
+  "tag": "seagull-in-the-plaza"
  },
  {
   "file": "assets/IMG_3206.jpg",
   "w": 1200,
   "h": 1200,
-  "tag": "IMG_3206"
+  "tag": "ornate-domed-ceiling"
  },
  {
   "file": "assets/IMG_3225.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_3225"
+  "tag": "clock-on-purple-wall"
  },
  {
   "file": "assets/IMG_3267.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_3267"
+  "tag": "peacock-on-grass"
  },
  {
   "file": "assets/IMG_3391.jpg",
   "w": 900,
   "h": 1200,
-  "tag": "IMG_3391"
+  "tag": "sunset-over-the-water"
  },
  {
   "file": "assets/IMG_3409.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_3409"
+  "tag": "japanese-castle-view"
  },
  {
   "file": "assets/IMG_3439.jpg",
   "w": 1200,
   "h": 1200,
-  "tag": "IMG_3439"
+  "tag": "night-street-crossing-sign"
  },
  {
   "file": "assets/IMG_3452.jpg",
   "w": 1200,
   "h": 1200,
-  "tag": "IMG_3452"
+  "tag": "raccoon-on-the-grass"
  },
  {
   "file": "assets/IMG_3476.jpg",
   "w": 900,
   "h": 1200,
-  "tag": "IMG_3476"
+  "tag": "zombie-graffiti-wall"
  },
  {
   "file": "assets/IMG_3679.jpg",
   "w": 1200,
   "h": 1200,
-  "tag": "IMG_3679"
+  "tag": "monkey-on-the-sand"
  },
  {
   "file": "assets/IMG_3715__2A47BB9E.jpg",
   "w": 1200,
   "h": 1200,
-  "tag": "IMG_3715"
+  "tag": "bamboo-forest-looking-up"
  },
  {
   "file": "assets/IMG_3715__736C8F52.jpg",
   "w": 900,
   "h": 1200,
-  "tag": "IMG_3715"
+  "tag": "north-vancouver-bike-sign"
  },
  {
   "file": "assets/IMG_3716.jpg",
   "w": 900,
   "h": 1200,
-  "tag": "IMG_3716"
+  "tag": "poster-covered-pole-night"
  },
  {
   "file": "assets/IMG_3775.jpg",
   "w": 900,
   "h": 1200,
-  "tag": "IMG_3775"
+  "tag": "skunk-by-the-patio"
  },
  {
   "file": "assets/IMG_3815.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_3815"
+  "tag": "coral-reef-aquarium"
  },
  {
   "file": "assets/IMG_3824.jpg",
   "w": 900,
   "h": 1200,
-  "tag": "IMG_3824"
+  "tag": "maple-leaf-in-hand"
  },
  {
   "file": "assets/IMG_3876.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_3876"
+  "tag": "turquoise-shallow-sea"
  },
  {
   "file": "assets/IMG_3897.jpg",
   "w": 899,
   "h": 1200,
-  "tag": "IMG_3897"
+  "tag": "pile-of-pumpkins"
  },
  {
   "file": "assets/IMG_3904.jpg",
   "w": 900,
   "h": 1200,
-  "tag": "IMG_3904"
+  "tag": "spiral-cloud-over-river"
  },
  {
   "file": "assets/IMG_3912.jpg",
   "w": 1200,
   "h": 913,
-  "tag": "IMG_3912"
+  "tag": "empty-country-road"
  },
  {
   "file": "assets/IMG_3987.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_3987"
+  "tag": "sunset-harbour-promenade"
  },
  {
   "file": "assets/IMG_4013.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_4013"
+  "tag": "burger-king-haunted-house"
  },
  {
   "file": "assets/IMG_4073.jpg",
   "w": 1200,
   "h": 974,
-  "tag": "IMG_4073"
+  "tag": "snoopy-graffiti-wall"
  },
  {
   "file": "assets/IMG_4179.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_4179"
+  "tag": "wading-in-the-lake"
  },
  {
   "file": "assets/IMG_4219.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_4219"
+  "tag": "black-kitten-closeup"
  },
  {
   "file": "assets/IMG_4269.jpg",
   "w": 1200,
   "h": 1200,
-  "tag": "IMG_4269"
+  "tag": "narrow-city-alley"
  },
  {
   "file": "assets/IMG_4455.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_4455"
+  "tag": "pink-flowers-projection"
  },
  {
   "file": "assets/IMG_4691.jpg",
   "w": 900,
   "h": 1200,
-  "tag": "IMG_4691"
+  "tag": "bridge-through-the-arch"
  },
  {
   "file": "assets/IMG_5027.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_5027"
+  "tag": "duck-diving-in-pond"
  },
  {
   "file": "assets/IMG_5081.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_5081"
+  "tag": "rooftop-pool-at-night"
  },
  {
   "file": "assets/IMG_5269.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_5269"
+  "tag": "sun-glare-over-harbour"
  },
  {
   "file": "assets/IMG_5316.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_5316"
+  "tag": "neon-sign-collection-room"
  },
  {
   "file": "assets/IMG_5348.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_5348"
+  "tag": "gum-covered-wall"
  },
  {
   "file": "assets/IMG_5366.jpg",
   "w": 900,
   "h": 1200,
-  "tag": "IMG_5366"
+  "tag": "brick-building-outdoor-stairs"
  },
  {
   "file": "assets/IMG_5384.jpg",
   "w": 900,
   "h": 1200,
-  "tag": "IMG_5384"
+  "tag": "seagull-with-a-snack"
  },
  {
   "file": "assets/IMG_5389.jpg",
   "w": 900,
   "h": 1200,
-  "tag": "IMG_5389"
+  "tag": "padlocks-on-chainlink-fence"
  },
  {
   "file": "assets/IMG_5395.jpg",
   "w": 1200,
   "h": 1200,
-  "tag": "IMG_5395"
+  "tag": "wall-of-guitars"
  },
  {
   "file": "assets/IMG_5400.jpg",
   "w": 900,
   "h": 1200,
-  "tag": "IMG_5400"
+  "tag": "aerial-city-intersection"
  },
  {
   "file": "assets/IMG_5422.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_5422"
+  "tag": "skeleton-wall-art"
  },
  {
   "file": "assets/IMG_5486.jpg",
   "w": 1200,
   "h": 1200,
-  "tag": "IMG_5486"
+  "tag": "graffiti-alley"
  },
  {
   "file": "assets/IMG_5534.jpg",
   "w": 1200,
   "h": 953,
-  "tag": "IMG_5534"
+  "tag": "sunlit-railway-tracks"
  },
  {
   "file": "assets/IMG_5750.jpg",
   "w": 1200,
   "h": 1200,
-  "tag": "IMG_5750"
+  "tag": "lake-through-the-trees"
  },
  {
   "file": "assets/IMG_5758.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_5758"
+  "tag": "light-on-tree-trunk"
  },
  {
   "file": "assets/IMG_5780.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_5780"
+  "tag": "domed-parliament-building"
  },
  {
   "file": "assets/IMG_5795.jpg",
   "w": 900,
   "h": 1200,
-  "tag": "IMG_5795"
+  "tag": "overflowing-ashtray"
  },
  {
   "file": "assets/IMG_6178.jpg",
   "w": 1200,
   "h": 899,
-  "tag": "IMG_6178"
+  "tag": "frost-crystal-on-black"
  },
  {
   "file": "assets/IMG_6307.jpg",
   "w": 1200,
   "h": 1200,
-  "tag": "IMG_6307"
+  "tag": "red-coral-closeup"
  },
  {
   "file": "assets/IMG_6312.jpg",
   "w": 1200,
   "h": 1200,
-  "tag": "IMG_6312"
+  "tag": "blue-jellyfish-swarm"
  },
  {
   "file": "assets/IMG_6349.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_6349"
+  "tag": "seal-resting-on-rock"
  },
  {
   "file": "assets/IMG_6365.jpg",
   "w": 1200,
   "h": 862,
-  "tag": "IMG_6365"
+  "tag": "gondola-on-canal"
  },
  {
   "file": "assets/IMG_6760.jpg",
   "w": 900,
   "h": 1200,
-  "tag": "IMG_6760"
+  "tag": "arms-wide-on-dune"
  },
  {
   "file": "assets/IMG_6778.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_6778"
+  "tag": "black-squirrel-on-grass"
  },
  {
   "file": "assets/IMG_6863.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_6863"
+  "tag": "glowing-clock-at-night"
  },
  {
   "file": "assets/IMG_6991.jpg",
   "w": 900,
   "h": 1200,
-  "tag": "IMG_6991"
+  "tag": "waterfall-in-green-gorge"
  },
  {
   "file": "assets/IMG_7080.jpg",
   "w": 1200,
   "h": 1200,
-  "tag": "IMG_7080"
+  "tag": "cannabis-plant-closeup"
  },
  {
   "file": "assets/IMG_7130.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_7130"
+  "tag": "autumn-tree-and-tower"
  },
  {
   "file": "assets/IMG_7186.jpg",
   "w": 900,
   "h": 1200,
-  "tag": "IMG_7186"
+  "tag": "birds-on-power-lines"
  },
  {
   "file": "assets/IMG_7323.jpg",
   "w": 900,
   "h": 1200,
-  "tag": "IMG_7323"
+  "tag": "narrow-alley-with-cones"
  },
  {
   "file": "assets/IMG_7446.jpg",
   "w": 900,
   "h": 1200,
-  "tag": "IMG_7446"
+  "tag": "downtown-from-above"
  },
  {
   "file": "assets/IMG_7462.jpg",
   "w": 1200,
   "h": 1200,
-  "tag": "IMG_7462"
+  "tag": "turquoise-lake-through-pines"
  },
  {
   "file": "assets/IMG_7986.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_7986"
+  "tag": "glowing-star-lamp"
  },
  {
   "file": "assets/IMG_8083.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_8083"
+  "tag": "coastal-village-sea-view"
  },
  {
   "file": "assets/IMG_8510.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_8510"
+  "tag": "ferris-wheel-at-dusk"
  },
  {
   "file": "assets/IMG_8548.jpg",
   "w": 1200,
   "h": 1200,
-  "tag": "IMG_8548"
+  "tag": "dog-in-car-window"
  },
  {
   "file": "assets/IMG_8670.jpg",
   "w": 1200,
   "h": 1200,
-  "tag": "IMG_8670"
+  "tag": "giant-moon-over-street"
  },
  {
   "file": "assets/IMG_8753.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_8753"
+  "tag": "rainbow-candy-wall"
  },
  {
   "file": "assets/IMG_9224.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_9224"
+  "tag": "aurora-over-trees"
  },
  {
   "file": "assets/IMG_9228.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_9228"
+  "tag": "moonrise-through-trees"
  },
  {
   "file": "assets/IMG_9327.jpg",
   "w": 1200,
   "h": 675,
-  "tag": "IMG_9327"
+  "tag": "fiery-sunset-over-sea"
  },
  {
   "file": "assets/IMG_9421.jpg",
   "w": 1200,
   "h": 1200,
-  "tag": "IMG_9421"
+  "tag": "autumn-trees-street"
  },
  {
   "file": "assets/IMG_9457.jpg",
   "w": 1200,
   "h": 833,
-  "tag": "IMG_9457"
+  "tag": "customer-parking-mural"
  },
  {
   "file": "assets/IMG_9507.jpg",
   "w": 1200,
   "h": 1200,
-  "tag": "IMG_9507"
+  "tag": "garden-eels-aquarium"
  },
  {
   "file": "assets/IMG_9588.jpg",
   "w": 1200,
   "h": 1200,
-  "tag": "IMG_9588"
+  "tag": "shoes-in-bare-tree"
  },
  {
   "file": "assets/IMG_9951.jpg",
   "w": 1200,
   "h": 1200,
-  "tag": "IMG_9951"
+  "tag": "gum-covered-pole"
  },
  {
   "file": "assets/IMG_9974.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "IMG_9974"
+  "tag": "gum-wall-closeup"
  },
  {
   "file": "assets/od_photo-5291_singular_display_fullPicture.jpg",
@@ -1335,12 +1335,12 @@ window.__PHOTOS__ = [
   "file": "assets/photo-15827_singular_display_fullPicture.jpg",
   "w": 900,
   "h": 1200,
-  "tag": "photo-15827_singular_display_fullPicture"
+  "tag": "walking-down-city-sidewalk"
  },
  {
   "file": "assets/photo-643_singular_display_fullPicture.jpg",
   "w": 900,
   "h": 1200,
-  "tag": "photo-643_singular_display_fullPicture"
+  "tag": "heron-on-calm-lake"
  }
 ];
