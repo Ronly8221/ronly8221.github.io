@@ -161,7 +161,9 @@
     box-shadow:0 22px 50px rgba(25,23,19,.16);}
   .still figure img{width:100%; display:block; border-radius:2px;}
   .still-line{margin-top:30px; font-family:Georgia,serif; font-style:italic;
-    font-size:clamp(19px,3.4vw,26px); color:var(--ink); position:relative;}
+    font-size:clamp(19px,3.4vw,26px); color:var(--ink); position:relative; min-height:3.9em;}
+  .still-line .qattr{display:block; margin-top:9px; font-style:normal; font-size:.52em;
+    font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--ink-soft);}
 
   /* ---------- chapter heads ---------- */
   .chead .no{font-family:Georgia,serif; font-style:italic; font-size:15px; color:var(--accent);}
@@ -573,7 +575,7 @@
     <div class="no"><span class="chip">CHAPTER 04 — STILL</span></div>
     <figure id="stillFig"><div class="still-stack" id="stillStack"></div></figure>
     <div class="still-cap" id="stillCap"></div>
-    <div class="still-line" id="stillLine">some frames ask for nothing at all.</div>
+    <div class="still-line" id="stillLine">What makes the desert beautiful is that somewhere it hides a well.<span class="qattr">— Antoine de Saint-Exupéry</span></div>
   </div>
 </section>
 
@@ -590,16 +592,16 @@
 <section class="featured" id="featured">
   <div class="chead"><div class="no">chapter 07</div><h2>FULL SIZE</h2></div>
   <div class="essay" id="essay">
-    <span class="eline"><span>I did not set out to build an archive. I just kept pressing the shutter —</span></span>
-    <span class="eline"><span>on ferries, in bars, at the top of mountains I had no business climbing.</span></span>
-    <span class="eline"><span>A whole archive later, this is what the light looked like. <span class="sig">— C.</span></span></span>
+    <span class="eline"><span>Some people can read War and Peace and come away thinking it&rsquo;s a simple adventure story.</span></span>
+    <span class="eline"><span>Others can read the ingredients on a chewing gum wrapper</span></span>
+    <span class="eline"><span>and unlock the secrets of the universe. <span class="sig">— Lex Luthor, Superman (1978)</span></span></span>
   </div>
   <div class="glasscard rv" id="featCard">
     <div class="frame" id="featFrame"></div>
     <div class="row"><div class="t" id="featTag"></div></div>
   </div>
   <div id="bigFrames"></div>
-  <div class="next-hook">…and when the light goes, the archive keeps a few frames awake —</div>
+  <div class="next-hook">Light makes photography. Embrace light. Admire it. Love it. But above all, know light. — George Eastman</div>
 </section>
 
 <section class="gchap" id="goldSec">
@@ -841,6 +843,32 @@
   var stillSec = document.getElementById("stillSec");
   var stillPool = (byChapter.still || []).slice();
   var stillStack = document.getElementById("stillStack"), stillCap = document.getElementById("stillCap");
+  var stillLineEl = document.getElementById("stillLine");
+  /* v7.14: each STILL frame carries its own verified famous quote (same order as stillPool) */
+  var STILL_QUOTES = [
+    { q: "What makes the desert beautiful is that somewhere it hides a well.", a: "Antoine de Saint-Exupéry" },
+    { q: "In all things of nature there is something of the marvelous.", a: "Aristotle" },
+    { q: "The sea, once it casts its spell, holds one in its net of wonder forever.", a: "Jacques Cousteau" },
+    { q: "The voice of the sea speaks to the soul.", a: "Kate Chopin" },
+    { q: "Because it&rsquo;s there.", a: "George Mallory" },
+    { q: "Within you, there is a stillness and a sanctuary to which you can retreat at any time and be yourself.", a: "Hermann Hesse" },
+    { q: "Adopt the pace of nature: her secret is patience.", a: "Ralph Waldo Emerson" },
+    { q: "In visual perception a color is almost never seen as it really is — as it physically is. This fact makes color the most relative medium in art.", a: "Josef Albers" },
+    { q: "Where flowers bloom, so does hope.", a: "Lady Bird Johnson" },
+    { q: "The city seen from the Queensboro Bridge is always the city seen for the first time, in its first wild promise of all the mystery and the beauty in the world.", a: "F. Scott Fitzgerald" },
+    { q: "In the middle of winter I at last discovered that there was in me an invincible summer.", a: "Albert Camus" },
+    { q: "Black and white are the colors of photography. To me they symbolize the alternatives of hope and despair to which mankind is forever subjected.", a: "Robert Frank" },
+    { q: "Architecture is the masterly, correct and magnificent play of masses brought together in light.", a: "Le Corbusier" },
+    { q: "Words are, of course, the most powerful drug used by mankind.", a: "Rudyard Kipling" },
+    { q: "The clearest way into the Universe is through a forest wilderness.", a: "John Muir" },
+    { q: "Life is uncertain. Eat dessert first.", a: "" },
+    { q: "Every leaf speaks bliss to me, fluttering from the autumn tree.", a: "Emily Brontë" },
+    { q: "I took the one less traveled by, and that has made all the difference.", a: "Robert Frost" },
+    { q: "There is a crack in everything. That&rsquo;s how the light gets in.", a: "Leonard Cohen" },
+    { q: "Art does not reproduce the visible; rather, it makes visible.", a: "Paul Klee" },
+    { q: "&lsquo;Hope&rsquo; is the thing with feathers that perches in the soul, and sings the tune without the words, and never stops at all.", a: "Emily Dickinson" },
+    { q: "Attention is the beginning of devotion.", a: "Mary Oliver" }
+  ];
   var stillImgs = [], stillIdx = -1, stillKey = "";
   stillPool.forEach(function(p){
     var im = el("img", "still-img"); im.src = sm(p); im.alt = dispTag(p); im.loading = "lazy"; im.decoding = "async";
@@ -865,6 +893,8 @@
     });
     var capP = (f !== undefined && f >= 0.5 && stillPool[i + 1]) ? stillPool[i + 1] : p;
     stillCap.textContent = prettyTag(capP);
+    var capIdx = (capP === p) ? i : i + 1, sq = STILL_QUOTES[capIdx];
+    if(sq) stillLineEl.innerHTML = sq.q + (sq.a ? '<span class="qattr">— ' + sq.a + '</span>' : '');
   }
   setStill(0);
   stillFig.addEventListener("click", function(){ openLB(photos.indexOf(stillPool[Math.max(0, stillIdx)])); });
@@ -1783,7 +1813,7 @@
     caret.style.top = (ref.offsetTop + oh - h - Math.round(oh*0.06)) + "px";
   }
   var TYPE_SELECTORS = [".wall-title h1", ".dive-label h2", ".river-label h2",
-    "#greenSec .chead h2", "#stillLine", "#streetSec .chead h2", "#creatSec .chead h2",
+    "#greenSec .chead h2", "#streetSec .chead h2", "#creatSec .chead h2",
     "#featured .chead h2", "#featTag", "#goldSec .chead h2", "#indSec .chead h2",
     ".noir-label h2", "#finaleBig"];
   if(!STEP && !reduced){
@@ -2295,7 +2325,7 @@
     var typeTargets = [];
     [[ ".wall-title h1", 2.55, 0.070 ], [ ".dive-label h2", 7.4, 0.070 ],
      [ ".river-label h2", 13.2, 0.070 ], [ "#greenSec .chead h2", 23.4, 0.070 ],
-     [ "#stillLine", 26.2, 0.050 ], [ "#streetSec .chead h2", 29.0, 0.070 ],
+     [ "#streetSec .chead h2", 29.0, 0.070 ],
      [ "#creatSec .chead h2", 31.6, 0.070 ], [ "#featured .chead h2", 34.5, 0.070 ],
      [ "#featTag", 35.4, 0.055 ], [ "#goldSec .chead h2", 38.4, 0.070 ],
      [ "#indSec .chead h2", 40.6, 0.070 ], [ ".noir-label h2", 43.8, 0.070 ],
