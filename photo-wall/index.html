@@ -242,7 +242,16 @@
      area x2.5 vs v7.18); ring radius 72% -> 75% desktop, 85% -> 87%
      phones, just enough spread to carry the added bulk. The front
      frames now dominate the stage; the sun still reads through the
-     ring's open middle and in the gaps. */
+     ring's open middle and in the gaps.
+     v7.22: the ring is refitted as an ellipse inside the stage —
+     the v7.21 circle (radius 75% of the short side, centred at 52%
+     of the stage height) put the whole top and bottom arcs outside
+     the screen on landscape viewports, the front hero position
+     included: only edge fragments showed (user screenshot, iPad).
+     The ellipse's radii are fitted per stage size in computeL for a
+     typical frame, frames are spaced by arc length, and each frame
+     is clamped so its own box stays on stage; sizes, the 160-degree
+     journey, the sun, the sky and the chapter length are unchanged. */
   .sun-wrap{width:100%; position:relative;}
   .sun-stage{position:sticky; top:0; height:100svh; overflow:hidden; border-radius:20px;
     background:#251722; box-shadow:0 30px 80px rgba(46,20,10,.35);}
@@ -504,6 +513,18 @@
     text-decoration:none; padding:4px 2px; border-bottom:1px solid transparent;
     transition:color .18s var(--ease), border-color .18s var(--ease);}
   .foot-nav a:hover{color:var(--accent); border-color:var(--accent);}
+  /* v7.22: the finale's footer zone (chapter bar + credit row) sits
+     on a paper slab that runs to the finale's own edges — the bar is
+     the page's footer, anchored on paper at the base of the finale.
+     Until now the bar was a glass strip laid straight over the photo
+     field wherever the flow left it, reading as a stray floating
+     toolbar mid-screen (user screenshot). The field still fills the
+     ceremony above the slab, exactly as at the WALL. */
+  .fin-footwrap{position:relative; z-index:1; margin:26px -22px -15svh; padding:10px 22px 15svh;
+    background-color:#FFF8EB;
+    background-image:radial-gradient(circle, rgba(77,43,33,.13) 1.1px, rgba(77,43,33,0) 1.8px);
+    background-size:12px 12px;}
+  .fin-footwrap .foot-nav{margin-top:0;}
 
   /* ---------- reveal ---------- */
   .rv{opacity:0; transform:translateY(26px); transition:opacity .9s var(--ease), transform .9s var(--spring-soft);}
@@ -798,11 +819,13 @@
   <div class="fin-stage" id="finStage" aria-hidden="true"></div>
   <div class="big" id="finaleBig">ALL THE<br><span class="serif">photos</span></div>
   <div class="done" id="finDone">— every frame developed. the archive is complete, until the next roll. —</div>
-  <div class="foot-nav" role="navigation" aria-label="Chapters">
-    <span class="fn-label">CHAPTERS</span>
-    <a href="#diveWrap">Sea</a><a href="#riverWrap">City</a><a href="#greenSec">Green</a><a href="#stillSec">Still</a><a href="#streetSec">Street</a><a href="#creatSec">Animals</a><a href="#featured">Full Size</a><a href="#goldSec">Sunset</a><a href="#indSec">Indoors</a><a href="#noirWrap">Night</a>
+  <div class="fin-footwrap">
+    <div class="foot-nav" role="navigation" aria-label="Chapters">
+      <span class="fn-label">CHAPTERS</span>
+      <a href="#diveWrap">Sea</a><a href="#riverWrap">City</a><a href="#greenSec">Green</a><a href="#stillSec">Still</a><a href="#streetSec">Street</a><a href="#creatSec">Animals</a><a href="#featured">Full Size</a><a href="#goldSec">Sunset</a><a href="#indSec">Indoors</a><a href="#noirWrap">Night</a>
+    </div>
+    <div class="foot"><span>Christopher Studio — Vancouver, B.C.</span><button id="topBtn" type="button">Back to top</button></div>
   </div>
-  <div class="foot"><span>Christopher Studio — Vancouver, B.C.</span><button id="topBtn" type="button">Back to top</button></div>
 </footer>
 
 <div id="loopFade"></div>
@@ -1136,11 +1159,27 @@
     (function(pp){ ph.addEventListener("click", function(){ openLB(photos.indexOf(pp)); }); })(p);
     sunRing.appendChild(fr);
     sunRing.appendChild(cap);
-    sunFrames.push({ el: fr, inn: inn, halo: halo, shade: shade, cap: cap,
-      base: -90 + i * (360 / Math.max(1, sunPool.length)),
-      _tr: null, _in: null, _h: null, _s: null, _z: null, _c: null });
+    sunFrames.push({ el: fr, inn: inn, halo: halo, shade: shade, cap: cap, fw: fw,
+      baseFrac: i / Math.max(1, sunPool.length),
+      _tr: null, _in: null, _h: null, _s: null, _z: null, _c: null, _co: null });
   });
   sunWrap.style.height = "540svh";
+
+  // v7.22: point on the stage-fitted ellipse at arc length s — the
+  // arc table (param angle / cumulative length) is built in computeL;
+  // returns [x, y, paramAngleRad]. Frames are spaced by arc length
+  // (baseFrac), so neighbours keep an even distance all the way
+  // around the flatter ring instead of bunching at its ends.
+  function sunPointAt(s){
+    var total = L.sunArcTotal || 1;
+    s = ((s % total) + total) % total;
+    var len = L.sunArcLen, lo = 0, hi = len.length - 1;
+    while(lo < hi){ var mid = (lo + hi) >> 1; if(len[mid] < s) lo = mid + 1; else hi = mid; }
+    var i1 = Math.max(1, lo), i0 = i1 - 1;
+    var seg = (len[i1] - len[i0]) || 1;
+    var phi = L.sunArcPhi[i0] + (L.sunArcPhi[i1] - L.sunArcPhi[i0]) * ((s - len[i0]) / seg);
+    return [L.sunCX + L.sunRX * Math.cos(phi), L.sunCY + L.sunRY * Math.sin(phi), phi];
+  }
 
   /* ---------- indoors: v7.17 — framed pictures on a room's wall ----------
      All of the chapter's prints hang as framed pictures on one wide
@@ -2160,15 +2199,37 @@
     document.querySelectorAll(".rv").forEach(function(elm){
       rvPast.push({ el: elm, top: elm.getBoundingClientRect().top + window.scrollY, h: elm.offsetHeight || 0 });
     });
+    // v7.22: the sunset ring is an ellipse fitted to the stage (the
+    // old circle's radius was 75-87% of the short side, so on any
+    // landscape stage the top and bottom arcs — the front hero
+    // position included — sat outside the screen). The radii leave
+    // room for a typical frame (modal aspect 1.33, at the front
+    // scale) inside the stage edges; wider frames are clamped
+    // per-frame in applyScroll, so no frame's centre leaves the
+    // stage. The arc table maps arc length -> param angle.
+    var sunCXv = sunStage.clientWidth/2, sunCYv = sunStage.clientHeight * 0.52;
+    var sunRXv = Math.max(30, Math.round(sunCXv - (sunFH * 1.33 / 2) * 1.05 - 8));
+    var sunRYv = Math.max(30, Math.round(Math.min(sunCYv, sunStage.clientHeight - sunCYv) - (sunFH/2) * 1.05 - 8));
+    var sunArcPhi = [], sunArcLen = [], sunArcTotal = 0;
+    (function(){
+      var px = sunCXv + sunRXv * Math.cos(-Math.PI/2), py = sunCYv + sunRYv * Math.sin(-Math.PI/2);
+      for(var k = 0; k <= 720; k++){
+        var phi = -Math.PI/2 + k * Math.PI/360;
+        var x = sunCXv + sunRXv * Math.cos(phi), y = sunCYv + sunRYv * Math.sin(phi);
+        if(k > 0) sunArcTotal += Math.hypot(x - px, y - py);
+        sunArcPhi.push(phi); sunArcLen.push(sunArcTotal); px = x; py = y;
+      }
+    })();
     L = { vh: vh, maxY: maxY, rvPast: rvPast,
       greenTop: document.getElementById("greenSec").offsetTop, greenH: document.getElementById("greenSec").offsetHeight,
       creatTop: document.getElementById("creatSec").offsetTop, creatH: document.getElementById("creatSec").offsetHeight,
       sunTop: sunWrap.offsetTop, sunSpan: sunWrap.offsetHeight - vh,
       roomTop: roomWrap.offsetTop, roomSpan: roomWrap.offsetHeight - vh,
       roomTravel: Math.max(0, roomWall.offsetWidth - roomStage.clientWidth),
-      sunCX: sunStage.clientWidth/2, sunCY: sunStage.clientHeight * 0.52,
-      sunStageH: sunStage.clientHeight,
-      sunR: Math.round(Math.min(window.innerWidth, vh) * (window.innerWidth < 760 ? 0.87 : 0.75)),
+      sunCX: sunCXv, sunCY: sunCYv,
+      sunStageH: sunStage.clientHeight, sunStageW: sunStage.clientWidth,
+      sunRX: sunRXv, sunRY: sunRYv,
+      sunArcPhi: sunArcPhi, sunArcLen: sunArcLen, sunArcTotal: sunArcTotal,
       sunD: Math.round(Math.min(window.innerWidth, vh) * 0.24),
       diveTop: diveWrap.offsetTop, riverTop: wrap.offsetTop,
       stillTop: stillSec.offsetTop, stillH: stillSec.offsetHeight, featTop: featSec.offsetTop, noirTop: noirWrap.offsetTop,
@@ -2259,7 +2320,9 @@
     }
     // v7.16 sunset: one progress turns the ring, sinks the sun and
     // grades the sky — all pure functions of scroll position. The ring
-    // rotates 160 degrees across the chapter; the sun's centre rides
+    // rotates 160 degrees across the chapter (v7.22: along a
+    // stage-fitted ellipse, spaced by arc length, centres clamped
+    // on-stage — see computeL and sunPointAt); the sun's centre rides
     // from 22% to 93% of the stage height, passing behind the ring and
     // under the horizon ground as it goes; sky layers crossfade by
     // opacity only. Every frame is back-lit: a warm halo (strongest at
@@ -2270,7 +2333,6 @@
     if(y > L.sunTop - vh*1.2 && y < L.sunTop + L.sunSpan + vh*0.4){
       var sp = reduced ? 0.42 : (L.sunSpan > 0 ? clamp01((y - L.sunTop)/L.sunSpan) : 0);
       var se = smooth(sp);
-      var rot = se * 160;
       var duskF = clamp01((sp - 0.45)/0.55);
       var skyKey = (1 - clamp01(sp/0.45)).toFixed(3) + "/" +
         clamp01(1 - Math.abs(sp - 0.5) * 2.2).toFixed(3) + "/" +
@@ -2290,27 +2352,64 @@
       if(ballTr !== lastSunBall){ lastSunBall = ballTr; sunBall.style.transform = ballTr; }
       for(var sfi = 0; sfi < sunFrames.length; sfi++){
         var sf2 = sunFrames[sfi];
-        var ang = (sf2.base + rot) * Math.PI/180;
-        var front = (Math.sin(ang) + 1)/2;
-        var fpx = Math.round((L.sunCX + Math.cos(ang) * L.sunR) * 2)/2,
-            fpy = Math.round((L.sunCY + Math.sin(ang) * L.sunR) * 2)/2;
+        // v7.22: the frame rides the stage-fitted ellipse by arc
+        // length; across the chapter it travels 160/360 of the ring,
+        // the same 160-degree journey as the old circle. The centre
+        // is then clamped so this frame's own scaled box stays inside
+        // the stage — the ellipse is fitted for a typical frame, and
+        // the widest frames slide a few px inward at the sides
+        // instead of spilling off the edge.
+        var spt = sunPointAt((sf2.baseFrac + se * (160/360)) * L.sunArcTotal);
+        var front = (Math.sin(spt[2]) + 1)/2;
+        var fsc = 0.84 + 0.26 * front;
+        var hw2 = sf2.fw * fsc / 2, hh2 = sunFH * fsc / 2;
+        var fpx = Math.round(Math.min(Math.max(spt[0], hw2), Math.max(hw2, L.sunStageW - hw2)) * 2)/2,
+            fpy = Math.round(Math.min(Math.max(spt[1], hh2), Math.max(hh2, L.sunStageH - hh2)) * 2)/2;
         var ftr2 = "translate3d(" + fpx.toFixed(1) + "px," + fpy.toFixed(1) + "px,0)";
         if(sf2._tr !== ftr2){ sf2.el.style.transform = ftr2; sf2._tr = ftr2; }
-        var fsc = 0.84 + 0.26 * front;
         var fin2 = "translate(-50%,-50%) scale(" + fsc.toFixed(3) + ")";
         if(sf2._in !== fin2){ sf2.inn.style.transform = fin2; sf2._in = fin2; }
         // v7.18: captions ride their own overlay layer above every
         // frame, so a bigger frame below can never bury the label of
-        // the frame above; placement is the same point under the photo.
-        var fcap = "translate3d(" + fpx.toFixed(1) + "px," +
-          (fpy + fsc * (sunFH/2) + 9).toFixed(1) + "px,0) translateX(-50%)";
+        // the frame above; placement is the same point under the
+        // photo. v7.22: the caption is clamped inside the stage too,
+        // so a frame resting on the bottom edge keeps its label.
+        var capX = Math.min(Math.max(fpx, 64), Math.max(64, L.sunStageW - 64));
+        var capY = Math.min(fpy + fsc * (sunFH/2) + 9, L.sunStageH - 14);
+        var fcap = "translate3d(" + capX.toFixed(1) + "px," + capY.toFixed(1) + "px,0) translateX(-50%)";
         if(sf2._c !== fcap){ sf2.cap.style.transform = fcap; sf2._c = fcap; }
+        sf2._ax = capX; sf2._ay = capY; sf2._front = front;
         var fz = Math.round(front * 30);
         if(sf2._z !== fz){ sf2.el.style.zIndex = String(fz); sf2._z = fz; }
         var fsh = ((1 - front) * 0.20 + duskF * 0.52).toFixed(3);
         if(sf2._s !== fsh){ sf2.shade.style.opacity = fsh; sf2._s = fsh; }
         var fha = ((0.30 + 0.70 * front) * (1 - sp * 0.35)).toFixed(3);
         if(sf2._h !== fha){ sf2.halo.style.opacity = fha; sf2._h = fha; }
+      }
+      // v7.22 caption spacing (second pass, after every frame is
+      // placed): with all 22 frames on stage at once, full-strength
+      // captions for everyone made neighbouring labels collide along
+      // the arcs — worst along the bottom, where the flat arc packs
+      // the front frames ~95px apart under ~200px-wide labels
+      // (measured in vcheck722). A caption's opacity is now its
+      // front-depth ramp, thinned by a continuous spacing rule: it
+      // fades out as a more-front frame's caption anchor closes to
+      // within a label's width on the same line. Both factors are
+      // continuous in the scroll position, so labels breathe rather
+      // than pop, and two captions at readable strength are never
+      // close enough to overlap.
+      for(var sci = 0; sci < sunFrames.length; sci++){
+        var sc2 = sunFrames[sci];
+        var ramp = clamp01((sc2._front - 0.55)/0.25);
+        var near = 1e9;
+        for(var scj = 0; scj < sunFrames.length; scj++){
+          if(scj === sci) continue;
+          var so = sunFrames[scj];
+          if(so._front > sc2._front && Math.abs(so._ay - sc2._ay) < 16)
+            near = Math.min(near, Math.abs(so._ax - sc2._ax));
+        }
+        var fco = (ramp * clamp01((near - 178)/42)).toFixed(3);
+        if(sc2._co !== fco){ sc2.cap.style.opacity = fco; sc2._co = fco; }
       }
     }
     // v7.17 indoors: the wall pan — the wide gallery wall (frames,
