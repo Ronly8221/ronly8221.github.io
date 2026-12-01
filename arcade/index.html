@@ -168178,30 +168178,23 @@ ensureCore(null);
 <script>
 /* ============================================================
    Module 242 — BN-481 Threads learnings reflected into ARCADE.
-   Brings the 2026-11-30 Threads study batch into the lobby:
-   (1) Scroll-driven motion (Scrolltide patterns, ui_design
-       library): lobby tiles / genre heads / this showcase get a
-       reveal progress driven ONLY by the user's own scroll
-       position — a single rAF loop, writes only when a value
-       actually changed, transform/opacity only. This module
-       NEVER writes any scroll position (BN-405 stays absolute)
-       and display surfaces claim no gestures (BN-401).
-   (2) Gallery UI 4 patterns (SceneAI study, ui_design library):
-       coverflow (centre-stage carousel), fanned cards, curved
-       grid, circular thumbnail ring — all fed with real lobby
-       tiles / genres, every card functional (play / jump).
-       Labels are never tilted: only art faces rotate, names sit
-       in upright captions. No auto-rotation.
-   (3) Gradient ambience (Grainient freebies + Book of Shapes,
-       libs-lab/gradient-visuals, licence-clean free set): the
-       showcase wash is CSS gradients in the studied palettes
-       plus one Book of Shapes SVG (assets/threads/wavy-fabric.svg)
-       at low opacity, lazy by nature (background image).
-   (4) 60fps.design is reference only (no assets reused).
-   (5) Ambient sound toy (@hiroshi_qoosue study): DESIGN ONLY in
-       this round — see __bn481.soundToy and the design note in
-       arcade-planet-lobby/threads-reflect/; implementation is
-       ticketed separately as a new title.
+   Scroll-driven motion (Scrolltide patterns, ui_design
+   library): lobby tiles / genre heads get a reveal progress
+   driven ONLY by the user's own scroll position — a single
+   rAF loop, writes only when a value actually changed,
+   transform/opacity only. This module NEVER writes any
+   scroll position (BN-405 stays absolute) and display
+   surfaces claim no gestures (BN-401).
+   BN-503 (2026-12-01, user directive "いらない"): the BN-481
+   Showcase section this module used to build into the lobby
+   (gallery UI 4 patterns, gradient wash, sound-toy design
+   note, and the showcase half of window.__bn481) is removed
+   in full — view, styles, controls and entry points gone.
+   The scroll reveal above is a lobby-wide feature shared
+   with the tile grid, not part of the Showcase, and stays.
+   The ambient sound-toy design itself remains recorded in
+   arcade-planet-lobby/threads-reflect/ (design only,
+   implementation ticketed separately as a new title).
    No coins / points / gambling touched. Probe: window.__bn481.
    ============================================================ */
 (function () {
@@ -168209,97 +168202,13 @@ ensureCore(null);
   var RM = false;
   try { RM = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) {}
 
-  var STR = {
-    title: { ja: "ショーケース", en: "Showcase" },
-    note: { ja: "Threads学習の反映: スクロール連動モーション／ギャラリーUI 4形／グラデーション", en: "Threads study reflected: scroll-driven motion / 4 gallery patterns / gradients" },
-    coverflow: { ja: "中央主役カルーセル", en: "Centre-stage carousel" },
-    fan: { ja: "扇形カード", en: "Fanned cards" },
-    curved: { ja: "湾曲グリッド", en: "Curved grid" },
-    ring: { ja: "円環サムネイル", en: "Thumbnail ring" },
-    play: { ja: "遊ぶ", en: "Play" },
-    goGenre: { ja: "このジャンルへ", en: "Go to genre" },
-    prev: { ja: "前へ", en: "Prev" },
-    next: { ja: "次へ", en: "Next" },
-    toyTitle: { ja: "アンビエント音トイ（設計確定・別途実装）", en: "Ambient sound toy (design locked, ships separately)" },
-    toyNote: { ja: "光る球＝音源、球をつなぐ線＝メロディの通り道。球はゆっくり漂います", en: "Glowing orbs are sound sources; lines between them are melody paths; orbs drift slowly" }
-  };
-  function lang() { try { return window.arcadeLang ? window.arcadeLang() : "ja"; } catch (e) { return "ja"; } }
-  function L(k) { var e = STR[k]; if (!e) return k; return e[lang()] || e.en || e.ja || k; }
-  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  var tagged = [], rafOn = false;
 
-  /* Gradient palettes sampled from the studied free set
-     (SwiftGlow / Astral / Cold Ocean / Chroma colour families). */
-  var PALETTES = [
-    { name: "SwiftGlow", a: "#ff9a5a", b: "#ff5e8a", c: "#5a2a6e" },
-    { name: "Astral", a: "#7dd3fc", b: "#6366f1", c: "#1e1b4b" },
-    { name: "Cold Ocean", a: "#67e8f9", b: "#0ea5e9", c: "#082f49" },
-    { name: "Chroma", a: "#f0abfc", b: "#fb7185", c: "#4a044e" },
-    { name: "Fractal Wall", a: "#fbbf24", b: "#b45309", c: "#451a03" },
-    { name: "Cubic Glass", a: "#a5f3fc", b: "#38bdf8", c: "#0c4a6e" },
-    { name: "Dither", a: "#86efac", b: "#14b8a6", c: "#042f2e" }
-  ];
-
-  var css = [
-    "#bn481Show{position:relative;margin:0 0 18px;border-radius:20px;padding:16px 14px 14px;overflow:hidden;color:#eef1f8;border:1px solid rgba(255,255,255,.14);background:radial-gradient(120% 160% at 12% 0%,var(--bn481-a,#ff9a5a) 0%,transparent 55%),radial-gradient(120% 170% at 88% 8%,var(--bn481-b,#6366f1) 0%,transparent 55%),linear-gradient(160deg,#141428,#0b0b18 70%)}",
-    "#bn481Show:before{content:\"\";position:absolute;inset:0;background:url(\"assets/threads/wavy-fabric.svg\") center/cover no-repeat;opacity:.14;pointer-events:none}",
-    "#bn481Show>*{position:relative;z-index:1}",
-    "#bn481Show h3{margin:0 0 2px;font-size:16px;letter-spacing:.03em}",
-    "#bn481Show .bn481-note{margin:0 0 12px;font-size:12px;color:#c6cbdd;line-height:1.55}",
-    ".bn481-block{margin-top:14px}",
-    ".bn481-block h4{margin:0 0 8px;font-size:12px;letter-spacing:.14em;color:#aeb6cc;font-weight:600}",
-    /* coverflow */
-    ".bn481-flow{position:relative;height:158px;touch-action:pan-y;overflow:hidden}",
-    ".bn481-fcard{position:absolute;left:50%;top:6px;width:104px;height:118px;margin-left:-52px;border-radius:16px;background:linear-gradient(165deg,var(--bn481-a),var(--bn481-c));border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .45s}",
-    ".bn481-fcard .bn481-art{font-size:44px;line-height:1;pointer-events:none}",
-    ".bn481-cap{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px;min-height:36px}",
-    ".bn481-cap .bn481-name{font-size:14px;font-weight:600}",
-    ".bn481-btn{appearance:none;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:7px 16px;font-size:13px;cursor:pointer}",
-    ".bn481-nav{appearance:none;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;width:34px;height:34px;font-size:16px;cursor:pointer}",
-    /* fan */
-    ".bn481-fan{position:relative;height:132px}",
-    ".bn481-fancard{position:absolute;left:50%;bottom:0;width:82px;height:104px;margin-left:-41px;border-radius:14px;background:linear-gradient(165deg,var(--bn481-b),var(--bn481-c));border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;cursor:pointer;transform-origin:50% 130%;transition:transform .4s cubic-bezier(.16,1,.3,1)}",
-    ".bn481-fancard .bn481-art{font-size:34px;pointer-events:none}",
-    /* curved */
-    ".bn481-curve{display:flex;gap:8px;justify-content:center;align-items:flex-start;flex-wrap:nowrap;overflow:hidden;padding:4px 0 2px}",
-    ".bn481-ccard{flex:0 0 auto;width:64px;text-align:center;cursor:pointer;background:none;border:none;color:#eef1f8;padding:0}",
-    ".bn481-ccard .bn481-art{display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:14px;background:linear-gradient(165deg,var(--bn481-a),var(--bn481-c));border:1px solid rgba(255,255,255,.22);font-size:28px}",
-    ".bn481-ccard .bn481-clab{display:block;margin-top:5px;font-size:10.5px;line-height:1.3;color:#dfe4f2}",
-    /* ring */
-    ".bn481-ringwrap{position:relative;width:230px;height:230px;margin:0 auto}",
-    ".bn481-ring{position:absolute;inset:0;transition:transform .55s cubic-bezier(.16,1,.3,1)}",
-    ".bn481-thumb{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:linear-gradient(165deg,var(--bn481-a),var(--bn481-c));border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer;padding:0;color:#fff}",
-    ".bn481-ringcenter{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:118px}",
-    ".bn481-ringcenter .bn481-name{display:block;font-size:13px;font-weight:600;margin-bottom:7px;line-height:1.35}",
-    ".bn481-toy{margin-top:14px;border-top:1px solid rgba(255,255,255,.12);padding-top:10px;font-size:12px;color:#c6cbdd;line-height:1.6}",
-    ".bn481-toy b{color:#eef1f8;font-size:12.5px}"
-  ].join("\n");
-
-  var built = false, tiles = [], genres = [], showEl = null;
-  var flowIdx = 0, fanIdx = 2, ringIdx = 0, tagged = [], rafOn = false;
-
-  function collect() {
-    tiles = [];
-    Array.prototype.forEach.call(document.querySelectorAll("#tileGrid .game-tile"), function (t) {
-      var h = t.querySelector("h2"), g = t.querySelector(".glyph"), btn = t.querySelector(".play-btn");
-      var grid = t.closest ? t.closest("[data-genre-grid]") : null;
-      tiles.push({ name: h ? h.textContent.trim() : "", art: g ? g.innerHTML : "", btn: btn || null, genre: grid ? grid.getAttribute("data-genre-grid") : "" });
-    });
-    genres = [];
-    Array.prototype.forEach.call(document.querySelectorAll("#tileGrid [data-genre-grid]"), function (gr) {
-      var head = gr.closest(".genre-group") ? gr.closest(".genre-group").querySelector(".genre-name") : null;
-      var first = gr.querySelector(".game-tile .glyph");
-      genres.push({ key: gr.getAttribute("data-genre-grid"), name: head ? head.textContent.trim() : gr.getAttribute("data-genre-grid"), art: first ? first.innerHTML : "", el: gr });
-    });
-  }
-  function play(tile) { if (tile && tile.btn) { tile.btn.click(); return true; } return false; }
-  function pal(i) { return PALETTES[Math.abs(i) % PALETTES.length]; }
-  function applyPal(root, i) { var p = pal(i); root.style.setProperty("--bn481-a", p.a); root.style.setProperty("--bn481-b", p.b); root.style.setProperty("--bn481-c", p.c); return p.name; }
-
-  /* ---------- (1) scroll-driven reveal ---------- */
+  /* ---------- scroll-driven reveal ---------- */
   function tag() {
     tagged = [];
     if (RM) return;
-    var els = document.querySelectorAll("#tileGrid .game-tile, #tileGrid .genre-head, #bn481Show");
+    var els = document.querySelectorAll("#tileGrid .game-tile, #tileGrid .genre-head");
     Array.prototype.forEach.call(els, function (el) { el.setAttribute("data-bn481-r", ""); el._bn481p = -1; tagged.push(el); });
   }
   function frame() {
@@ -168320,108 +168229,14 @@ ensureCore(null);
   function kick() { if (!rafOn && tagged.length) { rafOn = true; requestAnimationFrame(frame); } }
   function clearTags() { tagged.forEach(function (el) { el.style.translate = ""; el.style.opacity = ""; el._bn481p = -1; }); }
 
-  /* ---------- (2) showcase build ---------- */
-  function build() {
-    var home = document.getElementById("homeView"), grid = document.getElementById("tileGrid");
-    if (!home || !grid || document.getElementById("bn481Show")) return false;
-    collect();
-    if (!tiles.length || !genres.length) return false;
-    var st = document.createElement("style"); st.id = "bn481Css"; st.textContent = css; document.head.appendChild(st);
-    var flowTiles = genres.map(function (g) { for (var i = 0; i < tiles.length; i++) if (tiles[i].genre === g.key) return tiles[i]; return tiles[0]; });
-    var fanTiles = tiles.slice(0, 5);
-    var curveTiles = tiles.filter(function (t) { return t.genre === genres[0].key; }).slice(0, 7);
-    if (curveTiles.length < 3) curveTiles = tiles.slice(0, 7);
-    var s = document.createElement("section");
-    s.id = "bn481Show"; s.setAttribute("aria-label", L("title"));
-    var html = "<h3 class=\"bn481-str\">" + esc(L("title")) + "</h3><p class=\"bn481-note bn481-str\">" + esc(L("note")) + "</p>";
-    /* coverflow */
-    html += "<div class=\"bn481-block\"><h4 class=\"bn481-str\">" + esc(L("coverflow")) + "</h4><div class=\"bn481-flow\" id=\"bn481Flow\">";
-    flowTiles.forEach(function (t, i) { html += "<div class=\"bn481-fcard\" data-i=\"" + i + "\" role=\"button\" aria-label=\"" + esc(t.name) + "\"><span class=\"bn481-art\" data-i18n-skip>" + t.art + "</span></div>"; });
-    html += "</div><div class=\"bn481-cap\"><button type=\"button\" class=\"bn481-nav\" id=\"bn481Prev\" aria-label=\"" + esc(L("prev")) + "\">&lsaquo;</button><span class=\"bn481-name\" id=\"bn481FlowName\"></span><button type=\"button\" class=\"bn481-btn bn481-str\" id=\"bn481FlowPlay\">" + esc(L("play")) + "</button><button type=\"button\" class=\"bn481-nav\" id=\"bn481Next\" aria-label=\"" + esc(L("next")) + "\">&rsaquo;</button></div></div>";
-    /* fan */
-    html += "<div class=\"bn481-block\"><h4 class=\"bn481-str\">" + esc(L("fan")) + "</h4><div class=\"bn481-fan\" id=\"bn481Fan\">";
-    fanTiles.forEach(function (t, i) { html += "<div class=\"bn481-fancard\" data-i=\"" + i + "\" role=\"button\" aria-label=\"" + esc(t.name) + "\"><span class=\"bn481-art\" data-i18n-skip>" + t.art + "</span></div>"; });
-    html += "</div><div class=\"bn481-cap\"><span class=\"bn481-name\" id=\"bn481FanName\"></span><button type=\"button\" class=\"bn481-btn bn481-str\" id=\"bn481FanPlay\">" + esc(L("play")) + "</button></div></div>";
-    /* curved */
-    html += "<div class=\"bn481-block\"><h4 class=\"bn481-str\">" + esc(L("curved")) + "</h4><div class=\"bn481-curve\" id=\"bn481Curve\">";
-    curveTiles.forEach(function (t, i) { var d = i - Math.floor(curveTiles.length / 2); html += "<button type=\"button\" class=\"bn481-ccard\" data-i=\"" + i + "\" style=\"transform:translateY(" + (d * d * 5) + "px)\"><span class=\"bn481-art\" data-i18n-skip style=\"transform:rotate(" + (d * 5) + "deg)\">" + t.art + "</span><span class=\"bn481-clab\">" + esc(t.name) + "</span></button>"; });
-    html += "</div></div>";
-    /* ring */
-    html += "<div class=\"bn481-block\"><h4 class=\"bn481-str\">" + esc(L("ring")) + "</h4><div class=\"bn481-ringwrap\"><div class=\"bn481-ring\" id=\"bn481Ring\">";
-    genres.forEach(function (g, i) { var a = (360 / genres.length) * i; html += "<button type=\"button\" class=\"bn481-thumb\" data-i=\"" + i + "\" aria-label=\"" + esc(g.name) + "\" style=\"transform:rotate(" + a + "deg) translateY(-88px) rotate(" + (-a) + "deg)\"><span data-i18n-skip>" + g.art + "</span></button>"; });
-    html += "</div><div class=\"bn481-ringcenter\"><span class=\"bn481-name\" id=\"bn481RingName\"></span><button type=\"button\" class=\"bn481-btn bn481-str\" id=\"bn481RingGo\">" + esc(L("goGenre")) + "</button></div></div></div>";
-    /* sound toy (design only) */
-    html += "<div class=\"bn481-toy\"><b class=\"bn481-str\">" + esc(L("toyTitle")) + "</b><br><span class=\"bn481-str\">" + esc(L("toyNote")) + "</span></div>";
-    s.innerHTML = html;
-    grid.parentNode.insertBefore(s, grid);
-    showEl = s;
-    built = true;
-    applyPal(s, 0);
-
-    function flowPaint() {
-      var cards = s.querySelectorAll(".bn481-fcard");
-      Array.prototype.forEach.call(cards, function (c) {
-        var o = (+c.getAttribute("data-i")) - flowIdx, ao = Math.abs(o);
-        c.style.transform = "translateX(" + (o * 66) + "%) rotateY(" + (o * -16) + "deg) scale(" + (1 - Math.min(0.3, ao * 0.15)).toFixed(2) + ")";
-        c.style.opacity = ao > 3 ? "0" : String(1 - ao * 0.22);
-        c.style.zIndex = String(10 - ao); c.style.pointerEvents = ao > 3 ? "none" : "auto";
-      });
-      document.getElementById("bn481FlowName").textContent = flowTiles[flowIdx].name;
-      applyPal(s, flowIdx);
-    }
-    function fanPaint() {
-      var cards = s.querySelectorAll(".bn481-fancard");
-      Array.prototype.forEach.call(cards, function (c) {
-        var i = +c.getAttribute("data-i"), o = i - fanIdx;
-        c.style.transform = "rotate(" + (o * 13) + "deg) translateY(" + (Math.abs(o) * 7 - (o === 0 ? 10 : 0)) + "px) scale(" + (o === 0 ? 1.12 : 1) + ")";
-        c.style.zIndex = String(10 - Math.abs(o));
-      });
-      document.getElementById("bn481FanName").textContent = fanTiles[fanIdx].name;
-    }
-    function ringPaint() {
-      var ring = document.getElementById("bn481Ring");
-      ring.style.transform = "rotate(" + (-ringIdx * (360 / genres.length)) + "deg)";
-      Array.prototype.forEach.call(ring.querySelectorAll(".bn481-thumb"), function (th) {
-        var i = +th.getAttribute("data-i"), a = (360 / genres.length) * i;
-        th.style.transform = "rotate(" + a + "deg) translateY(-88px) rotate(" + (-(a - ringIdx * (360 / genres.length))) + "deg) scale(" + (i === ringIdx ? 1.18 : 1) + ")";
-      });
-      document.getElementById("bn481RingName").textContent = genres[ringIdx].name;
-    }
-    flowPaint(); fanPaint(); ringPaint();
-
-    document.getElementById("bn481Prev").addEventListener("click", function () { flowIdx = (flowIdx + flowTiles.length - 1) % flowTiles.length; flowPaint(); });
-    document.getElementById("bn481Next").addEventListener("click", function () { flowIdx = (flowIdx + 1) % flowTiles.length; flowPaint(); });
-    document.getElementById("bn481FlowPlay").addEventListener("click", function () { play(flowTiles[flowIdx]); });
-    Array.prototype.forEach.call(s.querySelectorAll(".bn481-fcard"), function (c) { c.addEventListener("click", function () { var i = +c.getAttribute("data-i"); if (i === flowIdx) play(flowTiles[i]); else { flowIdx = i; flowPaint(); } }); });
-    /* coverflow horizontal drag: claim only while dragging (pointer capture) */
-    var flowEl = document.getElementById("bn481Flow"), dragX = null;
-    flowEl.addEventListener("pointerdown", function (e) { dragX = e.clientX; });
-    flowEl.addEventListener("pointerup", function (e) { if (dragX == null) return; var dx = e.clientX - dragX; dragX = null; if (Math.abs(dx) > 42) { flowIdx = (flowIdx + (dx < 0 ? 1 : -1) + flowTiles.length) % flowTiles.length; flowPaint(); } });
-    flowEl.addEventListener("pointercancel", function () { dragX = null; });
-    Array.prototype.forEach.call(s.querySelectorAll(".bn481-fancard"), function (c) { c.addEventListener("click", function () { fanIdx = +c.getAttribute("data-i"); fanPaint(); }); });
-    document.getElementById("bn481FanPlay").addEventListener("click", function () { play(fanTiles[fanIdx]); });
-    Array.prototype.forEach.call(s.querySelectorAll(".bn481-ccard"), function (c) { c.addEventListener("click", function () { play(curveTiles[+c.getAttribute("data-i")]); }); });
-    Array.prototype.forEach.call(s.querySelectorAll(".bn481-thumb"), function (th) { th.addEventListener("click", function () { ringIdx = +th.getAttribute("data-i"); ringPaint(); }); });
-    document.getElementById("bn481RingGo").addEventListener("click", function () {
-      var gr = genres[ringIdx]; if (!gr || !gr.el) return;
-      var head = gr.el.closest(".genre-group") || gr.el;
-      try { head.scrollIntoView({ behavior: "auto", block: "start" }); } catch (e) { head.scrollIntoView(); }
-    });
-    s._paint = { flow: flowPaint, fan: fanPaint, ring: ringPaint };
-    tag(); kick();
-    return true;
-  }
-
-  function tryBuild() { if (!built) { try { build(); } catch (e) {} } if (built) kick(); }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tryBuild); else tryBuild();
-  var tries = 0, iv = setInterval(function () { tries++; tryBuild(); if (built || tries > 40) clearInterval(iv); }, 500);
-  /* Defensive: if the showcase element ever leaves the document
-     (lobby DOM rebuilds), re-insert the SAME element — state and
-     listeners intact — in front of the tile grid. */
+  function tryTag() { if (!tagged.length) { try { tag(); } catch (e) {} } if (tagged.length) kick(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tryTag); else tryTag();
+  var tries = 0, iv = setInterval(function () { tries++; tryTag(); if (tagged.length || tries > 40) clearInterval(iv); }, 500);
+  /* If the lobby DOM is rebuilt, tag any fresh tiles so the
+     reveal keeps covering the whole grid. */
   setInterval(function () {
-    if (!showEl || document.contains(showEl)) return;
-    var g = document.getElementById("tileGrid");
-    if (g && g.parentNode) { g.parentNode.insertBefore(showEl, g); tag(); kick(); }
+    if (RM) return;
+    if (document.querySelector("#tileGrid .game-tile:not([data-bn481-r])")) { tag(); kick(); }
   }, 1200);
   window.addEventListener("scroll", kick, { passive: true, capture: true });
   window.addEventListener("resize", kick, { passive: true });
@@ -168429,22 +168244,10 @@ ensureCore(null);
   window.__bn481 = {
     marker: "bn481-1",
     state: function () {
-      return { built: built, tiles: tiles.length, genres: genres.length, tagged: tagged.length, flowIdx: flowIdx, fanIdx: fanIdx, ringIdx: ringIdx, reducedMotion: RM,
-        palette: (function () { var s = document.getElementById("bn481Show"); return s ? s.style.getPropertyValue("--bn481-a") : ""; })(),
+      return { tagged: tagged.length, reducedMotion: RM,
         sampleP: tagged.length && tagged[0]._bn481p != null ? tagged[0]._bn481p : -1 };
     },
-    flow: function (i) { var s = document.getElementById("bn481Show"); if (!s || !s._paint) return false; if (typeof i === "number") { flowIdx = i; } s._paint.flow(); return flowIdx; },
-    fan: function (i) { var s = document.getElementById("bn481Show"); if (!s || !s._paint) return false; if (typeof i === "number") { fanIdx = i; } s._paint.fan(); return fanIdx; },
-    ring: function (i) { var s = document.getElementById("bn481Show"); if (!s || !s._paint) return false; if (typeof i === "number") { ringIdx = i; } s._paint.ring(); return ringIdx; },
-    playFlow: function () { collect(); var ft = genres.map(function (g) { for (var i = 0; i < tiles.length; i++) if (tiles[i].genre === g.key) return tiles[i]; return tiles[0]; }); return play(ft[flowIdx]); },
-    reveal: { kick: kick, clear: clearTags, count: function () { return tagged.length; } },
-    gradients: { palettes: PALETTES.map(function (p) { return p.name; }), asset: "assets/threads/wavy-fabric.svg", source: "Book of Shapes (bookofshapes.com, licence: free use, no redistribution as patterns) + Grainient freebies palettes (grainient.supply/freebies)" },
-    soundToy: {
-      status: "design-locked-not-implemented",
-      concept: "Glowing orbs floating on a dark water-like field are sound sources (drone pads). Tap an orb to open volume / pan / reverb sliders. Draw a line between orbs and the line becomes a looping melody path played along its length. Orbs drift organically (slow noise wander), so the soundscape is never twice the same.",
-      design: { nodes: "orb = oscillator+filter voice, radius = volume, hue = scale degree", paths: "drawn polyline resampled to steps, step pitch from the orb scale at each end, looped", drift: "per-orb slow sine/noise wander +-24px, audio params follow position (pan by x, brightness by y)", engine: "WebAudio, master bus via module 25/64, no samples, all procedural (BN-408 comfort recipes only)", persistence: "local only, scene JSON in localStorage, no coins/points" },
-      ticket: "Implement as a NEW title with the full shipping checklist (lobby icon, planet building, rules screen, i18n gate) under a fresh BN number."
-    }
+    reveal: { kick: kick, clear: clearTags, count: function () { return tagged.length; } }
   };
 })();
 /* ===== BN-482: CUBEFALL 3D core rebuild (CubefallCoreV2) =====
