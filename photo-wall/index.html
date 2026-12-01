@@ -141,10 +141,7 @@
   .river-stage::before{top:0; background:linear-gradient(180deg, var(--paper), rgba(246,243,236,0));}
   .river-stage::after{bottom:0; background:linear-gradient(0deg, var(--paper), rgba(246,243,236,0));}
   .col{flex:1; display:flex; flex-direction:column; gap:12px; will-change:transform;}
-  .col.film{background:#201d17; border-radius:12px; padding:12px 7px;
-    background-image:radial-gradient(circle 3px at 9px 13px, #f6f3ec 98%, transparent),
-                     radial-gradient(circle 3px at calc(100% - 9px) 13px, #f6f3ec 98%, transparent);
-    background-size:100% 28px; background-repeat:repeat-y;}
+  .col.film{padding:12px 7px;}
   .tile{position:relative; border-radius:var(--radius); overflow:hidden; flex:none; background:#EDE3D0; cursor:pointer;}
   .tile img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .7s var(--ease);}
   .tile:hover img{transform:scale(1.045);}
@@ -224,10 +221,26 @@
   /* ---------- index (develop + EXIF captions) ---------- */
   .index{padding:7svh 22px 9svh;}
   .index .chead{margin-bottom:26px;}
-  .masonry{columns:2; column-gap:12px;}
-  @media(min-width:760px){.masonry{columns:3;}}
-  .masonry .tile{width:100%; margin:0 0 12px; break-inside:avoid; content-visibility:auto; contain-intrinsic-size:auto 300px;
+  /* v7.2: grids are explicit JS-built columns, not CSS multicol — every
+     column starts at the top, so the first row is always full in any
+     engine (multicol balancing against content-visibility placeholder
+     sizes could leave whole column tops blank, worst in WebKit). */
+  .masonry{display:flex; gap:12px; align-items:flex-start;}
+  .masonry .mcol{flex:1; min-width:0; display:flex; flex-direction:column;}
+  .masonry .tile{width:100%; margin:0 0 12px;
     background:#fff; border-radius:10px; box-shadow:0 8px 22px rgba(25,23,19,.10); padding:6px 6px 0;}
+  /* per-chapter grid character: street packs tighter, golden hour breathes,
+     indoors stands on shelves (justified rows built by JS) */
+  #streetSec .masonry{gap:8px;}
+  #streetSec .masonry .tile{margin-bottom:8px;}
+  #goldSec .masonry{gap:20px;}
+  #goldSec .masonry .tile{margin-bottom:20px;}
+  #indSec .masonry{display:block;}
+  .shelfrow{display:flex; gap:10px; align-items:flex-start; padding-bottom:14px; margin-bottom:14px;
+    border-bottom:2px solid rgba(77,43,33,.30);}
+  .shelfrow:last-child{border-bottom:none; margin-bottom:0; padding-bottom:0;}
+  .shelfrow .tile{flex:none;}
+  #indSec .masonry .tile{margin-bottom:0;}
   .masonry .tile .ph{overflow:hidden; border-radius:6px; background:#EDE3D0;}
   .masonry .tile img{width:100%; display:block; filter:grayscale(1) contrast(1.02);}
   .masonry .tile.dev img{filter:grayscale(0); transition:filter 1.4s var(--ease);}
@@ -279,6 +292,16 @@
   /* ---------- reveal ---------- */
   .rv{opacity:0; transform:translateY(26px); transition:opacity .9s var(--ease), transform .9s var(--spring-soft);}
   .rv.in{opacity:1; transform:translateY(0);}
+  /* v7.2: per-chapter reveal tempers — one spring family, different moods.
+     green drifts in soft, street snaps, creatures pop on the full spring,
+     golden hour takes its time, indoors barely moves (domestic rhythm). */
+  #greenSec .rv{transition:opacity 1.15s var(--ease), transform 1.15s var(--spring-soft);}
+  #streetSec .rv{transform:translateY(10px); transition:opacity .45s var(--ease), transform .45s var(--ease);}
+  #streetSec .rv.in{transform:translateY(0);}
+  #creatSec .rv{transition:opacity .8s var(--ease), transform .8s var(--spring);}
+  #goldSec .rv{transition:opacity 1.4s var(--ease), transform 1.4s var(--spring-soft);}
+  #indSec .rv{transform:translateY(8px); transition:opacity .7s var(--ease), transform .7s var(--spring-soft);}
+  #indSec .rv.in{transform:translateY(0);}
   /* the featured glass card lands on the shared spring, faster than a scroll reveal */
   #featCard{transition:opacity .3s var(--ease), transform .35s var(--spring);}
 
@@ -313,6 +336,45 @@
     .wall-title,.river-label,.glasscard{background:#FFF8EB; backdrop-filter:none; -webkit-backdrop-filter:none;}
     .wall-title.lg-on,.glasscard.lg-on{backdrop-filter:none; -webkit-backdrop-filter:none;}
     .lightbox{background:rgba(18,16,11,.94); backdrop-filter:none; -webkit-backdrop-filter:none;}
+  }
+
+  /* ---------- v7.2: liquid glass, extended (user: もっと使って) ----------
+     The same darkroom plate / loupe carried to every surface that sits
+     over a photograph or carries a readout: chapter plates, the dive
+     caption, the noir label (smokier — deeper tint, heavier blur), the
+     finale doormat, the lightbox caption bar, the loader panel. Tint
+     stays in the clearer .42 family; the refraction is backdrop-only
+     (text never distorts) and is wired per element by the lg script.
+     Golden hour's plate carries a whisper of the pop colour as warmth —
+     an rgba of the locked #FF7C80, no new hex. Fallbacks mirror the
+     original glass discipline exactly: reduced transparency or no
+     backdrop-filter at all -> fully opaque. */
+  .river-label{background:rgba(255,248,235,.42); backdrop-filter:blur(16px) saturate(1.25); -webkit-backdrop-filter:blur(16px) saturate(1.25);}
+  .dive-cap{background:rgba(33,21,17,.45); backdrop-filter:blur(14px) saturate(1.2); -webkit-backdrop-filter:blur(14px) saturate(1.2);
+    border:1px solid rgba(255,255,255,.35); border-radius:16px; padding:10px 16px 12px;}
+  .noir-label{background:rgba(33,21,17,.55); backdrop-filter:blur(22px) saturate(1.1); -webkit-backdrop-filter:blur(22px) saturate(1.1);
+    border:1px solid rgba(243,239,227,.22); border-radius:20px; padding:14px 20px 16px;}
+  .gchap .chead,.featured .chead,.index .chead{display:inline-block; background:rgba(255,248,235,.42);
+    backdrop-filter:blur(16px) saturate(1.25); -webkit-backdrop-filter:blur(16px) saturate(1.25);
+    border:1px solid rgba(255,255,255,.65); border-radius:20px; padding:14px 20px 15px;
+    box-shadow:0 18px 50px rgba(25,23,19,.10);}
+  #goldSec .chead{background-image:linear-gradient(rgba(255,124,128,.09),rgba(255,124,128,.09));}
+  .foot-nav{background:rgba(255,248,235,.42); backdrop-filter:blur(14px) saturate(1.25); -webkit-backdrop-filter:blur(14px) saturate(1.25);
+    border:1px solid rgba(255,255,255,.65); border-radius:18px; padding:14px 18px;}
+  .lightbox figcaption{display:block; width:fit-content; margin-left:auto; margin-right:auto; background:rgba(33,21,17,.45);
+    backdrop-filter:blur(14px) saturate(1.2); -webkit-backdrop-filter:blur(14px) saturate(1.2);
+    border:1px solid rgba(255,255,255,.30); border-radius:999px; padding:8px 18px;}
+  .l-mid{background:rgba(33,21,17,.42); backdrop-filter:blur(16px) saturate(1.2); -webkit-backdrop-filter:blur(16px) saturate(1.2);
+    border:1px solid rgba(243,239,227,.20); border-radius:22px; padding:20px 22px;}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .dive-cap,.noir-label,.gchap .chead,.featured .chead,.index .chead,.foot-nav,.l-mid{background:#FFF8EB;}
+    .dive-cap,.noir-label,.l-mid{background:#211511;}
+    .lightbox figcaption{background:rgba(18,16,11,.94);}
+  }
+  @media (prefers-reduced-transparency: reduce){
+    .dive-cap,.noir-label,.gchap .chead,.featured .chead,.index .chead,.foot-nav,.l-mid{background:#FFF8EB; backdrop-filter:none; -webkit-backdrop-filter:none;}
+    .dive-cap,.noir-label,.l-mid{background:#211511;}
+    .lightbox figcaption{background:rgba(18,16,11,.94); backdrop-filter:none; -webkit-backdrop-filter:none;}
   }
 
   /* ---------- typing caret ---------- */
@@ -686,7 +748,7 @@
   /* ---------- river ---------- */
   var stage = document.getElementById("riverStage"), wrap = document.getElementById("riverWrap");
   var NCOL = window.innerWidth < 760 ? 3 : 4;
-  var speeds = [0.42, 0.78, 1.12, 0.6];
+  var speeds = [0.72, 0.82, 0.9, 0.82]; // v7.2: near-even — a steady urban pace
   var riverPool = (byGenre.city || []).slice();
   var buckets = []; for(var b=0;b<NCOL;b++) buckets.push([]);
   riverPool.forEach(function(p, idx){ buckets[idx%NCOL].push(p); });
@@ -716,7 +778,8 @@
   /* ---------- noir ---------- */
   var noirWrap = document.getElementById("noirWrap"), noirTrack = document.getElementById("noirTrack"),
       noirDots = document.getElementById("noirDots");
-  noirWrap.style.height = "320svh";
+  noirWrap.style.height = "380svh"; // v7.2: heavier night pacing — more scroll per print
+  var noirPanels = [];
   var nightPool = gRank(byGenre.night).slice(0, 6);
   if(nightPool.length<4) nightPool = ranked.slice(2,8);
   nightPool.forEach(function(p, i){
@@ -732,14 +795,19 @@
     var tag = el("div","tag"); tag.textContent = p.tag||"";
     panel.appendChild(num); panel.appendChild(ph); panel.appendChild(tag);
     (function(pp){ ph.addEventListener("click", function(){ openLB(photos.indexOf(pp)); }); })(p);
-    noirTrack.appendChild(panel);
+    noirTrack.appendChild(panel); noirPanels.push(panel);
     noirDots.appendChild(el("i"));
   });
 
-  /* ---------- index (numbered, EXIF-captioned, develops on scroll) ---------- */
-  var masonry = document.getElementById("masonry");
-  var idxTiles = [];
-  photos.forEach(function(p, idx){
+  /* ---------- grids (v7.2): explicit columns / shelf rows, never multicol.
+     Each tile goes to the currently shortest column (greedy, by aspect
+     height — a pure function of the manifest, so step mode sees the same
+     layout). Every column starts at the top: the first row is always
+     full. Per-chapter character: green scatters (tilted prints, staggered
+     drops), street packs tight, creatures sits a little irregular,
+     golden hour opens up, indoors stands on justified shelf rows. */
+  function makeTile(p, sink){
+    var idx = photos.indexOf(p);
     var tile = el("div","tile rv");
     var ph = el("div","ph"); ph.style.aspectRatio = p.w+" / "+p.h;
     var img = el("img"); img.src = xs(p); img.alt = p.tag||""; img.loading="lazy"; img.decoding="async";
@@ -750,29 +818,79 @@
     cap.children[1].textContent = (p.tag||"").replace(/-/g," ");
     tile.appendChild(ph); tile.appendChild(cap);
     tile.addEventListener("click", function(){ openLB(idx); });
-    masonry.appendChild(tile);
-    idxTiles.push({ el: tile, img: img, top: 0, devP: -1 });
-  });
+    sink.push({ el: tile, img: img, top: 0, devP: -1 });
+    return { tile: tile, ph: ph };
+  }
+  function colCountFor(secId){
+    var w = window.innerWidth;
+    if(secId === "streetSec") return w < 760 ? 2 : (w < 1100 ? 3 : 4);
+    if(secId === "goldSec") return w < 760 ? 2 : 2;
+    return w < 760 ? 2 : 3;
+  }
+  var SCATTER_TILT = [1.1, -0.8, 0.6, -1.4, 0.9], SCATTER_DROP = [0, 14, 5, 18, 8];
+  var POP_TILT = [-1.6, 1.3, -0.7, 1.8, -1.1];
+  function buildColumns(mz, list, sink){
+    var sec = mz.closest("section"); var secId = sec ? sec.id : "";
+    var n = colCountFor(secId), cols = [], sums = [];
+    for(var c = 0; c < n; c++){ var cd = el("div","mcol"); mz.appendChild(cd); cols.push(cd); sums.push(0); }
+    list.forEach(function(p, i){
+      var best = 0;
+      for(var c2 = 1; c2 < n; c2++) if(sums[c2] < sums[best]) best = c2;
+      var first = cols[best].children.length === 0;
+      var made = makeTile(p, sink);
+      if(secId === "greenSec"){
+        made.ph.style.transform = "rotate(" + SCATTER_TILT[i % 5] + "deg)";
+        if(!first) made.tile.style.marginTop = SCATTER_DROP[i % 5] + "px";
+      } else if(secId === "creatSec"){
+        made.ph.style.transform = "rotate(" + POP_TILT[i % 5] + "deg)";
+        if(i % 4 === 3){ made.tile.style.width = "92%"; made.tile.style.alignSelf = (i % 8 === 3) ? "flex-end" : "center"; }
+      }
+      cols[best].appendChild(made.tile);
+      sums[best] += p.h/Math.max(1, p.w);
+    });
+  }
+  function buildShelves(mz, list, sink){
+    var W = mz.clientWidth || window.innerWidth - 44;
+    var target = window.innerWidth < 760 ? 168 : 238, gap = 10;
+    var row = [], rowAspects = 0;
+    function flush(last){
+      if(!row.length) return;
+      var n = row.length, sumA = 0;
+      row.forEach(function(p){ sumA += p.w/Math.max(1, p.h); });
+      var fitH = (W - 12*n - gap*(n - 1)) / sumA;
+      var h = last ? Math.min(target, fitH) : Math.min(fitH, target*1.45);
+      var rd = el("div","shelfrow");
+      row.forEach(function(p){
+        var made = makeTile(p, sink);
+        var a = p.w/Math.max(1, p.h);
+        made.tile.style.width = (h*a + 12).toFixed(1) + "px";
+        made.ph.style.height = h.toFixed(1) + "px";
+        rd.appendChild(made.tile);
+      });
+      mz.appendChild(rd);
+      row = [];
+    }
+    list.forEach(function(p){
+      var a = p.w/Math.max(1, p.h);
+      row.push(p); rowAspects += a;
+      var estH = (W - 12*row.length - gap*(row.length - 1)) / rowAspects;
+      if(estH <= target) flush(false);
+      if(row.length === 0) rowAspects = 0;
+    });
+    flush(true);
+  }
+
+  /* ---------- index (numbered, EXIF-captioned, develops on scroll) ---------- */
+  var masonry = document.getElementById("masonry");
+  var idxTiles = [];
+  buildColumns(masonry, photos, idxTiles);
 
   /* ---------- genre chapters: each grid holds exactly its own genre ---------- */
   var gTiles = [];
   document.querySelectorAll(".masonry[data-genre]").forEach(function(mz){
     var gname = mz.getAttribute("data-genre");
-    (byGenre[gname] || []).forEach(function(p){
-      var idx = photos.indexOf(p);
-      var tile = el("div","tile rv");
-      var ph = el("div","ph"); ph.style.aspectRatio = p.w+" / "+p.h;
-      var img = el("img"); img.src = xs(p); img.alt = p.tag||""; img.loading="lazy"; img.decoding="async";
-      ph.appendChild(img);
-      var cap = el("div","cap");
-      var num = "№ " + ("00"+(idx+1)).slice(-3);
-      cap.innerHTML = "<b>"+num+"</b><span></span><span>"+p.w+" × "+p.h+"</span>";
-      cap.children[1].textContent = (p.tag||"").replace(/-/g," ");
-      tile.appendChild(ph); tile.appendChild(cap);
-      tile.addEventListener("click", function(){ openLB(idx); });
-      mz.appendChild(tile);
-      gTiles.push({ el: tile, img: img, top: 0, devP: -1 });
-    });
+    if(gname === "indoors") buildShelves(mz, byGenre[gname] || [], gTiles);
+    else buildColumns(mz, byGenre[gname] || [], gTiles);
   });
 
   /* ---------- lightbox ---------- */
@@ -914,6 +1032,8 @@
   var elineInners = Array.prototype.slice.call(document.querySelectorAll(".essay .eline>span"));
   var fimgEl = document.querySelector("#featFrame img");
   if(fimgEl) fimgEl.style.aspectRatio = featured.w+" / "+featured.h;
+  var goldMz = document.querySelector("#goldSec .masonry");
+  var featFrameEl = document.getElementById("featFrame");
   stillImg.style.aspectRatio = stillPhoto.w+" / "+stillPhoto.h;
 
   var L = null;
@@ -922,7 +1042,12 @@
     var maxY = Math.max(0, document.documentElement.scrollHeight - vh);
     idxTiles.forEach(function(t){ t.top = t.el.getBoundingClientRect().top + window.scrollY; });
     gTiles.forEach(function(t){ t.top = t.el.getBoundingClientRect().top + window.scrollY; });
-    L = { vh: vh, maxY: maxY,
+    var rvPast = [];
+    document.querySelectorAll(".rv").forEach(function(elm){
+      rvPast.push({ el: elm, top: elm.getBoundingClientRect().top + window.scrollY, h: elm.offsetHeight || 0 });
+    });
+    L = { vh: vh, maxY: maxY, rvPast: rvPast,
+      goldTop: document.getElementById("goldSec").offsetTop, goldH: document.getElementById("goldSec").offsetHeight,
       diveTop: diveWrap.offsetTop, riverTop: wrap.offsetTop, placesTop: placesSec.offsetTop,
       stillTop: stillSec.offsetTop, featTop: featSec.offsetTop, noirTop: noirWrap.offsetTop,
       idxTop: idxSec.offsetTop, finTop: finSec.offsetTop,
@@ -962,16 +1087,20 @@
     diveFrame.style.width = fw.toFixed(1)+"px";
     diveFrame.style.height = fh.toFixed(1)+"px";
     diveFrame.style.borderRadius = (26*(1-de)).toFixed(1)+"px";
-    diveBg.style.transform = "translateY("+(-34*dp).toFixed(1)+"px) scale("+(1+0.07*dp).toFixed(3)+")";
+    diveBg.style.transform = "translateY("+(-58*dp).toFixed(1)+"px) scale("+(1+0.12*dp).toFixed(3)+")";
+    // v7.2: the frame sinks as it grows — it starts raised and settles
+    // down into the deep while the background layer lags far behind it
+    diveFrame.style.transform = "translateY("+(-16*(1-de) + 4*de).toFixed(1)+"px)";
     var capP = clamp01((dp - 0.82)/0.08);
     diveCap.style.opacity = capP.toFixed(3);
     diveCap.children[0].style.transform = "translateX("+(-26*(1-capP)).toFixed(1)+"px)";
     diveCap.children[1].style.transform = "translateX("+(26*(1-capP)).toFixed(1)+"px)";
-    // river: multi-speed columns; the film column advances in steps
+    // river: near-even column speeds, and every column advances in
+    // ratchet steps (v7.2) — the city moves like machinery, not water
     var rp = L.riverSpan>0 ? clamp01((y - L.riverTop)/L.riverSpan) : 0;
     var re = smooth(rp);
     for(var i=0;i<cols.length;i++){
-      var rEff = (i === FILM_COL) ? Math.floor(re*28)/28 : re;
+      var rEff = Math.floor(re*32)/32;
       var travel = Math.max(0, colHeights[i] - vh) * speeds[i%speeds.length];
       var yy = -rEff * Math.min(travel, (TRAVEL_VH/100)*vh*0.92);
       cols[i].style.transform = "translate3d(0,"+yy.toFixed(1)+"px,0)";
@@ -987,6 +1116,14 @@
       var li = clamp01((fp*1.5 - i*0.3)/0.6);
       sp.style.transform = "translateY("+((1-easeOutC(li))*112).toFixed(1)+"%)";
     });
+    // v7.2 full size: the one frame drifts inside its glass like a
+    // cinema screen settling — grandeur, nothing else competes
+    if(featFrameEl) featFrameEl.style.transform = "translateY("+((0.5-fp)*10).toFixed(1)+"px)";
+    // v7.2 golden hour: the whole grid drifts lazily against the scroll
+    if(goldMz){
+      var gp = clamp01((y + vh - L.goldTop)/(L.goldH + vh));
+      goldMz.style.transform = "translateY("+((0.5-gp)*22).toFixed(1)+"px)";
+    }
     // noir: panels snap one at a time, like prints being flipped (Baum)
     var np = L.noirSpan>0 ? clamp01((y - L.noirTop)/L.noirSpan) : 0;
     var X = smooth(np)*L.nTravel, snapped = X, N = nightPool.length;
@@ -997,6 +1134,11 @@
       if(act !== lastDot){ lastDot = act;
         Array.prototype.forEach.call(noirDots.children, function(d, di){ d.className = di===act ? "on" : ""; });
       }
+      // v7.2: prints away from the active one sink into the dark —
+      // the fade is a pure function of the snapped position
+      var actF = snapped/unit;
+      for(var npi=0; npi<noirPanels.length; npi++)
+        noirPanels[npi].style.opacity = clamp01(1.2 - Math.abs(actF - npi)*0.6).toFixed(3);
     }
     noirTrack.style.transform = "translate3d("+(-snapped).toFixed(1)+"px,0,0)";
     // index: contact sheet develops mono -> colour as you pass (S5)
@@ -1024,6 +1166,15 @@
     var fpr = clamp01((y - (L.finTop - vh*0.9))/(vh*0.8));
     finaleBig.style.backgroundPosition = "50% "+(fpr*100).toFixed(1)+"%";
     finDone.classList.toggle("show", y >= L.maxY-8 && devCount>=photos.length);
+    // v7.2: anything already scrolled fully past counts as revealed — a
+    // fast flick can carry a tile past the viewport between two
+    // IntersectionObserver frames, and nothing else would bring it back
+    if(!STEP && L.rvPast){
+      for(var rpi=0; rpi<L.rvPast.length; rpi++){
+        var rp3 = L.rvPast[rpi];
+        if(!rp3.el.classList.contains("in") && rp3.top + rp3.h < y) rp3.el.classList.add("in");
+      }
+    }
   }
 
   /* ---------- live engine ---------- */
@@ -1128,9 +1279,17 @@
         [46.2, indexY], [47.8, maxY],
         [48.7, maxY], [48.75, 0], [50.0, 0]
       ];
+      // v7.2: step-mode reveal profiles mirror the live per-chapter
+      // tempers (rise distance / spring constant / duration) — still a
+      // pure function of t for every element
+      var RV_PROF = { greenSec:{rise:34,c:1.08,dur:1.15}, streetSec:{rise:10,c:1.3,dur:0.5},
+        creatSec:{rise:22,c:1.85,dur:0.8}, goldSec:{rise:18,c:1.05,dur:1.4},
+        indSec:{rise:8,c:1.2,dur:0.7}, featured:{rise:40,c:1.25,dur:1.1} };
       var rvs = [];
       document.querySelectorAll(".rv").forEach(function(elm){
-        rvs.push({ el: elm, top: elm.getBoundingClientRect().top + window.scrollY, trig: -1 });
+        var sec = elm.closest("section");
+        var prof = (sec && RV_PROF[sec.id]) || {rise:26,c:1.15,dur:0.9};
+        rvs.push({ el: elm, top: elm.getBoundingClientRect().top + window.scrollY, trig: -1, prof: prof });
       });
       var mqTracks = document.querySelectorAll(".marquee .track");
       return { keys: keys, rvs: rvs, mqTracks: mqTracks,
@@ -1233,10 +1392,10 @@
       fresh.forEach(function(rv, k){ rv.trig = t + Math.min(k*0.07, 0.28); });
       for(var rj = 0; rj < M.rvs.length; rj++){
         var rv2 = M.rvs[rj];
-        var rp2 = rv2.trig < 0 ? 0 : clamp01((t - rv2.trig)/0.9);
-        var re2 = spring01(rp2, 1.15);
+        var rp2 = rv2.trig < 0 ? 0 : clamp01((t - rv2.trig)/rv2.prof.dur);
+        var re2 = spring01(rp2, rv2.prof.c);
         rv2.el.style.opacity = clamp01(re2).toFixed(3);
-        rv2.el.style.transform = "translateY(" + (26*(1 - re2)).toFixed(1) + "px)";
+        rv2.el.style.transform = "translateY(" + (rv2.prof.rise*(1 - re2)).toFixed(1) + "px)";
       }
       // lightbox window inside the river chapter — v7.1: spring landing
       // (opens on spring01 over 220ms with a slight overshoot, closes in 160ms)
@@ -1295,7 +1454,7 @@
     var NS = "http://www.w3.org/2000/svg";
     var mq = window.matchMedia("(prefers-reduced-transparency: reduce)");
     var built = [];
-    function build(el, id, scale, pad){
+    function build(el, id, scale, pad, fx){
       if(!el) return;
       var f = document.createElementNS(NS,"filter");
       f.setAttribute("id", id);
@@ -1312,7 +1471,7 @@
       dm.setAttribute("xChannelSelector","R");
       dm.setAttribute("yChannelSelector","G");
       f.appendChild(im); f.appendChild(dm); defs.appendChild(f);
-      var rec = {el:el, f:f, im:im, pad:pad, w:0, h:0};
+      var rec = {el:el, f:f, im:im, pad:pad, w:0, h:0, idStr:id, fx:fx || null};
       built.push(rec);
       fit(rec);
       if(window.ResizeObserver) new ResizeObserver(function(){ fit(rec); }).observe(el);
@@ -1330,12 +1489,30 @@
     }
     function apply(){
       for(var i=0;i<built.length;i++){
-        if(mq.matches) built[i].el.classList.remove("lg-on");
-        else built[i].el.classList.add("lg-on");
+        var rec = built[i];
+        if(mq.matches){ rec.el.classList.remove("lg-on"); if(rec.fx) rec.el.style.backdropFilter = ""; }
+        else {
+          rec.el.classList.add("lg-on");
+          // v7.2 surfaces wire their own filter inline (each filter id
+          // is unique to its element); the two original surfaces keep
+          // their @supports CSS rules
+          if(rec.fx) rec.el.style.backdropFilter = "url(\"#" + rec.idStr + "\") blur(" + rec.fx.blur + "px) saturate(" + rec.fx.sat + ")";
+        }
       }
     }
     build(document.getElementById("featCard"), "lgFeat", 46, 20);
     build(document.querySelector(".wall-title"), "lgTitle", 38, 16);
+    /* v7.2: the plate travels — chapter plates, captions, the doormat,
+       the loader panel. AFTER DARK's is smokier (scale 60, blur 22). */
+    build(document.querySelector(".river-label"), "lgRiver", 40, 16, {blur:16, sat:1.25});
+    build(document.getElementById("diveCap"), "lgDiveCap", 44, 16, {blur:14, sat:1.2});
+    build(document.querySelector(".noir-label"), "lgNoir", 60, 20, {blur:22, sat:1.1});
+    build(document.querySelector(".foot-nav"), "lgFoot", 38, 16, {blur:14, sat:1.25});
+    build(document.querySelector(".lightbox figcaption"), "lgLbCap", 40, 14, {blur:14, sat:1.2});
+    build(document.querySelector(".l-mid"), "lgLoader", 42, 18, {blur:16, sat:1.2});
+    document.querySelectorAll(".gchap .chead, .featured .chead, .index .chead").forEach(function(hd, hi){
+      build(hd, "lgHead" + hi, 40, 16, {blur:16, sat:1.25});
+    });
     apply();
     if(mq.addEventListener) mq.addEventListener("change", apply);
     window.addEventListener("load", function(){
