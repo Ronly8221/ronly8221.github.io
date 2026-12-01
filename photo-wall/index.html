@@ -181,15 +181,40 @@
   .essay .eline{display:block; overflow:hidden;}
   .essay .eline>span{display:block; will-change:transform;}
   .essay .sig{font-family:Georgia,serif; font-style:italic; color:var(--ink-soft);}
-  .glasscard{width:min(1060px,100%); background:rgba(255,248,235,.42); backdrop-filter:blur(18px) saturate(1.25);
-    -webkit-backdrop-filter:blur(18px) saturate(1.25); border:1px solid rgba(255,255,255,.65);
-    border-radius:30px; padding:14px; box-shadow:0 30px 80px rgba(25,23,19,.16);}
-  .glasscard .frame{border-radius:20px; overflow:hidden; cursor:pointer;}
-  .glasscard .frame:active img{transform:scale(.985);}
-  .glasscard img{width:100%; display:block; transition:transform .5s var(--ease);}
-  .glasscard .row{display:flex; justify-content:space-between; align-items:baseline; padding:14px 8px 4px; gap:16px;}
-  .glasscard .t{font-size:15px; font-weight:650; letter-spacing:.04em; position:relative;}
-  .glasscard .d{font-size:12px; color:var(--ink-soft); letter-spacing:.14em; white-space:nowrap;}
+  /* ---------- v7.15: FULL SIZE is a film projection ----------
+     The chapter's frames ride one continuous strip of near-black stock
+     through a dark screening stage: sprocket holes punched along both
+     edges of the track, the scroll IS the film advance (a pure function
+     of progress, written in applyScroll), a projector flicker laid over
+     the stage as a plain opacity (composited, never a repaint of the
+     strip) and a sub-pixel gate weave in the track transform. Reduced
+     motion: the strip still advances, perfectly steady — no flicker,
+     no weave. Photos are never cropped: every frame keeps its own
+     aspect at one shared frame height. */
+  .film-wrap{width:100%; position:relative;}
+  .film-stage{position:sticky; top:0; height:100svh; overflow:hidden; display:flex; align-items:center;
+    background:var(--dark);}
+  .film-stage::before{content:""; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(115% 85% at 50% 42%, rgba(255,243,214,.10), rgba(255,243,214,0) 62%);}
+  .film-track{position:relative; display:flex; gap:26px; align-items:flex-start; width:max-content;
+    padding:36px 6vw 38px; background:#14100c; will-change:transform;
+    border-top:1px solid rgba(255,248,235,.09); border-bottom:1px solid rgba(255,248,235,.09);
+    box-shadow:0 34px 90px rgba(0,0,0,.5);}
+  .film-track::before,.film-track::after{content:""; position:absolute; left:0; right:0; height:14px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='14'%3E%3Crect x='11' y='1' width='24' height='12' rx='3' fill='%23FFF8EB' fill-opacity='0.88'/%3E%3C/svg%3E");
+    background-repeat:repeat-x; background-size:46px 14px; background-position:12px 0;}
+  .film-track::before{top:9px;}
+  .film-track::after{bottom:9px;}
+  .fframe{flex:none; display:flex; flex-direction:column;}
+  .fframe .fph{border-radius:3px; overflow:hidden; cursor:pointer; background:#000;
+    box-shadow:0 0 0 1px rgba(255,248,235,.08), 0 18px 50px rgba(0,0,0,.45);}
+  .fframe .fph:active img{transform:scale(.99);}
+  .fframe img{display:block; transition:transform .35s var(--ease);}
+  .fframe .ft{margin-top:13px; font-size:11px; font-weight:700; letter-spacing:.24em;
+    text-transform:uppercase; color:#E9DFC8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .film-flicker{position:absolute; inset:0; background:#000; opacity:0; pointer-events:none;}
+  .film-vignette{position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(105% 92% at 50% 46%, rgba(10,7,4,0) 58%, rgba(10,7,4,.42) 100%);}
   .next-hook{align-self:flex-start; width:min(1060px,100%); margin:26px auto 0; font-family:Georgia,serif;
     font-style:italic; font-size:15px; color:var(--ink-soft);}
 
@@ -239,13 +264,8 @@
     font-size:10.5px; letter-spacing:.1em; color:var(--ink-soft); font-variant-numeric:tabular-nums;}
   .masonry .tile .cap b{color:var(--ink); font-weight:650;}
 
-  /* ---------- full size procession (v7.5) ---------- */
-  .bigframe{width:min(1060px,100%); margin:0 auto 10svh;}
-  .bigframe .bf-img{border-radius:20px; overflow:hidden; cursor:pointer; box-shadow:0 30px 80px rgba(25,23,19,.16);}
-  .bigframe .bf-img img{width:100%; display:block;}
-  .bigframe .row{display:flex; justify-content:space-between; align-items:baseline; padding:14px 8px 4px; gap:16px;}
-  .bigframe .t{font-size:15px; font-weight:650; letter-spacing:.04em;}
-  .bigframe .d{font-size:12px; color:var(--ink-soft); letter-spacing:.14em; white-space:nowrap;}
+  /* (the v7.5 full-size procession and its .bigframe rules were
+     replaced by the v7.15 film strip above) */
 
   /* ---------- chapter menu (v7.5) ---------- */
   .menu-btn{width:44px; height:44px; flex:none; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
@@ -378,9 +398,6 @@
   #goldSec .rv{transition:opacity 1.4s var(--ease), transform 1.4s var(--spring-soft);}
   #indSec .rv{transform:translateY(8px); transition:opacity .7s var(--ease), transform .7s var(--spring-soft);}
   #indSec .rv.in{transform:translateY(0);}
-  /* the featured glass card lands on the shared spring, faster than a scroll reveal */
-  #featCard{transition:opacity .3s var(--ease), transform .35s var(--spring);}
-
   /* ---------- v7.1: button state timings (trial #52 — hover 150–200ms,
      pressed feedback lands within 100–150ms, focus ring is immediate) ---------- */
   :focus-visible{outline:3px solid var(--accent); outline-offset:3px;}
@@ -388,7 +405,6 @@
   #topBtn:hover{transform:translate(-1px,-1px); box-shadow:5px 5px 0 var(--ink);}
   .tile:hover img{transition-delay:.16s;}
   .tile:active img{transition-delay:0s; transition-duration:.15s;}
-  .glasscard .frame:active img{transition-duration:.15s;}
 
   /* ---------- v7.1 trial #56: liquid glass (hand-rolled SVG refraction) ----------
      A thick darkroom glass plate laid over the contact sheet: the backdrop
@@ -398,7 +414,6 @@
      backdrop-filter url() is understood. Everywhere else — and under
      reduced transparency below — the plain v7.1 glass renders unchanged. */
   @supports (backdrop-filter: url("#lgFeat")){
-    .glasscard.lg-on{backdrop-filter:url("#lgFeat") blur(18px) saturate(1.25);}
     .wall-title.lg-on{backdrop-filter:url("#lgTitle") blur(16px) saturate(1.25);}
   }
 
@@ -406,11 +421,11 @@
      no backdrop-filter support, or the user asks for reduced transparency:
      every glass surface falls back to the solid paper colour. */
   @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-    .wall-title,.river-label,.glasscard,.studio-btn,.chip{background:#FFF8EB;}
+    .wall-title,.river-label,.studio-btn,.chip{background:#FFF8EB;}
   }
   @media (prefers-reduced-transparency: reduce){
-    .wall-title,.river-label,.glasscard,.studio-btn,.chip{background:#FFF8EB; backdrop-filter:none; -webkit-backdrop-filter:none;}
-    .wall-title.lg-on,.glasscard.lg-on{backdrop-filter:none; -webkit-backdrop-filter:none;}
+    .wall-title,.river-label,.studio-btn,.chip{background:#FFF8EB; backdrop-filter:none; -webkit-backdrop-filter:none;}
+    .wall-title.lg-on{backdrop-filter:none; -webkit-backdrop-filter:none;}
     .lightbox{background:rgba(18,16,11,.94); backdrop-filter:none; -webkit-backdrop-filter:none;}
   }
 
@@ -494,11 +509,11 @@
      hero card and every chrome surface on touch devices (user-caught on
      a real iPad: 「リキッドグラス感どこ行った？」). The lg script now tags
      the chrome set .lg-on under coarse pointers too — this block must
-     NOT strip .lg-on elements. Non-lg surfaces (the huge feature card,
+     NOT strip .lg-on elements. Non-lg surfaces (the chapter plates,
      the noir label, the loader, the lightbox) keep the cheap treatment. */
   @media (pointer: coarse){
-    nav,.wall-title:not(.lg-on),.glasscard:not(.lg-on),.river-label:not(.lg-on),.dive-cap:not(.lg-on),.noir-label:not(.lg-on),.gchap .chead:not(.lg-on),.featured .chead:not(.lg-on),.foot-nav:not(.lg-on),.menu-btn:not(.lg-on),.studio-btn:not(.lg-on),.chapter-menu:not(.lg-on),.chip:not(.lg-on),.lightbox{backdrop-filter:none; -webkit-backdrop-filter:none;}
-    .wall-title:not(.lg-on),.glasscard:not(.lg-on),.river-label:not(.lg-on),.gchap .chead:not(.lg-on),.featured .chead:not(.lg-on),.foot-nav:not(.lg-on),.menu-btn:not(.lg-on),.studio-btn:not(.lg-on),.chapter-menu:not(.lg-on){background:rgba(255,248,235,.85);}
+    nav,.wall-title:not(.lg-on),.river-label:not(.lg-on),.dive-cap:not(.lg-on),.noir-label:not(.lg-on),.gchap .chead:not(.lg-on),.featured .chead:not(.lg-on),.foot-nav:not(.lg-on),.menu-btn:not(.lg-on),.studio-btn:not(.lg-on),.chapter-menu:not(.lg-on),.chip:not(.lg-on),.lightbox{backdrop-filter:none; -webkit-backdrop-filter:none;}
+    .wall-title:not(.lg-on),.river-label:not(.lg-on),.gchap .chead:not(.lg-on),.featured .chead:not(.lg-on),.foot-nav:not(.lg-on),.menu-btn:not(.lg-on),.studio-btn:not(.lg-on),.chapter-menu:not(.lg-on){background:rgba(255,248,235,.85);}
     .dive-cap:not(.lg-on){background:rgba(33,21,17,.78);}
     .noir-label:not(.lg-on){background:rgba(33,21,17,.82);}
   }
@@ -596,11 +611,13 @@
     <span class="eline"><span>Others can read the ingredients on a chewing gum wrapper</span></span>
     <span class="eline"><span>and unlock the secrets of the universe. <span class="sig">— Lex Luthor, Superman (1978)</span></span></span>
   </div>
-  <div class="glasscard rv" id="featCard">
-    <div class="frame" id="featFrame"></div>
-    <div class="row"><div class="t" id="featTag"></div></div>
+  <div class="film-wrap" id="filmWrap">
+    <div class="film-stage" id="filmStage">
+      <div class="film-track" id="filmTrack"></div>
+      <div class="film-flicker" id="filmFlicker"></div>
+      <div class="film-vignette"></div>
+    </div>
   </div>
-  <div id="bigFrames"></div>
   <div class="next-hook">Light makes photography. Embrace light. Admire it. Love it. But above all, know light. — George Eastman</div>
 </section>
 
@@ -899,27 +916,32 @@
   setStill(0);
   stillFig.addEventListener("click", function(){ openLB(photos.indexOf(stillPool[Math.max(0, stillIdx)])); });
 
-  /* ---------- featured ---------- */
+  /* ---------- featured: v7.15 — FULL SIZE is a film projection ----------
+     All of the chapter's frames ride one strip of film through a sticky
+     screening stage; scrolling advances the strip (applyScroll). Frame
+     sizes are set explicitly from the manifest, so the strip's travel
+     is known before any image loads and step mode sees the same strip.
+     The featured frame (top ranked) leads the reel. */
   var featSec = document.getElementById("featured");
-  if(featured){
-    var fimg = el("img"); fimg.src = window.innerWidth < 760 ? sm(featured) : featured.file; fimg.alt = dispTag(featured); fimg.loading="lazy"; fimg.decoding="async";
-    document.getElementById("featFrame").appendChild(fimg);
-    document.getElementById("featTag").textContent = prettyTag(featured).toUpperCase();
-    document.getElementById("featFrame").addEventListener("click", function(){ openLB(photos.indexOf(featured)); });
-  }
-  // the rest of FULL SIZE: a procession of large frames, one at a time
-  var bigFrames = document.getElementById("bigFrames");
-  (byChapter.fullsize || []).filter(function(p){ return p !== featured; }).forEach(function(p){
-    var bf = el("div", "bigframe rv");
-    var bfi = el("div", "bf-img");
-    var bim = el("img"); bim.src = window.innerWidth < 760 ? sm(p) : p.file; bim.alt = dispTag(p); bim.loading = "lazy"; bim.decoding = "async";
-    bfi.appendChild(bim); bf.appendChild(bfi);
-    var brow = el("div", "row");
-    var bt = el("div", "t"); bt.textContent = prettyTag(p);
-    brow.appendChild(bt); bf.appendChild(brow);
-    (function(pp){ bfi.addEventListener("click", function(){ openLB(photos.indexOf(pp)); }); })(p);
-    bigFrames.appendChild(bf);
+  var filmWrap = document.getElementById("filmWrap"),
+      filmStage = document.getElementById("filmStage"),
+      filmTrack = document.getElementById("filmTrack"),
+      filmFlicker = document.getElementById("filmFlicker");
+  var filmPool = gRank(byChapter.fullsize);
+  var filmFH = Math.round(Math.min(window.innerHeight * (window.innerWidth < 760 ? 0.44 : 0.58), 560));
+  filmPool.forEach(function(p){
+    var fr = el("div", "fframe");
+    var fph = el("div", "fph");
+    var fw = Math.round(filmFH * (p.w / Math.max(1, p.h)));
+    fph.style.width = fw + "px"; fph.style.height = filmFH + "px";
+    var fim = el("img"); fim.src = window.innerWidth < 760 ? sm(p) : p.file; fim.alt = dispTag(p); fim.loading = "lazy"; fim.decoding = "async";
+    fim.style.width = fw + "px"; fim.style.height = filmFH + "px";
+    fph.appendChild(fim); fr.appendChild(fph);
+    var ft = el("div", "ft"); ft.textContent = prettyTag(p); fr.appendChild(ft);
+    (function(pp){ fph.addEventListener("click", function(){ openLB(photos.indexOf(pp)); }); })(p);
+    filmTrack.appendChild(fr);
   });
+  filmWrap.style.height = (150 + filmPool.length * 21) + "svh";
 
   /* ---------- river ---------- */
   var stage = document.getElementById("riverStage"), wrap = document.getElementById("riverWrap");
@@ -1814,7 +1836,7 @@
   }
   var TYPE_SELECTORS = [".wall-title h1", ".dive-label h2", ".river-label h2",
     "#greenSec .chead h2", "#streetSec .chead h2", "#creatSec .chead h2",
-    "#featured .chead h2", "#featTag", "#goldSec .chead h2", "#indSec .chead h2",
+    "#featured .chead h2", "#goldSec .chead h2", "#indSec .chead h2",
     ".noir-label h2", "#finaleBig"];
   if(!STEP && !reduced){
     var liveIO = new IntersectionObserver(function(entries){
@@ -1902,10 +1924,8 @@
       finDone = document.getElementById("finDone"), loopFade = document.getElementById("loopFade");
   var elineInners = Array.prototype.slice.call(document.querySelectorAll(".essay .eline>span"));
   var menuItems = [], lastSecName = "";
-  var fimgEl = document.querySelector("#featFrame img");
-  if(fimgEl) fimgEl.style.aspectRatio = featured.w+" / "+featured.h;
   var goldMz = document.querySelector("#goldSec .masonry");
-  var featFrameEl = document.getElementById("featFrame");
+  var lastFilmTr = "", lastFilmFl = "";
 
   var L = null;
   function computeL(){
@@ -1924,6 +1944,8 @@
       stillTop: stillSec.offsetTop, stillH: stillSec.offsetHeight, featTop: featSec.offsetTop, noirTop: noirWrap.offsetTop,
       finTop: finSec.offsetTop,
       diveSpan: diveWrap.offsetHeight - vh, riverSpan: wrap.offsetHeight - vh,
+      filmTop: filmWrap.offsetTop, filmSpan: filmWrap.offsetHeight - vh,
+      fTravel: Math.max(0, filmTrack.scrollWidth - filmStage.clientWidth + window.innerWidth*0.04),
       noirSpan: noirWrap.offsetHeight - vh,
       nTravel: Math.max(0, noirTrack.scrollWidth - window.innerWidth + window.innerWidth*0.08) };
     L.secs = [[0,"01","THE WALL"],[L.diveTop,"02","SEA"],[L.riverTop,"03","CITY"],
@@ -1990,9 +2012,21 @@
       var li = clamp01((fp*1.5 - i*0.3)/0.6);
       sp.style.transform = "translateY("+((1-easeOutC(li))*112).toFixed(1)+"%)";
     });
-    // v7.2 full size: the one frame drifts inside its glass like a
-    // cinema screen settling — grandeur, nothing else competes
-    if(featFrameEl) featFrameEl.style.transform = "translateY("+((0.5-fp)*10).toFixed(1)+"px)";
+    // v7.15 full size: the film advance — the strip travels as a pure
+    // function of the chapter's scroll progress; the gate weave rides
+    // one cycle per frame and the projector flicker is a two-sine
+    // shimmer laid on the stage as plain opacity. Change-only writes,
+    // quantised; reduced motion keeps the strip steady and dark-free
+    // (no weave, no flicker) while it still advances.
+    if(y > L.filmTop - vh*1.2 && y < L.filmTop + L.filmSpan + vh*0.4){
+      var flp = L.filmSpan>0 ? clamp01((y - L.filmTop)/L.filmSpan) : 0;
+      var fx = -smooth(flp) * L.fTravel;
+      var weave = reduced ? 0 : Math.sin(flp * filmPool.length * Math.PI * 2) * 0.7;
+      var ftr = "translate3d("+fx.toFixed(1)+"px,"+weave.toFixed(2)+"px,0)";
+      if(ftr !== lastFilmTr){ lastFilmTr = ftr; filmTrack.style.transform = ftr; }
+      var ffl = reduced ? "0" : (0.028 + 0.02*(Math.sin(flp*140)*0.6 + Math.sin(flp*57 + 1.3)*0.4)).toFixed(3);
+      if(ffl !== lastFilmFl){ lastFilmFl = ffl; filmFlicker.style.opacity = ffl; }
+    }
     // v7.2 golden hour: the whole grid drifts lazily against the scroll
     if(goldMz && y + vh > L.goldTop - vh && y < L.goldTop + L.goldH + vh){
       var gp = clamp01((y + vh - L.goldTop)/(L.goldH + vh));
@@ -2255,6 +2289,11 @@
       var streetY = Math.min(maxY, document.getElementById("streetSec").offsetTop + Math.max(0, document.getElementById("streetSec").offsetHeight - vh)*0.45);
       var creatY = Math.min(maxY, document.getElementById("creatSec").offsetTop + Math.max(0, document.getElementById("creatSec").offsetHeight - vh)*0.45);
       var featY = Math.max(0, featSec.offsetTop - 40);
+      // v7.15: the featured window opens on the chapter head, then the
+      // camera rides into the film — the hold lands mid-strip so the
+      // advance itself is on screen (still a pure function of t)
+      var filmY0 = filmWrap.offsetTop;
+      var filmY1 = filmWrap.offsetTop + Math.max(0, filmWrap.offsetHeight - vh)*0.55;
       var goldY = Math.min(maxY, document.getElementById("goldSec").offsetTop + Math.max(0, document.getElementById("goldSec").offsetHeight - vh)*0.45);
       var indY = Math.min(maxY, document.getElementById("indSec").offsetTop + Math.max(0, document.getElementById("indSec").offsetHeight - vh)*0.45);
       var noirEnd = L.noirTop + (noirWrap.offsetHeight - vh)*0.98;
@@ -2266,7 +2305,7 @@
         [25.8, stillY], [27.4, stillY],
         [28.8, streetY], [30.0, streetY],
         [31.4, creatY], [32.6, creatY],
-        [34.2, featY], [36.8, featY],
+        [34.2, featY], [35.2, filmY0], [36.8, filmY1],
         [38.2, goldY], [39.2, goldY],
         [40.4, indY], [41.4, indY],
         [43.6, noirEnd], [44.4, noirEnd],
@@ -2327,7 +2366,7 @@
      [ ".river-label h2", 13.2, 0.070 ], [ "#greenSec .chead h2", 23.4, 0.070 ],
      [ "#streetSec .chead h2", 29.0, 0.070 ],
      [ "#creatSec .chead h2", 31.6, 0.070 ], [ "#featured .chead h2", 34.5, 0.070 ],
-     [ "#featTag", 35.4, 0.055 ], [ "#goldSec .chead h2", 38.4, 0.070 ],
+     [ "#goldSec .chead h2", 38.4, 0.070 ],
      [ "#indSec .chead h2", 40.6, 0.070 ], [ ".noir-label h2", 43.8, 0.070 ],
 ["#finaleBig",46.6,0.085]
     ].forEach(function(spec){
@@ -2443,7 +2482,7 @@
    why the glass feel vanished on the user's iPad). Instead each build()
    carries a coarseOk flag: the named chrome set (hero title card, nav
    buttons, chapter menu, chapter tag chips) gets real displacement on
-   touch too; everything else (chapter plates, feature card, noir label,
+   touch too; everything else (chapter plates, noir label,
    loader, lightbox caption) stays blur/tint on coarse — the phone A/B
    showed displacing every plate costs real long-task time on scroll. */
 (function(){
@@ -2505,7 +2544,6 @@
         }
       }
     }
-    build(document.getElementById("featCard"), "lgFeat", 46, 20);
     build(document.querySelector(".wall-title"), "lgTitle", 38, 16, null, true);
     /* v7.2: the plate travels — chapter plates, captions, the doormat,
        the loader panel. AFTER DARK's is smokier (scale 60, blur 22). */
