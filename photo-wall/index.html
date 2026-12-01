@@ -218,6 +218,55 @@
   .next-hook{align-self:flex-start; width:min(1060px,100%); margin:26px auto 0; font-family:Georgia,serif;
     font-style:italic; font-size:15px; color:var(--ink-soft);}
 
+  /* ---------- v7.16: SUNSET is a ring around a sinking sun ----------
+     The chapter's frames hang on one large ring inside a sticky stage;
+     the ring's rotation, the sun's descent and the sky's grade from
+     gold through amber to dusk are all the same pure function of the
+     chapter's scroll progress (applyScroll — no timers, step mode
+     replays the same dusk for the same y). The sky is three static
+     gradients crossfaded by opacity only; the sun is two static discs
+     crossfaded inside one translated ball; every frame carries a warm
+     halo (opacity), a static rim-light shadow and a shade overlay
+     (opacity) that deepens toward silhouette as the light fails —
+     nothing repaints an image. Photos are never cropped: one shared
+     frame height, each width its own natural aspect. Reduced motion:
+     the whole chapter rests at one fixed, pleasing dusk (progress
+     .42 — ring still, sun mid-sky). */
+  .sun-wrap{width:100%; position:relative;}
+  .sun-stage{position:sticky; top:0; height:100svh; overflow:hidden; border-radius:20px;
+    background:#251722; box-shadow:0 30px 80px rgba(46,20,10,.35);}
+  .sun-sky{position:absolute; inset:0; pointer-events:none;}
+  .sun-sky-dusk{background:linear-gradient(180deg,#251722 0%,#3B2231 42%,#4D2B21 72%,#63382A 100%);}
+  .sun-sky-amber{background:linear-gradient(180deg,#F6A95C 0%,#F08A4B 40%,#E2603C 72%,#B8432F 100%); opacity:0;}
+  .sun-sky-gold{background:linear-gradient(180deg,#FFE9B8 0%,#FFCE74 38%,#FF9E64 72%,#FF7C80 100%); opacity:1;}
+  .sun-ball{position:absolute; left:50%; top:0; width:24vmin; height:24vmin; margin-left:-12vmin;
+    will-change:transform; pointer-events:none;}
+  .sun-glow{position:absolute; left:50%; top:50%; width:340%; height:340%; transform:translate(-50%,-50%);
+    background:radial-gradient(circle, rgba(255,196,110,.50) 0%, rgba(255,150,80,.22) 42%, rgba(255,124,128,0) 68%);}
+  .sun-disc{position:absolute; inset:0; border-radius:50%;}
+  .sun-disc-dusk{background:radial-gradient(circle at 50% 42%, #FFC98A 0%, #FF8A5C 38%, #E4572E 68%, #8E3324 100%);}
+  .sun-disc-day{background:radial-gradient(circle at 50% 42%, #FFF6DC 0%, #FFD98A 34%, #FFB35C 62%, #FF7C80 100%);
+    box-shadow:0 0 60px rgba(255,170,90,.55);}
+  .sun-ground{position:absolute; left:0; right:0; bottom:0; height:26%; pointer-events:none; opacity:.25;
+    background:linear-gradient(180deg, rgba(46,26,20,0) 0%, rgba(43,24,20,.45) 52%, rgba(33,21,17,.94) 100%);}
+  .sun-ground::before{content:""; position:absolute; left:0; right:0; top:0; height:2px;
+    background:linear-gradient(90deg, rgba(255,158,100,0), rgba(255,178,110,.75) 50%, rgba(255,158,100,0));}
+  .sun-ring{position:absolute; inset:0;}
+  .sun-frame{position:absolute; left:0; top:0; will-change:transform;}
+  .sun-in{position:relative; display:flex; flex-direction:column; align-items:center; will-change:transform;}
+  .sun-halo{position:absolute; border-radius:50%; pointer-events:none;
+    background:radial-gradient(circle, rgba(255,196,110,.55) 0%, rgba(255,150,80,.26) 45%, rgba(255,124,128,0) 70%);}
+  .sun-ph{position:relative; border-radius:6px; overflow:hidden; cursor:pointer; background:#2A1D17;
+    box-shadow:0 0 0 1px rgba(255,208,145,.55), 0 0 28px rgba(255,140,70,.35), 0 18px 44px rgba(20,8,4,.45);}
+  .sun-ph img{display:block;}
+  .sun-ph:active img{transform:scale(.99);}
+  .sun-shade{position:absolute; inset:0; background:#180B08; opacity:0; pointer-events:none;}
+  .sun-cap{position:absolute; top:100%; left:50%; transform:translateX(-50%); margin-top:9px;
+    font-size:10.5px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; white-space:nowrap;
+    max-width:200px; overflow:hidden; text-overflow:ellipsis;
+    color:#FFEFD2; text-shadow:0 1px 10px rgba(30,10,4,.65);}
+  @media (max-width:760px){ .sun-cap{max-width:21vmin; font-size:9.5px; letter-spacing:.16em;} }
+
   /* ---------- noir (horizontal, snapped panels) ---------- */
   .noir-wrap{position:relative; background:var(--dark); color:#f3efe3;}
   .noir-stage{position:sticky; top:0; height:100svh; overflow:hidden; display:flex; align-items:center;}
@@ -245,12 +294,10 @@
   .masonry .mcol{flex:1; min-width:0; display:flex; flex-direction:column;}
   .masonry .tile{width:100%; margin:0 0 12px;
     background:#fff; border-radius:10px; box-shadow:0 8px 22px rgba(25,23,19,.10); padding:6px 6px 0;}
-  /* per-chapter grid character: street packs tighter, golden hour breathes,
+  /* per-chapter grid character: street packs tighter,
      indoors stands on shelves (justified rows built by JS) */
   #streetSec .masonry{gap:8px;}
   #streetSec .masonry .tile{margin-bottom:8px;}
-  #goldSec .masonry{gap:20px;}
-  #goldSec .masonry .tile{margin-bottom:20px;}
   #indSec .masonry{display:block;}
   .shelfrow{display:flex; gap:10px; align-items:flex-start; padding-bottom:14px; margin-bottom:14px;
     border-bottom:2px solid rgba(77,43,33,.30);}
@@ -384,7 +431,7 @@
   .rv.in{opacity:1; transform:translateY(0);}
   /* v7.2: per-chapter reveal tempers — one spring family, different moods.
      green drifts in soft, street snaps, creatures pop on the full spring,
-     golden hour takes its time, indoors barely moves (domestic rhythm). */
+     indoors barely moves (domestic rhythm). */
   #greenSec .rv{transition:opacity 1.15s var(--ease), transform 1.15s var(--spring-soft);}
   #creatSec .tile.rv{transform:translateY(26px) rotate(var(--tilt,0deg));}
   #creatSec .tile.rv.in{transform:translateY(0) rotate(var(--tilt,0deg));}
@@ -395,7 +442,6 @@
      its card for a moment, so creature cards do not clip at the top
      edge — the photo's own corners stay rounded via .ph. */
   #creatSec .tile{overflow:visible;}
-  #goldSec .rv{transition:opacity 1.4s var(--ease), transform 1.4s var(--spring-soft);}
   #indSec .rv{transform:translateY(8px); transition:opacity .7s var(--ease), transform .7s var(--spring-soft);}
   #indSec .rv.in{transform:translateY(0);}
   /* ---------- v7.1: button state timings (trial #52 — hover 150–200ms,
@@ -623,7 +669,20 @@
 
 <section class="gchap" id="goldSec">
   <div class="chead"><div class="no">chapter 08</div><h2>SUNSET</h2></div>
-  <div class="masonry" data-genre="sunset"></div>
+  <div class="sun-wrap" id="sunWrap">
+    <div class="sun-stage" id="sunStage">
+      <div class="sun-sky sun-sky-dusk"></div>
+      <div class="sun-sky sun-sky-amber" id="sunSkyAmber"></div>
+      <div class="sun-sky sun-sky-gold" id="sunSkyGold"></div>
+      <div class="sun-ball" id="sunBall">
+        <div class="sun-glow" id="sunGlow"></div>
+        <div class="sun-disc sun-disc-dusk"></div>
+        <div class="sun-disc sun-disc-day" id="sunDiscDay"></div>
+      </div>
+      <div class="sun-ground" id="sunGround"></div>
+      <div class="sun-ring" id="sunRing"></div>
+    </div>
+  </div>
 </section>
 
 <section class="gchap" id="indSec">
@@ -943,6 +1002,52 @@
   });
   filmWrap.style.height = (150 + filmPool.length * 21) + "svh";
 
+  /* ---------- sunset: v7.16 — a ring of frames around a sinking sun ----------
+     All of the chapter's frames hang on one large ring inside a sticky
+     stage; scrolling turns the ring while the sun sinks behind it and
+     the sky grades gold -> amber -> dusk (applyScroll). Frame sizes
+     are set explicitly from the manifest, so the chapter's height is
+     fixed before any image loads and step mode sees the same ring.
+     Frames keep their natural aspect at one shared height — never
+     cropped. Order is gRank, the strongest frame leading at the top. */
+  var sunWrap = document.getElementById("sunWrap"),
+      sunStage = document.getElementById("sunStage"),
+      sunRing = document.getElementById("sunRing"),
+      sunBall = document.getElementById("sunBall"),
+      sunGlow = document.getElementById("sunGlow"),
+      sunDiscDay = document.getElementById("sunDiscDay"),
+      sunSkyGold = document.getElementById("sunSkyGold"),
+      sunSkyAmber = document.getElementById("sunSkyAmber"),
+      sunGround = document.getElementById("sunGround");
+  var sunPool = gRank(byChapter.sunset);
+  var sunFH = Math.round(Math.min(window.innerWidth, window.innerHeight) * (window.innerWidth < 760 ? 0.155 : 0.165));
+  var sunFrames = [];
+  sunPool.forEach(function(p, i){
+    var fr = el("div", "sun-frame");
+    var inn = el("div", "sun-in");
+    var fw = Math.round(sunFH * (p.w / Math.max(1, p.h)));
+    var halo = el("div", "sun-halo");
+    var haloD = Math.round(fw * 2.1);
+    halo.style.width = haloD + "px"; halo.style.height = haloD + "px";
+    halo.style.left = "50%"; halo.style.top = (sunFH/2) + "px";
+    halo.style.transform = "translate(-50%,-50%)";
+    var ph = el("div", "sun-ph");
+    ph.style.width = fw + "px"; ph.style.height = sunFH + "px";
+    var im = el("img"); im.src = window.innerWidth < 760 ? sm(p) : p.file; im.alt = dispTag(p); im.loading = "lazy"; im.decoding = "async";
+    im.style.width = fw + "px"; im.style.height = sunFH + "px";
+    ph.appendChild(im);
+    var shade = el("i", "sun-shade"); ph.appendChild(shade);
+    var cap = el("div", "sun-cap"); cap.textContent = prettyTag(p);
+    inn.appendChild(halo); inn.appendChild(ph); inn.appendChild(cap);
+    fr.appendChild(inn);
+    (function(pp){ ph.addEventListener("click", function(){ openLB(photos.indexOf(pp)); }); })(p);
+    sunRing.appendChild(fr);
+    sunFrames.push({ el: fr, inn: inn, halo: halo, shade: shade,
+      base: -90 + i * (360 / Math.max(1, sunPool.length)),
+      _tr: null, _in: null, _h: null, _s: null, _z: null });
+  });
+  sunWrap.style.height = "540svh";
+
   /* ---------- river ---------- */
   var stage = document.getElementById("riverStage"), wrap = document.getElementById("riverWrap");
   var NCOL = window.innerWidth < 760 ? 2 : 4;
@@ -1002,7 +1107,7 @@
      layout). Every column starts at the top: the first row is always
      full. Per-chapter character: green scatters (tilted prints, staggered
      drops), street packs tight, creatures sits a little irregular,
-     golden hour opens up, indoors stands on justified shelf rows. */
+     indoors stands on justified shelf rows. */
   function makeTile(p, sink){
     var idx = photos.indexOf(p);
     var tile = el("div","tile rv");
@@ -1020,7 +1125,6 @@
   function colCountFor(secId){
     var w = window.innerWidth;
     if(secId === "streetSec") return w < 760 ? 2 : (w < 1100 ? 3 : 4);
-    if(secId === "goldSec") return w < 760 ? 2 : 2;
     return w < 760 ? 2 : 3;
   }
   var SCATTER_TILT = [1.1, -0.8, 0.6, -1.4, 0.9], SCATTER_DROP = [0, 14, 5, 18, 8];
@@ -1924,8 +2028,8 @@
       finDone = document.getElementById("finDone"), loopFade = document.getElementById("loopFade");
   var elineInners = Array.prototype.slice.call(document.querySelectorAll(".essay .eline>span"));
   var menuItems = [], lastSecName = "";
-  var goldMz = document.querySelector("#goldSec .masonry");
   var lastFilmTr = "", lastFilmFl = "";
+  var lastSunBall = "", lastSunSky = "";
 
   var L = null;
   function computeL(){
@@ -1939,7 +2043,11 @@
     L = { vh: vh, maxY: maxY, rvPast: rvPast,
       greenTop: document.getElementById("greenSec").offsetTop, greenH: document.getElementById("greenSec").offsetHeight,
       creatTop: document.getElementById("creatSec").offsetTop, creatH: document.getElementById("creatSec").offsetHeight,
-      goldTop: document.getElementById("goldSec").offsetTop, goldH: document.getElementById("goldSec").offsetHeight,
+      sunTop: sunWrap.offsetTop, sunSpan: sunWrap.offsetHeight - vh,
+      sunCX: sunStage.clientWidth/2, sunCY: sunStage.clientHeight * 0.52,
+      sunStageH: sunStage.clientHeight,
+      sunR: Math.round(Math.min(window.innerWidth, vh) * (window.innerWidth < 760 ? 0.80 : 0.66)),
+      sunD: Math.round(Math.min(window.innerWidth, vh) * 0.24),
       diveTop: diveWrap.offsetTop, riverTop: wrap.offsetTop,
       stillTop: stillSec.offsetTop, stillH: stillSec.offsetHeight, featTop: featSec.offsetTop, noirTop: noirWrap.offsetTop,
       finTop: finSec.offsetTop,
@@ -2027,10 +2135,53 @@
       var ffl = reduced ? "0" : (0.028 + 0.02*(Math.sin(flp*140)*0.6 + Math.sin(flp*57 + 1.3)*0.4)).toFixed(3);
       if(ffl !== lastFilmFl){ lastFilmFl = ffl; filmFlicker.style.opacity = ffl; }
     }
-    // v7.2 golden hour: the whole grid drifts lazily against the scroll
-    if(goldMz && y + vh > L.goldTop - vh && y < L.goldTop + L.goldH + vh){
-      var gp = clamp01((y + vh - L.goldTop)/(L.goldH + vh));
-      goldMz.style.transform = "translateY("+((0.5-gp)*22).toFixed(1)+"px)";
+    // v7.16 sunset: one progress turns the ring, sinks the sun and
+    // grades the sky — all pure functions of scroll position. The ring
+    // rotates 160 degrees across the chapter; the sun's centre rides
+    // from 22% to 93% of the stage height, passing behind the ring and
+    // under the horizon ground as it goes; sky layers crossfade by
+    // opacity only. Every frame is back-lit: a warm halo (strongest at
+    // the front of the ring), a static rim light, and a shade that
+    // deepens toward silhouette as the light fails. Writes are
+    // change-only and quantised. Reduced motion rests the whole
+    // chapter at progress .42 — ring still, sun mid-sky.
+    if(y > L.sunTop - vh*1.2 && y < L.sunTop + L.sunSpan + vh*0.4){
+      var sp = reduced ? 0.42 : (L.sunSpan > 0 ? clamp01((y - L.sunTop)/L.sunSpan) : 0);
+      var se = smooth(sp);
+      var rot = se * 160;
+      var duskF = clamp01((sp - 0.45)/0.55);
+      var skyKey = (1 - clamp01(sp/0.45)).toFixed(3) + "/" +
+        clamp01(1 - Math.abs(sp - 0.5) * 2.2).toFixed(3) + "/" +
+        (0.25 + 0.75 * smooth(clamp01((sp - 0.3)/0.7))).toFixed(3) + "/" +
+        (1 - clamp01((sp - 0.35)/0.55)).toFixed(3) + "/" +
+        (0.85 - 0.55 * sp).toFixed(3);
+      if(skyKey !== lastSunSky){
+        lastSunSky = skyKey;
+        var skp = skyKey.split("/");
+        sunSkyGold.style.opacity = skp[0];
+        sunSkyAmber.style.opacity = skp[1];
+        sunGround.style.opacity = skp[2];
+        sunDiscDay.style.opacity = skp[3];
+        sunGlow.style.opacity = skp[4];
+      }
+      var ballTr = "translateY(" + (((0.22 + 0.71 * se) * L.sunStageH) - L.sunD/2).toFixed(1) + "px)";
+      if(ballTr !== lastSunBall){ lastSunBall = ballTr; sunBall.style.transform = ballTr; }
+      for(var sfi = 0; sfi < sunFrames.length; sfi++){
+        var sf2 = sunFrames[sfi];
+        var ang = (sf2.base + rot) * Math.PI/180;
+        var front = (Math.sin(ang) + 1)/2;
+        var ftr2 = "translate3d(" + (Math.round((L.sunCX + Math.cos(ang) * L.sunR) * 2)/2).toFixed(1) + "px," +
+          (Math.round((L.sunCY + Math.sin(ang) * L.sunR) * 2)/2).toFixed(1) + "px,0)";
+        if(sf2._tr !== ftr2){ sf2.el.style.transform = ftr2; sf2._tr = ftr2; }
+        var fin2 = "translate(-50%,-50%) scale(" + (0.84 + 0.26 * front).toFixed(3) + ")";
+        if(sf2._in !== fin2){ sf2.inn.style.transform = fin2; sf2._in = fin2; }
+        var fz = Math.round(front * 30);
+        if(sf2._z !== fz){ sf2.el.style.zIndex = String(fz); sf2._z = fz; }
+        var fsh = ((1 - front) * 0.20 + duskF * 0.52).toFixed(3);
+        if(sf2._s !== fsh){ sf2.shade.style.opacity = fsh; sf2._s = fsh; }
+        var fha = ((0.30 + 0.70 * front) * (1 - sp * 0.35)).toFixed(3);
+        if(sf2._h !== fha){ sf2.halo.style.opacity = fha; sf2._h = fha; }
+      }
     }
     // v7.3 the grove: canopies sway as the chapter passes — a breeze
     // written as a pure function of scroll position (step mode lands on
@@ -2316,7 +2467,7 @@
       // tempers (rise distance / spring constant / duration) — still a
       // pure function of t for every element
       var RV_PROF = { greenSec:{rise:34,c:1.08,dur:1.15}, streetSec:{rise:10,c:1.3,dur:0.5},
-        creatSec:{rise:22,c:1.85,dur:0.8}, goldSec:{rise:18,c:1.05,dur:1.4},
+        creatSec:{rise:22,c:1.85,dur:0.8},
         indSec:{rise:8,c:1.2,dur:0.7}, featured:{rise:40,c:1.25,dur:1.1} };
       var rvs = [];
       document.querySelectorAll(".rv").forEach(function(elm){
