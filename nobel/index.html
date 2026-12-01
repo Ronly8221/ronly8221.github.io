@@ -267,6 +267,7 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
 })();
 </script>
 <script src="nobel-data.js"></script>
+<script src="nobel-names-ja.js"></script>
 <script>
 (function () {
   "use strict";
@@ -319,17 +320,23 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
     while (parts.length > 1 && NAME_SUFFIX[parts[parts.length - 1].replace(/[.,]+$/, "").toLowerCase()]) parts.pop();
     return parts.length ? parts[parts.length - 1].replace(/,+$/, "") : String(name || "").trim();
   }
-  /* Japanese laureate name forms (2026-12-01): nobel-data.js carries
-     NO Japanese name forms at all (verified across all 688 records),
-     so the only JA forms available are the ones the owner supplied.
-     Every other name stays Latin in JA mode — data-absent, listed in
-     the round report, never invented. Keys are the data's exact EN
-     full names. */
-  var JA_NAMES = {
-    "Shimon Sakaguchi": { full: "坂口志文", sur: "坂口" },
-    "Syukuro Manabe": { full: "真鍋淑郎", sur: "真鍋" },
-    "Tasuku Honjo": { full: "本庶佑", sur: "本庶" }
-  };
+  /* Japanese laureate name forms: nobel-data.js carries NO Japanese
+     name forms, so they live in nobel-names-ja.js — Wikidata Japanese
+     labels (jawiki sitelink titles as fallback) linked per laureate
+     through the Nobel Prize API's Wikidata IDs; resolved 2026-12-01
+     with full coverage of the data's 1,029 unique names. Keys are the
+     data's exact EN full names. The three owner-supplied forms below
+     take precedence over the sourced map where they differ (Manabe:
+     the owner's 真鍋淑郎 over the Wikidata label's variant glyph
+     眞鍋淑郎). */
+  var JA_NAMES = {};
+  (function () {
+    var src = window.__NOBEL_JA_NAMES__ || {};
+    for (var k in src) { if (Object.prototype.hasOwnProperty.call(src, k)) JA_NAMES[k] = src[k]; }
+    JA_NAMES["Shimon Sakaguchi"] = { full: "坂口志文", sur: "坂口" };
+    JA_NAMES["Syukuro Manabe"] = { full: "真鍋淑郎", sur: "真鍋" };
+    JA_NAMES["Tasuku Honjo"] = { full: "本庶佑", sur: "本庶" };
+  })();
   function cellName(n) {
     if (lang() === "ja" && JA_NAMES[n]) return JA_NAMES[n].sur;
     return surname(n);
