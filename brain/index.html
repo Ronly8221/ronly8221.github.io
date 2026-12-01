@@ -12,8 +12,9 @@
 /* ============================================================
    STUDIO C — BRAIN · THE KNOWLEDGE LIBRARY BRAIN VIEW
    The view itself is ARCADE's brain view (module 61 + library
-   engine module 23 + knowledge sculpture module 144), ported
-   verbatim — its own CSS follows in the app block below.
+   engine module 23), ported verbatim — its own CSS follows in
+   the app block below. (The knowledge sculpture, module 144,
+   was removed entirely on 2026-12-01 at Ryuichi's word.)
    The Studio chrome (signbar) matches the front door:
      void #0B0C0E / coal #131418 / rack #1C1D23 / edge #33353D
      bone #EDE8DC / dim #A79F8E / rec #FF3B30 (the one accent)
@@ -69,26 +70,16 @@ a{color:inherit}
 .studio-btn svg{width:16px;height:16px;flex:none}
 main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 #brainView{flex:1 1 auto;min-height:0}
-/* the subbar holds only the Sculpture view button (module 144) */
-#brainView .subbar .bn377-chip{
-  margin-left:auto;min-height:44px;padding:6px 14px;border-radius:999px;cursor:pointer;
-  border:1.5px solid #26355a;background:#131c30;color:#cdd8ee;
-  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;
-}
 @media (max-width:820px){ .sign-sub{display:none} }
 
-/* ---------- two-stage article display (2026-12-01) ----------
-   Stage 1: the right-side panel (.bv-panel, dimensions unchanged
-   from the ARCADE port) shows a readable preview — genre, title,
-   lead. Stage 2: .bv-full, a separate full-screen overlay with
-   the complete article; the panel itself never grows. */
-.bv-a-lead{font-size:15.5px;line-height:1.8;color:#dbe5f7;margin-top:10px}
-.bv-expand{
-  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
-  min-height:48px;margin-top:18px;padding:10px 16px;border-radius:12px;cursor:pointer;
-  border:1px solid #4a74c9;background:#2c4a8a;color:#fff;
-  font-family:inherit;font-size:14px;font-weight:800;
-}
+/* ---------- article display: 詳細をひらく tab + full view ----------
+   Selecting an entry leaves the article panel minimised: the
+   right-edge restore tab (.bv-panel-tab, the original BN-292 form)
+   is the single intermediate state, carrying the entry's title.
+   Tapping the tab opens .bv-full, a separate full-screen overlay
+   with the complete article (header row, genre chip, headline,
+   body with the helix spine down its left edge, connections,
+   links); the panel itself never grows. */
 .bv-full{position:fixed;inset:0;z-index:6800;background:#080c18;display:flex;flex-direction:column}
 .bv-full[hidden]{display:none}
 .bv-full-head{
@@ -106,9 +97,9 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:1px solid #26355a;
   background:#131c30;color:#cdd8ee;font-size:17px;cursor:pointer;font-family:inherit;
 }
-.bv-full .bv-pbody{flex:1 1 auto;min-height:0;display:block;overflow:hidden}
+.bv-full .bv-pbody{flex:1 1 auto;min-height:0;display:flex;overflow:hidden}
 .bv-farticle{
-  height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;
+  flex:1 1 auto;min-width:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;
   padding:16px max(18px,calc((100% - 780px)/2)) calc(48px + env(safe-area-inset-bottom,0px));
 }
 
@@ -560,6 +551,12 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 
       .bv-panel.open { display: flex; }
 
+      /* BN-292: minimise + refit (selection kept, restore tab;
+         wide screens shrink stage/list by panel/tab width). */
+      .bv-panel.minimized { display: none !important; }
+
+      .bv-panel-tab { position: absolute; right: 0; top: 50%; transform: translateY(-50%); z-index: 9; writing-mode: vertical-rl; max-height: 70%; overflow: hidden; border: 1px solid #26355a; border-right: 0; border-radius: 10px 0 0 10px; background: #131c30; color: #cdd8ee; font-family: inherit; font-size: 12px; font-weight: 800; padding: 14px 9px; cursor: pointer; }
+
       .bv-stagewrap, .bv-list { transition: margin-right 280ms ease; }
 
       .bv-word-conns { margin-top: 12px; border-top: 1px solid #101a30; padding-top: 8px; }
@@ -711,6 +708,8 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
            vertical pan only. Body copy goes to reading size. */
         .bv-panel { position: fixed; inset: 0; max-height: none; height: 100vh; height: 100dvh; z-index: 6600; flex-direction: column; background: #080c18; border-top: 0; }
 
+        .bv-panel-tab { position: fixed; right: 0; top: 50%; z-index: 6700; }
+
         .bv-rhead { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px; border-bottom: 1px solid #26355a; background: #080c18; }
 
         .bv-rback { min-height: 44px; border: 1px solid #33507a; background: #0d1730; color: #a9c2e8; border-radius: 10px; padding: 8px 13px; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap; }
@@ -737,6 +736,8 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
         .bv-panel { left: auto; width: 408px; top: 0; max-height: none; border-top: 0; border-left: 1px solid #26355a; box-shadow: -14px 0 34px rgba(0, 0, 0, 0.5); }
 
         .bv-root.bv-panel-open .bv-stagewrap, .bv-root.bv-panel-open .bv-list { margin-right: 408px; }
+
+        .bv-root.bv-panel-min .bv-stagewrap, .bv-root.bv-panel-min .bv-list { margin-right: 46px; }
 }
 
       @media (prefers-reduced-motion: reduce) {
@@ -777,10 +778,8 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 
 <main>
   <div class="subview open" id="brainView" aria-label="Knowledge Library Brain View">
-    <div class="subbar">
-      <!-- simplified header (2026-12-01): the Sculpture view button is
-           injected here by module 144; nothing else lives in this bar. -->
-    </div>
+    <!-- the subbar that held the Sculpture button went with the
+         sculpture itself (removed 2026-12-01, function and all). -->
     <div class="bv-root" id="brainRoot"></div>
   </div>
 </main>
@@ -1364,6 +1363,7 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
   "t_hot": {"ja":"よく開かれる","en":"Often opened","ko":"자주 열림","zh":"热门","zht":"熱門","es":"Más abiertos","fr":"Populaire","de":"Häufig geöffnet","pt":"Mais acessados","it":"Popolare"},
   "readerBack": {"ja":"戻る","en":"Back","ko":"뒤로","zh":"返回","zht":"返回","es":"Atrás","fr":"Retour","de":"Zurück","pt":"Voltar","it":"Indietro"},
   "readFull": {"ja":"全文を表示","en":"Read in full"},
+  "panelRestore": {"ja":"詳細をひらく","en":"Open details","ko":"상세 열기","zh":"打开详情","zht":"開啟詳情","es":"Abrir detalles","fr":"Ouvrir les détails","de":"Details öffnen","pt":"Abrir detalhes","it":"Apri dettagli"},
   "retry": {"ja":"再試行","en":"Retry","ko":"다시 시도","zh":"重试","zht":"重試","es":"Reintentar","fr":"Réessayer","de":"Erneut versuchen","pt":"Tentar novamente","it":"Riprova"},
 };
   function lang() { try { return window.arcadeLang ? window.arcadeLang() : "ja"; } catch (e) { return "ja"; } }
@@ -1449,6 +1449,7 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
   function bvIsWordEdge(kind, word) { return kind === 2 || (kind === 0 && BV_GENERIC_WORDS.has(word)); }
   var wordAdj = [], WORD_EDGES = [];
   var fullOpen = false;
+  var panelMin = false;
   var cam = { x: 0, y: 0, zoom: 1 };
   var baseScale = 1, stageW = 0, stageH = 0, dpr = 1, dprRaw = 1, fitCX = 0, fitCY = 0;
   var selected = -1, hover = -1, focusShelf = -1;
@@ -1486,7 +1487,7 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
   /* DOM refs (assigned in buildSkeleton) */
   var elHint, elRail, elStage, elCanvas, ctx, elLabels, elGLabels, elTip, elBoot, elBootPhase, elList, elPanel, elArticle, elHelix, viewBtns = {}, railBtns = [], labelEls = [], gLabelPool = [];
   var elSLabels, elRLabels, elHub, elArrange, sLabelEls = [], rLabelPool = [], rLabelBuilt = false, arrBtns = {};
-  var elFull = null, elFArticle = null, elFTitle = null, elFBack = null;
+  var elFull = null, elFArticle = null, elFTitle = null, elFBack = null, elPanelTab = null, elFPBody = null;
 
   /* ---------- skeleton DOM (built once, lazily on first open) ---------- */
   function buildSkeleton() {
@@ -1506,7 +1507,8 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
       '</div>' +
       '<div class="bv-list" hidden></div>' +
       '<div class="bv-panel"><button type="button" class="bv-close" aria-label="close">✕</button><div class="bv-rhead"><button type="button" class="bv-rback"></button><span class="bv-rtitle"></span><button type="button" class="bv-rclose" aria-label="close">✕</button></div><div class="bv-pbody"><div class="bv-helix"><svg width="40" height="300" aria-hidden="true"></svg></div><div class="bv-article"></div></div></div>' +
-      '<div class="bv-full" hidden><div class="bv-full-head"><button type="button" class="bv-fback"></button><span class="bv-ftitle"></span><button type="button" class="bv-fclose" aria-label="close">✕</button></div><div class="bv-pbody"><div class="bv-farticle"></div></div></div>' +
+      '<button type="button" class="bv-panel-tab" hidden></button>' +
+      '<div class="bv-full" hidden><div class="bv-full-head"><button type="button" class="bv-fback"></button><span class="bv-ftitle"></span><button type="button" class="bv-fclose" aria-label="close">✕</button></div><div class="bv-pbody"><div class="bv-helix"><svg width="40" height="300" aria-hidden="true"></svg></div><div class="bv-farticle"></div></div></div>' +
       '</div>' +
       /* CC-BY attribution for the brain shape (one short line). */
       '<p class="bv-credit433" style="margin:2px 4px 8px;font-size:10px;opacity:.62">Brain shape: "Anatomical Human Brain" by Mox3DModels (Sketchfab, CC-BY)</p>';
@@ -1543,18 +1545,19 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
     elRTitle = root.querySelector(".bv-rtitle");
     elRBack.addEventListener("click", readerBack);
     root.querySelector(".bv-rclose").addEventListener("click", clearSelection);
-    /* Two-stage display: tapping the preview panel (outside its own
-       buttons/links) expands the full article overlay. */
-    elPanel.addEventListener("click", function (e) {
-      if (!elPanel.classList.contains("open") || selected < 0) return;
-      if (e.target.closest(".bv-expand")) { expandFull(); return; }
-      if (e.target.closest("button, a")) return;
-      expandFull();
-    });
+    /* 詳細をひらく tab (BN-292 restore, 2026-12-01): the tab is the
+       single intermediate state after a selection — tapping it
+       opens the full article overlay. */
+    elPanelTab = root.querySelector(".bv-panel-tab");
+    elPanelTab.addEventListener("click", function () { expandFull(); });
     elFull = root.querySelector(".bv-full");
     elFArticle = root.querySelector(".bv-farticle");
     elFTitle = root.querySelector(".bv-ftitle");
     elFBack = root.querySelector(".bv-fback");
+    elFPBody = elFull.querySelector(".bv-pbody");
+    /* The helix spine now lives in the full display (the article
+       panel itself stays minimised behind the restore tab). */
+    elHelix = elFull.querySelector(".bv-helix svg");
     elFBack.addEventListener("click", function () { if (readerHist.length) readerBack(); else closeFull(); });
     root.querySelector(".bv-fclose").addEventListener("click", closeFull);
     elBoot.addEventListener("click", finishBoot);
@@ -1863,6 +1866,122 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
      VOLUME — cerebrum with longitudinal fissure, cerebellum,
      brainstem; orphans inside the volume). bx/by keep the side-view
      plane coordinates, bz is true depth in world units. */
+  /* Uniform dot size in Brain mode (2026-12-01, Ryuichi: 「ドットの
+     大きさは全部一緒にして」): one constant radius for every entry —
+     no degree scaling, no depth attenuation, no zoom scaling. The
+     2D graph keeps its own radius rules. */
+  var BRAIN_DOT_R = 2.0;
+  /* Anatomy-mapped placement (2026-12-01, Ryuichi: 「脳の構造とドット
+     の配置を関係がある様に」): the generator's baked positions scatter
+     each shelf across the whole volume, so at layout time every node
+     is deterministically re-seated into the brain region its subject
+     belongs to — function → region. Coordinates are the field's own
+     normalised frame: ex −1 frontal … +1 occipital, ey −1 dorsal …
+     +1 ventral, ez −1 … +1 across the hemispheres. Sub-regions come
+     in mirrored pairs where the structure is bilateral; the language
+     shelf sits on ONE lateral side (perisylvian), as in a real brain.
+     Every candidate point is checked against shCerebrumVal — the
+     implicit field of the adopted Mox3DModels "Anatomical Human
+     Brain" (BN-433) that the ghost shell is solved from — and pulled
+     toward the centre until the field accepts it, so the cloud and
+     the shell are the same volume by construction. Boundaries stay
+     soft (volume-uniform sampling with a centre-weighted radius).
+     The sports shelf splits between the motor strip and the
+     cerebellum volume measured from the data's own cerebellar
+     cluster (nodes with y > 445: x 664–869, y 446–523, z −89…70). */
+  var ANAT_REGIONS = [
+    /* 0 mech — frontal lobe: prefrontal / premotor (tools, reasoning) */
+    [{ c: [-0.52, -0.30, 0], r: [0.34, 0.38, 0.62] }],
+    /* 1 math — intraparietal sulcus (number & quantity), bilateral */
+    [{ c: [0.30, -0.58, 0.42], r: [0.30, 0.30, 0.30] }, { c: [0.30, -0.58, -0.42], r: [0.30, 0.30, 0.30] }],
+    /* 2 digital — dorsolateral prefrontal cortex (working memory, systems) */
+    [{ c: [-0.58, -0.42, 0.38], r: [0.28, 0.30, 0.28] }, { c: [-0.58, -0.42, -0.38], r: [0.28, 0.30, 0.28] }],
+    /* 3 science — posterior parietal / occipital association cortex */
+    [{ c: [0.52, -0.32, 0], r: [0.34, 0.36, 0.66] }],
+    /* 4 nature — ventral occipitotemporal cortex (scenes, the living world) */
+    [{ c: [0.58, 0.18, 0], r: [0.30, 0.34, 0.66] }],
+    /* 5 body — sensorimotor strip across the dorsal midline */
+    [{ c: [0.02, -0.72, 0], r: [0.30, 0.22, 0.88] }],
+    /* 6 music — temporal lobe / auditory cortex, bilateral */
+    [{ c: [0.02, 0.18, 0.70], r: [0.42, 0.26, 0.20] }, { c: [0.02, 0.18, -0.70], r: [0.42, 0.26, 0.20] }],
+    /* 7 food — insular / gustatory cortex (deep, lateral) */
+    [{ c: [-0.10, 0.28, 0.42], r: [0.26, 0.22, 0.18], deep: 0.8 }, { c: [-0.10, 0.28, -0.42], r: [0.26, 0.22, 0.18], deep: 0.8 }],
+    /* 8 hosp — medial prefrontal cortex (social cognition, care) */
+    [{ c: [-0.52, -0.05, 0], r: [0.30, 0.34, 0.34] }],
+    /* 9 sports — motor strip (55%) + cerebellum (45%: coordination) */
+    [{ c: [-0.02, -0.74, 0], r: [0.26, 0.20, 0.80], w: 0.55 }, { cereb: 1, w: 0.45 }],
+    /* 10 games — frontoparietal planning network, bilateral */
+    [{ c: [-0.18, -0.48, 0.40], r: [0.36, 0.28, 0.26] }, { c: [-0.18, -0.48, -0.40], r: [0.36, 0.28, 0.26] }],
+    /* 11 history — medial temporal lobe / hippocampal area (memory), deep */
+    [{ c: [0.28, 0.52, 0.30], r: [0.28, 0.20, 0.20], deep: 0.75 }, { c: [0.28, 0.52, -0.30], r: [0.28, 0.20, 0.20], deep: 0.75 }],
+    /* 12 city — parahippocampal / retrosplenial (places, navigation) */
+    [{ c: [0.44, 0.30, 0.34], r: [0.26, 0.24, 0.22] }, { c: [0.44, 0.30, -0.34], r: [0.26, 0.24, 0.22] }],
+    /* 13 money — orbitofrontal / ventromedial cortex (value, exchange) */
+    [{ c: [-0.66, 0.30, 0], r: [0.24, 0.26, 0.44] }],
+    /* 14 marketing — medial prefrontal, ventral (persuasion, reward) */
+    [{ c: [-0.48, 0.12, 0], r: [0.28, 0.30, 0.40], deep: 0.85 }],
+    /* 15 words — perisylvian language area, −z side only (Broca + Wernicke) */
+    [{ c: [-0.42, 0.02, -0.66], r: [0.20, 0.24, 0.16] }, { c: [0.40, 0.06, -0.66], r: [0.22, 0.24, 0.16] }],
+    /* 16 visual — occipital visual cortex, bilateral */
+    [{ c: [0.80, -0.08, 0.28], r: [0.16, 0.30, 0.26] }, { c: [0.80, -0.08, -0.28], r: [0.16, 0.30, 0.26] }],
+    /* 17 other — association cortex at large */
+    [{ c: [0, 0, 0], r: [0.85, 0.85, 0.85] }]
+  ];
+  var ANAT_CEREB = { c: [765, 480, 0], r: [85, 34, 68] };
+  /* Region radii are tabled tight (so each shelf's core sits in its
+     structure); the sampler reaches 1.22x beyond them so the union
+     of regions fills the model volume out toward the shell instead
+     of huddling in the core — boundaries stay soft, centroids stay. */
+  var ANAT_REACH = 1.22;
+  function remapBrainAnatomy(missingSet) {
+    var miss = {};
+    for (var m = 0; m < missingSet.length; m++) miss[missingSet[m]] = 1;
+    for (var i = 0; i < N; i++) {
+      if (miss[i]) continue;
+      var regs = ANAT_REGIONS[genreOf[i]] || ANAT_REGIONS[17];
+      var pick = regs[0], h0 = shHash(i, 11, 23);
+      if (regs.length > 1) pick = regs[0].w != null ? (h0 < regs[0].w ? regs[0] : regs[1]) : (h0 < 0.5 ? regs[0] : regs[1]);
+      var vx = 0, vy = 0, vz = 0, ok = false, att = 0;
+      while (!ok && att < 24) {
+        vx = shHash(i, att * 3 + 1, 7) * 2 - 1;
+        vy = shHash(i, att * 3 + 2, 13) * 2 - 1;
+        vz = shHash(i, att * 3 + 3, 29) * 2 - 1;
+        ok = vx * vx + vy * vy + vz * vz <= 1;
+        att++;
+      }
+      var rad = 0.15 + 0.85 * Math.cbrt(shHash(i, 5, 41));
+      var x, y, z;
+      if (pick.cereb) {
+        x = ANAT_CEREB.c[0] + vx * rad * ANAT_CEREB.r[0];
+        y = ANAT_CEREB.c[1] + vy * rad * ANAT_CEREB.r[1];
+        z = ANAT_CEREB.c[2] + vz * rad * ANAT_CEREB.r[2];
+      } else {
+        var ex = pick.c[0] + vx * rad * pick.r[0] * ANAT_REACH;
+        var ey = pick.c[1] + vy * rad * pick.r[1] * ANAT_REACH;
+        var ez = pick.c[2] + vz * rad * pick.r[2] * ANAT_REACH;
+        if (pick.deep) { ex *= pick.deep; ey *= pick.deep; ez *= pick.deep; }
+        x = 500 + ex * 385; y = 247 + ey * 198; z = ez * 240;
+        /* Containment: outside the surface (finite val > 0.97) the
+           point first pulls toward the front-back AXIS at the same
+           ex — the model's ends taper, and a centre pull would
+           drag the poles hollow — and only then toward the centre
+           (for points beyond the poles themselves). Inside the
+           longitudinal fissure (val = Infinity) it steps sideways
+           out of the wedge instead — the sensorimotor shelves live
+           on both banks of that fissure, not at the bottom of it. */
+        var guard = 0;
+        while (guard < 20) {
+          var fv = shCerebrumVal(x, y, z);
+          if (fv <= 0.97) break;
+          if (!isFinite(fv)) z += (z >= 0 ? 16 : -16);
+          else if (guard < 10) { y = 247 + (y - 247) * 0.85; z = z * 0.85; }
+          else { x = 500 + (x - 500) * 0.85; y = 247 + (y - 247) * 0.85; z = z * 0.85; }
+          guard++;
+        }
+      }
+      bx[i] = x; by[i] = y; bz[i] = z;
+    }
+  }
   function layoutBrain3D() {
     bx = new Float32Array(N); by = new Float32Array(N); bz = new Float32Array(N);
     var P = BD.pos, i, g;
@@ -1871,6 +1990,11 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
       if (i * 3 + 2 < P.length) { bx[i] = P[i * 3]; by[i] = P[i * 3 + 1]; bz[i] = P[i * 3 + 2]; }
       else missing.push(i);
     }
+    /* Anatomy-mapped placement (2026-12-01): re-seat every baked
+       position into its shelf's brain region before centroids,
+       dust and the shell are derived, so all of them follow the
+       structure mapping. The baked data asset itself is untouched. */
+    remapBrainAnatomy(missing);
     centroids = [];
     var cnt = new Float32Array(NS);
     for (g = 0; g < NS; g++) centroids.push([0, 0, 0]);
@@ -2587,37 +2711,22 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
        leave the stack untouched. */
     var wasOpen = elPanel && elPanel.classList.contains("open");
     if (nav === "conn" && wasOpen && selected >= 0 && selected !== i) readerHist.push(selected);
-    else if (!wasOpen) { readerHist = []; if (mode === "list" && elList) savedListScroll = elList.scrollTop; }
+    else if (!wasOpen) { readerHist = []; panelMin = true; if (mode === "list" && elList) savedListScroll = elList.scrollTop; }
     selected = i;
     countOpen(i);
-    renderPreview(i);
     if (fullOpen) renderFull(i);
     elPanel.classList.add("open");
     syncPanelChrome();
     fireSelectionPulses(i);
   }
-  /* Stage 1 — the right-side panel's preview (2026-12-01): genre,
-     title and the opening lines, horizontal and readable, in the
-     panel's unchanged footprint. Tapping the panel expands
-     stage 2 (see the panel click wiring in buildSkeleton). */
-  function renderPreview(i) {
-    var g = genreOf[i];
-    var lead = "";
-    topicBody(i).split("\n").forEach(function (para) { if (!lead && para.trim()) lead = para.trim(); });
-    var html = "";
-    html += '<span class="bv-a-genre" style="background:' + shelfCss[g] + '">' + esc(GENRE_JA[g]) + "</span>";
-    html += '<h3 class="bv-a-title">' + esc(topicTitle(i)) + "</h3>";
-    if (lead) html += '<p class="bv-a-lead">' + esc(lead) + "</p>";
-    html += '<button type="button" class="bv-expand">' + esc(L("readFull")) + " ›</button>";
-    elArticle.innerHTML = html;
-    elArticle.scrollTop = 0;
-    if (elRTitle) elRTitle.textContent = topicTitle(i);
-    if (elRBack) elRBack.classList.toggle("off", !readerHist.length);
-    buildHelix(HUE[g]);
-  }
-  /* Stage 2 — the full display (2026-12-01): a separate full-screen
-     overlay carrying the complete article (chips, body, diagram,
-     connections, links). The panel itself never grows. */
+  /* The intermediate state is the 詳細をひらく restore tab (BN-292,
+     restored 2026-12-01): a fresh selection leaves the panel
+     minimised and syncPanelChrome shows the tab with the entry's
+     title; the tab opens the full display below. */
+  /* The full display: a separate full-screen overlay carrying the
+     complete article (chips, body, diagram, connections, links),
+     with the helix spine down its left edge. The panel itself
+     never grows. */
   function renderFull(i) {
     var t = topics[i], g = genreOf[i];
     var html = "";
@@ -2672,6 +2781,7 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
     elFArticle.querySelectorAll(".bv-conn").forEach(function (btn) {
       btn.addEventListener("click", function () { selectNode(parseInt(btn.getAttribute("data-to"), 10), "conn"); });
     });
+    buildHelix(HUE[g]);
     /* Wave 5 (BN-179): the learning-language mode (module 77)
        listens for this to add companion-language paragraphs to
        the freshly rendered article. Presentation only. */
@@ -2680,8 +2790,8 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
   function expandFull() {
     if (selected < 0 || !elFull) return;
     fullOpen = true;
-    renderFull(selected);
     elFull.hidden = false;
+    renderFull(selected);
   }
   function closeFull() {
     fullOpen = false;
@@ -2704,15 +2814,24 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
     if (!readerHist.length) return;
     selectNode(readerHist.pop(), "back");
   }
+  /* BN-292 minimise: keeps the selection (unlike close); panel
+     collapses to a restore tab; stage re-fits via root classes. */
   function syncPanelChrome() {
     if (!elPanel) return;
     var open = elPanel.classList.contains("open");
-    root.classList.toggle("bv-panel-open", open);
+    root.classList.toggle("bv-panel-open", open && !panelMin);
+    root.classList.toggle("bv-panel-min", open && panelMin);
+    elPanel.classList.toggle("minimized", open && panelMin);
+    if (elPanelTab) {
+      elPanelTab.hidden = !(open && panelMin);
+      elPanelTab.textContent = L("panelRestore") + (selected >= 0 ? " — " + topicTitle(selected) : "");
+    }
     resize();
   }
   function clearSelection() {
     selected = -1;
     readerHist = [];
+    panelMin = false;
     closeFull();
     if (elPanel) elPanel.classList.remove("open");
     syncPanelChrome();
@@ -2720,7 +2839,7 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
     if (helixTimer) { cancelAnimationFrame(helixTimer); helixTimer = 0; }
   }
   function drawHelix(t) {
-    var H = elPanel.clientHeight || 300, W = 46, cxH = 23, amp = 13, wl = 64;
+    var H = (elFPBody && elFPBody.clientHeight) || (elFull && elFull.clientHeight) || 300, W = 46, cxH = 23, amp = 13, wl = 64;
     var phase = t * 0.9;
     var hue = helixState.hue;
     var colA = "hsl(" + hue + ",85%,66%)", colB = "hsl(" + ((hue + 40) % 360) + ",85%,60%)";
@@ -2754,7 +2873,7 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
     if (helixTimer) cancelAnimationFrame(helixTimer);
     if (reduced) { drawHelix(1.2); return; }
     var step = function (ts) {
-      if (!elPanel.classList.contains("open")) { helixTimer = 0; return; }
+      if (!fullOpen) { helixTimer = 0; return; }
       drawHelix(ts / 1000);
       helixTimer = requestAnimationFrame(step);
     };
@@ -3382,14 +3501,14 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
       var r;
       if (mode === "graph" && arrange === "rings") { r = ringDotR; }
       else if (mode === "graph") { r = (2 + (deg[i] / 11) * 7); }
-      else { r = deg[i] >= 8 ? 2.2 + deg[i] * 0.42 : 1.9; if (cf > 0) r *= 1 + cf * 0.35; }
-      var pr = r * (mode === "brain" ? (1 + (projDepth ? projDepth[i] : 0) * 0.28) : 1) * Math.sqrt(cam.zoom);
-      if (isSel) pr *= 1.9;
+      else { r = BRAIN_DOT_R; }
+      var pr = r * (mode === "brain" ? 1 : Math.sqrt(cam.zoom));
+      if (isSel && mode !== "brain") pr *= 1.9;
       var alpha = (isOrphan[i] && mode === "brain" ? 0.55 : 0.92) * bright * twk;
       if (mode === "brain") {
         /* neuron halo: pre-rendered per-shelf glow sprite under the
            core. Orphans (deep inside the volume now) glow dimmer. */
-        var hs = pr * 3.4 * (isSel ? 1.3 : 1);
+        var hs = pr * 3.4;
         var spr = glowSprites[genreOf[i]];
         if (spr) {
           ctx.globalAlpha = Math.min(1, (isOrphan[i] ? 0.30 : 0.48) * bright * twk + (isSel ? 0.30 : 0));
@@ -3618,481 +3737,6 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
      takes it home to the lobby, like every other screen. The old
      handler that routed it to the abolished shelf screen is gone. */
 })();
-
-</script>
-<script>
-/* ================= ARCADE module 144 — knowledge sculpture (verbatim) ================= */
-/* ================= BN-377: Knowledge sculpture display =================
-   Shell-side only: no game module is edited. Marker: bn377-1.
-   Public face: window.__bn377. No emoji.
-
-   The queue's last build round: rebuild the knowledge library's
-   display in the form of the shared reel De9K8Xfs-Sp ("forbidden
-   library. a data sculpture.", STUDY.md display spec sections 1-7),
-   and apply the same display type to the production notes
-   (module 62) in the same round, per the author's added direction.
-
-   The spec, mapped to this app:
-   - One single structure fills the screen on a pure black ground;
-     no UI chrome sits on the structure itself. The centre is an
-     intentional void that carries only the title and the total
-     count (spec section 1).
-   - A genre / shelf is one concentric annulus band; an item is one
-     tile laid in rows along the band; the band's radial thickness
-     grows with its item count, and sparse groups stay sparse --
-     they are never padded out (spec section 2).
-   - Relations are thin grey-white threads, never the main actor
-     (spec section 2). Selecting an item stretches its threads and
-     aligns its neighbours in the detail rail (the reel's
-     "gather -> align" move, spec sections 5-6).
-   - Labels are three levels only, revealed by distance (LOD):
-     L1 group name (font size proportional to the group's count),
-     L2 the count under it, L3 individual item titles near their
-     tiles. All labels are DOM overlays drawn AFTER the canvas, with
-     anchors pushed outside the band and overlaps resolved by
-     resolveLabels() -- the reel's own weakness (labels buried in
-     threads and tiles) is NOT imported; the standing
-     "never bury text" rule wins (spec section 7).
-   - Colour lives only in the tiles (a deterministic muted tone per
-     item, derived from its title hash -- the app has no cover
-     images for knowledge items, so title tiles are the honest
-     substitute the spec itself allows). Skeleton and threads stay
-     dark-red / grey; text is white-to-grey sans only.
-   - Camera grammar becomes the operation grammar: drag rotates /
-     tilts between the top-down rings and the tilted stack, wheel /
-     buttons zoom through the LOD levels, tapping a group label
-     flies the camera to that band, tapping a tile selects it, and
-     closing rises back to the overview (spec section 6).
-   - BN-340 must not regress: opening the Brain sculpture waits for
-     the real data with a 15 s terminal timeout and a retry path --
-     loading always ends, counts come from the live data itself
-     (__libTopics / __BRAIN_VIEW__), connections are the real
-     adjacency (never invented), and the centre void is a single
-     DOM element whose text cannot overlap itself. */
-(function () {
-  "use strict";
-  function lang() { try { return window.arcadeLang ? window.arcadeLang() : (localStorage.getItem("arcade-lang") || "ja"); } catch (e) { return "ja"; } }
-  function L(ja, en) { return lang().indexOf("ja") === 0 ? ja : en; }
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function fnv(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
-
-  var SPEC = {
-    background: "#000000", skeleton: "#5a2320", thread: "rgba(200,205,215,0.55)",
-    voidRadius: 118, bandGap: 26, rowHeight: 15,
-    lodZoom: [1.15, 1.9], loadTimeoutMs: 15000,
-    source: "De9K8Xfs-Sp STUDY.md display spec sections 1-7"
-  };
-
-  /* ---------- pure layout: items -> concentric bands ---------- */
-  function buildRings(items) {
-    if (!Array.isArray(items)) return { ok: false, why: "bad-items" };
-    var groups = {}, order = [];
-    for (var i = 0; i < items.length; i++) {
-      var it = items[i] || {};
-      var g = String(it.group == null || it.group === "" ? "other" : it.group);
-      if (!groups[g]) { groups[g] = { group: g, items: [] }; order.push(g); }
-      groups[g].items.push({ index: i, title: String(it.title == null ? "" : it.title) });
-    }
-    var rings = order.map(function (g) { return groups[g]; }).sort(function (a, b) {
-      return b.items.length - a.items.length || (a.group < b.group ? -1 : a.group > b.group ? 1 : 0);
-    });
-    var r = SPEC.voidRadius, total = items.length;
-    rings.forEach(function (ring, ri) {
-      var count = ring.items.length;
-      var rows = Math.max(1, Math.round(Math.sqrt(count / 5)));
-      var perRow = Math.ceil(count / rows);
-      ring.count = count; ring.rows = rows; ring.rIn = r; ring.rOut = r + rows * SPEC.rowHeight;
-      ring.labelSize = Math.round(11 + 13 * Math.sqrt(count / Math.max(1, total)));
-      ring.tiles = ring.items.map(function (it, k) {
-        var row = Math.floor(k / perRow), col = k % perRow;
-        var inRow = Math.min(perRow, count - row * perRow);
-        var ang = inRow <= 1 ? -Math.PI / 2 : (col / (inRow - 1)) * Math.PI * 2 - Math.PI / 2;
-        return { index: it.index, title: it.title, row: row, angle: ang, radius: ring.rIn + (row + 0.5) * SPEC.rowHeight };
-      });
-      delete ring.items;
-      r = ring.rOut + SPEC.bandGap;
-    });
-    return { ok: true, total: total, rings: rings, outerRadius: r - SPEC.bandGap, groupCount: rings.length };
-  }
-
-  function lodForZoom(zoom) {
-    if (typeof zoom !== "number" || !(zoom > 0)) return { ok: false, why: "bad-zoom" };
-    return { ok: true, lod: zoom < SPEC.lodZoom[0] ? 1 : zoom < SPEC.lodZoom[1] ? 2 : 3, zoom: zoom };
-  }
-
-  /* Labels are overlays: sort by y and push apart so no two label
-     boxes overlap (the anti-burial guarantee, kept pure + testable). */
-  function resolveLabels(labels) {
-    if (!Array.isArray(labels)) return { ok: false, why: "bad-labels" };
-    var out = labels.map(function (lb, i) { var c = {}; for (var k in lb) c[k] = lb[k]; c.h = lb.h || 14; c.i = i; return c; });
-    out.sort(function (a, b) { return a.y - b.y || a.i - b.i; });
-    for (var k = 1; k < out.length; k++) {
-      var minY = out[k - 1].y + out[k - 1].h + 2;
-      if (out[k].y < minY) out[k].y = minY;
-    }
-    var overlap = false;
-    for (var j = 1; j < out.length; j++) if (out[j].y < out[j - 1].y + out[j - 1].h) overlap = true;
-    return { ok: true, labels: out, overlapFree: !overlap };
-  }
-
-  function threadsFor(connections) {
-    if (!Array.isArray(connections)) return { ok: false, why: "bad-connections" };
-    return { ok: true, threads: connections.filter(function (c) { return c && typeof c.to === "number"; }).map(function (c) { return { to: c.to, kind: c.kind || "main", word: c.word || "" }; }) };
-  }
-
-  /* ---------- live data adapters (real data only) ---------- */
-  function brainItems() {
-    var ts = [];
-    try { ts = window.__libTopics ? window.__libTopics() : []; } catch (e) {}
-    return ts.map(function (t, i) {
-      var title = "";
-      try { if (window.__libTopicText) title = String(window.__libTopicText(t, false) || ""); } catch (e) {}
-      if (!title && t && typeof t.t === "string") title = t.t;
-      return { group: String((t && (t.g || t.s)) || "other"), title: title, index: i };
-    });
-  }
-  function notesItems() {
-    var meta = null;
-    try { meta = window.__BN_META__ || null; } catch (e) {}
-    if (!meta || !meta.byId) return [];
-    return Object.keys(meta.byId).sort().map(function (id, i) {
-      var e = meta.byId[id] || {};
-      var g = (e.mechs && e.mechs[0]) ? String(e.mechs[0]) : "foundation";
-      return { group: g, title: String(e.title || id), index: i, id: id };
-    });
-  }
-  function brainConnections(i) {
-    try {
-      var c = window.__BRAIN_VIEW__.getConnections(i);
-      return threadsFor((c.main || []).concat([])).threads;
-    } catch (e) { return []; }
-  }
-
-  /* ---------- overlay UI ---------- */
-  var state = { kind: "brain", layout: null, zoom: 1, rot: 0, tilt: 0.82, selected: -1, threads: [], loadFailed: false, ready: false, focusGroup: "" };
-  var overlay = null, canvas = null, ctx = null, labelLayer = null, voidEl = null, detailEl = null, statusEl = null;
-
-  var style = document.createElement("style");
-  style.textContent =
-    "#bn377Overlay{position:fixed;inset:0;background:#000;z-index:9990;display:flex;flex-direction:column}" +
-    "#bn377Overlay[hidden]{display:none}" +
-    ".bn377-top{display:flex;gap:8px;align-items:center;padding:10px 12px;color:#e8e8ea;font-family:sans-serif}" +
-    ".bn377-top b{font-size:14px;font-weight:600;letter-spacing:.04em}" +
-    ".bn377-chip{padding:6px 10px;border-radius:8px;border:1px solid #8886;background:transparent;color:#e8e8ea;cursor:pointer;font-size:12px}" +
-    ".bn377-chip.on{border-color:#e8e8ea;background:#1c1c20}" +
-    ".bn377-stage{position:relative;flex:1;overflow:hidden;background:#000}" +
-    ".bn377-stage canvas{position:absolute;inset:0;touch-action:none}" +
-    ".bn377-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}" +
-    ".bn377-lab{position:absolute;transform:translate(-50%,-50%);color:#f2f2f4;font-family:sans-serif;white-space:nowrap;text-shadow:0 1px 3px #000,0 0 6px #000}" +
-    ".bn377-lab small{display:block;color:#b9bcc4;font-size:10px;text-align:center}" +
-    ".bn377-lab3{color:#cfd2d9;font-size:10px}" +
-    ".bn377-void{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#f2f2f4;font-family:sans-serif;pointer-events:none}" +
-    ".bn377-void .n{font-size:30px;font-weight:600;letter-spacing:.03em}" +
-    ".bn377-void .t{font-size:12px;color:#b9bcc4;margin-top:2px}" +
-    ".bn377-detail{max-height:32%;overflow:auto;color:#e8e8ea;font-family:sans-serif;padding:10px 12px;border-top:1px solid #333;background:#050505}" +
-    ".bn377-detail h4{margin:0 0 6px;font-size:13px}" +
-    ".bn377-detail p{margin:0 0 6px;font-size:12px;color:#b9bcc4;line-height:1.5}" +
-    ".bn377-rel{display:inline-block;margin:0 6px 6px 0;padding:4px 8px;border:1px solid #8886;border-radius:8px;font-size:11px}" +
-    ".bn377-status{color:#b9bcc4;font-size:12px;padding:0 12px 8px;font-family:sans-serif}";
-  document.head.appendChild(style);
-
-  function ensureOverlay() {
-    if (overlay) return overlay;
-    overlay = document.createElement("div");
-    overlay.id = "bn377Overlay"; overlay.hidden = true;
-    overlay.innerHTML =
-      '<div class="bn377-top"><b>' + esc(L("知識の彫刻", "Knowledge sculpture")) + '</b>' +
-      '<button type="button" class="bn377-chip" data-k="brain">' + esc(L("知識ライブラリ", "Library")) + '</button>' +
-      '<button type="button" class="bn377-chip" data-k="notes">' + esc(L("製作ノート", "Build notes")) + '</button>' +
-      '<span style="flex:1"></span>' +
-      '<button type="button" class="bn377-chip" data-z="out">-</button>' +
-      '<button type="button" class="bn377-chip" data-z="in">+</button>' +
-      '<button type="button" class="bn377-chip" id="bn377Close">' + esc(L("戻る", "Back")) + "</button></div>" +
-      '<div class="bn377-status" id="bn377Status"></div>' +
-      '<div class="bn377-stage" id="bn377Stage"><canvas id="bn377Canvas"></canvas><div class="bn377-labels" id="bn377Labels"></div><div class="bn377-void" id="bn377Void"></div></div>' +
-      '<div class="bn377-detail" id="bn377Detail" hidden></div>';
-    document.body.appendChild(overlay);
-    canvas = overlay.querySelector("#bn377Canvas"); ctx = canvas.getContext("2d");
-    labelLayer = overlay.querySelector("#bn377Labels");
-    voidEl = overlay.querySelector("#bn377Void");
-    detailEl = overlay.querySelector("#bn377Detail");
-    statusEl = overlay.querySelector("#bn377Status");
-    overlay.querySelector("#bn377Close").addEventListener("click", closeSculpture);
-    overlay.querySelectorAll("[data-k]").forEach(function (b) { b.addEventListener("click", function () { openSculpture(b.getAttribute("data-k")); }); });
-    overlay.querySelectorAll("[data-z]").forEach(function (b) { b.addEventListener("click", function () { setZoom(state.zoom * (b.getAttribute("data-z") === "in" ? 1.3 : 1 / 1.3)); }); });
-    var stage = overlay.querySelector("#bn377Stage");
-    stage.addEventListener("wheel", function (ev) { ev.preventDefault(); setZoom(state.zoom * (ev.deltaY < 0 ? 1.12 : 1 / 1.12)); }, { passive: false });
-    var drag = null;
-    canvas.addEventListener("pointerdown", function (ev) { drag = { x: ev.clientX, y: ev.clientY, moved: 0 }; try { canvas.setPointerCapture(ev.pointerId); } catch (e) {} });
-    canvas.addEventListener("pointermove", function (ev) {
-      if (!drag) return;
-      var dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
-      drag.moved += Math.abs(dx) + Math.abs(dy);
-      state.rot += dx * 0.005;
-      state.tilt = Math.max(0.35, Math.min(1, state.tilt + dy * 0.002));
-      drag.x = ev.clientX; drag.y = ev.clientY;
-      draw();
-    });
-    canvas.addEventListener("pointerup", function (ev) {
-      var wasDrag = drag && drag.moved > 8; drag = null;
-      if (!wasDrag) tapAt(ev);
-    });
-    return overlay;
-  }
-
-  function fitScale() {
-    if (!state.layout) return 1;
-    var stage = overlay.querySelector("#bn377Stage");
-    var m = Math.min(stage.clientWidth, stage.clientHeight) / 2 - 24;
-    return m > 10 ? m / Math.max(1, state.layout.outerRadius) : 1;
-  }
-  function ez() { return state.zoom * fitScale(); }
-  function project(tile) {
-    var stage = overlay.querySelector("#bn377Stage");
-    var w = stage.clientWidth, h = stage.clientHeight;
-    var a = tile.angle + state.rot, z = ez();
-    return { x: w / 2 + Math.cos(a) * tile.radius * z, y: h / 2 + Math.sin(a) * tile.radius * z * state.tilt };
-  }
-
-  function draw() {
-    if (!state.layout || !ctx) return;
-    var stage = overlay.querySelector("#bn377Stage");
-    var w = stage.clientWidth, h = stage.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
-    if (canvas.width !== Math.round(w * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = SPEC.background; ctx.fillRect(0, 0, w, h);
-    var cx = w / 2, cy = h / 2;
-    /* skeleton rings (dark red, quiet) */
-    ctx.strokeStyle = SPEC.skeleton; ctx.lineWidth = 1;
-    state.layout.rings.forEach(function (ring) {
-      [ring.rIn, ring.rOut].forEach(function (r) {
-        ctx.beginPath(); ctx.ellipse(cx, cy, r * ez(), r * ez() * state.tilt, 0, 0, Math.PI * 2); ctx.stroke();
-      });
-    });
-    /* threads for the selection (thin grey, drawn under tiles) */
-    if (state.selected >= 0 && state.threads.length) {
-      var from = findTile(state.selected);
-      if (from) {
-        var p0 = project(from);
-        ctx.strokeStyle = SPEC.thread; ctx.lineWidth = 1;
-        state.threads.forEach(function (th) {
-          var t = findTile(th.to); if (!t) return;
-          var p = project(t);
-          ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p.x, p.y); ctx.stroke();
-        });
-      }
-    }
-    /* tiles: colour lives here only; near tiles only at LOD 3 */
-    var lod = lodForZoom(state.zoom).lod;
-    state.layout.rings.forEach(function (ring) {
-      ring.tiles.forEach(function (tile) {
-        var p = project(tile);
-        if (p.x < -20 || p.x > w + 20 || p.y < -20 || p.y > h + 20) return;
-        var hue = fnv(tile.title || String(tile.index)) % 360;
-        var sel = tile.index === state.selected;
-        ctx.fillStyle = sel ? "#f2f2f4" : "hsl(" + hue + ",38%," + (lod === 3 ? 46 : 34) + "%)";
-        var s = sel ? 9 : lod === 3 ? 6 : 4;
-        ctx.fillRect(p.x - s / 2, p.y - s / 2, s, s);
-      });
-    });
-    renderLabels(lod);
-    voidEl.innerHTML = '<div class="n">' + state.layout.total.toLocaleString("en-US") + '</div><div class="t">' + esc(state.kind === "brain" ? L("知識ライブラリ", "Knowledge library") : L("製作ノート", "Build notes")) + "</div>";
-    voidEl.style.transform = "translate(-50%,-50%) scale(" + Math.max(0.6, Math.min(1.15, ez())) + ")";
-  }
-
-  function findTile(index) {
-    if (!state.layout) return null;
-    for (var i = 0; i < state.layout.rings.length; i++) {
-      var tiles = state.layout.rings[i].tiles;
-      for (var j = 0; j < tiles.length; j++) if (tiles[j].index === index) return tiles[j];
-    }
-    return null;
-  }
-
-  function renderLabels(lod) {
-    var stage = overlay.querySelector("#bn377Stage");
-    var w = stage.clientWidth, h = stage.clientHeight, cx = w / 2, cy = h / 2;
-    var raw = [], html = "";
-    state.layout.rings.forEach(function (ring, ri) {
-      var a = -Math.PI / 2 + state.rot + ri * 2.39996;
-      var x = cx + Math.cos(a) * (ring.rOut + 16) * ez();
-      var y = cy + Math.sin(a) * (ring.rOut + 16) * ez() * state.tilt;
-      if (x < 30 || x > w - 30 || y < 14 || y > h - 14) return;
-      raw.push({ id: ring.group, x: x, y: y, h: ring.labelSize + (lod >= 2 ? 12 : 0), ring: ring });
-    });
-    var resolved = resolveLabels(raw).labels;
-    resolved.forEach(function (lb) {
-      html += '<div class="bn377-lab" data-group="' + esc(lb.ring.group) + '" style="left:' + lb.x.toFixed(1) + "px;top:" + lb.y.toFixed(1) + "px;font-size:" + lb.ring.labelSize + 'px">' + esc(lb.ring.group) + (lod >= 2 ? "<small>" + lb.ring.count.toLocaleString("en-US") + "</small>" : "") + "</div>";
-    });
-    if (lod >= 3) {
-      var shown = 0, extra = [];
-      state.layout.rings.forEach(function (ring) {
-        ring.tiles.forEach(function (tile) {
-          if (shown >= 24) return;
-          if (state.focusGroup && ring.group !== state.focusGroup) return;
-          if (fnv(tile.title + tile.index) % 37 !== 0 && tile.index !== state.selected) return;
-          var p = project(tile);
-          if (p.x < 40 || p.x > w - 40 || p.y < 12 || p.y > h - 12) return;
-          extra.push({ id: "t" + tile.index, x: p.x, y: p.y - 10, h: 11, title: tile.title });
-          shown++;
-        });
-      });
-      resolveLabels(extra).labels.forEach(function (lb) {
-        html += '<div class="bn377-lab bn377-lab3" style="left:' + lb.x.toFixed(1) + "px;top:" + lb.y.toFixed(1) + 'px">' + esc(String(lb.title).slice(0, 18)) + "</div>";
-      });
-    }
-    labelLayer.innerHTML = html;
-  }
-
-  function tapAt(ev) {
-    if (!state.layout) return;
-    var rect = canvas.getBoundingClientRect();
-    var x = ev.clientX - rect.left, y = ev.clientY - rect.top, best = null, bestD = 18;
-    state.layout.rings.forEach(function (ring) {
-      ring.tiles.forEach(function (tile) {
-        var p = project(tile);
-        var d = Math.sqrt((p.x - x) * (p.x - x) + (p.y - y) * (p.y - y));
-        if (d < bestD) { bestD = d; best = tile; }
-      });
-    });
-    if (best) selectItem(best.index);
-  }
-
-  function selectItem(index) {
-    var tile = findTile(index);
-    if (!tile) return { ok: false, why: "unknown-item" };
-    state.selected = index;
-    state.threads = state.kind === "brain" ? brainConnections(index) : [];
-    var related = state.threads.map(function (th) { var t = findTile(th.to); return t ? t.title : ""; }).filter(Boolean);
-    detailEl.hidden = false;
-    detailEl.innerHTML = "<h4>" + esc(tile.title) + "</h4>" +
-      (state.kind === "brain"
-        ? '<p>' + esc(L("つながり " + state.threads.length + " 件。糸の先の項目が整列しています。", state.threads.length + " connections; their threads are stretched and aligned here.")) + "</p>" + related.map(function (t) { return '<span class="bn377-rel">' + esc(t) + "</span>"; }).join("")
-        : '<p>' + esc(L("製作ノートの項目です。詳細は元の製作ノート画面で開けます。", "A build-note entry; open it in the notes console for the full article.")) + "</p>");
-    draw();
-    return { ok: true, selected: index, threads: state.threads.length };
-  }
-
-  function focusGroup(group) {
-    var ring = null;
-    if (state.layout) state.layout.rings.forEach(function (r) { if (r.group === group) ring = r; });
-    if (!ring) return { ok: false, why: "unknown-group" };
-    state.focusGroup = group;
-    var stage = overlay.querySelector("#bn377Stage");
-    var target = (Math.min(stage.clientWidth, stage.clientHeight) / 2 - 30) / Math.max(1, ring.rOut) / fitScale();
-    setZoom(Math.max(0.5, Math.min(3.5, target * 1.9)));
-    return { ok: true, group: group, count: ring.count };
-  }
-
-  function setZoom(z) {
-    state.zoom = Math.max(0.5, Math.min(4, z));
-    draw();
-    return state.zoom;
-  }
-
-  function buildFromLive(kind) {
-    var items = kind === "brain" ? brainItems() : notesItems();
-    if (!items.length) return { ok: false, why: "no-data" };
-    var layout = buildRings(items);
-    if (!layout.ok) return layout;
-    state.kind = kind; state.layout = layout; state.selected = -1; state.threads = []; state.focusGroup = "";
-    state.ready = true; state.loadFailed = false;
-    return { ok: true, total: layout.total, groups: layout.groupCount };
-  }
-
-  function openSculpture(kind) {
-    ensureOverlay();
-    kind = kind === "notes" ? "notes" : "brain";
-    overlay.hidden = false;
-    /* 2026-12-01: the top-bar labels follow the live language (the
-       overlay DOM is built once, so re-label on every open). */
-    var tb = overlay.querySelector(".bn377-top b"); if (tb) tb.textContent = L("知識の彫刻", "Knowledge sculpture");
-    var cb = overlay.querySelector("#bn377Close"); if (cb) cb.textContent = L("戻る", "Back");
-    overlay.querySelectorAll("[data-k]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-k") === kind); b.textContent = b.getAttribute("data-k") === "notes" ? L("製作ノート", "Build notes") : L("知識ライブラリ", "Library"); });
-    detailEl.hidden = true;
-    if (kind === "notes") {
-      var doneN = function () {
-        var r = buildFromLive("notes");
-        statusEl.textContent = r.ok ? "" : L("製作ノートのデータを読み込めませんでした。元の画面で開いてから再試行してください。", "Notes data is not loaded yet; open the notes console first, then retry.");
-        if (r.ok) draw();
-        return r;
-      };
-      if (window.__BN_META__) return doneN();
-      var s = document.createElement("script"); s.src = "assets/bn-meta.js";
-      s.onload = doneN; s.onerror = function () { state.loadFailed = true; statusEl.textContent = L("読み込みに失敗しました。再試行できます。", "Load failed; you can retry."); };
-      document.head.appendChild(s);
-      return { ok: true, pending: true };
-    }
-    /* Brain: guarantee termination (BN-340 contract). */
-    statusEl.textContent = L("読み込み中…", "Loading...");
-    var finished = false;
-    var finish = function (ok) {
-      if (finished) return; finished = true;
-      if (ok) {
-        var r = buildFromLive("brain");
-        statusEl.textContent = r.ok ? "" : L("データが空でした。", "Data was empty.");
-        if (r.ok) draw();
-      } else {
-        state.loadFailed = true; state.ready = false;
-        statusEl.textContent = L("読み込みが完了しませんでした。再試行ボタンからもう一度開けます。", "Loading did not complete; use retry to open it again.");
-      }
-    };
-    var t0 = Date.now();
-    var iv = setInterval(function () {
-      var ready = false;
-      try { ready = !!(window.__BRAIN_VIEW__ && window.__BRAIN_VIEW__.getState().dataReady); } catch (e) {}
-      if (ready) { clearInterval(iv); finish(true); }
-      else if (Date.now() - t0 > SPEC.loadTimeoutMs) { clearInterval(iv); finish(false); }
-    }, 200);
-    try { if (window.__brain && window.__brain.enter) window.__brain.enter(); } catch (e) {}
-    return { ok: true, pending: true };
-  }
-
-  function closeSculpture() { if (overlay) overlay.hidden = true; }
-
-  function getState() {
-    return { kind: state.kind, ready: state.ready, loadFailed: state.loadFailed, total: state.layout ? state.layout.total : 0, groups: state.layout ? state.layout.groupCount : 0, zoom: state.zoom, lod: lodForZoom(state.zoom).lod, selected: state.selected, threads: state.threads.length, open: overlay ? !overlay.hidden : false, focusGroup: state.focusGroup };
-  }
-
-  /* entry buttons: Brain view subbar + notes view */
-  function inject() {
-    var bv = document.getElementById("brainView");
-    if (bv && !bv.querySelector(".bn377-btn-brain")) {
-      var b = document.createElement("button");
-      b.className = "bn377-chip bn377-btn-brain"; b.type = "button";
-      b.textContent = L("彫刻表示", "Sculpture view");
-      b.addEventListener("click", function () { openSculpture("brain"); });
-      var sub = bv.querySelector(".subbar");
-      if (sub) sub.appendChild(b); else bv.appendChild(b);
-    }
-    var nv = document.getElementById("notesView");
-    if (nv && !nv.querySelector(".bn377-btn-notes")) {
-      var b2 = document.createElement("button");
-      b2.className = "bn377-chip bn377-btn-notes"; b2.type = "button";
-      b2.textContent = L("彫刻表示", "Sculpture view");
-      b2.addEventListener("click", function () { openSculpture("notes"); });
-      var sub2 = nv.querySelector(".subbar");
-      if (sub2) sub2.appendChild(b2); else nv.appendChild(b2);
-    }
-    /* 2026-12-01: the label follows the live language — it was set
-       once at injection and stayed English in JA mode. */
-    document.querySelectorAll(".bn377-btn-brain, .bn377-btn-notes").forEach(function (x) { x.textContent = L("彫刻表示", "Sculpture view"); });
-  }
-  var injTimer = setInterval(inject, 1200);
-  setTimeout(function () { clearInterval(injTimer); }, 120000);
-  inject();
-  if ("MutationObserver" in window) {
-    new MutationObserver(function () { inject(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-  }
-
-  window.__bn377 = {
-    SPEC: SPEC, buildRings: buildRings, lodForZoom: lodForZoom, resolveLabels: resolveLabels, threadsFor: threadsFor,
-    brainItems: brainItems, notesItems: notesItems, buildFromLive: buildFromLive,
-    openSculpture: openSculpture, closeSculpture: closeSculpture, selectItem: selectItem, focusGroup: focusGroup, setZoom: setZoom,
-    getState: getState
-  };
-})();
-/* bn377-1 */
 
 </script>
 </body>
