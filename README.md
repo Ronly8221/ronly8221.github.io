@@ -1,4 +1,15 @@
-# ARCADE
+# ronly8221.github.io
 
-Ryuichi's game collection: chess, mahjong, quizzes, kart racing and a retro player.
-Play: https://ronly8221.github.io/
+Ronly's corner of the web — two doors.
+
+## ARCADE — The Game Planet
+
+A whole planet of small games: chess, mahjong, cards, puzzles and more, all in one place — plus a library of things worth knowing.
+
+https://ronly8221.github.io/arcade/
+
+## ALL THE PHOTOS — Christopher Studio
+
+Every photograph, developed on one long wall — Vancouver streets, journeys, cats and skies, shot on walks and trips and printed at full frame.
+
+https://ronly8221.github.io/photo-wall/
