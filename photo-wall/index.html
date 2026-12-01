@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ALL THE PHOTOS — Christopher Studio</title>
-<meta name="description" content="All the photos I took — a living archive of 224 frames. Vancouver · Tokyo · Beyond.">
+<meta name="description" content="All the photos I took — a living archive. Christopher Studio.">
 <style>
   :root{
     /* colour system (retro-pop discipline, adapted from the filed PILATES palette):
@@ -84,13 +84,6 @@
   /* retro-pop accents: washi tape on prints + a starburst sticker (kept sparse) */
   .tape{position:absolute; top:-9px; left:50%; width:84px; height:21px; margin-left:-42px;
     border-radius:2px; opacity:.5; z-index:3; box-shadow:0 1px 3px rgba(25,23,19,.15); pointer-events:none;}
-  .sticker{position:absolute; top:-30px; right:-16px; width:94px; height:94px; z-index:7;
-    transform:rotate(10deg); animation:bob 5s ease-in-out infinite; pointer-events:none;}
-  @keyframes bob{0%,100%{transform:rotate(7deg);} 50%{transform:rotate(13deg) translateY(-3px);}}
-  .sticker svg{position:absolute; inset:0; filter:drop-shadow(0 4px 8px rgba(25,23,19,.25));}
-  .sticker .stxt{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
-    font-weight:800; font-size:14px; line-height:1.05; color:var(--ink); text-align:center; letter-spacing:.02em;}
-  .sticker .stxt small{font-size:9px; letter-spacing:.18em; font-weight:700;}
   .chip{display:inline-block; background:var(--accent); color:#FFF8EB; padding:4px 12px; border-radius:999px;
     transform:rotate(-2deg); font-family:"Avenir Next","Segoe UI",system-ui,sans-serif; font-style:normal;
     font-size:11px; font-weight:700; letter-spacing:.16em; box-shadow:2.5px 2.5px 0 rgba(25,23,19,.85);}
@@ -120,7 +113,7 @@
   /* ---------- dive ---------- */
   .dive-wrap{position:relative; background:var(--dark);}
   .dive-stage{position:sticky; top:0; height:100svh; overflow:hidden; display:flex; align-items:center; justify-content:center;}
-  .dive-bg{position:absolute; inset:-6% 0; display:grid; gap:6px; padding:6px; opacity:.32; will-change:transform;}
+  .dive-bg{position:absolute; inset:0; display:grid; gap:6px; padding:6px; opacity:.32; will-change:transform;}
   .dive-bg .wtile{position:relative; overflow:hidden; border-radius:14px; background:#2A1D17;}
   .dive-bg .wtile img{width:100%; height:100%; object-fit:cover; display:block;}
   .dive-frame{position:relative; overflow:hidden; will-change:width,height,border-radius; cursor:pointer;
@@ -152,20 +145,13 @@
   .river-label .no{font-family:Georgia,serif; font-style:italic; font-size:15px; color:var(--accent);}
   .river-label h2{margin:3px 0 0; font-size:clamp(27px,6.4vw,50px); line-height:1.02; font-weight:800;}
 
-  /* ---------- places (giant destination type, R1) ---------- */
-  .places{padding:14svh 22px 12svh;}
-  .places .no{font-family:Georgia,serif; font-style:italic; font-size:15px; color:var(--accent);}
-  .place-line{font-size:clamp(54px,15.5vw,168px); font-weight:800; line-height:1.0; letter-spacing:-.015em;
-    overflow:hidden; white-space:nowrap;}
-  .place-line .pl-in{display:block; will-change:transform;}
-  .place-line.ol{color:transparent; -webkit-text-stroke:2px var(--ink);}
-  .place-line .pl-note{font-family:Georgia,serif; font-style:italic; font-weight:400;
-    font-size:clamp(13px,2.4vw,19px); letter-spacing:.02em; color:var(--ink-soft); -webkit-text-stroke:0;
-    vertical-align:super; margin-left:14px; white-space:normal;}
-
   /* ---------- still (one frame, breathing — P7) ---------- */
-  .still{min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center;
-    padding:10svh 22px; text-align:center;}
+  .still{position:relative; text-align:center;}
+  .still-stage{position:sticky; top:0; height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:6svh 22px; box-sizing:border-box;}
+  .still-stack{position:relative; width:100%;}
+  .still-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:2px; opacity:0;}
+  .still-cap{margin-top:16px; font-size:11px; font-weight:700; letter-spacing:.26em; text-transform:uppercase; color:var(--ink-soft); min-height:14px;}
   .still .no{font-family:Georgia,serif; font-style:italic; font-size:15px; color:var(--accent); margin-bottom:20px;}
   .still figure{margin:0; width:min(400px,74vw); background:#fff; padding:9px 9px 26px; border-radius:5px;
     box-shadow:0 22px 50px rgba(25,23,19,.16);}
@@ -217,6 +203,7 @@
   .noir-dots{position:absolute; left:50%; bottom:30px; transform:translateX(-50%); display:flex; gap:9px; z-index:4;}
   .noir-dots i{width:8px; height:8px; border-radius:50%; border:1.5px solid rgba(243,239,227,.8); display:block;}
   .noir-dots i.on{background:var(--pop); border-color:var(--pop);}
+  @media (max-width:760px){ .noir-dots{gap:5px;} .noir-dots i{width:6px; height:6px;} }
 
   /* ---------- index (develop + EXIF captions) ---------- */
   .index{padding:7svh 22px 9svh;}
@@ -248,8 +235,42 @@
     font-size:10.5px; letter-spacing:.1em; color:var(--ink-soft); font-variant-numeric:tabular-nums;}
   .masonry .tile .cap b{color:var(--ink); font-weight:650;}
 
-  /* ---------- v7.3: THE GREEN is a grove — ink trees, photo leaves ----------
-     The chapter's 37 nature frames hang as foliage: stylised SVG trees
+  /* ---------- text index (v7.5): every title, inked in on scroll ---------- */
+  .ixlist{max-width:1060px;}
+  .ix-chap{margin:36px 0 10px; display:flex; align-items:baseline; gap:14px;}
+  .ix-chap:first-child{margin-top:6px;}
+  .ix-chap .n{font-family:Georgia,serif; font-style:italic; font-size:15px; color:var(--accent);}
+  .ix-chap a{font-size:19px; font-weight:800; letter-spacing:.06em; color:var(--ink); text-decoration:none; border-bottom:2px solid var(--pop);}
+  .ix-t{display:inline-block; margin:0 16px 9px 0; font-size:14.5px; letter-spacing:.02em; color:var(--ink); opacity:.22;}
+
+  /* ---------- full size procession (v7.5) ---------- */
+  .bigframe{width:min(1060px,100%); margin:0 auto 10svh;}
+  .bigframe .bf-img{border-radius:20px; overflow:hidden; cursor:pointer; box-shadow:0 30px 80px rgba(25,23,19,.16);}
+  .bigframe .bf-img img{width:100%; display:block;}
+  .bigframe .row{display:flex; justify-content:space-between; align-items:baseline; padding:14px 8px 4px; gap:16px;}
+  .bigframe .t{font-size:15px; font-weight:650; letter-spacing:.04em;}
+  .bigframe .d{font-size:12px; color:var(--ink-soft); letter-spacing:.14em; white-space:nowrap;}
+
+  /* ---------- chapter menu (v7.5) ---------- */
+  .menu-btn{width:44px; height:44px; flex:none; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+    background:rgba(255,248,235,.42); backdrop-filter:blur(14px) saturate(1.25); -webkit-backdrop-filter:blur(14px) saturate(1.25);
+    border:1px solid rgba(255,255,255,.65); border-radius:14px; cursor:pointer; padding:0;}
+  .menu-btn i{display:block; width:20px; height:2px; background:var(--ink); border-radius:2px;}
+  .chapter-menu{position:fixed; top:62px; right:14px; z-index:130; width:min(302px,86vw); max-height:calc(100svh - 84px); overflow-y:auto;
+    overscroll-behavior:contain; background:rgba(255,248,235,.42); backdrop-filter:blur(18px) saturate(1.25);
+    -webkit-backdrop-filter:blur(18px) saturate(1.25); border:1px solid rgba(255,255,255,.65); border-radius:20px;
+    box-shadow:0 24px 60px rgba(25,23,19,.18); padding:8px; opacity:0; visibility:hidden; transform:translateY(-6px);
+    transition:opacity .25s var(--ease), transform .25s var(--ease), visibility 0s linear .25s;}
+  .chapter-menu.open{opacity:1; visibility:visible; transform:none; transition:opacity .25s var(--ease), transform .25s var(--ease);}
+  .chapter-menu button{display:flex; align-items:baseline; gap:13px; width:100%; padding:11px 12px; background:none; border:0;
+    font:inherit; color:var(--ink); cursor:pointer; border-radius:12px; text-align:left; min-height:44px;}
+  .chapter-menu button .n{font-family:Georgia,serif; font-style:italic; font-size:13.5px; color:var(--accent); flex:none; width:22px;}
+  .chapter-menu button .t{font-size:14.5px; font-weight:700; letter-spacing:.14em;}
+  .chapter-menu button.cur{background:rgba(77,43,33,.12);}
+  .l-sheet span{font-size:10.5px; font-weight:700; letter-spacing:.3em; color:#E9DFC8; text-transform:uppercase; line-height:2;}
+
+  /* ---------- v7.4: THE GREEN is a grove — ink trees, composed photo leaves ----------
+     The chapter's green frames hang as foliage: stylised SVG trees
      (trunk + branches + twigs, locked ink/anchor strokes only) carry the
      prints in canopy clusters, a few rest on the ground as fallen leaves.
      Prints keep their full frame and aspect — no leaf-shaped masks, no
@@ -264,24 +285,23 @@
   .grove-tree{position:absolute;}
   .grove-wood{position:absolute; left:0; top:0; display:block;}
   .grove-canopy{position:absolute; left:0; top:0; width:100%; height:100%; will-change:transform;}
-  #greenSec .tile{position:absolute; margin:0; padding:5px; border-radius:8px;}
+  #greenSec .tile{position:absolute; margin:0; padding:0; border-radius:0; background:transparent; box-shadow:none;}
   #greenSec .tile .cap{display:none;}
-  #greenSec .tile .ph{border-radius:4px; box-shadow:0 10px 24px rgba(25,23,19,.13);}
+  #greenSec .tile .ph{border-radius:4px; box-shadow:0 12px 26px rgba(25,23,19,.17), 0 0 0 1px rgba(77,43,33,.16);}
 
   /* ---------- finale ---------- */
   .finale{padding:13svh 22px 15svh;}
-  .finale .big{font-size:clamp(58px,17vw,170px); line-height:.92; font-weight:800; letter-spacing:-.01em;
-    background-size:cover; background-position:50% 0%; -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .finale .big{font-size:clamp(58px,17vw,170px); line-height:.92; font-weight:800; letter-spacing:-.01em; color:var(--ink);}
   .finale .meta{margin-top:22px; font-size:12px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase;}
   .finale .done{margin-top:10px; font-family:Georgia,serif; font-style:italic; font-size:19px; color:var(--accent);
     opacity:0; transform:translateY(8px); transition:opacity .8s var(--ease), transform .8s var(--ease);}
   .finale .done.show{opacity:1; transform:none;}
   .finale .foot{margin-top:30px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
     font-size:12px; letter-spacing:.18em; color:var(--ink-soft); text-transform:uppercase;}
-  #rewindBtn{font:inherit; font-weight:700; letter-spacing:.16em; text-transform:uppercase; cursor:pointer;
+  #topBtn{font:inherit; font-weight:700; letter-spacing:.16em; text-transform:uppercase; cursor:pointer;
     background:var(--pop); border:2px solid var(--ink); color:var(--ink);
     border-radius:999px; padding:11px 20px; box-shadow:4px 4px 0 var(--ink); transition:transform .12s, box-shadow .12s;}
-  #rewindBtn:active{transform:translate(2px,2px); box-shadow:2px 2px 0 var(--ink);}
+  #topBtn:active{transform:translate(2px,2px); box-shadow:2px 2px 0 var(--ink);}
 
   /* ---------- v7.1: halftone （網点） print texture ----------
      Texture lives ONLY as background-image on non-photo surfaces (the hero
@@ -289,8 +309,6 @@
      Photographs are child content painted above these backgrounds, and no
      overlay element ever sits on a photo — the dots can never touch one. */
   .wall{background-image:radial-gradient(circle, rgba(77,43,33,.13) 1.1px, rgba(77,43,33,0) 1.8px);
-    background-size:12px 12px;}
-  .places{background-image:radial-gradient(circle, rgba(77,43,33,.13) 1.1px, rgba(77,43,33,0) 1.8px);
     background-size:12px 12px;}
   .finale{background-image:radial-gradient(circle, rgba(77,43,33,.13) 1.1px, rgba(77,43,33,0) 1.8px);
     background-size:12px 12px;}
@@ -316,6 +334,8 @@
      green drifts in soft, street snaps, creatures pop on the full spring,
      golden hour takes its time, indoors barely moves (domestic rhythm). */
   #greenSec .rv{transition:opacity 1.15s var(--ease), transform 1.15s var(--spring-soft);}
+  #creatSec .tile.rv{transform:translateY(26px) rotate(var(--tilt,0deg));}
+  #creatSec .tile.rv.in{transform:translateY(0) rotate(var(--tilt,0deg));}
   #streetSec .rv{transform:translateY(10px); transition:opacity .45s var(--ease), transform .45s var(--ease);}
   #streetSec .rv.in{transform:translateY(0);}
   #creatSec .rv{transition:opacity .8s var(--ease), transform .8s var(--spring);}
@@ -329,7 +349,7 @@
      pressed feedback lands within 100–150ms, focus ring is immediate) ---------- */
   :focus-visible{outline:3px solid var(--accent); outline-offset:3px;}
   .lb-btn:focus-visible{outline-color:#fff;}
-  #rewindBtn:hover{transform:translate(-1px,-1px); box-shadow:5px 5px 0 var(--ink);}
+  #topBtn:hover{transform:translate(-1px,-1px); box-shadow:5px 5px 0 var(--ink);}
   .tile:hover img{transition-delay:.16s;}
   .tile:active img{transition-delay:0s; transition-duration:.15s;}
   .glasscard .frame:active img{transition-duration:.15s;}
@@ -387,12 +407,12 @@
   .l-mid{background:rgba(33,21,17,.42); backdrop-filter:blur(16px) saturate(1.2); -webkit-backdrop-filter:blur(16px) saturate(1.2);
     border:1px solid rgba(243,239,227,.20); border-radius:22px; padding:20px 22px;}
   @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-    .dive-cap,.noir-label,.gchap .chead,.featured .chead,.index .chead,.foot-nav,.l-mid{background:#FFF8EB;}
+    .dive-cap,.noir-label,.gchap .chead,.featured .chead,.index .chead,.foot-nav,.l-mid,.chapter-menu,.menu-btn{background:#FFF8EB;}
     .dive-cap,.noir-label,.l-mid{background:#211511;}
     .lightbox figcaption{background:rgba(18,16,11,.94);}
   }
   @media (prefers-reduced-transparency: reduce){
-    .dive-cap,.noir-label,.gchap .chead,.featured .chead,.index .chead,.foot-nav,.l-mid{background:#FFF8EB; backdrop-filter:none; -webkit-backdrop-filter:none;}
+    .dive-cap,.noir-label,.gchap .chead,.featured .chead,.index .chead,.foot-nav,.l-mid,.chapter-menu,.menu-btn{background:#FFF8EB; backdrop-filter:none; -webkit-backdrop-filter:none;}
     .dive-cap,.noir-label,.l-mid{background:#211511;}
     .lightbox figcaption{background:rgba(18,16,11,.94); backdrop-filter:none; -webkit-backdrop-filter:none;}
   }
@@ -431,6 +451,15 @@
     .print{opacity:1;}
     .masonry .tile img{filter:none;}
   }
+  /* v7.5 perf: on coarse pointers glass keeps its tint, border and shadow
+     but drops backdrop sampling — repainting blurred backdrops over
+     scrolling content is the scroll-jank hog (trace: Paint/Raster spikes). */
+  @media (pointer: coarse){
+    nav,.wall-title,.glasscard,.river-label,.dive-cap,.noir-label,.gchap .chead,.featured .chead,.index .chead,.foot-nav,.menu-btn,.chapter-menu,.lightbox{backdrop-filter:none; -webkit-backdrop-filter:none;}
+    .wall-title,.glasscard,.river-label,.gchap .chead,.featured .chead,.index .chead,.foot-nav,.menu-btn,.chapter-menu{background:rgba(255,248,235,.85);}
+    .dive-cap{background:rgba(33,21,17,.78);}
+    .noir-label{background:rgba(33,21,17,.82);}
+  }
 </style>
 </head>
 <body>
@@ -441,16 +470,17 @@
     <div class="l-word">ALL THE<br><span class="serif">photos</span></div>
     <div class="l-count" id="loadCount">0</div>
     <div class="l-bar"><i id="loadBar"></i></div>
-    <div class="l-sheet" id="loadSheet"></div>
+    <div class="l-sheet" id="loadSheet"><span>Sea · City · Green · Still · Street · Animals · Full Size · Sunset · Indoors · Night · Index</span></div>
   </div>
-  <div class="l-brand">LOADING THE ARCHIVE — 224 FRAMES</div>
+  <div class="l-brand">LOADING THE ARCHIVE</div>
 </div>
 
 <div class="progress" id="progress"></div>
 <nav>
   <div class="brand">CHRISTOPHER <em>studio</em></div>
-  <div class="meta"><span id="navCount">— PHOTOS</span> · <span id="navFrames">FRAMES 0 / 224</span></div>
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="Chapters" aria-expanded="false" aria-controls="chapterMenu"><i></i><i></i><i></i></button>
 </nav>
+<div class="chapter-menu" id="chapterMenu" role="navigation" aria-label="Chapters"></div>
 <div class="road" aria-hidden="true"><div class="rtrack"><div class="rdot" id="roadDot"></div></div><div class="rcap">THE ARCHIVE ROAD</div></div>
 <div class="hud" id="hud"><b>01</b> &nbsp;THE WALL</div>
 
@@ -462,7 +492,7 @@
     <circle class="dot" cx="50" cy="50" r="4"></circle>
   </svg>
   <div class="wall-title">
-    <div class="eyebrow">PHOTOGRAPHY — VANCOUVER · TOKYO · BEYOND</div>
+    <div class="eyebrow">PHOTOGRAPHY</div>
     <h1>ALL THE<br><span class="outline">photos</span> I TOOK</h1>
   </div>
 </header>
@@ -474,8 +504,7 @@
     <div class="dive-bg" id="diveBg"></div>
     <div class="dive-label">
       <div class="no">chapter 01</div>
-      <h2>DIVE <span class="serif">in</span></h2>
-      <div class="gsub">Sea &amp; water — 26 frames</div>
+      <h2>SEA</h2>
     </div>
     <div class="dive-frame" id="diveFrame"><img id="diveImg" alt=""></div>
     <div class="dive-cap" id="diveCap"><div class="t" id="diveTag"></div><div class="s">one frame, at full size — tap to open</div></div>
@@ -486,61 +515,57 @@
   <div class="river-stage" id="riverStage">
     <div class="river-label">
       <div class="no">chapter 02</div>
-      <h2>THE <span class="serif">city</span></h2>
-      <div class="gsub">City &amp; architecture — 31 frames</div>
+      <h2>CITY</h2>
     </div>
   </div>
 </section>
 
-<section class="places" id="placesSec">
-  <div class="no"><span class="chip">CHAPTER 03 — WHERE THE FRAMES LIVE</span></div>
-  <div class="place-line"><span class="pl-in">VANCOUVER<span class="pl-note">home — the rain, the harbour, the mountains behind the city</span></span></div>
-  <div class="place-line ol"><span class="pl-in">TOKYO<span class="pl-note">where it started — neon, crossings, quiet bars</span></span></div>
-  <div class="place-line"><span class="pl-in">BEYOND<span class="pl-note">everywhere the road went next</span></span></div>
-</section>
-
 <section class="gchap" id="greenSec">
-  <div class="chead"><div class="no">chapter 04 — every green frame</div><h2>THE <span class="serif">green</span></h2><div class="gsub">Nature &amp; green — 37 frames</div></div>
+  <div class="chead"><div class="no">chapter 03</div><h2>GREEN</h2></div>
   <div class="masonry" data-genre="nature"></div>
 </section>
 
 <section class="still" id="stillSec">
-  <div class="no"><span class="chip">CHAPTER 05 — STILL · ONE GREEN FRAME</span></div>
-  <figure id="stillFig"><img id="stillImg" alt=""></figure>
-  <div class="still-line" id="stillLine">some frames ask for nothing at all.</div>
+  <div class="still-stage">
+    <div class="no"><span class="chip">CHAPTER 04 — STILL</span></div>
+    <figure id="stillFig"><div class="still-stack" id="stillStack"></div></figure>
+    <div class="still-cap" id="stillCap"></div>
+    <div class="still-line" id="stillLine">some frames ask for nothing at all.</div>
+  </div>
 </section>
 
 <section class="gchap" id="streetSec">
-  <div class="chead"><div class="no">chapter 06 — walls, signs, strangers</div><h2>THE <span class="serif">street</span></h2><div class="gsub">Street &amp; people — 25 frames</div></div>
+  <div class="chead"><div class="no">chapter 05</div><h2>STREET</h2></div>
   <div class="masonry" data-genre="street"></div>
 </section>
 
 <section class="gchap" id="creatSec">
-  <div class="chead"><div class="no">chapter 07 — great and small</div><h2>THE <span class="serif">creatures</span></h2><div class="gsub">Creatures — 41 frames</div></div>
+  <div class="chead"><div class="no">chapter 06</div><h2>ANIMALS</h2></div>
   <div class="masonry" data-genre="animals"></div>
 </section>
 
 <section class="featured" id="featured">
-  <div class="chead"><div class="no">chapter 08</div><h2>ONE <span class="serif">frame,</span> FULL SIZE</h2><div class="gsub">From sky &amp; sunset — 13 frames, one at full size</div></div>
+  <div class="chead"><div class="no">chapter 07</div><h2>FULL SIZE</h2></div>
   <div class="essay" id="essay">
     <span class="eline"><span>I did not set out to build an archive. I just kept pressing the shutter —</span></span>
     <span class="eline"><span>on ferries, in bars, at the top of mountains I had no business climbing.</span></span>
-    <span class="eline"><span>Two hundred and twenty-four frames later, this is what the light looked like. <span class="sig">— C.</span></span></span>
+    <span class="eline"><span>A whole archive later, this is what the light looked like. <span class="sig">— C.</span></span></span>
   </div>
   <div class="glasscard rv" id="featCard">
     <div class="frame" id="featFrame"></div>
-    <div class="row"><div class="t" id="featTag"></div><div class="d" id="featDim"></div></div>
+    <div class="row"><div class="t" id="featTag"></div></div>
   </div>
+  <div id="bigFrames"></div>
   <div class="next-hook">…and when the light goes, the archive keeps a few frames awake —</div>
 </section>
 
 <section class="gchap" id="goldSec">
-  <div class="chead"><div class="no">chapter 09 — the light, leaving</div><h2>GOLDEN <span class="serif">hour</span></h2><div class="gsub">Sky &amp; sunset — 13 frames</div></div>
+  <div class="chead"><div class="no">chapter 08</div><h2>SUNSET</h2></div>
   <div class="masonry" data-genre="sunset"></div>
 </section>
 
 <section class="gchap" id="indSec">
-  <div class="chead"><div class="no">chapter 10 — rooms and the things in them</div><h2>THE <span class="serif">indoors</span></h2><div class="gsub">Interiors &amp; still life — 28 frames</div></div>
+  <div class="chead"><div class="no">chapter 09</div><h2>INDOORS</h2></div>
   <div class="masonry" data-genre="indoors"></div>
 </section>
 
@@ -549,9 +574,8 @@
 <section class="noir-wrap" id="noirWrap">
   <div class="noir-stage">
     <div class="noir-label">
-      <div class="no">chapter 11</div>
-      <h2>AFTER <span class="serif">dark</span></h2>
-      <div class="gsub">Night &amp; neon — six frames from 23</div>
+      <div class="no">chapter 10</div>
+      <h2>NIGHT</h2>
     </div>
     <div class="noir-track" id="noirTrack"></div>
     <div class="noir-dots" id="noirDots"></div>
@@ -559,19 +583,18 @@
 </section>
 
 <section class="index" id="indexSec">
-  <div class="chead"><div class="no">chapter 12 — every frame, developed in order</div><h2>THE <span class="serif">index</span></h2></div>
-  <div class="masonry" id="masonry"></div>
+  <div class="chead"><div class="no">chapter 11</div><h2>INDEX</h2></div>
+  <div class="ixlist" id="masonry"></div>
 </section>
 
 <footer class="finale" id="finale">
   <div class="big" id="finaleBig">ALL THE<br><span class="serif">photos</span></div>
-  <div class="meta" id="finMeta">224 FRAMES — ONE ARCHIVE</div>
   <div class="done" id="finDone">— every frame developed. the archive is complete, until the next roll. —</div>
   <div class="foot-nav" role="navigation" aria-label="Chapters">
     <span class="fn-label">CHAPTERS</span>
-    <a href="#wallSec">The Wall</a><a href="#diveWrap">Dive In</a><a href="#riverWrap">The City</a><a href="#placesSec">Places</a><a href="#greenSec">The Green</a><a href="#stillSec">Still</a><a href="#streetSec">The Street</a><a href="#creatSec">Creatures</a><a href="#featured">Full Size</a><a href="#goldSec">Golden Hour</a><a href="#indSec">The Indoors</a><a href="#noirWrap">After Dark</a><a href="#indexSec">Index</a>
+    <a href="#diveWrap">Sea</a><a href="#riverWrap">City</a><a href="#greenSec">Green</a><a href="#stillSec">Still</a><a href="#streetSec">Street</a><a href="#creatSec">Animals</a><a href="#featured">Full Size</a><a href="#goldSec">Sunset</a><a href="#indSec">Indoors</a><a href="#noirWrap">Night</a><a href="#indexSec">Index</a>
   </div>
-  <div class="foot"><span>Christopher Studio — Vancouver, B.C.</span><button id="rewindBtn" type="button">↺ Rewind to the wall</button><span id="footCount"></span></div>
+  <div class="foot"><span>Christopher Studio — Vancouver, B.C.</span><button id="topBtn" type="button">Back to top</button></div>
 </footer>
 
 <div id="loopFade"></div>
@@ -647,142 +670,103 @@
   photos.forEach(function(p, gi){ p.g = GENRE_LIST[gi]; (byGenre[p.g] = byGenre[p.g] || []).push(p); });
   byGenre.indoors = (byGenre.interiors || []).concat(byGenre.still || []);
   function gRank(list){ return (list || []).slice().sort(function(a,b){ return scenicScore(b)-scenicScore(a); }); }
-  var divePhoto = gRank(byGenre.water)[0] || ranked[0];
-  var sunsetLand = (byGenre.sunset || []).filter(function(p){ return p.w > p.h; });
-  var featured = gRank(sunsetLand)[0] || gRank(byGenre.sunset)[0] || ranked[1] || divePhoto;
-  var stillPhoto = gRank((byGenre.nature || []).filter(function(p){ return p !== divePhoto && p !== featured; }))[0] || ranked[2] || divePhoto;
-
-  document.getElementById("navCount").textContent = photos.length+" PHOTOS";
-  document.getElementById("footCount").textContent = "VANCOUVER · TOKYO · BEYOND";
+  /* chapter partition (v7.5): every photo belongs to exactly one chapter,
+     recorded as a field in manifest.js; every chapter below is derived
+     from it, so a photo can only ever render in its own chapter. */
+  var byChapter = {};
+  photos.forEach(function(p){ (byChapter[p.chapter] = byChapter[p.chapter] || []).push(p); });
+  function prettyTag(p){ return dispTag(p).replace(/-/g, " "); }
+  var divePhoto = gRank(byChapter.sea)[0] || ranked[0];
+  var featured = gRank(byChapter.fullsize)[0] || ranked[1] || divePhoto;
 
   /* ---------- marquees ---------- */
   var mqHTML = "";
-  for(var m=0;m<6;m++) mqHTML += "<span>All the photos I took <b>·</b> <b class=\"hl\">224 frames</b> <b>·</b> Vancouver — Tokyo — Beyond <b>·</b> </span>";
+  for(var m=0;m<6;m++) mqHTML += "<span>All the photos I took <b>·</b> <b class=\"hl\">Christopher Studio</b> <b>·</b> </span>";
   document.querySelectorAll("[data-mq] .track").forEach(function(t){ t.innerHTML = mqHTML + mqHTML; });
 
-  /* ---------- scatter wall (hero): prints on a table, natural aspect (P2) ---------- */
-  var wallStage = document.getElementById("wallStage");
-  var stageW = wallStage.clientWidth || window.innerWidth, stageH = wallStage.clientHeight || window.innerHeight;
-  var WCOLS = window.innerWidth < 760 ? 3 : 4, WROWS = window.innerWidth < 760 ? 4 : 3;
-  var wallPool = shuffled.slice(0, 90), wallCursor = WCOLS*WROWS;
-  var wallTiles = [];
-  (function buildWall(){
-    var zw = stageW/WCOLS, zh = stageH/WROWS;
-    for(var i=0;i<WCOLS*WROWS;i++){
-      var p = wallPool[i]; if(!p) break;
-      var col = i%WCOLS, row = Math.floor(i/WCOLS);
-      var pw = zw*(0.68 + rnd()*0.30);
-      var ratio = p.h/Math.max(1,p.w);
-      var ph = pw*ratio + 27;
-      var lx = col*zw + Math.max(2, (zw-pw)*rnd());
-      var ty = row*zh + Math.max(2, (zh-ph)*rnd());
-      ty = Math.min(ty, stageH - ph - 6); lx = Math.min(lx, stageW - pw - 6);
-      var fig = el("figure","print");
-      fig.style.left = lx.toFixed(0)+"px"; fig.style.top = ty.toFixed(0)+"px";
-      fig.style.width = pw.toFixed(0)+"px"; fig.style.zIndex = 1+row;
-      var pim = el("div","pimg"); pim.style.aspectRatio = p.w+" / "+p.h;
-      var im = el("img"); im.src = xs(p); im.alt = dispTag(p); im.decoding="async";
-      pim.appendChild(im);
-      var cap = el("figcaption"); cap.textContent = dispTag(p);
-      fig.appendChild(pim); fig.appendChild(cap);
-      if(i % 3 === 1){ // washi tape — scrapbook punctuation; the ONE pop tape is print 4, the rest stay muted
-        var tape = el("div","tape");
-        tape.style.background = (i === 4) ? "var(--pop)" : ((i/3|0) % 2 ? "#D8C3A5" : "var(--accent)");
-        tape.style.transform = "rotate("+((rnd()*10)-5).toFixed(1)+"deg)";
-        fig.appendChild(tape);
-      }
-      (function(pp){ fig.addEventListener("click", function(){ openLB(photos.indexOf(pp)); }); })(p);
-      wallStage.appendChild(fig);
-      wallTiles.push({ box: fig, img: im, pim: pim, cap: cap, photo: p,
-                       rot: (rnd()*9-4.5), depth: 0.03 + rnd()*0.10 });
-    }
-  })();
-  wallPool.slice(WCOLS*WROWS, WCOLS*WROWS+8).forEach(function(p){ var im=new Image(); im.src=xs(p); });
-  // starburst sticker on the title panel — the one loud retro-pop moment in the hero
-  (function sticker(){
-    var host = document.querySelector(".wall-title"); if(!host) return;
-    var pts = [];
-    for(var a=0;a<24;a++){
-      var ang = (a/24)*Math.PI*2, r = a%2 ? 40 : 49;
-      pts.push((50 + r*Math.cos(ang)).toFixed(1)+","+(50 + r*Math.sin(ang)).toFixed(1));
-    }
-    var st = el("div","sticker");
-    st.innerHTML = "<svg viewBox=\"0 0 100 100\"><polygon points=\""+pts.join(" ")+"\" fill=\"var(--pop)\" stroke=\"var(--ink)\" stroke-width=\"2\"/></svg>" +
-      "<div class=\"stxt\"><small>ALL</small>224<small>FRAMES!</small></div>";
-    host.appendChild(st);
-  })();
-  var swapping = false;
-  function swapTick(){
-    if(swapping || reduced) return;
-    var picks = [], tries = 0;
-    while(picks.length<3 && tries<12){
-      var idx = Math.floor(Math.random()*wallTiles.length); tries++;
-      if(picks.indexOf(idx)<0) picks.push(idx);
-    }
-    picks.forEach(function(idx, k){
-      var tile = wallTiles[idx];
-      var next = wallPool[wallCursor % wallPool.length]; wallCursor++;
-      var pre = new Image(); pre.src = xs(next);
-      setTimeout(function(){
-        tile.img.classList.add("out");
-        setTimeout(function(){
-          tile.img.src = xs(next); tile.photo = next;
-          tile.pim.style.aspectRatio = next.w+" / "+next.h;
-          tile.cap.textContent = dispTag(next);
-          tile.img.onload = function(){ tile.img.classList.remove("out"); };
-          setTimeout(function(){ tile.img.classList.remove("out"); }, 120);
-        }, 450 + k*60);
-      }, k*170);
-    });
-  }
-  var swapTimer = null;
-  function startSwaps(){ if(STEP) return; if(!swapTimer && !reduced) swapTimer = setInterval(swapTick, 1150); }
-  function stopSwaps(){ if(swapTimer){ clearInterval(swapTimer); swapTimer = null; } }
+  /* ---------- the wall (v7.5): a title door — no photos here ----------
+     Every photo lives in exactly one chapter now; the opening wall is
+     the cover: the title and the way in. */
+  var wallTiles = [], wallCursor = 0;
+  function startSwaps(){}
+  function stopSwaps(){}
 
   /* ---------- dive ---------- */
   var diveWrap = document.getElementById("diveWrap"), diveFrame = document.getElementById("diveFrame"),
       diveImg = document.getElementById("diveImg"), diveCap = document.getElementById("diveCap"), diveBg = document.getElementById("diveBg");
   diveWrap.style.height = "330svh";
   diveImg.src = divePhoto.file;
-  document.getElementById("diveTag").textContent = dispTag(divePhoto).toUpperCase();
-  diveBg.style.gridTemplateColumns = "repeat("+WCOLS+",1fr)";
-  diveBg.style.gridTemplateRows = "repeat(5,1fr)";
-  var diveBgPool = (byGenre.water || []).filter(function(p){ return p !== divePhoto; });
-  var diveBgList = [];
-  for(var dbi = 0; dbi < WCOLS*5; dbi++) diveBgList.push(diveBgPool[dbi % diveBgPool.length]);
-  diveBgList.forEach(function(p){
+  document.getElementById("diveTag").textContent = prettyTag(divePhoto).toUpperCase();
+  var diveBgPool = (byChapter.sea || []).filter(function(p){ return p !== divePhoto; });
+  var diveCols = window.innerWidth < 760 ? 4 : 5;
+  diveBg.style.gridTemplateColumns = "repeat("+diveCols+",1fr)";
+  diveBg.style.gridTemplateRows = "repeat("+Math.ceil(diveBgPool.length/diveCols)+",1fr)";
+  diveBgPool.forEach(function(p){
     var d = el("div","wtile"); var im = el("img"); im.src = xs(p); im.alt=""; im.loading="lazy"; im.decoding="async";
     im.style.objectFit = "contain";
     d.appendChild(im); diveBg.appendChild(d);
   });
   diveFrame.addEventListener("click", function(){ openLB(photos.indexOf(divePhoto)); });
 
-  /* ---------- still ---------- */
+  /* ---------- still: the chapter's quiet frames, one at a time ---------- */
   var stillSec = document.getElementById("stillSec");
-  var stillImg = document.getElementById("stillImg");
-  stillImg.src = stillPhoto.file; stillImg.alt = dispTag(stillPhoto);
+  var stillPool = (byChapter.still || []).slice();
+  var stillStack = document.getElementById("stillStack"), stillCap = document.getElementById("stillCap");
+  var stillImgs = [], stillIdx = -1, stillKey = "";
+  stillPool.forEach(function(p){
+    var im = el("img", "still-img"); im.src = sm(p); im.alt = dispTag(p); im.loading = "lazy"; im.decoding = "async";
+    stillStack.appendChild(im); stillImgs.push(im);
+  });
   var stillFig = document.getElementById("stillFig");
   stillFig.style.position = "relative";
   var sTape = el("div","tape"); sTape.style.background = "var(--pop)"; sTape.style.transform = "rotate(-4deg)";
   stillFig.appendChild(sTape);
-  stillFig.addEventListener("click", function(){ openLB(photos.indexOf(stillPhoto)); });
+  stillSec.style.height = (100 + Math.max(0, stillPool.length - 1) * 26) + "svh";
+  function setStill(i, f){
+    var key = i + "|" + (f === undefined ? "" : f.toFixed(3));
+    if(key === stillKey) return;
+    stillKey = key; stillIdx = i;
+    var p = stillPool[i]; if(!p) return;
+    stillStack.style.aspectRatio = p.w + " / " + p.h;
+    stillImgs.forEach(function(im, k){
+      var o = 0;
+      if(f === undefined){ o = (k === i) ? 1 : 0; }
+      else { if(k === i) o = 1 - f; if(k === i + 1) o = f; }
+      im.style.opacity = o.toFixed(3);
+    });
+    var capP = (f !== undefined && f >= 0.5 && stillPool[i + 1]) ? stillPool[i + 1] : p;
+    stillCap.textContent = prettyTag(capP);
+  }
+  setStill(0);
+  stillFig.addEventListener("click", function(){ openLB(photos.indexOf(stillPool[Math.max(0, stillIdx)])); });
 
   /* ---------- featured ---------- */
-  var featSec = document.getElementById("featured"), placesSec = document.getElementById("placesSec");
+  var featSec = document.getElementById("featured");
   if(featured){
-    document.getElementById("finaleBig").style.backgroundImage = "url('"+sm(featured)+"')";
-    var fimg = el("img"); fimg.src = featured.file; fimg.alt = dispTag(featured); fimg.loading="lazy";
+    var fimg = el("img"); fimg.src = window.innerWidth < 760 ? sm(featured) : featured.file; fimg.alt = dispTag(featured); fimg.loading="lazy"; fimg.decoding="async";
     document.getElementById("featFrame").appendChild(fimg);
-    document.getElementById("featTag").textContent = dispTag(featured).toUpperCase();
-    document.getElementById("featDim").textContent = featured.w+" × "+featured.h;
+    document.getElementById("featTag").textContent = prettyTag(featured).toUpperCase();
     document.getElementById("featFrame").addEventListener("click", function(){ openLB(photos.indexOf(featured)); });
   }
+  // the rest of FULL SIZE: a procession of large frames, one at a time
+  var bigFrames = document.getElementById("bigFrames");
+  (byChapter.fullsize || []).filter(function(p){ return p !== featured; }).forEach(function(p){
+    var bf = el("div", "bigframe rv");
+    var bfi = el("div", "bf-img");
+    var bim = el("img"); bim.src = window.innerWidth < 760 ? sm(p) : p.file; bim.alt = dispTag(p); bim.loading = "lazy"; bim.decoding = "async";
+    bfi.appendChild(bim); bf.appendChild(bfi);
+    var brow = el("div", "row");
+    var bt = el("div", "t"); bt.textContent = prettyTag(p);
+    brow.appendChild(bt); bf.appendChild(brow);
+    (function(pp){ bfi.addEventListener("click", function(){ openLB(photos.indexOf(pp)); }); })(p);
+    bigFrames.appendChild(bf);
+  });
 
   /* ---------- river ---------- */
   var stage = document.getElementById("riverStage"), wrap = document.getElementById("riverWrap");
-  var NCOL = window.innerWidth < 760 ? 3 : 4;
+  var NCOL = window.innerWidth < 760 ? 2 : 4;
   var speeds = [0.72, 0.82, 0.9, 0.82]; // v7.2: near-even — a steady urban pace
-  var riverPool = (byGenre.city || []).slice();
+  var riverPool = (byChapter.city || []).slice();
   var buckets = []; for(var b=0;b<NCOL;b++) buckets.push([]);
   riverPool.forEach(function(p, idx){ buckets[idx%NCOL].push(p); });
   var cols = [], colHeights = [], FILM_COL = 1;
@@ -803,7 +787,7 @@
   buckets.forEach(function(bucket, bi){
     var col = el("div","col");
     if(bi === FILM_COL) col.classList.add("film");
-    var h = addTiles(col, bucket, true) + addTiles(col, bucket.slice(0, Math.ceil(bucket.length/2)), true);
+    var h = addTiles(col, bucket, true); // v7.5: each city frame appears exactly once — no loop duplicates
     stage.appendChild(col); cols.push(col); colHeights.push(h);
   });
   var TRAVEL_VH = 480; wrap.style.height = TRAVEL_VH + "svh";
@@ -811,10 +795,9 @@
   /* ---------- noir ---------- */
   var noirWrap = document.getElementById("noirWrap"), noirTrack = document.getElementById("noirTrack"),
       noirDots = document.getElementById("noirDots");
-  noirWrap.style.height = "380svh"; // v7.2: heavier night pacing — more scroll per print
+  var nightPool = gRank(byChapter.night); // v7.5: every night frame, not a top six
+  noirWrap.style.height = (160 + nightPool.length * 26) + "svh";
   var noirPanels = [];
-  var nightPool = gRank(byGenre.night).slice(0, 6);
-  if(nightPool.length<4) nightPool = ranked.slice(2,8);
   nightPool.forEach(function(p, i){
     var panel = el("div","npanel");
     var num = el("div","num"); num.textContent = "0"+(i+1);
@@ -823,9 +806,9 @@
     var bw = Math.min(vw*0.62, 520), bh = bw * (p.h/Math.max(1,p.w));
     if(bh > vh0*0.52){ bh = vh0*0.52; bw = bh / (p.h/Math.max(1,p.w)); }
     ph.style.width = bw.toFixed(0)+"px"; ph.style.height = bh.toFixed(0)+"px";
-    var im = el("img"); im.src = p.file; im.alt = dispTag(p); im.loading="lazy"; im.decoding="async";
+    var im = el("img"); im.src = window.innerWidth < 760 ? sm(p) : p.file; im.alt = dispTag(p); im.loading="lazy"; im.decoding="async";
     ph.appendChild(im);
-    var tag = el("div","tag"); tag.textContent = dispTag(p);
+    var tag = el("div","tag"); tag.textContent = prettyTag(p);
     panel.appendChild(num); panel.appendChild(ph); panel.appendChild(tag);
     (function(pp){ ph.addEventListener("click", function(){ openLB(photos.indexOf(pp)); }); })(p);
     noirTrack.appendChild(panel); noirPanels.push(panel);
@@ -846,9 +829,8 @@
     var img = el("img"); img.src = xs(p); img.alt = dispTag(p); img.loading="lazy"; img.decoding="async";
     ph.appendChild(img);
     var cap = el("div","cap");
-    var num = "№ " + ("00"+(idx+1)).slice(-3);
-    cap.innerHTML = "<b>"+num+"</b><span></span><span>"+p.w+" × "+p.h+"</span>";
-    cap.children[1].textContent = dispTag(p).replace(/-/g," ");
+    cap.innerHTML = "<span></span>";
+    cap.children[0].textContent = prettyTag(p); // captions are the title only — no numbers, no dimensions
     tile.appendChild(ph); tile.appendChild(cap);
     tile.addEventListener("click", function(){ openLB(idx); });
     sink.push({ el: tile, img: img, top: 0, devP: -1 });
@@ -875,23 +857,27 @@
         made.ph.style.transform = "rotate(" + SCATTER_TILT[i % 5] + "deg)";
         if(!first) made.tile.style.marginTop = SCATTER_DROP[i % 5] + "px";
       } else if(secId === "creatSec"){
-        made.ph.style.transform = "rotate(" + POP_TILT[i % 5] + "deg)";
+        made.tile.style.setProperty("--tilt", POP_TILT[i % 5] + "deg"); // tilt the whole print, card and photo together
         if(i % 4 === 3){ made.tile.style.width = "92%"; made.tile.style.alignSelf = (i % 8 === 3) ? "flex-end" : "center"; }
       }
       cols[best].appendChild(made.tile);
       sums[best] += p.h/Math.max(1, p.w);
     });
   }
-  /* ---------- v7.3: THE GREEN grows as a grove ----------
-     3 trees (4 on very wide screens; stacked on phones) drawn as inline
-     SVG — trunk, branches, and a fine twig to every leaf — in the locked
-     ink/anchor strokes. The 37 nature prints are the foliage: seeded,
-     purely positional placement in each canopy (ellipse sampling + a
-     light separation pass), print rotation on .ph like the other
-     chapters, and three frames resting on the ground line as fallen
-     leaves. Canopy wrappers are collected in groveCanopies; applyScroll
-     sways them as a pure function of scroll position, so step mode
-     reproduces every sway exactly. */
+  /* ---------- v7.4: THE GREEN grove, composed (study: GROVE-LAYOUT-STUDY.md) ----------
+     Same grove, arranged by the book instead of scattered: each crown's
+     silhouette is composed first from five lobes on a domed arc (A1);
+     prints are placed in clusters at the branch endpoints (A2) with the
+     density peaking mid-crown (A3); every tree gets ONE hero print at
+     2x+ the smallest, mediums and smalls in tiers around it (A4);
+     mediums alternate sides so crown weight balances (A5); one overlap
+     contract everywhere — no print more than ~25% covered (A6); tilt is
+     a function of position in the crown, not random (A7); crowns stay
+     inside their own slot, leaving a sky channel between trees (A8);
+     the lower third is wood only (A9); fallen leaves drift at their own
+     tree's base (A10); tree heights vary for a skyline rhythm (A11).
+     All randomness comes from groveRnd (seeded), so step mode
+     reproduces the arrangement exactly; sway stays in applyScroll. */
   var groveCanopies = [];
   function groveRnd(seed){
     var s = seed >>> 0;
@@ -908,8 +894,13 @@
     var rowMode = W >= 700;
     var nTrees = rowMode ? (W >= 1600 ? 4 : 3) : 3;
     var treeW = rowMode ? W / nTrees : W;
-    var treeH = rowMode ? Math.min(940, Math.max(640, W * 0.55)) : Math.round(W * 1.12);
-    var stageH = rowMode ? treeH : treeH * nTrees;
+    var skyS = [0.95, 1.05, 0.98, 1.02];
+    var treeHBase = rowMode ? Math.min(1020, Math.max(700, W * 0.62)) : Math.round(W * 1.26);
+    var treeHs = [], stageH = 0;
+    for(var si = 0; si < nTrees; si++){
+      var th = Math.round(treeHBase * (rowMode ? skyS[si % skyS.length] : 1));
+      treeHs.push(th); stageH = rowMode ? Math.max(stageH, th) : stageH + th;
+    }
     var stage = el("div", "grove-stage");
     stage.style.height = stageH.toFixed(0) + "px";
     var ground = el("div", "grove-ground");
@@ -919,14 +910,16 @@
     var fallenIdx = [Math.floor(list.length * 0.27), Math.floor(list.length * 0.55), Math.floor(list.length * 0.82)];
     var fallen = [], canopyList = [];
     list.forEach(function(p, i){ (fallenIdx.indexOf(i) >= 0 ? fallen : canopyList).push(p); });
-    // contiguous chunks per tree — the grove reads left to right
     var per = Math.ceil(canopyList.length / nTrees);
+    var yOff = 0;
     for(var ti = 0; ti < nTrees; ti++){
       var chunk = canopyList.slice(ti * per, (ti + 1) * per);
-      if(!chunk.length) continue;
+      var treeH = treeHs[ti];
+      if(!chunk.length){ if(!rowMode) yOff += treeH; continue; }
       var rnd = groveRnd(7301 + ti * 131);
       var tree = el("div", "grove-tree");
-      var tx = rowMode ? ti * treeW : 0, ty = rowMode ? 0 : ti * treeH;
+      var tx = rowMode ? ti * treeW : 0, ty = rowMode ? stageH - treeH : yOff;
+      if(!rowMode) yOff += treeH;
       tree.style.left = tx.toFixed(0) + "px"; tree.style.top = ty.toFixed(0) + "px";
       tree.style.width = treeW.toFixed(0) + "px"; tree.style.height = treeH.toFixed(0) + "px";
       var canopy = el("div", "grove-canopy");
@@ -936,94 +929,163 @@
         tg.style.top = (ty + treeH - 30).toFixed(0) + "px"; tg.style.bottom = "auto";
         stage.appendChild(tg);
       }
-      var cy = treeH * 0.29, rx = treeW * 0.44, ry = treeH * 0.26;
       canopy.style.transformOrigin = cx.toFixed(0) + "px " + groundY.toFixed(0) + "px";
       tree.appendChild(canopy);
       stage.appendChild(tree);
-      // leaf slots: ellipse sampling, centre-weighted sizes
-      var leaves = chunk.map(function(p){
-        var th = rnd() * Math.PI * 2, rho = 0.18 + 0.80 * Math.sqrt(rnd());
-        var w = treeW * (0.33 + 0.19 * rnd());
-        var h = w * (p.h / Math.max(1, p.w));
-        var maxH = treeH * 0.36;
-        if(h > maxH){ w = w * maxH / h; h = maxH; }
-        return { p: p, x: cx + Math.cos(th) * rho * rx, y: cy + Math.sin(th) * rho * ry, w: w, h: h, rot: (rnd() * 26 - 13) };
+      // crown silhouette: five lobes on a domed arc (A1, A2)
+      var ccy = treeH * 0.315;
+      var lobes = [
+        { dx: 0,             dy: -0.035 * treeH, r: treeW * 0.205, role: "hero"  },
+        { dx: -treeW * 0.225, dy:  0.005 * treeH, r: treeW * 0.165, role: "med"   },
+        { dx:  treeW * 0.225, dy:  0.005 * treeH, r: treeW * 0.165, role: "med"   },
+        { dx: -treeW * 0.145, dy:  0.128 * treeH, r: treeW * 0.150, role: "small" },
+        { dx:  treeW * 0.145, dy:  0.128 * treeH, r: treeW * 0.150, role: "small" }
+      ].map(function(L){ return { x: cx + L.dx, y: ccy + L.dy, r: L.r, role: L.role }; });
+      // hero = the chunk's most landscape print (A4); the rest are
+      // seeded-shuffled, then dealt to lobes alternating sides (A5)
+      var heroPos = 0, heroScore = -1e9;
+      chunk.forEach(function(p, i){
+        var a = p.w / Math.max(1, p.h);
+        var score = -Math.abs(a - 1.35) + Math.min(p.w, 1200) / 100000;
+        if(score > heroScore){ heroScore = score; heroPos = i; }
       });
-      // light separation: neighbours ease apart, never out of the canopy
-      for(var pass = 0; pass < 3; pass++){
-        for(var a = 0; a < leaves.length; a++) for(var b = a + 1; b < leaves.length; b++){
-          var A = leaves[a], B = leaves[b];
-          var dx = B.x - A.x, dy = B.y - A.y;
-          var mx = (A.w + B.w) * 0.34, my = (A.h + B.h) * 0.34;
-          if(Math.abs(dx) < mx && Math.abs(dy) < my){
-            var px = (mx - Math.abs(dx)) / 2 + 1, py = (my - Math.abs(dy)) / 2 + 1;
-            if(px < py){ var sx = dx < 0 ? -px : px; A.x -= sx; B.x += sx; }
-            else { var sy = dy < 0 ? -py : py; A.y -= sy; B.y += sy; }
-          }
-        }
-        leaves.forEach(function(L2){
-          var ex = (L2.x - cx) / (rx + treeW * 0.10), ey = (L2.y - cy) / (ry + treeH * 0.10);
-          var e2 = ex * ex + ey * ey;
-          if(e2 > 1){ var k = 1 / Math.sqrt(e2); L2.x = cx + (L2.x - cx) * k; L2.y = cy + (L2.y - cy) * k; }
-          L2.y = Math.max(L2.h / 2 + 4, Math.min(groundY - L2.h * 0.28, L2.y));
-          // a leaf never crosses the stage's side edges (tree-local clamp)
-          L2.x = Math.max(L2.w / 2 - tx + 2, Math.min(W - tx - L2.w / 2 - 2, L2.x));
-        });
+      var rest = chunk.filter(function(_, i){ return i !== heroPos; });
+      for(var sh = rest.length - 1; sh > 0; sh--){
+        var sj = Math.floor(rnd() * (sh + 1)), tmp = rest[sh]; rest[sh] = rest[sj]; rest[sj] = tmp;
       }
-      // wood: one SVG per tree — shadow, trunk, branches, and a twig
-      // ending at every leaf's top edge, so each print visibly hangs
+      var lobeOrder = [1, 2, 3, 4, 1, 2, 4, 3, 0, 1, 2, 3, 4];
+      var slots = [{ p: chunk[heroPos], lobe: 0, tier: "hero" }];
+      rest.forEach(function(p, i){
+        var li = lobeOrder[i % lobeOrder.length];
+        slots.push({ p: p, lobe: li, tier: lobes[li].role === "med" ? "med" : "small" });
+      });
+      // sizes by tier (A4: hero at least 2x the smallest)
+      slots.forEach(function(s){
+        if(s.tier === "hero") s.w = treeW * 0.50;
+        else if(s.tier === "med") s.w = treeW * (0.305 + rnd() * 0.06);
+        else s.w = treeW * (0.21 + rnd() * 0.055);
+        s.h = s.w * (s.p.h / Math.max(1, s.p.w));
+        var maxH = treeH * (s.tier === "hero" ? 0.38 : 0.32);
+        if(s.h > maxH){ s.w = s.w * maxH / s.h; s.h = maxH; }
+      });
+      // placement: seeded rejection sampling inside each lobe under the
+      // overlap contract (A6) — biggest first, smalls fill last (A4)
+      function overlapFrac(a, b){
+        var ox = (a.w + b.w) / 2 - Math.abs(a.x - b.x);
+        var oy = (a.h + b.h) / 2 - Math.abs(a.y - b.y);
+        if(ox <= 0 || oy <= 0) return 0;
+        return (ox * oy) / Math.min(a.w * a.h, b.w * b.h);
+      }
+      function clampLeaf(s){
+        s.x = Math.max(s.w / 2 + 3, Math.min(treeW - s.w / 2 - 3, s.x));
+        s.y = Math.max(s.h / 2 + 3, Math.min(treeH * 0.60 - s.h * 0.18, s.y));
+      }
+      var rank = { hero: 0, med: 1, small: 2 };
+      var order = slots.slice().sort(function(a, b){ return rank[a.tier] - rank[b.tier]; });
+      var placed = [];
+      order.forEach(function(s){
+        var L = lobes[s.lobe], best = null, bestScore = 1e9;
+        for(var tr = 0; tr < 60; tr++){
+          var ang = rnd() * Math.PI * 2, rho = L.r * Math.pow(rnd(), 0.65);
+          var cand = { x: L.x + Math.cos(ang) * rho, y: L.y + Math.sin(ang) * rho * 0.95, w: s.w, h: s.h };
+          cand.x = Math.max(s.w / 2 + 3, Math.min(treeW - s.w / 2 - 3, cand.x));
+          cand.y = Math.max(s.h / 2 + 3, Math.min(treeH * 0.60 - s.h * 0.18, cand.y));
+          var worst = 0;
+          placed.forEach(function(q){ worst = Math.max(worst, overlapFrac(cand, q)); });
+          if(worst < bestScore){ bestScore = worst; best = cand; }
+          if(worst <= 0.22) break;
+        }
+        s.x = best.x; s.y = best.y;
+        placed.push(s);
+      });
+      // z: hero on top, then mediums, then smalls. Union-coverage
+      // guarantee (A6): no print ends >25% covered by those above it —
+      // offenders are nudged toward their lobe rim (bounded, seeded-free)
+      var zBase = { hero: 40, med: 24, small: 10 };
+      slots.forEach(function(s){ s.z = zBase[s.tier]; });
+      var tierCount = { hero: 0, med: 0, small: 0 };
+      order.forEach(function(s){ s.z += tierCount[s.tier]++; });
+      function coveredFrac(s){
+        var cov = 0;
+        slots.forEach(function(q){
+          if(q === s || q.z <= s.z) return;
+          var ox = (s.w + q.w) / 2 - Math.abs(s.x - q.x);
+          var oy = (s.h + q.h) / 2 - Math.abs(s.y - q.y);
+          if(ox > 0 && oy > 0) cov += (ox * oy) / (s.w * s.h);
+        });
+        return cov;
+      }
+      slots.slice().sort(function(a, b){ return a.z - b.z; }).forEach(function(s){
+        var tries = 0;
+        while(coveredFrac(s) > 0.25 && tries < 14){
+          var L = lobes[s.lobe];
+          var vx = s.x - L.x, vy = (s.y - L.y) * 1.2;
+          var vl = Math.sqrt(vx * vx + vy * vy) || 1;
+          s.x += (vx / vl) * 7; s.y += (vy / vl) * 7;
+          clampLeaf(s);
+          tries++;
+        }
+      });
+      // tilt follows position in the crown (A7), plus a breath of jitter
+      slots.forEach(function(s){
+        s.rot = Math.max(-8, Math.min(8, (s.x - cx) / (treeW * 0.44) * 8)) + (rnd() * 4 - 2);
+      });
+      // wood: trunk to the fork, five branches ending at the lobe
+      // centres, twigs only inside each lobe (A2, A9)
       var NS = "http://www.w3.org/2000/svg";
       var svg = document.createElementNS(NS, "svg");
       svg.setAttribute("class", "grove-wood");
       svg.setAttribute("width", treeW.toFixed(0)); svg.setAttribute("height", treeH.toFixed(0));
       svg.setAttribute("viewBox", "0 0 " + treeW.toFixed(0) + " " + treeH.toFixed(0));
-      var sw = treeW / 380; // stroke scale
+      var sw = treeW / 380;
       var parts = [];
       parts.push('<ellipse cx="' + cx.toFixed(1) + '" cy="' + (groundY + 14).toFixed(1) + '" rx="' + (treeW * 0.30).toFixed(1) + '" ry="9" fill="rgba(77,43,33,.13)"/>');
-      var topY = cy + ry * 0.30;
-      parts.push('<path d="M ' + cx.toFixed(1) + ' ' + groundY.toFixed(1) + ' C ' + (cx - 7 * sw).toFixed(1) + ' ' + (groundY - treeH * 0.22).toFixed(1) + ', ' + (cx + 6 * sw).toFixed(1) + ' ' + (groundY - treeH * 0.40).toFixed(1) + ', ' + cx.toFixed(1) + ' ' + topY.toFixed(1) + '" fill="none" stroke="#4D2B21" stroke-width="' + (13 * sw).toFixed(1) + '" stroke-linecap="round"/>');
-      var anchors = [];
-      for(var bi = 0; bi < 5; bi++){
-        var ba = Math.PI * (0.08 + 0.21 * bi) + (rnd() - 0.5) * 0.2;
-        var bx = cx + Math.cos(ba) * rx * 0.78, by = cy - Math.abs(Math.sin(ba)) * ry * 0.72 - ry * 0.08;
-        anchors.push([bx, by]);
-        var oy = groundY - treeH * (0.30 + 0.10 * rnd());
-        parts.push('<path d="M ' + cx.toFixed(1) + ' ' + oy.toFixed(1) + ' Q ' + ((cx + bx) / 2 + (rnd() - 0.5) * 22).toFixed(1) + ' ' + ((oy + by) / 2 - 12).toFixed(1) + ', ' + bx.toFixed(1) + ' ' + by.toFixed(1) + '" fill="none" stroke="#4D2B21" stroke-width="' + (5.5 * sw).toFixed(1) + '" stroke-linecap="round"/>');
-      }
-      leaves.forEach(function(L2){
-        var an = anchors[0], bd = 1e18;
-        anchors.forEach(function(an2){ var d = (an2[0] - L2.x) * (an2[0] - L2.x) + (an2[1] - L2.y) * (an2[1] - L2.y); if(d < bd){ bd = d; an = an2; } });
-        var mxp = an[0] + (L2.x - an[0]) * 0.55, myp = an[1] + (L2.y - L2.h / 2 - an[1]) * 0.55;
-        parts.push('<path d="M ' + an[0].toFixed(1) + ' ' + an[1].toFixed(1) + ' Q ' + mxp.toFixed(1) + ' ' + myp.toFixed(1) + ', ' + L2.x.toFixed(1) + ' ' + (L2.y - L2.h / 2).toFixed(1) + '" fill="none" stroke="rgba(77,43,33,.55)" stroke-width="' + (2 * sw).toFixed(1) + '" stroke-linecap="round"/>');
+      var forkY = ccy + treeH * 0.13;
+      parts.push('<path d="M ' + cx.toFixed(1) + ' ' + groundY.toFixed(1) + ' C ' + (cx - 7 * sw).toFixed(1) + ' ' + (groundY - treeH * 0.22).toFixed(1) + ', ' + (cx + 6 * sw).toFixed(1) + ' ' + (groundY - treeH * 0.40).toFixed(1) + ', ' + cx.toFixed(1) + ' ' + forkY.toFixed(1) + '" fill="none" stroke="#4D2B21" stroke-width="' + (13 * sw).toFixed(1) + '" stroke-linecap="round"/>');
+      lobes.forEach(function(L, li2){
+        var oy = forkY - li2 * treeH * 0.012;
+        parts.push('<path d="M ' + cx.toFixed(1) + ' ' + oy.toFixed(1) + ' Q ' + ((cx + L.x) / 2 + (L.x - cx) * 0.12).toFixed(1) + ' ' + ((oy + L.y) / 2 - 10).toFixed(1) + ', ' + L.x.toFixed(1) + ' ' + L.y.toFixed(1) + '" fill="none" stroke="#4D2B21" stroke-width="' + (5.5 * sw).toFixed(1) + '" stroke-linecap="round"/>');
+      });
+      slots.forEach(function(s){
+        var L = lobes[s.lobe];
+        var mxp = L.x + (s.x - L.x) * 0.5, myp = L.y + (s.y - s.h / 2 - L.y) * 0.5;
+        parts.push('<path d="M ' + L.x.toFixed(1) + ' ' + L.y.toFixed(1) + ' Q ' + mxp.toFixed(1) + ' ' + myp.toFixed(1) + ', ' + s.x.toFixed(1) + ' ' + (s.y - s.h / 2).toFixed(1) + '" fill="none" stroke="rgba(77,43,33,.55)" stroke-width="' + (2 * sw).toFixed(1) + '" stroke-linecap="round"/>');
       });
       svg.innerHTML = parts.join("");
       canopy.appendChild(svg);
-      leaves.forEach(function(L2){
-        var made = makeTile(L2.p, sink);
-        made.tile.style.width = L2.w.toFixed(0) + "px";
-        made.tile.style.left = (L2.x - L2.w / 2).toFixed(0) + "px";
-        made.tile.style.top = (L2.y - L2.h / 2).toFixed(0) + "px";
-        made.tile.style.zIndex = String(10 + Math.round(L2.y / 8));
-        made.ph.style.transform = "rotate(" + L2.rot.toFixed(1) + "deg)";
+      // tiles are created in chunk order so the lightbox sequence and
+      // the sink order are exactly as before
+      chunk.forEach(function(p){
+        var s = null;
+        slots.forEach(function(q){ if(q.p === p) s = q; });
+        var made = makeTile(p, sink);
+        made.tile.style.width = s.w.toFixed(0) + "px";
+        made.tile.style.left = (s.x - s.w / 2).toFixed(0) + "px";
+        made.tile.style.top = (s.y - s.h / 2).toFixed(0) + "px";
+        made.tile.style.zIndex = String(s.z);
+        made.ph.style.transform = "rotate(" + s.rot.toFixed(1) + "deg)";
         canopy.appendChild(made.tile);
       });
       groveCanopies.push({ el: canopy, phase: ti * 1.7, amp: 1.05 + (ti % 3) * 0.18 });
+      // a fallen leaf drifts at this tree's own base (A10)
+      var fp = fallen[ti];
+      if(fp){
+        var frnd = groveRnd(9917 + ti * 77);
+        var fw = treeW * (0.30 + 0.10 * frnd()), fh = fw * (fp.h / Math.max(1, fp.w));
+        if(fh > treeH * 0.24){ fw = fw * treeH * 0.24 / fh; fh = treeH * 0.24; }
+        var madeF = makeTile(fp, sink);
+        madeF.tile.style.width = fw.toFixed(0) + "px";
+        var dirIn = ti < nTrees / 2 ? 1 : -1;
+        var fx = tx + cx + dirIn * treeW * (0.13 + 0.08 * frnd());
+        madeF.tile.style.left = Math.max(4, Math.min(W - fw - 4, fx - fw / 2)).toFixed(0) + "px";
+        madeF.tile.style.top = (ty + treeH - fh - 8).toFixed(0) + "px";
+        madeF.tile.style.zIndex = "60";
+        madeF.ph.style.transform = "rotate(" + (frnd() * 30 - 15).toFixed(1) + "deg)";
+        stage.appendChild(madeF.tile);
+      }
     }
-    // fallen leaves rest along the ground line
-    var frnd = groveRnd(9917);
-    fallen.forEach(function(p, fi){
-      var w = Math.min(treeW * 0.52, 230), h = w * (p.h / Math.max(1, p.w));
-      if(h > 190){ w = w * 190 / h; h = 190; }
-      var made = makeTile(p, sink);
-      made.tile.style.width = w.toFixed(0) + "px";
-      var fx = W * (0.20 + 0.31 * fi) + (frnd() - 0.5) * 30;
-      made.tile.style.left = Math.max(4, Math.min(W - w - 4, fx - w / 2)).toFixed(0) + "px";
-      made.tile.style.top = (stageH - h - 8).toFixed(0) + "px";
-      made.tile.style.zIndex = "60";
-      made.ph.style.transform = "rotate(" + (frnd() * 44 - 22).toFixed(1) + "deg)";
-      stage.appendChild(made.tile);
-    });
   }
+
   function buildShelves(mz, list, sink){
     var W = mz.clientWidth || window.innerWidth - 44;
     var target = window.innerWidth < 760 ? 168 : 238, gap = 10;
@@ -1055,18 +1117,36 @@
     flush(true);
   }
 
-  /* ---------- index (numbered, EXIF-captioned, develops on scroll) ---------- */
+  /* ---------- index (v7.5): a TEXT index — the chapter list and every
+     photo's title, inked in as you pass. No photo renders here; each
+     lives exactly once, in its own chapter. ---------- */
   var masonry = document.getElementById("masonry");
   var idxTiles = [];
-  buildColumns(masonry, photos, idxTiles);
+  var IX_CHAPTERS = [["sea","01","SEA","diveWrap"],["city","02","CITY","riverWrap"],["green","03","GREEN","greenSec"],
+    ["still","04","STILL","stillSec"],["street","05","STREET","streetSec"],["animals","06","ANIMALS","creatSec"],
+    ["fullsize","07","FULL SIZE","featured"],["sunset","08","SUNSET","goldSec"],["indoors","09","INDOORS","indSec"],
+    ["night","10","NIGHT","noirWrap"]];
+  IX_CHAPTERS.forEach(function(ch){
+    var head = el("div", "ix-chap");
+    var nn = el("span", "n"); nn.textContent = "chapter " + ch[1];
+    var aa = el("a"); aa.href = "#" + ch[3]; aa.textContent = ch[2];
+    head.appendChild(nn); head.appendChild(aa); masonry.appendChild(head);
+    (byChapter[ch[0]] || []).forEach(function(p){
+      var t = el("span", "ix-t"); t.textContent = prettyTag(p);
+      masonry.appendChild(t);
+      idxTiles.push({ el: t, top: 0, devP: -1 });
+    });
+  });
 
-  /* ---------- genre chapters: each grid holds exactly its own genre ---------- */
+  /* ---------- photo chapters: each holds exactly its own partition ---------- */
   var gTiles = [];
+  var CH_OF_GENRE = { nature: "green", street: "street", animals: "animals", sunset: "sunset", indoors: "indoors" };
   document.querySelectorAll(".masonry[data-genre]").forEach(function(mz){
     var gname = mz.getAttribute("data-genre");
-    if(gname === "indoors") buildShelves(mz, byGenre[gname] || [], gTiles);
-    else if(gname === "nature") buildGrove(mz, byGenre[gname] || [], gTiles);
-    else buildColumns(mz, byGenre[gname] || [], gTiles);
+    var list = byChapter[CH_OF_GENRE[gname]] || [];
+    if(gname === "indoors") buildShelves(mz, list, gTiles);
+    else if(gname === "nature") buildGrove(mz, list, gTiles);
+    else buildColumns(mz, list, gTiles);
   });
 
   /* ---------- lightbox ---------- */
@@ -1076,7 +1156,7 @@
     var p = photos[lbIdx]; if(!p) return;
     lb.classList.remove("show");
     lbImg.src = p.file; lbImg.alt = dispTag(p);
-    lbCap.textContent = dispTag(p) + "  ·  " + (lbIdx+1) + " / " + photos.length;
+    lbCap.textContent = prettyTag(p);
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ lb.classList.add("show"); }); });
   }
   var lbCloseTimer = null;
@@ -1199,18 +1279,17 @@
      grammar, a different macro mechanism per chapter). */
   function easeIO(x){ return x<0.5 ? 4*x*x*x : 1 - Math.pow(-2*x+2, 3)/2; }
   var progressBar = document.getElementById("progress"), roadDot = document.getElementById("roadDot"),
-      navFrames = document.getElementById("navFrames"), hud = document.getElementById("hud"),
+      hud = document.getElementById("hud"),
       badge = document.getElementById("badge"),
       idxSec = document.getElementById("indexSec"), finSec = document.getElementById("finale"),
-      finaleBig = document.getElementById("finaleBig"), finMeta = document.getElementById("finMeta"),
+      finaleBig = document.getElementById("finaleBig"),
       finDone = document.getElementById("finDone"), loopFade = document.getElementById("loopFade");
-  var placeInners = Array.prototype.slice.call(document.querySelectorAll(".place-line .pl-in"));
   var elineInners = Array.prototype.slice.call(document.querySelectorAll(".essay .eline>span"));
+  var menuItems = [], lastSecName = "";
   var fimgEl = document.querySelector("#featFrame img");
   if(fimgEl) fimgEl.style.aspectRatio = featured.w+" / "+featured.h;
   var goldMz = document.querySelector("#goldSec .masonry");
   var featFrameEl = document.getElementById("featFrame");
-  stillImg.style.aspectRatio = stillPhoto.w+" / "+stillPhoto.h;
 
   var L = null;
   function computeL(){
@@ -1225,19 +1304,18 @@
     L = { vh: vh, maxY: maxY, rvPast: rvPast,
       greenTop: document.getElementById("greenSec").offsetTop, greenH: document.getElementById("greenSec").offsetHeight,
       goldTop: document.getElementById("goldSec").offsetTop, goldH: document.getElementById("goldSec").offsetHeight,
-      diveTop: diveWrap.offsetTop, riverTop: wrap.offsetTop, placesTop: placesSec.offsetTop,
-      stillTop: stillSec.offsetTop, featTop: featSec.offsetTop, noirTop: noirWrap.offsetTop,
+      diveTop: diveWrap.offsetTop, riverTop: wrap.offsetTop,
+      stillTop: stillSec.offsetTop, stillH: stillSec.offsetHeight, featTop: featSec.offsetTop, noirTop: noirWrap.offsetTop,
       idxTop: idxSec.offsetTop, finTop: finSec.offsetTop,
       diveSpan: diveWrap.offsetHeight - vh, riverSpan: wrap.offsetHeight - vh,
       noirSpan: noirWrap.offsetHeight - vh,
       nTravel: Math.max(0, noirTrack.scrollWidth - window.innerWidth + window.innerWidth*0.08) };
-    L.secs = [[0,"01","THE WALL"],[L.diveTop,"02","DIVE IN"],[L.riverTop,"03","THE CITY"],
-      [L.placesTop,"04","PLACES"],[document.getElementById("greenSec").offsetTop,"05","THE GREEN"],
-      [L.stillTop,"06","STILL"],[document.getElementById("streetSec").offsetTop,"07","THE STREET"],
-      [document.getElementById("creatSec").offsetTop,"08","CREATURES"],[L.featTop,"09","FULL SIZE"],
-      [document.getElementById("goldSec").offsetTop,"10","GOLDEN HOUR"],[document.getElementById("indSec").offsetTop,"11","THE INDOORS"],
-      [L.noirTop,"12","AFTER DARK"],[L.idxTop,"13","INDEX"],[L.finTop,"14","FINALE"]];
-    finMeta.textContent = photos.length + " FRAMES · ≈ " + (maxY/3779.53).toFixed(1) + " M OF SCROLL · ONE ARCHIVE";
+    L.secs = [[0,"01","THE WALL"],[L.diveTop,"02","SEA"],[L.riverTop,"03","CITY"],
+      [document.getElementById("greenSec").offsetTop,"04","GREEN"],
+      [L.stillTop,"05","STILL"],[document.getElementById("streetSec").offsetTop,"06","STREET"],
+      [document.getElementById("creatSec").offsetTop,"07","ANIMALS"],[L.featTop,"08","FULL SIZE"],
+      [document.getElementById("goldSec").offsetTop,"09","SUNSET"],[document.getElementById("indSec").offsetTop,"10","INDOORS"],
+      [L.noirTop,"11","NIGHT"],[L.idxTop,"12","INDEX"],[L.finTop,"13","FINALE"]];
     return L;
   }
   function sectionOf(y){
@@ -1256,7 +1334,12 @@
     badge.style.transform = "rotate("+(y*0.12).toFixed(1)+"deg)";   // S6: scroll-linked badge
     var s = sectionOf(y);
     hud.innerHTML = "<b>"+s[0]+"</b> &nbsp;"+s[1];
+    if(s[1] !== lastSecName){ lastSecName = s[1];
+      for(var mi = 0; mi < menuItems.length; mi++)
+        menuItems[mi].classList.toggle("cur", menuItems[mi].getAttribute("data-name") === s[1]);
+    }
     // dive: Z-axis growth at the photo's own aspect + bg layer lagging behind (S2)
+    if(y > L.diveTop - vh*1.2 && y < L.diveTop + L.diveSpan + vh*0.4){
     var dp = L.diveSpan>0 ? clamp01((y - L.diveTop)/L.diveSpan) : 0;
     var de = smooth(dp), dratio = divePhoto.h/Math.max(1,divePhoto.w);
     var fw = vw*(0.36 + 0.64*de), fh = fw*dratio;
@@ -1264,7 +1347,7 @@
     diveFrame.style.width = fw.toFixed(1)+"px";
     diveFrame.style.height = fh.toFixed(1)+"px";
     diveFrame.style.borderRadius = (26*(1-de)).toFixed(1)+"px";
-    diveBg.style.transform = "translateY("+(-58*dp).toFixed(1)+"px) scale("+(1+0.12*dp).toFixed(3)+")";
+    diveBg.style.transform = "translateY("+(-16*dp).toFixed(1)+"px) scale("+(1+0.04*dp).toFixed(3)+")"; // v7.5: gentle — at rest every background frame sits fully inside the stage
     // v7.2: the frame sinks as it grows — it starts raised and settles
     // down into the deep while the background layer lags far behind it
     diveFrame.style.transform = "translateY("+(-16*(1-de) + 4*de).toFixed(1)+"px)";
@@ -1272,8 +1355,10 @@
     diveCap.style.opacity = capP.toFixed(3);
     diveCap.children[0].style.transform = "translateX("+(-26*(1-capP)).toFixed(1)+"px)";
     diveCap.children[1].style.transform = "translateX("+(26*(1-capP)).toFixed(1)+"px)";
+    }
     // river: near-even column speeds, and every column advances in
     // ratchet steps (v7.2) — the city moves like machinery, not water
+    if(y > L.riverTop - vh*1.2 && y < L.riverTop + L.riverSpan + vh*0.4){
     var rp = L.riverSpan>0 ? clamp01((y - L.riverTop)/L.riverSpan) : 0;
     var re = smooth(rp);
     for(var i=0;i<cols.length;i++){
@@ -1282,12 +1367,8 @@
       var yy = -rEff * Math.min(travel, (TRAVEL_VH/100)*vh*0.92);
       cols[i].style.transform = "translate3d(0,"+yy.toFixed(1)+"px,0)";
     }
-    // places + essay: line-mask reveals on one shared grammar
-    var pp = clamp01((y - (L.placesTop - vh*0.85))/(vh*0.55));
-    placeInners.forEach(function(sp, i){
-      var li = clamp01((pp*1.5 - i*0.3)/0.6);
-      sp.style.transform = "translateY("+((1-easeOutC(li))*112).toFixed(1)+"%)";
-    });
+    }
+    // essay: line-mask reveals
     var fp = clamp01((y - (L.featTop - vh*0.8))/(vh*0.7));
     elineInners.forEach(function(sp, i){
       var li = clamp01((fp*1.5 - i*0.3)/0.6);
@@ -1297,14 +1378,14 @@
     // cinema screen settling — grandeur, nothing else competes
     if(featFrameEl) featFrameEl.style.transform = "translateY("+((0.5-fp)*10).toFixed(1)+"px)";
     // v7.2 golden hour: the whole grid drifts lazily against the scroll
-    if(goldMz){
+    if(goldMz && y + vh > L.goldTop - vh && y < L.goldTop + L.goldH + vh){
       var gp = clamp01((y + vh - L.goldTop)/(L.goldH + vh));
       goldMz.style.transform = "translateY("+((0.5-gp)*22).toFixed(1)+"px)";
     }
     // v7.3 the grove: canopies sway as the chapter passes — a breeze
     // written as a pure function of scroll position (step mode lands on
     // the same sway for the same y); reduced motion keeps the air still
-    if(groveCanopies.length){
+    if(groveCanopies.length && y + vh > L.greenTop - vh && y < L.greenTop + L.greenH + vh){
       var wp = clamp01((y + vh - L.greenTop)/(L.greenH + vh));
       for(var gci = 0; gci < groveCanopies.length; gci++){
         var gc = groveCanopies[gci];
@@ -1313,7 +1394,16 @@
         gc.el.style.transform = "rotate(" + (Math.sin(gph) * gc.amp).toFixed(2) + "deg) translateX(" + (Math.sin(gph * 0.9 + 1.3) * gc.amp * 2.4).toFixed(1) + "px)";
       }
     }
+    // still: the quiet frames crossfade as the chapter passes — a pure
+    // function of scroll position, like everything else in this engine
+    if(stillPool.length && y + vh > L.stillTop && y < L.stillTop + L.stillH){
+      var spp = clamp01((y - L.stillTop) / Math.max(1, L.stillH - vh));
+      var spos = spp * (stillPool.length - 1), si2 = Math.floor(spos), sf = spos - si2;
+      if(sf > 0.72 && si2 < stillPool.length - 1) setStill(si2, (sf - 0.72) / 0.28);
+      else setStill(si2);
+    }
     // noir: panels snap one at a time, like prints being flipped (Baum)
+    if(y > L.noirTop - vh*1.2 && y < L.noirTop + L.noirSpan + vh*0.4){
     var np = L.noirSpan>0 ? clamp01((y - L.noirTop)/L.noirSpan) : 0;
     var X = smooth(np)*L.nTravel, snapped = X, N = nightPool.length;
     if(N>1 && L.nTravel>0){
@@ -1330,13 +1420,14 @@
         noirPanels[npi].style.opacity = clamp01(1.2 - Math.abs(actF - npi)*0.6).toFixed(3);
     }
     noirTrack.style.transform = "translate3d("+(-snapped).toFixed(1)+"px,0,0)";
+    }
     // index: contact sheet develops mono -> colour as you pass (S5)
     var cnt = 0;
     for(var ti=0; ti<idxTiles.length; ti++){
       var t = idxTiles[ti];
       var devP = clamp01((y + vh*0.94 - t.top)/(vh*0.5));
       if(devP !== t.devP){
-        t.img.style.filter = devP>=0.995 ? "grayscale(0)" : "grayscale("+(1-devP).toFixed(3)+")";
+        t.el.style.opacity = (0.22 + 0.78*devP).toFixed(3);
         t.devP = devP;
       }
       if(devP>=0.995) cnt++;
@@ -1350,10 +1441,8 @@
       }
     }
     devCount = cnt;
-    if(cnt !== lastDevShown){ lastDevShown = cnt; navFrames.textContent = "FRAMES "+cnt+" / "+photos.length; }
+    lastDevShown = cnt;
     // finale: the photo inside the type scrubs with scroll; completion ceremony (S8)
-    var fpr = clamp01((y - (L.finTop - vh*0.9))/(vh*0.8));
-    finaleBig.style.backgroundPosition = "50% "+(fpr*100).toFixed(1)+"%";
     finDone.classList.toggle("show", y >= L.maxY-8 && devCount>=photos.length);
     // v7.2: anything already scrolled fully past counts as revealed — a
     // fast flick can carry a tile past the viewport between two
@@ -1387,20 +1476,41 @@
   window.addEventListener("resize", function(){ clearTimeout(rszT); rszT = setTimeout(function(){ L = null; }, 200); });
   window.addEventListener("load", function(){ L = null; });
 
-  /* ---------- rewind (D4: one small play in a utility part) ---------- */
-  document.getElementById("rewindBtn").addEventListener("click", function(){
+  /* ---------- back to top ---------- */
+  document.getElementById("topBtn").addEventListener("click", function(){
     window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
   });
+
+  /* ---------- chapter menu ---------- */
+  var menuBtn = document.getElementById("menuBtn"), chapterMenu = document.getElementById("chapterMenu");
+  var MENU_CHAPTERS = [["01","SEA","diveWrap"],["02","CITY","riverWrap"],["03","GREEN","greenSec"],["04","STILL","stillSec"],
+    ["05","STREET","streetSec"],["06","ANIMALS","creatSec"],["07","FULL SIZE","featured"],["08","SUNSET","goldSec"],
+    ["09","INDOORS","indSec"],["10","NIGHT","noirWrap"],["11","INDEX","indexSec"]];
+  function closeMenu(){ chapterMenu.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+  MENU_CHAPTERS.forEach(function(mc){
+    var b = document.createElement("button");
+    b.type = "button"; b.setAttribute("data-name", mc[1]);
+    b.innerHTML = "<span class=\"n\">" + mc[0] + "</span><span class=\"t\">" + mc[1] + "</span>";
+    b.addEventListener("click", function(){
+      closeMenu();
+      var target = document.getElementById(mc[2]);
+      if(target) window.scrollTo({ top: target.offsetTop, behavior: reduced ? "auto" : "smooth" });
+    });
+    chapterMenu.appendChild(b); menuItems.push(b);
+  });
+  menuBtn.addEventListener("click", function(){
+    var open = chapterMenu.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  document.addEventListener("click", function(e){
+    if(chapterMenu.classList.contains("open") && !chapterMenu.contains(e.target) && !menuBtn.contains(e.target)) closeMenu();
+  });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeMenu(); });
 
   /* ---------- loader (D3: the wall assembles as the % climbs) ---------- */
   var loader = document.getElementById("loader"), loadCount = document.getElementById("loadCount"),
       loadBar = document.getElementById("loadBar"), loadSheet = document.getElementById("loadSheet");
-  var sheetTiles = [];
-  shuffled.slice(110, 120).forEach(function(p, i){
-    var d = el("div","lt"); var im = el("img"); im.src = xs(p); im.alt=""; d.appendChild(im);
-    d.style.transitionDelay = (i*30) + "ms"; // v7.1: sheet assembles as a ripple, 30ms steps
-    loadSheet.appendChild(d); sheetTiles.push(d);
-  });
+  var sheetTiles = []; // v7.5: typographic loader — no contact sheet, no photos
   function sheetFor(lp){ // lp: 0..100
     var n = Math.floor(lp/10);
     sheetTiles.forEach(function(d, i){ d.classList.toggle("on", i < n); });
@@ -1425,7 +1535,7 @@
     photos.forEach(function(p){ preloadUrls[xs(p)] = 1; });
     preloadUrls[divePhoto.file] = 1;
     if(featured){ preloadUrls[featured.file] = 1; preloadUrls[sm(featured)] = 1; }
-    preloadUrls[stillPhoto.file] = 1;
+    stillPool.forEach(function(p){ preloadUrls[sm(p)] = 1; });
     nightPool.forEach(function(p){ preloadUrls[p.file] = 1; });
     var lbPhoto = (buckets[1] && buckets[1][5]) || featured || divePhoto;
     preloadUrls[lbPhoto.file] = 1;
@@ -1442,7 +1552,6 @@
       var vh = L.vh, maxY = L.maxY;
       var diveEnd = L.diveTop + (diveWrap.offsetHeight - vh)*0.99;
       var riverMid = L.riverTop + (wrap.offsetHeight - vh)*0.5;
-      var placesY = Math.max(0, placesSec.offsetTop - vh*0.12);
       var greenY = Math.min(maxY, document.getElementById("greenSec").offsetTop + Math.max(0, document.getElementById("greenSec").offsetHeight - vh)*0.45);
       var stillY = stillSec.offsetTop;
       var streetY = Math.min(maxY, document.getElementById("streetSec").offsetTop + Math.max(0, document.getElementById("streetSec").offsetHeight - vh)*0.45);
@@ -1456,7 +1565,6 @@
         [0.0, 0], [6.0, 0],
         [10.0, diveEnd], [11.4, diveEnd],
         [15.6, riverMid], [18.8, riverMid],
-        [20.4, placesY], [21.6, placesY],
         [23.2, greenY], [24.4, greenY],
         [25.8, stillY], [27.4, stillY],
         [28.8, streetY], [30.0, streetY],
@@ -1497,25 +1605,13 @@
       return k[k.length-1][1];
     }
 
-    // deterministic wall swap schedule (seeded; mirrors the live cadence)
-    var sSeed = 4242;
-    function srnd(){ sSeed = (sSeed*1103515245 + 12345) & 0x7fffffff; return sSeed/0x7fffffff; }
-    var tileEvents = wallTiles.map(function(){ return []; });
-    var sCursor = wallCursor;
-    for(var ev = 0; ev < 4; ev++){
-      var tev = 2.6 + ev*1.15, picks = [], guard = 0;
-      while(picks.length < 3 && guard < 12){ var ix = Math.floor(srnd()*wallTiles.length); guard++; if(picks.indexOf(ix) < 0) picks.push(ix); }
-      picks.forEach(function(px, kk){
-        tileEvents[px].push({ te: tev + kk*0.17, photo: wallPool[sCursor % wallPool.length] });
-        sCursor++;
-      });
-    }
-    var tileShown = wallTiles.map(function(tl){ return tl.img.getAttribute("src"); });
+    // v7.5: the wall is a title door — no tiles, no swap schedule
+    var tileEvents = [], tileShown = [];
 
     var LB_T0 = 16.2, LB_T1 = 18.5;
     var lbIdxS = photos.indexOf(lbPhoto);
     lbImg.src = lbPhoto.file;
-    lbCap.textContent = dispTag(lbPhoto) + "  ·  " + (lbIdxS + 1) + " / " + photos.length;
+    lbCap.textContent = prettyTag(lbPhoto);
 
     var typeTargets = [];
     [[ ".wall-title h1", 2.55, 0.070 ], [ ".dive-label h2", 7.4, 0.070 ],
@@ -1536,6 +1632,7 @@
 
     window.__render = function(t){
       if(!M) M = metrics();
+      if(!L) computeL(); // window load/resize may have invalidated L after metrics() cached M
       var vh = L.vh;
       var y = yAt(t);
       window.scrollTo(0, y);
@@ -1584,7 +1681,8 @@
         var rp2 = rv2.trig < 0 ? 0 : clamp01((t - rv2.trig)/rv2.prof.dur);
         var re2 = spring01(rp2, rv2.prof.c);
         rv2.el.style.opacity = clamp01(re2).toFixed(3);
-        rv2.el.style.transform = "translateY(" + (rv2.prof.rise*(1 - re2)).toFixed(1) + "px)";
+        var tilt2 = rv2.el.style.getPropertyValue("--tilt");
+        rv2.el.style.transform = "translateY(" + (rv2.prof.rise*(1 - re2)).toFixed(1) + "px)" + (tilt2 ? " rotate(" + tilt2 + ")" : "");
       }
       // lightbox window inside the river chapter — v7.1: spring landing
       // (opens on spring01 over 220ms with a slight overshoot, closes in 160ms)
@@ -1637,6 +1735,7 @@
     if(!window.CSS || !CSS.supports) return;
     if(!CSS.supports("backdrop-filter","blur(1px)")) return;
     if(!CSS.supports("backdrop-filter","url(\"#lgFeat\")")) return;
+    if(window.matchMedia && window.matchMedia("(pointer: coarse)").matches) return; // v7.5 perf: phones keep cheap glass (tint + blur); live displacement repaints are the scroll-jank suspect
     var defs = document.getElementById("lgDefs");
     if(!defs) return;
     var MAP = "data:image/png;base64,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";
