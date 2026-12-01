@@ -87,7 +87,8 @@
   /* retro-pop accents: washi tape on prints + a starburst sticker (kept sparse) */
   .tape{position:absolute; top:-9px; left:50%; width:84px; height:21px; margin-left:-42px;
     border-radius:2px; opacity:.5; z-index:3; box-shadow:0 1px 3px rgba(25,23,19,.15); pointer-events:none;}
-  .chip{display:inline-block; background:var(--accent); color:#FFF8EB; padding:4px 12px; border-radius:999px;
+  .chip{display:inline-block; background:rgba(255,248,235,.42); backdrop-filter:blur(10px) saturate(1.25); -webkit-backdrop-filter:blur(10px) saturate(1.25);
+    border:1px solid rgba(255,255,255,.65); color:var(--ink); padding:4px 12px; border-radius:999px;
     transform:rotate(-2deg); font-family:"Avenir Next","Segoe UI",system-ui,sans-serif; font-style:normal;
     font-size:11px; font-weight:700; letter-spacing:.16em; box-shadow:2.5px 2.5px 0 rgba(25,23,19,.85);}
   .wall-title{position:absolute; left:22px; bottom:9svh; z-index:6; max-width:min(560px,86vw);
@@ -402,10 +403,10 @@
      no backdrop-filter support, or the user asks for reduced transparency:
      every glass surface falls back to the solid paper colour. */
   @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-    .wall-title,.river-label,.glasscard{background:#FFF8EB;}
+    .wall-title,.river-label,.glasscard,.studio-btn,.chip{background:#FFF8EB;}
   }
   @media (prefers-reduced-transparency: reduce){
-    .wall-title,.river-label,.glasscard{background:#FFF8EB; backdrop-filter:none; -webkit-backdrop-filter:none;}
+    .wall-title,.river-label,.glasscard,.studio-btn,.chip{background:#FFF8EB; backdrop-filter:none; -webkit-backdrop-filter:none;}
     .wall-title.lg-on,.glasscard.lg-on{backdrop-filter:none; -webkit-backdrop-filter:none;}
     .lightbox{background:rgba(18,16,11,.94); backdrop-filter:none; -webkit-backdrop-filter:none;}
   }
@@ -439,12 +440,12 @@
   .l-mid{background:rgba(33,21,17,.42); backdrop-filter:blur(16px) saturate(1.2); -webkit-backdrop-filter:blur(16px) saturate(1.2);
     border:1px solid rgba(243,239,227,.20); border-radius:22px; padding:20px 22px;}
   @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-    .dive-cap,.noir-label,.gchap .chead,.featured .chead,.index .chead,.foot-nav,.l-mid,.chapter-menu,.menu-btn{background:#FFF8EB;}
+    .dive-cap,.noir-label,.gchap .chead,.featured .chead,.index .chead,.foot-nav,.l-mid,.chapter-menu,.menu-btn,.studio-btn,.chip{background:#FFF8EB;}
     .dive-cap,.noir-label,.l-mid{background:#211511;}
     .lightbox figcaption{background:rgba(18,16,11,.94);}
   }
   @media (prefers-reduced-transparency: reduce){
-    .dive-cap,.noir-label,.gchap .chead,.featured .chead,.index .chead,.foot-nav,.l-mid,.chapter-menu,.menu-btn{background:#FFF8EB; backdrop-filter:none; -webkit-backdrop-filter:none;}
+    .dive-cap,.noir-label,.gchap .chead,.featured .chead,.index .chead,.foot-nav,.l-mid,.chapter-menu,.menu-btn,.studio-btn,.chip{background:#FFF8EB; backdrop-filter:none; -webkit-backdrop-filter:none;}
     .dive-cap,.noir-label,.l-mid{background:#211511;}
     .lightbox figcaption{background:rgba(18,16,11,.94); backdrop-filter:none; -webkit-backdrop-filter:none;}
   }
@@ -485,12 +486,18 @@
   }
   /* v7.5 perf: on coarse pointers glass keeps its tint, border and shadow
      but drops backdrop sampling — repainting blurred backdrops over
-     scrolling content is the scroll-jank hog (trace: Paint/Raster spikes). */
+     scrolling content is the scroll-jank hog (trace: Paint/Raster spikes).
+     v7.10: that fallback silently deleted the liquid-glass feel on the
+     hero card and every chrome surface on touch devices (user-caught on
+     a real iPad: 「リキッドグラス感どこ行った？」). The lg script now tags
+     the chrome set .lg-on under coarse pointers too — this block must
+     NOT strip .lg-on elements. Non-lg surfaces (the huge feature card,
+     the noir label, the loader, the lightbox) keep the cheap treatment. */
   @media (pointer: coarse){
-    nav,.wall-title,.glasscard,.river-label,.dive-cap,.noir-label,.gchap .chead,.featured .chead,.index .chead,.foot-nav,.menu-btn,.chapter-menu,.lightbox{backdrop-filter:none; -webkit-backdrop-filter:none;}
-    .wall-title,.glasscard,.river-label,.gchap .chead,.featured .chead,.index .chead,.foot-nav,.menu-btn,.chapter-menu{background:rgba(255,248,235,.85);}
-    .dive-cap{background:rgba(33,21,17,.78);}
-    .noir-label{background:rgba(33,21,17,.82);}
+    nav,.wall-title:not(.lg-on),.glasscard:not(.lg-on),.river-label:not(.lg-on),.dive-cap:not(.lg-on),.noir-label:not(.lg-on),.gchap .chead:not(.lg-on),.featured .chead:not(.lg-on),.index .chead:not(.lg-on),.foot-nav:not(.lg-on),.menu-btn:not(.lg-on),.studio-btn:not(.lg-on),.chapter-menu:not(.lg-on),.chip:not(.lg-on),.lightbox{backdrop-filter:none; -webkit-backdrop-filter:none;}
+    .wall-title:not(.lg-on),.glasscard:not(.lg-on),.river-label:not(.lg-on),.gchap .chead:not(.lg-on),.featured .chead:not(.lg-on),.index .chead:not(.lg-on),.foot-nav:not(.lg-on),.menu-btn:not(.lg-on),.studio-btn:not(.lg-on),.chapter-menu:not(.lg-on){background:rgba(255,248,235,.85);}
+    .dive-cap:not(.lg-on){background:rgba(33,21,17,.78);}
+    .noir-label:not(.lg-on){background:rgba(33,21,17,.82);}
   }
 </style>
 </head>
@@ -528,7 +535,7 @@
   </svg>
   <div class="wall-title">
     <div class="eyebrow">PHOTOGRAPHY</div>
-    <h1>ALL THE<br><span class="outline">photos</span> I TOOK</h1>
+    <h1>ALL THE<br><span class="outline">photos</span><br>I TOOK</h1>
   </div>
 </header>
 
@@ -1998,7 +2005,10 @@
   var lp = 0;
   var lTimer = STEP ? null : setInterval(function(){
     lp = Math.min(100, lp + 4 + Math.random()*9);
-    loadCount.textContent = Math.floor(lp);
+    // v7.10 (user exception, this number only): the loader's big number
+    // is the archive's real photo count, derived from the manifest —
+    // never a hardcoded literal. The bar/sheet stay percentage-driven.
+    loadCount.textContent = Math.floor(lp/100 * photos.length);
     loadBar.style.width = lp+"%";
     sheetFor(lp);
     if(lp >= 100){
@@ -2129,11 +2139,11 @@
       var y = yAt(t);
       window.scrollTo(0, y);
       applyScroll(y);
-      // loader: count 0-100 over 1.6s, sheet assembles, slide away 1.6-2.3s
+      // loader: count climbs to the real photo count over 1.6s, sheet assembles, slide away 1.6-2.3s
       if(t < 2.3){
         loader.style.display = "flex";
         var lp2 = clamp01(t/1.6);
-        loadCount.textContent = Math.floor(lp2*100);
+        loadCount.textContent = Math.floor(lp2 * photos.length); // v7.10: real count, as in live mode
         loadBar.style.width = (lp2*100) + "%";
         sheetTiles.forEach(function(d, i){ d.classList.toggle("on", i < Math.floor(lp2*10)); });
         loader.style.transform = "translateY(" + (-101*easeOutC(clamp01((t - 1.6)/0.7))) + "%)";
@@ -2221,21 +2231,29 @@
    Character: darkroom plate / loupe — the rim bends, the centre only
    breathes a little magnification. Calm and precise, like the wall itself.
    Gates: no backdrop-filter, no url() support, or reduced transparency
-   requested -> nothing is applied; the plain v7.1 glass renders unchanged. */
+   requested -> nothing is applied; the plain v7.1 glass renders unchanged.
+   v7.10: coarse pointers are no longer locked out (the v7.5 lockout is
+   why the glass feel vanished on the user's iPad). Instead each build()
+   carries a coarseOk flag: the named chrome set (hero title card, nav
+   buttons, chapter menu, chapter tag chips) gets real displacement on
+   touch too; everything else (chapter plates, feature card, noir label,
+   loader, lightbox caption) stays blur/tint on coarse — the phone A/B
+   showed displacing every plate costs real long-task time on scroll. */
 (function(){
   try{
     if(!window.CSS || !CSS.supports) return;
     if(!CSS.supports("backdrop-filter","blur(1px)")) return;
     if(!CSS.supports("backdrop-filter","url(\"#lgFeat\")")) return;
-    if(window.matchMedia && window.matchMedia("(pointer: coarse)").matches) return; // v7.5 perf: phones keep cheap glass (tint + blur); live displacement repaints are the scroll-jank suspect
+    var COARSE = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
     var defs = document.getElementById("lgDefs");
     if(!defs) return;
     var MAP = "data:image/png;base64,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";
     var NS = "http://www.w3.org/2000/svg";
     var mq = window.matchMedia("(prefers-reduced-transparency: reduce)");
     var built = [];
-    function build(el, id, scale, pad, fx){
+    function build(el, id, scale, pad, fx, coarseOk){
       if(!el) return;
+      if(COARSE && !coarseOk) return; // v7.10 tiering: huge surfaces stay cheap on touch
       var f = document.createElementNS(NS,"filter");
       f.setAttribute("id", id);
       f.setAttribute("filterUnits","userSpaceOnUse");
@@ -2281,7 +2299,7 @@
       }
     }
     build(document.getElementById("featCard"), "lgFeat", 46, 20);
-    build(document.querySelector(".wall-title"), "lgTitle", 38, 16);
+    build(document.querySelector(".wall-title"), "lgTitle", 38, 16, null, true);
     /* v7.2: the plate travels — chapter plates, captions, the doormat,
        the loader panel. AFTER DARK's is smokier (scale 60, blur 22). */
     build(document.querySelector(".river-label"), "lgRiver", 40, 16, {blur:16, sat:1.25});
@@ -2292,6 +2310,17 @@
     build(document.querySelector(".l-mid"), "lgLoader", 42, 18, {blur:16, sat:1.2});
     document.querySelectorAll(".gchap .chead, .featured .chead, .index .chead").forEach(function(hd, hi){
       build(hd, "lgHead" + hi, 40, 16, {blur:16, sat:1.25});
+    });
+    /* v7.10: the chrome set — the Studio back-button, the menu button,
+       the chapter menu panel and the chapter tags get the same plate,
+       on touch devices too (user: 「studioに戻るボタンとタグもできる部分は
+       全部透明度が高いリキッドガラスにして」). Small surfaces, small scales:
+       the displacement stays bounded and cheap. */
+    build(document.getElementById("studioBtn"), "lgStudio", 20, 10, {blur:14, sat:1.25}, true);
+    build(document.getElementById("menuBtn"), "lgMenuBtn", 20, 10, {blur:14, sat:1.25}, true);
+    build(document.getElementById("chapterMenu"), "lgMenu", 30, 14, {blur:18, sat:1.25}, true);
+    document.querySelectorAll(".chip").forEach(function(cp, ci){
+      build(cp, "lgChip" + ci, 14, 8, {blur:10, sat:1.25}, true);
     });
     apply();
     if(mq.addEventListener) mq.addEventListener("change", apply);
