@@ -5541,12 +5541,8 @@
       .hana-desc, .bg-desc, .dom-desc { font-size: 13.5px; line-height: 1.65; color: #5c4c33; margin: 0 0 10px; }
       .hana-best, .bg-best, .dom-best { font-weight: 800; font-size: 13px; color: #7e1f14; min-height: 18px; margin: 4px 0 8px; }
       .hana-field, .hana-hand { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 8px 0; }
-      .hana-card { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: 44px; height: 62px; border-radius: 5px; background: linear-gradient(170deg, #fffdf4, #f1e8cf); border: 1.6px solid #8a5a2a; color: #3a2a14; box-shadow: 0 2px 5px rgba(30, 20, 5, 0.25); }
-      .hana-card b { font-size: 17px; line-height: 1.1; }
-      .hana-card i { font-style: normal; font-size: 9.5px; font-weight: 700; color: #77644a; }
-      .hana-card.kB { border-color: #c8a415; background: linear-gradient(170deg, #fffbe8, #f7e9a8); }
-      .hana-card.kB i { color: #8a6d00; }
-      .hana-card.kR i, .hana-card.kU i { color: #c0392b; }
+      .hana-card { display: inline-block; width: 44px; border-radius: 5px; overflow: hidden; background: #f4f3ef; box-shadow: 0 2px 5px rgba(30, 20, 5, 0.25); line-height: 0; }
+      .hana-card img { width: 100%; height: auto; display: block; }
       .hana-handbtn { background: none; border: none; padding: 0; cursor: pointer; touch-action: manipulation; }
       .hana-handbtn:disabled { opacity: 0.55; cursor: default; }
       .hana-handbtn:not(:disabled):hover .hana-card { transform: translateY(-5px); }
@@ -11260,6 +11256,7 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
               <p class="hana-desc" id="hanaStartDesc"></p>
               <p class="hana-best" id="hanaBestLine"></p>
               <p style="text-align:center;margin:6px 0 2px"><button type="button" class="w1-bigbtn" id="hanaStartBtn">対局スタート</button></p>
+              <p style="font-size:11px;color:#97835f;text-align:center;margin:6px 0 0">Card art: Louie Mantia, CC BY-SA 4.0 (via Wikimedia Commons)</p>
             </div>
             <p class="hana-info" id="hanaCpu"></p>
             <div class="hana-field" id="hanaField"></div>
@@ -33066,7 +33063,8 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
           return d;
         }
         d.className = "bj-card flip-in" + ((card.s === "♥" || card.s === "♦") ? " red" : "");
-        d.innerHTML = '<span class="r">' + card.r + '</span><span class="s">' + card.s + "</span>";
+        if (window.__bn505) { d.classList.add("bn505-on"); d.innerHTML = window.__bn505.face(card.r, card.s); }
+        else d.innerHTML = '<span class="r">' + card.r + '</span><span class="s">' + card.s + "</span>";
         return d;
       }
 
@@ -34188,7 +34186,8 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
     function cardEl(card) {
       var d = document.createElement("div");
       d.className = "bj-card flip-in" + ((card.s === "♥" || card.s === "♦") ? " red" : "");
-      d.innerHTML = '<span class="r">' + card.r + '</span><span class="s">' + card.s + "</span>";
+      if (window.__bn505) { d.classList.add("bn505-on"); d.innerHTML = window.__bn505.face(card.r, card.s); }
+      else d.innerHTML = '<span class="r">' + card.r + '</span><span class="s">' + card.s + "</span>";
       return d;
     }
     /* A face-down card wearing the equipped shop design (the
@@ -35717,7 +35716,8 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
         back.style.backgroundColor = "#31519e";
         var face = document.createElement("div");
         face.className = "bac-sq-face" + ((e.c.s === "♥" || e.c.s === "♦") ? " red" : "");
-        face.innerHTML = '<span class="r">' + e.c.r + '</span><span class="s">' + e.c.s + "</span>";
+        if (window.__bn505) { face.classList.add("bn505-on"); face.innerHTML = window.__bn505.face(e.c.r, e.c.s); }
+        else face.innerHTML = '<span class="r">' + e.c.r + '</span><span class="s">' + e.c.s + "</span>";
         var shade = document.createElement("div");
         shade.className = "bac-sq-shade";
         wrap.appendChild(face); wrap.appendChild(shade); wrap.appendChild(back);
@@ -71933,6 +71933,7 @@ window.__gqData.BANK.push({"id":"s51","cat":"science","q":{"ja":"フィボナッ
         return '<span class="hd-card back' + (bg ? " cb-on" : "") + '"' + (bg ? ' style="background:' + bg + '"' : "") + ">" + (bg ? "" : "?") + "</span>";
       }
       var red = (c & 3) === 1 || (c & 3) === 2;
+      if (window.__bn505) return '<span class="hd-card bn505-on' + (red ? " red" : "") + '" data-cv="' + c + '">' + window.__bn505.face(PK.RANK_CH[c >> 2], c & 3) + "</span>";
       return '<span class="hd-card' + (red ? " red" : "") + '" data-cv="' + c + '"><span class="r">' + PK.RANK_CH[c >> 2] + '</span><span class="s">' + PK.SUIT_GLYPH[c & 3] + "</span></span>";
     }
     function render() {
@@ -73076,6 +73077,7 @@ window.__gqData.BANK.push({"id":"s51","cat":"science","q":{"ja":"フィボナッ
         return '<span class="hd-card back' + (bg ? " cb-on" : "") + '"' + (bg ? ' style="background:' + bg + '"' : "") + ">" + (bg ? "" : "?") + "</span>";
       }
       var red = (c & 3) === 1 || (c & 3) === 2;
+      if (window.__bn505) return '<span class="hd-card bn505-on' + (red ? " red" : "") + '" data-cv="' + c + '">' + window.__bn505.face(PK.RANK_CH[c >> 2], c & 3) + "</span>";
       return '<span class="hd-card' + (red ? " red" : "") + '" data-cv="' + c + '"><span class="r">' + PK.RANK_CH[c >> 2] + '</span><span class="s">' + PK.SUIT_GLYPH[c & 3] + "</span></span>";
     }
 
@@ -77993,6 +77995,7 @@ window.__gqData.BANK.push({"id":"s51","cat":"science","q":{"ja":"フィボナッ
       var d = document.createElement("span");
       if (back) { d.className = "cz2-card back"; d.textContent = "?"; return d; }
       d.className = "cz2-card" + (c.s === 1 || c.s === 2 ? " red" : "");
+      if (window.__bn505) { d.classList.add("bn505-on"); d.innerHTML = window.__bn505.face(c.r, c.s); return d; }
       d.innerHTML = "";
       var r = document.createElement("span"); r.textContent = c.r;
       var s = document.createElement("span"); s.className = "cz2-card-suit"; s.textContent = SUITS[c.s] || "";
@@ -133553,8 +133556,9 @@ window.__bn355 = {
    Payments ride module 26 earn keys (hanafudaWin / backgammonWin /
    dominoWin) with a unique key per finished game, so a game pays once.
    Records ride arcade-hanafuda-v1 / arcade-backgammon-v1 /
-   arcade-domino-v1. No emoji anywhere; card and tile art is drawn with
-   styled text and CSS shapes. */
+   arcade-domino-v1. No emoji anywhere. BN-504: the hanafuda faces are
+   real card artwork (see HANA_ART); backgammon / domino art is still
+   drawn with styled text and CSS shapes. */
 (function () {
   "use strict";
   var LANGS = ["ja", "en", "ko", "zh", "zht", "es", "fr", "de", "pt", "it"];
@@ -133597,6 +133601,26 @@ window.__bn355 = {
       ["As", "U", "P", "P"], ["A", "U", "P", "P"], ["B", "A", "N", "P"], ["B", "P", "P", "P"]
     ];
     var KIND_LBL = { B: "光", A: "種", R: "赤短", U: "青短", N: "短冊", P: "カス" };
+    /* BN-504: real hanafuda faces for all 48 cards (the BN-358 text
+       faces are retired). Artwork: Louie Mantia's hanafuda set via
+       Wikimedia Commons, CC BY-SA 4.0 — per-file license record in
+       STATUS-BN504. Files live in assets/hanafuda/, SVGO-optimised
+       (floatPrecision 1). Index order matches the deck: month x 4 +
+       slot, the same order as KINDS. */
+    var HANA_ART = [
+      "January_Hikari", "January_Tanzaku", "January_Kasu_1", "January_Kasu_2",
+      "February_Tane", "February_Tanzaku", "February_Kasu_1", "February_Kasu_2",
+      "March_Hikari", "March_Tanzaku", "March_Kasu_1", "March_Kasu_2",
+      "April_Tane", "April_Tanzaku", "April_Kasu_1", "April_Kasu_2",
+      "May_Tane", "May_Tanzaku", "May_Kasu_1", "May_Kasu_2",
+      "June_Tane", "June_Tanzaku", "June_Kasu_1", "June_Kasu_2",
+      "July_Tane", "July_Tanzaku", "July_Kasu_1", "July_Kasu_2",
+      "August_Hikari", "August_Tane", "August_Kasu_1", "August_Kasu_2",
+      "September_Tane", "September_Tanzaku", "September_Kasu_1", "September_Kasu_2",
+      "October_Tane", "October_Tanzaku", "October_Kasu_1", "October_Kasu_2",
+      "November_Hikari", "November_Tane", "November_Tanzaku", "November_Kasu",
+      "December_Hikari", "December_Kasu_1", "December_Kasu_2", "December_Kasu_3"
+    ];
     function cMonth(c) { return Math.floor(c / 4); }
     function cKind(c) { var k = KINDS[cMonth(c)][c % 4]; return k.charAt(0); }
     function cTag(c) { var k = KINDS[cMonth(c)][c % 4]; return k.length > 1 ? k.charAt(1) : ""; }
@@ -133732,9 +133756,11 @@ window.__bn355 = {
     function cardEl(c, cls) {
       var d = document.createElement("span");
       d.className = "hana-card k" + cKind(c) + (cls ? " " + cls : "");
-      var m = document.createElement("b"); m.textContent = MN[cMonth(c)];
-      var k = document.createElement("i"); k.textContent = KIND_LBL[cKind(c)];
-      d.appendChild(m); d.appendChild(k);
+      var img = document.createElement("img");
+      img.src = "assets/hanafuda/" + HANA_ART[c] + ".svg";
+      img.alt = MN[cMonth(c)] + " " + KIND_LBL[cKind(c)];
+      img.draggable = false;
+      d.appendChild(img);
       return d;
     }
     function capLine(cap) {
@@ -169481,6 +169507,145 @@ try {
       return el ? el.href : null;
     }
   };
+})();
+/* ================= BN-505: canonical playing-card faces =================
+   One shared card-face component for every title that shows playing
+   cards (the BN-488 pattern: one canonical design, every consumer
+   renders through it). Faces are generated SVG in the real card
+   language: pip layouts for 2-10 in the international pattern,
+   two-headed court figures for J/Q/K, a large centre pip for aces
+   (ornamental ring on the ace of spades), and indices in both
+   corners (the far one rotated). viewBox 0 0 54 76 matches the
+   .bj-card box; the same art scales into .hd-card and .cz2-card.
+   Consumers: module 15 (blackjack), module 16 (baccarat / video
+   poker / slots gamble / squeeze), module 41 + 43 (holdem solo /
+   MP), module 47 (casino2 titles via CZ2.cardEl). Each consumer
+   keeps its own wrapper element, size, animation and card-back
+   handling; only the face drawing is shared. If this module is
+   missing, consumers fall back to their old text face.
+   Artwork is drawn in-house (French-pattern court figures); no
+   external assets, no manufacturer deck design is copied. */
+(function () {
+  "use strict";
+var SUIT_COLOR = ["#26262e", "#c0272d", "#c0272d", "#26262e"];
+var SUIT_GLYPH = ["♠", "♥", "♦", "♣"];
+/* pip paths in a -10..10 box, y down */
+var PIP = [
+  /* spade */ "M0 -9.2 C3.8 -4.6 9 0.2 9 3.8 C9 6.2 7.2 7.8 4.9 7.8 C3.1 7.8 1.7 7 1.1 5.6 C1.5 7.6 2.7 9.2 4.2 10.6 L-4.2 10.6 C-2.7 9.2 -1.5 7.6 -1.1 5.6 C-1.7 7 -3.1 7.8 -4.9 7.8 C-7.2 7.8 -9 6.2 -9 3.8 C-9 0.2 -3.8 -4.6 0 -9.2 Z",
+  /* heart */ "M0 8.6 C-5.8 3.4 -9.6 -0.6 -9.6 -4.4 C-9.6 -7.8 -7 -10 -4.3 -10 C-2.2 -10 -0.6 -8.8 0 -7 C0.6 -8.8 2.2 -10 4.3 -10 C7 -10 9.6 -7.8 9.6 -4.4 C9.6 -0.6 5.8 3.4 0 8.6 Z",
+  /* diamond */ "M0 -10 L7.2 0 L0 10 L-7.2 0 Z",
+  /* club */ null /* composed of circles + stem below */
+];
+function pipPath(suit, x, y, scale, flip) {
+  var s = (flip ? -scale : scale);
+  if (suit === 3) {
+    var g = '<g transform="translate(' + x + " " + y + ") scale(" + scale + (flip ? " " + (-scale) : "") + ')">';
+    g += '<circle cx="0" cy="-4.6" r="5.4"/><circle cx="-5" cy="3.2" r="5.4"/><circle cx="5" cy="3.2" r="5.4"/>';
+    g += '<path d="M0 2.8 C0.8 5.2 2 7.4 3.6 9.6 L-3.6 9.6 C-2 7.4 -0.8 5.2 0 2.8 Z"/></g>';
+    return g;
+  }
+  return '<path transform="translate(' + x + " " + y + ") scale(" + scale + " " + s + ')" d="' + PIP[suit] + '"/>';
+}
+function pip(suit, x, y, scale, flip, color) {
+  return '<g fill="' + color + '">' + pipPath(suit, x, y, scale, flip) + "</g>";
+}
+/* pip layouts: [x, y, flip] with columns L=16.5 C=27 R=37.5 */
+var LAY = {
+  "2": [[27, 17, 0], [27, 59, 1]],
+  "3": [[27, 17, 0], [27, 38, 0], [27, 59, 1]],
+  "4": [[16.5, 17, 0], [37.5, 17, 0], [16.5, 59, 1], [37.5, 59, 1]],
+  "5": [[16.5, 17, 0], [37.5, 17, 0], [27, 38, 0], [16.5, 59, 1], [37.5, 59, 1]],
+  "6": [[16.5, 17, 0], [37.5, 17, 0], [16.5, 38, 0], [37.5, 38, 0], [16.5, 59, 1], [37.5, 59, 1]],
+  "7": [[16.5, 17, 0], [37.5, 17, 0], [27, 27.5, 0], [16.5, 38, 0], [37.5, 38, 0], [16.5, 59, 1], [37.5, 59, 1]],
+  "8": [[16.5, 17, 0], [37.5, 17, 0], [27, 27.5, 0], [16.5, 38, 0], [37.5, 38, 0], [27, 48.5, 1], [16.5, 59, 1], [37.5, 59, 1]],
+  "9": [[16.5, 17, 0], [37.5, 17, 0], [16.5, 28.5, 0], [37.5, 28.5, 0], [27, 38, 0], [16.5, 47.5, 1], [37.5, 47.5, 1], [16.5, 59, 1], [37.5, 59, 1]],
+  "10": [[16.5, 17, 0], [37.5, 17, 0], [27, 23, 0], [16.5, 28.5, 0], [37.5, 28.5, 0], [16.5, 47.5, 1], [37.5, 47.5, 1], [27, 53, 1], [16.5, 59, 1], [37.5, 59, 1]]
+};
+function indexGroup(rank, suit, color) {
+  var fs = rank === "10" ? 8.6 : 10.5;
+  return '<text x="5" y="10.6" text-anchor="middle" font-size="' + fs + '" font-weight="800" fill="' + color + '">' + rank + "</text>" +
+    pip(suit, 5, 16.4, 0.30, false, color);
+}
+var COURT_PALETTE = [
+  { robe: "#3b4a6b", trim: "#d4af37", panel: "#eceef4" },
+  { robe: "#a02334", trim: "#f0c75e", panel: "#fbeaea" },
+  { robe: "#2e5f8a", trim: "#f0c75e", panel: "#e9f0f8" },
+  { robe: "#3f6b4f", trim: "#d4af37", panel: "#eaf3ec" }
+];
+function courtHalf(rank, suit, color) {
+  var P = COURT_PALETTE[suit];
+  var g = "";
+  if (rank === "K") {
+    g += '<path d="M18.6 19.4 L20 12.6 L23.2 16.6 L27 11.4 L30.8 16.6 L34 12.6 L35.4 19.4 Z" fill="#e9b83a" stroke="#8a6d1f" stroke-width="0.7"/>';
+    g += '<rect x="18.6" y="19.4" width="16.8" height="2.8" fill="#c9972f" stroke="#8a6d1f" stroke-width="0.6"/>';
+    g += '<path d="M36.9 13.5 L36.9 28.5" stroke="#9aa3ad" stroke-width="1.7"/><path d="M34.2 16.8 L39.6 16.8" stroke="#c9972f" stroke-width="1.7"/><circle cx="36.9" cy="12.2" r="1.4" fill="#c9972f"/><path d="M36.9 13.5 L35.2 16.8 L38.6 16.8 Z" fill="#c8cdd4"/>';
+    g += '<circle cx="27" cy="25.6" r="4.7" fill="#f2c894"/>';
+    g += '<path d="M22.6 27.4 Q27 33.5 31.4 27.4 Q30.8 31.8 27 32.4 Q23.2 31.8 22.6 27.4 Z" fill="#ddd6c4"/>';
+    g += '<circle cx="25.2" cy="24.8" r="0.75" fill="#26262e"/><circle cx="28.8" cy="24.8" r="0.75" fill="#26262e"/>';
+    g += '<path d="M18.9 38 L20.4 30.8 Q27 28.4 33.6 30.8 L35.1 38 Z" fill="' + P.robe + '"/>';
+    g += '<path d="M20.4 30.8 Q27 28.4 33.6 30.8 L32.9 33.4 Q27 31.2 21.1 33.4 Z" fill="' + P.trim + '"/>';
+    g += pip(suit, 27, 35.6, 0.34, false, P.trim);
+  } else if (rank === "Q") {
+    g += '<path d="M20.2 18.8 L21.4 12.8 L24.4 16.4 L27 12.2 L29.6 16.4 L32.6 12.8 L33.8 18.8 Z" fill="#e9b83a" stroke="#8a6d1f" stroke-width="0.7"/>';
+    g += '<rect x="20.2" y="18.8" width="13.6" height="2.4" fill="#c9972f" stroke="#8a6d1f" stroke-width="0.6"/>';
+    g += '<circle cx="27" cy="24.6" r="5.6" fill="#7a4a21"/>';
+    g += '<circle cx="27" cy="25" r="4.3" fill="#f2c894"/>';
+    g += '<circle cx="25.4" cy="24.4" r="0.7" fill="#26262e"/><circle cx="28.6" cy="24.4" r="0.7" fill="#26262e"/>';
+    g += '<path d="M25.2 27.6 Q27 28.8 28.8 27.6" stroke="#b05a41" stroke-width="0.8" fill="none"/>';
+    g += '<path d="M19.4 38 L21 30.4 Q27 28 33 30.4 L34.6 38 Z" fill="' + P.robe + '"/>';
+    g += '<path d="M21 30.4 Q27 28 33 30.4 Q30.5 34.5 27 34.5 Q23.5 34.5 21 30.4 Z" fill="' + P.trim + '" opacity="0.55"/>';
+    g += '<g fill="#c0272d"><circle cx="23.4" cy="35.6" r="1.15"/><circle cx="21.9" cy="34.2" r="1.05"/><circle cx="24.9" cy="34.2" r="1.05"/><circle cx="22.6" cy="33" r="1.05"/><circle cx="24.2" cy="33" r="1.05"/></g><path d="M23.4 35.4 L23.4 37.6" stroke="#3f6b4f" stroke-width="0.8"/>';
+    g += pip(suit, 31.6, 35.2, 0.32, false, color);
+  } else { /* J */
+    g += '<path d="M20.8 20.4 Q27 12.4 33.2 20.4 L33.2 22 L20.8 22 Z" fill="' + P.robe + '"/>';
+    g += '<rect x="19.9" y="21.4" width="14.2" height="2.2" rx="1.1" fill="' + P.trim + '"/>';
+    g += '<circle cx="27" cy="25.8" r="4.4" fill="#f2c894"/>';
+    g += '<circle cx="25.4" cy="25.2" r="0.7" fill="#26262e"/><circle cx="28.6" cy="25.2" r="0.7" fill="#26262e"/>';
+    g += '<path d="M25.2 28.4 Q27 29.6 28.8 28.4" stroke="#b05a41" stroke-width="0.8" fill="none"/>';
+    g += '<path d="M35.4 12.5 L35.4 38" stroke="#8a6d1f" stroke-width="1.5"/><path d="M35.4 12.5 L39.4 15.6 L35.4 19.6 L31.9 15.9 Z" fill="#c8cdd4" stroke="#8a8f9c" stroke-width="0.5"/>';
+    g += '<path d="M19.4 38 L21.2 31 Q27 28.6 32.8 31 L34.6 38 Z" fill="' + P.robe + '"/>';
+    g += '<path d="M24.2 29.6 L27 33.4 L29.8 29.6 L29.8 38 L24.2 38 Z" fill="#f4f1e6"/>';
+    g += pip(suit, 27, 35.8, 0.30, false, P.trim);
+  }
+  return g;
+}
+function face(rank, suit) {
+  var color = SUIT_COLOR[suit];
+  var s = '<svg class="bn505-face" viewBox="0 0 54 76" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
+  s += '<rect x="0.8" y="0.8" width="52.4" height="74.4" rx="5" fill="#ffffff" stroke="#b9bec8" stroke-width="1"/>';
+  s += indexGroup(rank, suit, color);
+  s += '<g transform="translate(54 76) rotate(180)">' + indexGroup(rank, suit, color) + "</g>";
+  if (LAY[rank]) {
+    for (var i = 0; i < LAY[rank].length; i++) {
+      var p = LAY[rank][i];
+      s += pip(suit, p[0], p[1], 0.52, !!p[2], color);
+    }
+  } else if (rank === "A") {
+    if (suit === 0) s += '<circle cx="27" cy="38" r="19.5" fill="none" stroke="#d4af37" stroke-width="1.1"/>';
+    s += pip(suit, 27, 38, suit === 0 ? 1.55 : 1.35, false, color);
+  } else { /* courts */
+    var P = COURT_PALETTE[suit];
+    s += '<rect x="13.5" y="9" width="27" height="58" rx="2.5" fill="' + P.panel + '" stroke="' + color + '" stroke-width="0.9"/>';
+    var half = courtHalf(rank, suit, color);
+    s += half + '<g transform="translate(54 76) rotate(180)">' + half + "</g>";
+  }
+  s += "</svg>";
+  return s;
+}
+
+  function suitIndex(s) {
+    if (typeof s === "number") return s & 3;
+    var g = ["\u2660", "\u2665", "\u2666", "\u2663"].indexOf(s);
+    return g >= 0 ? g : 0;
+  }
+  function faceOf(rank, suit) { return face(String(rank), suitIndex(suit)); }
+  var css = ".bn505-face{display:block;width:100%;height:100%}" +
+    ".bj-card.bn505-on,.hd-card.bn505-on,.cz2-card.bn505-on{padding:0;overflow:hidden}" +
+    ".bac-sq-face.bn505-on{padding:0}";
+  var st = document.createElement("style");
+  st.id = "bn505Css"; st.textContent = css;
+  document.head.appendChild(st);
+  window.__bn505 = { marker: "bn505-1", face: faceOf };
 })();
 </script>
 <style id="csheet-style">
