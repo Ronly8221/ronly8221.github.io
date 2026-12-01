@@ -701,7 +701,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 
         .bv-stagewrap { flex: 1 1 auto; min-height: 0; }
 
-        /* The rings/force toggle moves out of the canvas into this
+        /* The rings/sphere toggle moves out of the canvas into this
            control row above it (module 61 reparents it on narrow
            screens), so no sector label can sit under it. */
         .bv-arrange-slot { display: none; justify-content: flex-end; padding: 0 10px 6px; }
@@ -1300,8 +1300,9 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
 /* ================================================================
    Module 61 — Brain view (ブレイン・ビュー), brain-integration round
    (2026-11-15). The knowledge library drawn as a point-cloud brain:
-   three views over the SAME real data — brain / 2D force graph /
-   shelf list. Graph data is the lazy asset assets/brain-data.js
+   three views over the SAME real data — brain / 2D graph (aligned
+   rings + 3D sphere; the force layout was replaced by the sphere
+   on 2026-12-01) / shelf list. Graph data is the lazy asset assets/brain-data.js
    (regenerated from the current library by
    ~/workspace/arcade-brain-integration/gen-brain-data.mjs): an edge
    exists only where two titles share a keyword (Intl.Segmenter
@@ -1355,7 +1356,7 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
   "groundFig": {"ja":"同じ図解タイプ「{0}」","en":"Same diagram type “{0}”","ko":"같은 도해 타입 「{0}」","zh":"相同图解类型「{0}」","zht":"相同圖解類型「{0}」","es":"Mismo tipo de diagrama «{0}»","fr":"Même type de diagramme « {0} »","de":"Gleicher Diagrammtyp „{0}“","pt":"Mesmo tipo de diagrama: {0}","it":"Stesso tipo di diagramma «{0}»"},
   "groundKw": {"ja":"共通の言葉「{0}」","en":"Shared word “{0}”","ko":"공통 키워드 「{0}」","zh":"共同词汇「{0}」","zht":"共通關鍵字「{0}」","es":"Palabra clave común «{0}»","fr":"Mot-clé commun « {0} »","de":"Gemeinsames Wort „{0}“","pt":"Palavra comum: {0}","it":"Parola chiave comune «{0}»"},
   "hintBrain": {"ja":"ドラッグで回転 ・ ピンチ／ホイールでズーム ・ タップで開く","en":"Drag to rotate · Pinch / scroll to zoom · Tap to open","ko":"드래그로 회전 ・ 핀치/휠로 줌 ・ 탭으로 열기","zh":"拖动以旋转 ・ 双指缩放/滚轮缩放 ・ 点击以打开","zht":"拖曳以旋轉 ・ 縮放以放大縮小 ・ 點擊以開啟","es":"Arrastra para rotar ・ Pellizca o usa la rueda para hacer zoom ・ Toca para abrir","fr":"Faire glisser pour faire pivoter ・ Pincer/molette pour zoomer ・ Taper pour ouvrir","de":"Ziehen zum Drehen ・ Zoomen mit Pinch/Rad ・ Tippen zum Öffnen","pt":"Arraste para girar ・ Pinça/Roda para zoom ・ Toque para abrir","it":"Trascina per ruotare ・ Pizzica/rotella per zoomare ・ Tocca per aprire"},
-  "hintGraph": {"ja":"ドラッグで移動 ・ ピンチ／ホイールでズーム ・ タップで開く","en":"Drag to pan · Pinch / scroll to zoom · Tap to open","ko":"드래그로 이동 ・ 핀치/휠로 줌 ・ 탭으로 열기","zh":"拖动以移动 ・ 双指缩放/滚轮缩放 ・ 点击以打开","zht":"拖曳以移動 ・ 縮放以放大縮小 ・ 點擊以開啟","es":"Arrastra para mover ・ Pellizca o usa la rueda para hacer zoom ・ Toca para abrir","fr":"Faire glisser pour déplacer ・ Pincer/molette pour zoomer ・ Taper pour ouvrir","de":"Ziehen zum Verschieben ・ Zoomen mit Pinch/Rad ・ Tippen zum Öffnen","pt":"Arraste para mover ・ Pinça/Roda para zoom ・ Toque para abrir","it":"Trascina per spostare ・ Pizzica/rotella per zoomare ・ Tocca per aprire"},
+  "hintSphere": {"ja":"ドラッグで回転 ・ ピンチ／ホイールでズーム ・ タップで開く（球体表示：棚が球面の帯、項目が緯度経度の格子）","en":"Drag to rotate · Pinch / scroll to zoom · Tap to open (sphere view: shelves are bands on a globe, items on a lat/long lattice)","ko":"드래그로 회전 ・ 핀치/휠로 줌 ・ 탭으로 열기 (구체 보기: 선반은 구면의 띠, 항목은 위도 경도 격자)","zh":"拖动以旋转 ・ 双指缩放/滚轮缩放 ・ 点击以打开（球体视图：架子是球面上的带，条目是经纬网格）","zht":"拖曳以旋轉 ・ 縮放以放大縮小 ・ 點擊以開啟（球體檢視：書架是球面上的帶，條目是經緯網格）","es":"Arrastra para rotar ・ Pellizca o usa la rueda para hacer zoom ・ Toca para abrir (vista esférica: los estantes son bandas en un globo, los elementos una retícula de latitud/longitud)","fr":"Faire glisser pour faire pivoter ・ Pincer/molette pour zoomer ・ Taper pour ouvrir (vue sphère : les rayons sont des bandes sur un globe, les éléments un treillis latitude/longitude)","de":"Ziehen zum Drehen ・ Zoomen mit Pinch/Rad ・ Tippen zum Öffnen (Kugelansicht: Regale sind Bänder auf einem Globus, Objekte ein Breiten-/Längengitter)","pt":"Arraste para girar ・ Pinça/Roda para zoom ・ Toque para abrir (vista esférica: as estantes são faixas num globo, os itens uma grade de latitude/longitude)","it":"Trascina per ruotare ・ Pizzica/rotella per zoomare ・ Tocca per aprire (vista sfera: gli scaffali sono bande su un globo, gli elementi un reticolo latitudine/longitudine)"},
   "legend": {"ja":"棚 — タップでフォーカス","en":"Shelves — tap to focus","ko":"선반 — 탭하여 포커스","zh":"架子 — 点击以聚焦","zht":"書架 — 點擊以聚焦","es":"Estantes — Toca para enfocar","fr":"Rayons — Taper pour faire le focus","de":"Regal — zum Fokussieren tippen","pt":"Estantes — Toque para focar","it":"Scaffale — Tocca per mettere a fuoco"},
   "linksHead": {"ja":"関連リンク","en":"Related links","ko":"관련 링크","zh":"相关链接","zht":"相關連結","es":"Enlaces relacionados","fr":"Liens associés","de":"Verwandte Links","pt":"Links relacionados","it":"Link correlati"},
   "loading": {"ja":"読み込み中…","en":"Loading…","ko":"불러오는 중…","zh":"加载中…","zht":"讀取中…","es":"Cargando...","fr":"Chargement en cours…","de":"Wird geladen…","pt":"Carregando...","it":"Caricamento in corso..."},
@@ -1365,7 +1366,7 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
   "viewBrain": {"ja":"脳","en":"Brain","ko":"뇌","zh":"大脑","zht":"大腦","es":"Cerebro","fr":"Cerveau","de":"Gehirn","pt":"Cérebro","it":"Cervello"},
   "viewGraph": {"ja":"2Dグラフ","en":"2D Graph","ko":"2D 그래프","zh":"2D 视图","zht":"2D 圖表","es":"Gráfico 2D","fr":"Graphique 2D","de":"2D-Graph","pt":"Gráfico 2D","it":"Grafico 2D"},
   "arrRings": {"ja":"整列（リング）","en":"Aligned (Rings)","ko":"정렬 (링)","zh":"排列（圆环）","zht":"排列（圓環）","es":"Alineado (Anillos)","fr":"Aligné (Anneaux)","de":"Ausrichtung (Ring)","pt":"Alinhado (Anéis)","it":"Allineato (Anelli)"},
-  "arrForce": {"ja":"力学","en":"Force","ko":"역학","zh":"力学","zht":"力學","es":"Mecánica","fr":"Mécanique","de":"Mechanik","pt":"Mecânica","it":"Meccanica"},
+  "arrSphere": {"ja":"3D球体","en":"3D Sphere","ko":"3D 구체","zh":"3D球体","zht":"3D球體","es":"Esfera 3D","fr":"Sphère 3D","de":"3D-Kugel","pt":"Esfera 3D","it":"Sfera 3D"},
   "hubTitle": {"ja":"知識ライブラリ","en":"Knowledge Library","ko":"지식 라이브러리","zh":"知识库","zht":"知識庫","es":"Biblioteca de conocimientos","fr":"Bibliothèque de connaissances","de":"Wissensbibliothek","pt":"Biblioteca de conhecimento","it":"Libreria di conoscenze"},
   "hintRings": {"ja":"ドラッグで移動 ・ ピンチ／ホイールでズーム ・ タップで開く（整列表示：棚が角度、項目が格子）","en":"Drag to move · Pinch/scroll to zoom · Tap to open (aligned view: shelves are angles, items are a lattice)","ko":"드래그로 이동 · 핀치/휠로 줌 · 탭으로 열기 (정렬 보기: 선반은 각도, 항목은 격자)","zh":"拖动以移动 · 双指缩放/滚轮缩放 · 点击以打开（排列视图：架子是角度，条目是格子）","zht":"拖曳以移動 · 縮放以放大縮小 · 點擊以開啟（排列檢視：書架是角度，條目是格子）","es":"Arrastra para mover · Pellizca o usa la rueda para hacer zoom · Toca para abrir (vista alineada: los estantes son ángulos, los elementos una retícula)","fr":"Faire glisser pour déplacer · Pincer/molette pour zoomer · Taper pour ouvrir (vue alignée : les rayons sont des angles, les éléments un treillis)","de":"Ziehen zum Verschieben · Zoomen mit Pinch/Rad · Tippen zum Öffnen (Ausrichtungsansicht: Regale sind Winkel, Objekte ein Gitter)","pt":"Arraste para mover · Pinça/Roda para zoom · Toque para abrir (vista alinhada: as estantes são ângulos, os itens uma grade)","it":"Trascina per spostare · Pizzica/rotella per zoomare · Tocca per aprire (vista allineata: gli scaffali sono angoli, gli elementi un reticolo)"},
   "viewList": {"ja":"棚リスト","en":"Shelf List","ko":"선반 리스트","zh":"架子列表","zht":"書架列表","es":"Lista de estantes","fr":"Liste des rayons","de":"Regalliste","pt":"Lista de estantes","it":"Elenco scaffali"},
@@ -1426,7 +1427,6 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
   function gauss() { var u = 0, v = 0; while (!u) u = rnd(); while (!v) v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
   function coreF(x, y) { var dx = x - 500, dy = y - 205, d = Math.sqrt(dx * dx + dy * dy); return d < 90 ? (1 - d / 90) : 0; }
   var FITB = { cx: 500, cy: 245, w: 1136, h: 660 };
-  var FITG = { cx: 500, cy: 360, w: 1000, h: 720 };
   /* Portrait fit box (brain-mobile round): the non-orphan nodes'
      bounds with a small margin, computed in layoutBrain. On a tall
      narrow stage the full content box (orphan ring included) leaves
@@ -1446,9 +1446,8 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
   var topics = [], BD = null, N = 0, EDGES = [];
   var genreOf = [];
   var adj = [], deg = [], isOrphan = [], nodeRgb = [], nodeCss = [];
-  var bx, by, bz, gx, gy, gvx, gvy, TW, projCache, mx, my;
+  var bx, by, bz, TW, projCache, mx, my;
   var dust = [];
-  var gAnchor = [];
   var stats = { nodes: 0, edges: 0, wordEdges: 0, figs: 0, orphans: 0 };
   /* BN-292: view order + initial view in ONE place: opens on the
      2D graph; switch reads graph | brain | list. */
@@ -1483,16 +1482,28 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
   var pulses = [], lastPulse = 0;
   var morph = { active: false, t0: 0, from: null, to: null };
   var camAnim = null;
-  var simT = 0, simActive = false;
   /* 2D graph arrangements: "rings" (default — the deterministic polar
      grid from the DdAE38 study: shelf = angular sector proportional to
      item count, items on an angle x radius lattice, closed-form, no
-     physics, identical on every open) and "force" (the original
-     force-directed layout, kept as the alternate). */
+     physics, identical on every open) and "sphere" (2026-12-01, at
+     Ryuichi's word replacing the old force-directed layout: every
+     item on a 3D sphere, shelves as latitude bands whose area is
+     proportional to item count, items on a lat/long lattice inside
+     each band, rotated with the same quaternion trackball as the
+     brain view). */
   var arrange = "rings";
   var rx, ry, sectors = [], ringRot = 0, ringAnim = null, ringDotR = 2.6;
   var RING = { rows: 14, rIn: 165, rOut: 300, rOrphan: 332, cx: 500, cy: 360 };
   var FITR = { cx: 500, cy: 360, w: 800, h: 760 };
+  /* Sphere arrangement state: sx/sy/sz are design-space positions
+     (sphere centre SPH_CX/SPH_CY, radius SPH_R); sphQ is the sphere's
+     own trackball orientation (the brain keeps oriQ); sphPatches[s]
+     describes shelf s's band (count, mid polar angle, unit centre
+     point on the band's anchor meridian). */
+  var SPH_R = 300, SPH_CX = 500, SPH_CY = 360;
+  var FITSPH = { cx: 500, cy: 360, w: 672, h: 672 };
+  var sx, sy, sz, sphPatches = [], sphOrder = null, sphDotR = 2.2;
+  var sphQ = null, SPH_HOME = null, sphAnim = null, sphIntroT0 = 0, sphGrow = 1;
   var bootDone = reduced, bootRan = false, assembleStart = 0;
   var suppressFocusUntil = 0;
   var frameCount = 0, rafId = 0;
@@ -1515,7 +1526,7 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
       '<div class="bv-stagewrap"><canvas class="bv-canvas"></canvas>' +
       '<div class="bv-labels"></div><div class="bv-glabels"></div>' +
       '<div class="bv-rlabels"></div><div class="bv-slabels"></div><div class="bv-hub" hidden></div>' +
-      '<div class="bv-arrange" hidden><button type="button" data-arr="rings"></button><button type="button" data-arr="force"></button></div>' +
+      '<div class="bv-arrange" hidden><button type="button" data-arr="rings"></button><button type="button" data-arr="sphere"></button></div>' +
       '<div class="bv-hint"></div><div class="bv-tip"></div>' +
       '<div class="bv-loading"></div>' +
       '<div class="bv-boot" hidden><div class="bv-boot-card"><div class="bv-boot-name">BRAIN VIEW</div><div class="bv-boot-phase"></div><div class="bv-boot-phase bv-boot-skip"></div></div></div>' +
@@ -1665,7 +1676,7 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
        pos array and places the missing tail nodes deterministically
        inside their own shelf's volume. Large skews still fall back. */
     if (BD.pos && BD.pos.length <= N * 3 && BD.pos.length >= (N - 16) * 3) layoutBrain3D(); else layoutBrain();
-    layoutGraphInit();
+    layoutSphere();
     layoutRings();
     stats.nodes = N; stats.edges = EDGES.length; stats.wordEdges = WORD_EDGES.length;
     stats.orphans = deg.filter(function (d) { return d === 0; }).length;
@@ -2311,52 +2322,64 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
     }
     ctx.globalAlpha = 1;
   }
-  function layoutGraphInit() {
-    gx = new Float32Array(N); gy = new Float32Array(N); gvx = new Float32Array(N); gvy = new Float32Array(N);
-    gAnchor = [];
-    for (var gi2 = 0; gi2 < NS; gi2++) {
-      var ga = (gi2 / NS) * Math.PI * 2 - Math.PI / 2;
-      gAnchor.push([500 + Math.cos(ga) * 330, 360 + Math.sin(ga) * 235]);
-    }
-    for (var gj = 0; gj < N; gj++) {
-      if (isOrphan[gj]) {
-        var oa = (gj / N) * Math.PI * 2;
-        gx[gj] = 500 + Math.cos(oa) * 470; gy[gj] = 360 + Math.sin(oa) * 320;
-      } else {
-        gx[gj] = bx[gj] * 0.9 + 50; gy[gj] = by[gj] * 1.15 + 60;
+  /* ---------- sphere layout (deterministic lat/long bands) -------
+     Every item sits ON the sphere. Shelves partition the sphere
+     into latitude bands in shelf order: band s spans the polar
+     range whose AREA fraction equals the shelf's item-count
+     fraction (equal-area split via cos θ), so patch area is
+     proportional to count by construction. Inside a band, items
+     fill a lat/long lattice in library order: rows at equal polar
+     steps (row count chosen for near-square cells), per-row counts
+     proportional to the row's circumference (sin θ, largest
+     remainder), items equally spaced in longitude with a per-shelf
+     golden-angle phase so meridians do not line up across bands.
+     Closed-form only — identical on every open, like the rings. */
+  function layoutSphere() {
+    sx = new Float32Array(N); sy = new Float32Array(N); sz = new Float32Array(N);
+    sphPatches = [];
+    var byShelf = [], counts = [], i, s;
+    for (s = 0; s < NS; s++) { byShelf.push([]); counts.push(0); }
+    for (i = 0; i < N; i++) { byShelf[genreOf[i]].push(i); counts[genreOf[i]]++; }
+    var cum = 0;
+    for (s = 0; s < NS; s++) {
+      var n = counts[s];
+      if (!n) { sphPatches.push(null); continue; }
+      var f0 = cum / N, f1 = (cum + n) / N; cum += n;
+      var th0 = Math.acos(1 - 2 * f0), th1 = Math.acos(1 - 2 * f1);
+      var bandH = th1 - th0, thMid = (th0 + th1) / 2;
+      var sinMid = Math.max(0.25, Math.sin(thMid));
+      var rows = Math.max(1, Math.min(n, Math.round(Math.sqrt(n * bandH / (2 * Math.PI * sinMid)))));
+      /* per-row counts ∝ sin θ (largest remainder, then lift any
+         empty row from the fullest one) */
+      var rowTh = [], weights = [], wSum = 0, r;
+      for (r = 0; r < rows; r++) { var thR = th0 + (r + 0.5) * bandH / rows; rowTh.push(thR); var wR = Math.sin(thR); weights.push(wR); wSum += wR; }
+      var rowN = weights.map(function (w) { return Math.floor(n * w / wSum); });
+      var placed = 0; rowN.forEach(function (c) { placed += c; });
+      var frac = weights.map(function (w, ri) { return { ri: ri, f: n * w / wSum - rowN[ri] }; }).sort(function (a, b) { return b.f - a.f; });
+      for (var fi = 0; placed < n && fi < frac.length; fi++, placed++) rowN[frac[fi % frac.length].ri]++;
+      for (r = 0; r < rows; r++) {
+        if (rowN[r] > 0) continue;
+        var big = 0; for (var r2 = 0; r2 < rows; r2++) if (rowN[r2] > rowN[big]) big = r2;
+        if (rowN[big] > 1) { rowN[big]--; rowN[r] = 1; }
       }
-    }
-  }
-  function stepSim(dt) {
-    var cell = 26, grid = {}, i, j;
-    for (i = 0; i < N; i++) {
-      var key = Math.floor(gx[i] / cell) + ":" + Math.floor(gy[i] / cell);
-      (grid[key] = grid[key] || []).push(i);
-    }
-    for (i = 0; i < N; i++) {
-      var fx = 0, fy = 0;
-      var cx0 = Math.floor(gx[i] / cell), cy0 = Math.floor(gy[i] / cell);
-      for (var ox = -1; ox <= 1; ox++) for (var oy = -1; oy <= 1; oy++) {
-        var cellArr = grid[(cx0 + ox) + ":" + (cy0 + oy)]; if (!cellArr) continue;
-        for (var q = 0; q < cellArr.length; q++) {
-          j = cellArr[q]; if (j === i) continue;
-          var ddx = gx[i] - gx[j], ddy = gy[i] - gy[j], d2 = ddx * ddx + ddy * ddy;
-          if (d2 < 1) d2 = 1; if (d2 > 1600) continue;
-          var f = 90 / d2; fx += ddx * f; fy += ddy * f;
+      var phase = s * 2.399963; /* golden angle: decorrelate meridians */
+      var k = 0;
+      for (r = 0; r < rows; r++) {
+        var m = rowN[r]; if (!m) continue;
+        var sinT = Math.sin(rowTh[r]), cosT = Math.cos(rowTh[r]);
+        for (var j = 0; j < m; j++) {
+          var idx = byShelf[s][k++];
+          var phi = phase + (j + 0.5) * Math.PI * 2 / m;
+          sx[idx] = SPH_CX + SPH_R * sinT * Math.sin(phi);
+          sy[idx] = SPH_CY - SPH_R * cosT;
+          sz[idx] = SPH_R * sinT * Math.cos(phi);
         }
       }
-      var an = gAnchor[genreOf[i]];
-      fx += (an[0] - gx[i]) * 0.006; fy += (an[1] - gy[i]) * 0.006;
-      gvx[i] = (gvx[i] + fx * dt) * 0.86; gvy[i] = (gvy[i] + fy * dt) * 0.86;
+      sphPatches.push({ shelf: s, count: n, th0: th0, th1: th1, thMid: thMid, rows: rows,
+        center: [0, -Math.cos(thMid), Math.sin(thMid)] });
     }
-    for (var e = 0; e < EDGES.length; e++) {
-      var A = EDGES[e][0], B = EDGES[e][1];
-      var exx = gx[B] - gx[A], eyy = gy[B] - gy[A], dist = Math.sqrt(exx * exx + eyy * eyy) || 1;
-      var sf = (dist - 46) * 0.012;
-      gvx[A] += exx / dist * sf * 8 * dt; gvy[A] += eyy / dist * sf * 8 * dt;
-      gvx[B] -= exx / dist * sf * 8 * dt; gvy[B] -= eyy / dist * sf * 8 * dt;
-    }
-    for (i = 0; i < N; i++) { gx[i] += gvx[i]; gy[i] += gvy[i]; }
+    sphOrder = new Int32Array(N);
+    for (i = 0; i < N; i++) sphOrder[i] = i;
   }
 
   /* ---------- rings layout (deterministic polar grid) -------------
@@ -2439,19 +2462,53 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
     return qMul(qAxisAngle(0, 0, 1, roll || 0), qMul(qAxisAngle(1, 0, 0, pitch), qAxisAngle(0, 1, 0, -yaw)));
   }
   function ensureOri() { if (!oriQ) oriQ = qFromEuler(HOME_YAW, HOME_PITCH, 0); return oriQ; }
+  /* The sphere arrangement keeps its OWN trackball orientation
+     (sphQ), so the pointer scheme below drives whichever object is
+     on stage: the brain (oriQ) or the globe (sphQ). The home view
+     is a gentle three-quarter tilt, like the brain's. */
+  function ensureSph() {
+    if (!SPH_HOME) SPH_HOME = qFromEuler(0.5, -0.30, 0);
+    if (!sphQ) sphQ = SPH_HOME.slice();
+    return sphQ;
+  }
+  function orbitIsSphere() { return mode === "graph" && arrange === "sphere"; }
   /* One orbit step: pre-multiply the view-frame delta — pitch
      about +X by dPitch, yaw about the view's up (−Y) by dYaw. */
   function applyOrbitDelta(dYaw, dPitch) {
     if (!dYaw && !dPitch) return;
-    ensureOri();
-    oriQ = qNorm(qMul(qMul(qAxisAngle(1, 0, 0, dPitch), qAxisAngle(0, 1, 0, -dYaw)), oriQ));
+    var d = qMul(qAxisAngle(1, 0, 0, dPitch), qAxisAngle(0, 1, 0, -dYaw));
+    if (orbitIsSphere()) { ensureSph(); sphQ = qNorm(qMul(d, sphQ)); sphAnim = null; }
+    else { ensureOri(); oriQ = qNorm(qMul(d, oriQ)); }
   }
   /* Twist roll: about the view axis (screen Z), pre-multiplied —
      the object rolls on screen with the fingers, as in the cube. */
   function applyRollDelta(dAng) {
     if (!dAng) return;
-    ensureOri();
-    oriQ = qNorm(qMul(qAxisAngle(0, 0, 1, dAng), oriQ));
+    var d = qAxisAngle(0, 0, 1, dAng);
+    if (orbitIsSphere()) { ensureSph(); sphQ = qNorm(qMul(d, sphQ)); sphAnim = null; }
+    else { ensureOri(); oriQ = qNorm(qMul(d, oriQ)); }
+  }
+  function qRotVec(q, v) {
+    var x = q[0], y = q[1], z = q[2], w = q[3];
+    var uvx = y * v[2] - z * v[1], uvy = z * v[0] - x * v[2], uvz = x * v[1] - y * v[0];
+    var uuvx = y * uvz - z * uvy, uuvy = z * uvx - x * uvz, uuvz = x * uvy - y * uvx;
+    return [v[0] + 2 * (w * uvx + uuvx), v[1] + 2 * (w * uvy + uuvy), v[2] + 2 * (w * uvz + uuvz)];
+  }
+  var sphM = null, sphMFor = -1;
+  /* The sphere's frame rotation matrix (row-major 3x3). No sway
+     term: idle motion turns sphQ itself (frame loop), so a probe
+     reading the matrix at any instant sees the true orientation. */
+  function sphMatrix(now) {
+    if (sphMFor === now && sphM) return sphM;
+    ensureSph();
+    var x = sphQ[0], y = sphQ[1], z = sphQ[2], w = sphQ[3];
+    sphM = [
+      1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w),
+      2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w),
+      2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)
+    ];
+    sphMFor = now;
+    return sphM;
   }
   var frameM = null, frameMFor = -1;
   /* The frame's rotation matrix (row-major 3x3): the manual
@@ -2484,8 +2541,8 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
     var roll = Math.atan2(-(2 * (x * y - z * w)), 1 - 2 * (x * x + z * z));
     return { yaw: yaw, pitch: pitch, roll: roll };
   }
-  function curX(i) { return mode === "graph" ? (morph.active ? mx[i] : (arrange === "rings" ? rx[i] : gx[i])) : bx[i]; }
-  function curY(i) { return mode === "graph" ? (morph.active ? my[i] : (arrange === "rings" ? ry[i] : gy[i])) : by[i]; }
+  function curX(i) { return mode === "graph" ? (morph.active ? mx[i] : (arrange === "rings" ? rx[i] : sx[i])) : bx[i]; }
+  function curY(i) { return mode === "graph" ? (morph.active ? my[i] : (arrange === "rings" ? ry[i] : sy[i])) : by[i]; }
   function project(x, y, z, now, out) {
     if (mode === "brain") {
       var dx = x - CX, dy = y - CY, dz = z;
@@ -2498,6 +2555,22 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
       out.x = fitCX + cam.x + xr * baseScale * cam.zoom * persp;
       out.y = fitCY + cam.y + yr * baseScale * cam.zoom * persp;
       out.s = baseScale * cam.zoom * persp; out.depth = depth;
+    } else if (arrange === "sphere") {
+      /* Globe projection: the brain's math on the sphere's own
+         orientation — depth is the rotated z in units of the
+         radius (−1 back … +1 front), with the same gentle
+         perspective. sphGrow plays the entry animation (the globe
+         scales up from 55% as it takes the stage). */
+      var dx2 = x - SPH_CX, dy2 = y - SPH_CY, dz2 = z;
+      var M2 = sphMatrix(now);
+      var xr2 = (M2[0] * dx2 + M2[1] * dy2 + M2[2] * dz2) * sphGrow;
+      var yr2 = (M2[3] * dx2 + M2[4] * dy2 + M2[5] * dz2) * sphGrow;
+      var zr2 = (M2[6] * dx2 + M2[7] * dy2 + M2[8] * dz2) * sphGrow;
+      var depth2 = zr2 / SPH_R;
+      var persp2 = 1 + depth2 * 0.18;
+      out.x = fitCX + cam.x + xr2 * baseScale * cam.zoom * persp2;
+      out.y = fitCY + cam.y + yr2 * baseScale * cam.zoom * persp2;
+      out.s = baseScale * cam.zoom * persp2; out.depth = depth2;
     } else {
       out.x = fitCX + cam.x + (x - 500) * baseScale * cam.zoom;
       out.y = fitCY + cam.y + (y - 360) * baseScale * cam.zoom;
@@ -2514,7 +2587,7 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
     elCanvas.width = Math.round(stageW * dpr); elCanvas.height = Math.round(stageH * dpr);
     var pad = 12;
     if (mode === "graph") {
-      var F = arrange === "rings" ? FITR : FITG;
+      var F = arrange === "rings" ? FITR : FITSPH;
       baseScale = Math.max(0.05, Math.min((stageW - pad * 2) / F.w, (stageH - pad * 2) / F.h));
       fitCX = stageW / 2;
       fitCY = pad + (stageH - pad * 2) / 2;
@@ -2545,7 +2618,7 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
     }
     placeArrange();
   }
-  /* The rings/force toggle lives over the canvas on wide screens
+  /* The rings/sphere toggle lives over the canvas on wide screens
      and in the control row above it on narrow ones (the CSS
      breakpoint owns which container is visible; this only moves the
      element). Its click handlers travel with it. */
@@ -2561,12 +2634,28 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
   function refreshProj(now) {
     var P = { x: 0, y: 0, s: 1, depth: 0 };
     for (var i = 0; i < N; i++) {
-      project(curX(i), curY(i), mode === "brain" ? bz[i] : 0.5, now, P);
+      project(curX(i), curY(i), mode === "brain" ? bz[i] : (arrange === "sphere" ? sz[i] : 0.5), now, P);
       projCache[i * 2] = P.x; projCache[i * 2 + 1] = P.y;
       if (projDepth) projDepth[i] = P.depth;
     }
   }
   function pick(mxS, myS) {
+    if (orbitIsSphere()) {
+      /* On the globe a tap must land on the FRONT of the ball:
+         back-side dots project onto the same disc but are not
+         tappable. Among the dots near the tap, the front-most
+         wins (score = depth, discounted by distance). */
+      var bestS = -1, bestScore = -1e9;
+      for (var i = 0; i < N; i++) {
+        var dep = projDepth ? projDepth[i] : 0;
+        if (dep < -0.25) continue;
+        var dx = projCache[i * 2] - mxS, dy = projCache[i * 2 + 1] - myS, d2 = dx * dx + dy * dy;
+        if (d2 > 14 * 14) continue;
+        var score = dep - d2 / 260;
+        if (score > bestScore) { bestScore = score; bestS = i; }
+      }
+      return bestS;
+    }
     var best = -1, bd = 14 * 14;
     for (var i = 0; i < N; i++) {
       var dx = projCache[i * 2] - mxS, dy = projCache[i * 2 + 1] - myS, d2 = dx * dx + dy * dy;
@@ -2584,8 +2673,8 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
     if (elRBack) elRBack.textContent = "‹ " + L("readerBack");
     if (elFBack) elFBack.textContent = "‹ " + L("readerBack");
     root.querySelector(".bv-rail h5").textContent = L("legend");
-    elHint.textContent = focusShelf >= 0 ? fmt("focusHint", GENRE_JA[focusShelf]) : (mode === "graph" ? (arrange === "rings" ? L("hintRings") : L("hintGraph")) : L("hintBrain"));
-    if (arrBtns.rings) { arrBtns.rings.textContent = L("arrRings"); arrBtns.force.textContent = L("arrForce"); arrBtns.rings.classList.toggle("on", arrange === "rings"); arrBtns.force.classList.toggle("on", arrange === "force"); }
+    elHint.textContent = focusShelf >= 0 ? fmt("focusHint", GENRE_JA[focusShelf]) : (mode === "graph" ? (arrange === "rings" ? L("hintRings") : L("hintSphere")) : L("hintBrain"));
+    if (arrBtns.rings) { arrBtns.rings.textContent = L("arrRings"); arrBtns.sphere.textContent = L("arrSphere"); arrBtns.rings.classList.toggle("on", arrange === "rings"); arrBtns.sphere.classList.toggle("on", arrange === "sphere"); }
     if (elHub) elHub.innerHTML = "<b>" + esc(L("hubTitle")) + "</b>";
     railBtns.forEach(function (b, i) {
       b.querySelector(".nm").textContent = GENRE_JA[i];
@@ -2720,7 +2809,8 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
     elHint.textContent = fmt("focusHint", GENRE_JA[i]);
     if (mode === "list") { scrollListToShelf(i); return; }
     if (mode === "graph" && arrange === "rings") { startRingFocus(i); return; }
-    var target = mode === "brain" ? (centroids ? centroids[i] : anchors[i]) : gAnchor[i];
+    if (mode === "graph" && arrange === "sphere") { startSphereFocus(i); return; }
+    var target = mode === "brain" ? (centroids ? centroids[i] : anchors[i]) : anchors[i];
     var wantZoom = 1.6;
     var from = { x: cam.x, y: cam.y, zoom: cam.zoom };
     var bs = baseScale, tx, ty;
@@ -2741,16 +2831,42 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
     ringAnim = { from: ringRot, to: target, t0: performance.now(), dur: reduced ? 0 : 650 };
     morph.active = false;
   }
+  /* Sphere focus: swing the globe so the shelf's band centre
+     faces the viewer (the least-twist rotation taking the patch
+     centre to the front), animated like the rings' rotation.
+     Clearing the focus swings back to the home orientation. The
+     other shelves dim via the existing focusDim. */
+  function startSphereFocus(i) {
+    ensureSph();
+    var to;
+    if (i < 0 || !sphPatches[i]) { to = SPH_HOME.slice(); }
+    else {
+      var w = qRotVec(sphQ, sphPatches[i].center);
+      var dot = Math.max(-1, Math.min(1, w[2]));
+      /* axis = w × front(0,0,1) = (w.y, −w.x, 0) */
+      var ax = w[1], ay = -w[0];
+      var alen = Math.sqrt(ax * ax + ay * ay);
+      if (alen < 1e-4) {
+        to = dot > 0 ? sphQ.slice() : qNorm(qMul(qAxisAngle(1, 0, 0, Math.PI), sphQ));
+      } else {
+        var R = qAxisAngle(ax / alen, ay / alen, 0, Math.acos(dot));
+        to = qNorm(qMul(R, sphQ));
+      }
+    }
+    sphAnim = { from: sphQ.slice(), to: to, t0: performance.now(), dur: reduced ? 0 : 650 };
+  }
   function clearFocus() {
     focusShelf = -1;
     railBtns.forEach(function (b) { b.classList.remove("on"); });
-    elHint.textContent = mode === "graph" ? (arrange === "rings" ? L("hintRings") : L("hintGraph")) : L("hintBrain");
+    elHint.textContent = mode === "graph" ? (arrange === "rings" ? L("hintRings") : L("hintSphere")) : L("hintBrain");
     if (mode === "graph" && arrange === "rings") { startRingFocus(-1); return; }
+    if (mode === "graph" && arrange === "sphere") { startSphereFocus(-1); return; }
     if (mode !== "list") camAnim = { t0: performance.now(), dur: reduced ? 0 : 1200, from: { x: cam.x, y: cam.y, zoom: cam.zoom }, to: { x: 0, y: 0, zoom: 1 } };
   }
   function resetView() {
     clearFocus(); clearSelection();
     oriQ = qFromEuler(HOME_YAW, HOME_PITCH, 0);
+    ensureSph(); sphQ = SPH_HOME.slice(); sphAnim = null;
     stopGlide();
   }
   function scrollListToShelf(i) {
@@ -2884,7 +3000,6 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
      blended shelf colour. */
   function fireSelectionPulses(i) {
     if (reduced || mode === "list") return;
-    if (mode === "graph" && arrange === "force") return;
     var now = performance.now();
     adj[i].slice(0, 14).forEach(function (nb, k) {
       pulses.push({ a: i, b: nb.to, t0: now + 60 + k * 45, life: 650, col: nodeRgb[i] });
@@ -3116,7 +3231,7 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
     if (slotEl) slotEl.classList.toggle("on", m === "graph");
     placeArrange();
     if (!(m === "graph" && arrange === "rings")) hideRingLabels();
-    elHint.textContent = focusShelf >= 0 ? fmt("focusHint", GENRE_JA[focusShelf]) : (m === "graph" ? (arrange === "rings" ? L("hintRings") : L("hintGraph")) : L("hintBrain"));
+    elHint.textContent = focusShelf >= 0 ? fmt("focusHint", GENRE_JA[focusShelf]) : (m === "graph" ? (arrange === "rings" ? L("hintRings") : L("hintSphere")) : L("hintBrain"));
     if (m === "list") { buildList(); return; }
     if (m === "graph") {
       if (arrange === "rings") {
@@ -3124,14 +3239,16 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
         var fromR = prev === "brain" ? [bx, by] : snapshotPos();
         startMorph(fromR[0], fromR[1], rx, ry, 500, "cubic");
       } else {
-        simActive = true; simT = 0;
-        startMorph(prev === "brain" ? bx : gx, prev === "brain" ? by : gy, gx, gy, 1000, "quad");
+        /* sphere: no positional morph (the globe is 3D) — it grows
+           into place via sphGrow instead. */
+        morph.active = false;
+        sphIntroT0 = performance.now();
       }
       camAnim = { t0: performance.now(), dur: reduced ? 0 : (arrange === "rings" ? 500 : 900), from: { x: cam.x, y: cam.y, zoom: cam.zoom }, to: { x: 0, y: 0, zoom: 1 } };
     }
     if (m === "brain") {
-      var fromB = arrange === "rings" && prev === "graph" ? snapshotPos() : null;
-      startMorph(fromB ? fromB[0] : gx, fromB ? fromB[1] : gy, bx, by, arrange === "rings" && prev === "graph" ? 500 : 1000, arrange === "rings" && prev === "graph" ? "cubic" : "quad");
+      var fromB = prev === "graph" ? snapshotPos() : null;
+      startMorph(fromB ? fromB[0] : bx, fromB ? fromB[1] : by, bx, by, arrange === "rings" && prev === "graph" ? 500 : 1000, arrange === "rings" && prev === "graph" ? "cubic" : "quad");
       camAnim = { t0: performance.now(), dur: reduced ? 0 : 900, from: { x: cam.x, y: cam.y, zoom: cam.zoom }, to: { x: 0, y: 0, zoom: 1 } };
     }
   }
@@ -3140,20 +3257,21 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
     rLabelPool.forEach(function (it) { it.el.style.display = "none"; });
     if (elHub) elHub.hidden = true;
   }
-  /* Switch the 2D graph between the aligned rings and the force
-     layout: the same nodes morph between the two arrangements in
-     ~0.5 s (the study's layout-switch grammar). */
+  /* Switch the graph between the aligned rings and the 3D sphere:
+     rings morphs node-to-node in ~0.5 s (the study's layout-switch
+     grammar); entering the sphere grows the globe into place, and
+     leaving it morphs from the globe's flattened positions. */
   function setArrange(a) {
     if (a === arrange || !dataReady) return;
     var snap = snapshotPos();
     arrange = a;
-    if (arrBtns.rings) { arrBtns.rings.classList.toggle("on", a === "rings"); arrBtns.force.classList.toggle("on", a === "force"); }
+    if (arrBtns.rings) { arrBtns.rings.classList.toggle("on", a === "rings"); arrBtns.sphere.classList.toggle("on", a === "sphere"); }
     elGLabels.style.display = "none"; /* BN-177: per-node titles abolished */
     if (mode !== "graph") return;
     resize();
-    elHint.textContent = focusShelf >= 0 ? fmt("focusHint", GENRE_JA[focusShelf]) : (a === "rings" ? L("hintRings") : L("hintGraph"));
-    if (a === "rings") { buildRLabelPool(); simActive = false; startMorph(snap[0], snap[1], rx, ry, 500, "cubic"); }
-    else { hideRingLabels(); simActive = true; simT = 0; startMorph(snap[0], snap[1], gx, gy, 500, "cubic"); }
+    elHint.textContent = focusShelf >= 0 ? fmt("focusHint", GENRE_JA[focusShelf]) : (a === "rings" ? L("hintRings") : L("hintSphere"));
+    if (a === "rings") { buildRLabelPool(); startMorph(snap[0], snap[1], rx, ry, 500, "cubic"); }
+    else { hideRingLabels(); morph.active = false; sphIntroT0 = performance.now(); if (focusShelf >= 0) startSphereFocus(focusShelf); }
   }
   function startMorph(fxA, fyA, txA, tyA, dur, easeKind) {
     if (reduced) { morph.active = false; return; }
@@ -3191,7 +3309,9 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
      displacement <= 8px, released within 500 ms. Past 8px the
      gesture is an orbit; a second finger makes it a pinch; drags,
      pinches, post-pinch fingers and cancelled gestures NEVER select
-     on release. In graph mode a drag pans instead of orbiting;
+     on release. In the rings arrangement a drag pans instead of
+     orbiting; the sphere arrangement orbits the globe with the
+     same trackball (applyOrbitDelta dispatches to sphQ);
      selection follows the same tap rule. */
   var ORBIT_GAIN = 0.008, VEL_CAP = 0.007, TAP_DIST = 8, TAP_MS = 500;
   var pointers = {}, gesture = null;
@@ -3239,6 +3359,7 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
       lastGrab = performance.now();
       try { elStage.setPointerCapture(ev.pointerId); } catch (err) {}
       stopGlide();
+      sphAnim = null;
       pointers[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
       if (Object.keys(pointers).length === 2) {
         var ps = Object.values(pointers);
@@ -3294,7 +3415,7 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
           var dxEv = ev.clientX - gesture.lastX, dyEv = ev.clientY - gesture.lastY;
           gesture.lastX = ev.clientX; gesture.lastY = ev.clientY;
           var dtEv = Math.max(1, now2 - gesture.lastT); gesture.lastT = now2;
-          if (mode === "brain" && !ev.shiftKey) {
+          if ((mode === "brain" || orbitIsSphere()) && !ev.shiftKey) {
             var dYawO = dxEv * ORBIT_GAIN, dPitchO = dyEv * ORBIT_GAIN;
             applyOrbitDelta(dYawO, dPitchO);
             var instYaw = Math.max(-VEL_CAP, Math.min(VEL_CAP, dYawO / dtEv));
@@ -3334,7 +3455,7 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
       var g = gesture; gesture = null;
       if (g.type === "drag" || g.maxDisp > TAP_DIST) {
         suppressFocusUntil = performance.now() + 350;
-        if (!cancelled && mode === "brain" && performance.now() - (g.lastT || 0) <= 90) startGlide();
+        if (!cancelled && (mode === "brain" || orbitIsSphere()) && performance.now() - (g.lastT || 0) <= 90) startGlide();
         else { orbitVel.yaw = 0; orbitVel.pitch = 0; }
         return; /* a drag NEVER selects */
       }
@@ -3367,6 +3488,116 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
     });
   }
 
+  /* ---------- sphere underlay + labels ------------------------------
+     The globe's body: a dark glass disc, a lat/long graticule whose
+     front segments read brighter than the back ones, and a rim.
+     Everything goes through project(), so the wireframe and the dot
+     lattice can never disagree. */
+  function drawSphereUnderlay(now) {
+    var C = { x: 0, y: 0, s: 1, depth: 0 };
+    project(SPH_CX, SPH_CY, 0, now, C);
+    var rPx = SPH_R * C.s * sphGrow;
+    if (rPx < 8) return;
+    var grd = ctx.createRadialGradient(C.x - rPx * 0.25, C.y - rPx * 0.3, rPx * 0.1, C.x, C.y, rPx);
+    grd.addColorStop(0, "rgba(23,34,60,0.92)");
+    grd.addColorStop(0.72, "rgba(12,18,36,0.94)");
+    grd.addColorStop(1, "rgba(6,9,19,0.96)");
+    ctx.fillStyle = grd;
+    ctx.beginPath(); ctx.arc(C.x, C.y, rPx, 0, 6.2832); ctx.fill();
+    var P = { x: 0, y: 0, s: 1, depth: 0 };
+    function sphPoint(th, ph, out) {
+      var st = Math.sin(th);
+      project(SPH_CX + SPH_R * st * Math.sin(ph), SPH_CY - SPH_R * Math.cos(th), SPH_R * st * Math.cos(ph), now, out);
+      return out;
+    }
+    ctx.lineWidth = 1;
+    var steps = 44, k, prev = null, cur = null;
+    /* Segments are bucketed into four depth alphas and stroked as
+       four paths — the eye cannot read finer steps, and ~500
+       individual strokes per frame was real money. */
+    var buckets = [[], [], [], []];
+    function pushSeg(a, b) {
+      var dAvg = (a.depth + b.depth) / 2;
+      var bi = dAvg <= -0.5 ? 0 : dAvg <= 0 ? 1 : dAvg <= 0.5 ? 2 : 3;
+      buckets[bi].push(a.x, a.y, b.x, b.y);
+    }
+    /* latitude circles */
+    [Math.PI / 6, Math.PI / 3, Math.PI / 2, 2 * Math.PI / 3, 5 * Math.PI / 6].forEach(function (th) {
+      prev = null;
+      for (k = 0; k <= steps; k++) {
+        cur = sphPoint(th, k / steps * Math.PI * 2, { x: 0, y: 0, s: 1, depth: 0 });
+        if (prev) pushSeg(prev, cur);
+        prev = cur;
+      }
+    });
+    /* meridian great circles */
+    for (var mi2 = 0; mi2 < 6; mi2++) {
+      var ph0 = mi2 * Math.PI / 6;
+      prev = null;
+      for (k = 0; k <= steps; k++) {
+        var th2 = k / steps * Math.PI * 2;
+        cur = sphPoint(th2, ph0, { x: 0, y: 0, s: 1, depth: 0 });
+        if (prev) pushSeg(prev, cur);
+        prev = cur;
+      }
+    }
+    var bucketAlpha = [0.045, 0.075, 0.115, 0.17];
+    for (var bk = 0; bk < 4; bk++) {
+      var arr = buckets[bk];
+      if (!arr.length) continue;
+      ctx.strokeStyle = "rgba(140,165,215," + bucketAlpha[bk] + ")";
+      ctx.beginPath();
+      for (var sk = 0; sk < arr.length; sk += 4) { ctx.moveTo(arr[sk], arr[sk + 1]); ctx.lineTo(arr[sk + 2], arr[sk + 3]); }
+      ctx.stroke();
+    }
+    ctx.strokeStyle = "rgba(165,190,230,0.38)";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(C.x, C.y, rPx, 0, 6.2832); ctx.stroke();
+    ctx.strokeStyle = "rgba(210,228,255,0.10)";
+    ctx.beginPath(); ctx.arc(C.x, C.y, rPx * 0.985, Math.PI * 1.05, Math.PI * 1.55); ctx.stroke();
+  }
+  /* Shelf labels for the globe: anchored at each band's centre
+     point, shown only while that point rides the front hemisphere,
+     then greedily thinned (largest shelves first) so two labels
+     never overlap — the rings labels' guarantee, on the sphere. */
+  var sphLabelSizes = null;
+  function layoutSphereLabels(now) {
+    /* Label sizes are cached (refreshed ~every 2 s and whenever
+       the language was rebuilt): reading offsetWidth per frame
+       would force layout on every frame. */
+    if (!sphLabelSizes || frameCount % 120 === 0) {
+      sphLabelSizes = sLabelEls.map(function (el) { return [el.offsetWidth || 92, el.offsetHeight || 30]; });
+    }
+    var items = [];
+    for (var s = 0; s < NS; s++) {
+      var el = sLabelEls[s];
+      var patch = sphPatches[s];
+      if (!patch) { if (el.style.display !== "none") el.style.display = "none"; continue; }
+      var P = { x: 0, y: 0, s: 1, depth: 0 };
+      project(SPH_CX + patch.center[0] * SPH_R, SPH_CY + patch.center[1] * SPH_R, patch.center[2] * SPH_R, now, P);
+      if (P.depth < 0.12) { if (el.style.display !== "none") el.style.display = "none"; continue; }
+      items.push({ s: s, x: P.x, y: P.y, w: sphLabelSizes[s][0], h: sphLabelSizes[s][1], count: patch.count, show: true });
+    }
+    var order = items.slice().sort(function (a, b) { return b.count - a.count; });
+    var shown = [];
+    order.forEach(function (it) {
+      var clash = shown.some(function (o) {
+        return Math.abs(o.x - it.x) < (o.w + it.w) / 2 + 4 && Math.abs(o.y - it.y) < (o.h + it.h) / 2 + 4;
+      });
+      it.show = !clash;
+      if (!clash) shown.push(it);
+    });
+    items.forEach(function (it) {
+      var el = sLabelEls[it.s];
+      if (!it.show) { if (el.style.display !== "none") el.style.display = "none"; return; }
+      el.style.display = "";
+      var cxp = Math.max(it.w / 2 + 4, Math.min(stageW - it.w / 2 - 4, it.x));
+      var cyp = Math.max(it.h / 2 + 4, Math.min(stageH - it.h / 2 - 4, it.y));
+      el.style.transform = "translate(" + cxp.toFixed(1) + "px," + cyp.toFixed(1) + "px) translate(-50%,-50%)";
+      el.style.opacity = focusShelf >= 0 && focusShelf !== it.s ? "0.35" : "0.95";
+    });
+  }
+
   /* ---------- render loop ------------------------------------------ */
   function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
   function hashShelf(dd) { return ((dd.c[0] * 3 + dd.c[1] * 5 + dd.c[2] * 7) % 100) / 100; }
@@ -3393,6 +3624,18 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
       layoutRings();
       if (rt >= 1) ringAnim = null;
     }
+    if (sphAnim) {
+      var stA = sphAnim.dur === 0 ? 1 : Math.min(1, (now - sphAnim.t0) / sphAnim.dur);
+      var seA = easeCubic(stA);
+      sphQ = qNorm([
+        sphAnim.from[0] + (sphAnim.to[0] - sphAnim.from[0]) * seA,
+        sphAnim.from[1] + (sphAnim.to[1] - sphAnim.from[1]) * seA,
+        sphAnim.from[2] + (sphAnim.to[2] - sphAnim.from[2]) * seA,
+        sphAnim.from[3] + (sphAnim.to[3] - sphAnim.from[3]) * seA
+      ]);
+      if (stA >= 1) sphAnim = null;
+    }
+    sphGrow = orbitIsSphere() ? (reduced || !sphIntroT0 ? 1 : 0.55 + 0.45 * easeCubic(Math.min(1, (now - sphIntroT0) / 550))) : 1;
     if (morph.active) {
       var mt = Math.min(1, (now - morph.t0) / (morph.dur || 1000)), me = morph.easeKind === "cubic" ? easeCubic(mt) : ease(mt);
       for (var mi = 0; mi < N; mi++) {
@@ -3400,11 +3643,6 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
         my[mi] = morph.from.y[mi] + (morph.to.y[mi] - morph.from.y[mi]) * me;
       }
       if (mt >= 1) morph.active = false;
-    }
-    if (mode === "graph" && arrange === "force" && simActive) {
-      simT++;
-      if (simT < 240) stepSim(1);
-      else if (frameCount % 4 === 0) stepSim(0.4);
     }
     var targetDim = selected >= 0 ? 0.15 : 1;
     dimLevel += (targetDim - dimLevel) * 0.08;
@@ -3418,7 +3656,8 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
     shellAlpha += (shTarget - shellAlpha) * 0.12;
     if (Math.abs(shTarget - shellAlpha) < 0.005) shellAlpha = shTarget;
     if (mode === "brain" && !reduced && !gesture && !glide.active && !camAnim && selected < 0 && now - lastGrab > 5000) { ensureOri(); oriQ = qNorm(qMul(qAxisAngle(0, 1, 0, -dtF * 0.000045), oriQ)); }
-    if (glide.active && !gesture && mode === "brain") {
+    if (orbitIsSphere() && !reduced && !gesture && !glide.active && !camAnim && !sphAnim && selected < 0 && now - lastGrab > 5000) { ensureSph(); sphQ = qNorm(qMul(qAxisAngle(0, 1, 0, -dtF * 0.000045), sphQ)); }
+    if (glide.active && !gesture && (mode === "brain" || orbitIsSphere())) {
       var dtG = glide.last ? Math.min(50, Math.max(1, now - glide.last)) : 16;
       glide.last = now;
       var dYawG = glide.vYaw * dtG, dPitchG = glide.vPitch * dtG;
@@ -3509,26 +3748,11 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
         ctx.stroke();
       }
     }
-    if (mode === "graph" && arrange === "force") {
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = "rgba(190,185,235," + (selected >= 0 ? 0.03 : 0.07) + ")";
-      ctx.beginPath();
-      for (var ge = 0; ge < EDGES.length; ge++) {
-        var A = EDGES[ge][0], B = EDGES[ge][1];
-        if (selected >= 0 && (A === selected || B === selected)) continue;
-        ctx.moveTo(projCache[A * 2], projCache[A * 2 + 1]);
-        ctx.lineTo(projCache[B * 2], projCache[B * 2 + 1]);
-      }
-      ctx.stroke();
-      if (selected >= 0) {
-        ctx.strokeStyle = css(nodeRgb[selected], 0.9);
-        ctx.beginPath();
-        adj[selected].forEach(function (nb) {
-          ctx.moveTo(projCache[selected * 2], projCache[selected * 2 + 1]);
-          ctx.lineTo(projCache[nb.to * 2], projCache[nb.to * 2 + 1]);
-        });
-        ctx.stroke();
-      }
+    if (mode === "graph" && arrange === "sphere") {
+      /* Globe underlay. NO resting edges (the rings' rule): links
+         appear only as the selected node's fan, drawn by the
+         generic selection block above. */
+      drawSphereUnderlay(now);
     }
     if (!reduced && bootDone && mode === "brain" && now - lastPulse > 210) {
       lastPulse = now;
@@ -3537,7 +3761,7 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
         if (re && !isOrphan[re[0]] && !isOrphan[re[1]]) { pulses.push({ a: re[0], b: re[1], t0: now, life: 640, col: nodeRgb[re[0]], amb: 1 }); break; }
       }
     }
-    if (mode === "brain" || (mode === "graph" && arrange === "rings")) {
+    if (mode === "brain" || (mode === "graph" && (arrange === "rings" || arrange === "sphere"))) {
       pulses = pulses.filter(function (p) { return now - p.t0 < (p.life || 420); });
       pulses.forEach(function (p) {
         var t = (now - p.t0) / (p.life || 420);
@@ -3569,7 +3793,17 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
     if (mode === "brain" && shellMesh) {
       if (shellAlpha > 0.01) drawShellFaces(now);
     }
-    for (var i = 0; i < N; i++) {
+    /* On the globe the dots are painted back-to-front (painter's
+       order on the frame's true depths) so the front lattice always
+       reads over the far side. */
+    var sphDraw = orbitIsSphere() ? sphOrder : null;
+    if (sphDraw) {
+      sphDotR = Math.max(1.5, Math.min(3.3, 2.45 * baseScale));
+      var pdA = projDepth;
+      sphDraw.sort(function (a, b) { return pdA[a] - pdA[b]; });
+    }
+    for (var di = 0; di < N; di++) {
+      var i = sphDraw ? sphDraw[di] : di;
       var px = projCache[i * 2], py = projCache[i * 2 + 1];
       if (px < -16 || px > stageW + 16 || py < -16 || py > stageH + 16) continue;
       var isSel = i === selected;
@@ -3577,7 +3811,11 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
       var bright = dimLevel;
       if (isSel || isNb) bright = 1;
       if (focusShelf >= 0 && genreOf[i] !== focusShelf && !isSel) bright *= focusDim;
-      if (isOrphan[i] && mode === "brain") bright *= 0.55;
+      /* Globe depth attenuation: the far side fades and shrinks so
+         front and back never read as one flat disc. */
+      var sphF = 1;
+      if (sphDraw) { sphF = (projDepth[i] + 1) / 2; if (!isSel && !isNb) bright *= 0.20 + 0.80 * sphF; }
+      if (isOrphan[i] && (mode === "brain" || sphDraw)) bright *= 0.55;
       if (assemble < 1) bright *= Math.max(0.06, Math.min(1, assemble * 1.7 - genreOf[i] * 0.045));
       var twk = reduced ? 1 : (0.85 + 0.15 * Math.sin(now / 1100 + TW[i]));
       var cf = mode === "brain" ? coreF(curX(i), curY(i)) : 0;
@@ -3585,11 +3823,13 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
       if (cf > 0) col = mixRgb(col, [255, 214, 228], cf * 0.45);
       var r;
       if (mode === "graph" && arrange === "rings") { r = ringDotR; }
+      else if (mode === "graph" && arrange === "sphere") { r = sphDotR; }
       else if (mode === "graph") { r = (2 + (deg[i] / 11) * 7); }
       else { r = BRAIN_DOT_R; }
       var pr = r * (mode === "brain" ? 1 : Math.sqrt(cam.zoom));
+      if (sphF < 1) pr *= 0.55 + 0.45 * sphF;
       if (isSel && mode !== "brain") pr *= 1.9;
-      var alpha = (isOrphan[i] && mode === "brain" ? 0.55 : 0.92) * bright * twk;
+      var alpha = ((isOrphan[i] && (mode === "brain" || sphDraw)) ? 0.55 : 0.92) * bright * twk;
       if (mode === "brain") {
         /* neuron halo: pre-rendered per-shelf glow sprite under the
            core. Orphans (deep inside the volume now) glow dimmer. */
@@ -3628,7 +3868,9 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
       }
     }
 
-    if (mode === "brain") {
+    if (mode === "graph" && arrange === "sphere") {
+      layoutSphereLabels(now);
+    } else if (mode === "brain") {
       for (var li2 = 0; li2 < NS; li2++) {
         var el = labelEls[li2];
         var lp = labelPos[li2];
@@ -3811,7 +4053,20 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
         sectors: sectors.map(function (s) { return { start: s.start + ringRot, mid: s.mid + ringRot, width: s.width, count: s.count, cols: s.cols }; }),
         pos: topics.map(function (_, i) { return [Math.round(rx ? rx[i] : 0), Math.round(ry ? ry[i] : 0)]; }),
         labels: sLabelEls.map(function (el) { return { display: el.style.display, transform: el.style.transform || "" }; }) };
-    }
+    },
+    /* Sphere verification surface: the layout itself (object-space
+       positions, band geometry), the live orientation and the
+       frame matrix, so a probe can recompute the projection
+       independently and tap real dots. */
+    getSphere: function () {
+      if (!sx) return null;
+      return { arrange: arrange, R: SPH_R, dotR: sphDotR, grow: sphGrow,
+        q: sphQ ? sphQ.slice() : null, home: SPH_HOME ? SPH_HOME.slice() : null,
+        patches: sphPatches.map(function (p) { return p ? { shelf: p.shelf, count: p.count, rows: p.rows, th0: +p.th0.toFixed(4), th1: +p.th1.toFixed(4), thMid: +p.thMid.toFixed(4), center: p.center.map(function (v) { return +v.toFixed(4); }) } : null; }),
+        pos: topics.map(function (_, i) { return [Math.round(sx[i]), Math.round(sy[i]), Math.round(sz[i])]; }),
+        matrix: sphMatrix(performance.now()) };
+    },
+    setSphereAngles: function (yaw, pitch, roll) { SPH_HOME = SPH_HOME || qFromEuler(0.5, -0.30, 0); sphQ = qFromEuler(yaw, pitch, roll || 0); sphAnim = null; stopGlide(); }
   };
   var entryBtn = document.getElementById("libBrainBtn");
   if (entryBtn) entryBtn.addEventListener("click", function () {
