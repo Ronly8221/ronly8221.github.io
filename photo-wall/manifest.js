@@ -759,14 +759,14 @@ window.__PHOTOS__ = [
   "file": "assets/2A1AAB73-231C-4D36-A139-74F630F410CE.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "2A1AAB73-231C-4D36-A139-74F630F410CE",
+  "tag": "autumn-maple-road",
   "chapter": "fullsize"
  },
  {
   "file": "assets/BB44A64D-85CF-4FFB-B090-FC2032DD2AA6.jpg",
   "w": 1200,
   "h": 900,
-  "tag": "BB44A64D-85CF-4FFB-B090-FC2032DD2AA6",
+  "tag": "vintage-gitanes-poster",
   "chapter": "indoors"
  },
  {
