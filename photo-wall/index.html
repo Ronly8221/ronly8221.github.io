@@ -986,7 +986,9 @@
   /* ---------- dive ---------- */
   var diveWrap = document.getElementById("diveWrap"), diveFrame = document.getElementById("diveFrame"),
       diveImg = document.getElementById("diveImg"), diveCap = document.getElementById("diveCap"), diveBg = document.getElementById("diveBg");
-  diveWrap.style.height = "330svh";
+  // v7.20: 330svh -> 620svh, into the site band (~570-680svh); the dive
+  // progress dp is span-relative, so the whole journey remaps.
+  diveWrap.style.height = "620svh";
   diveImg.src = divePhoto.file;
   document.getElementById("diveTag").textContent = prettyTag(divePhoto).toUpperCase();
   var diveBgPool = (byChapter.sea || []).filter(function(p){ return p !== divePhoto; });
@@ -1215,7 +1217,9 @@
     var h = addTiles(col, bucket, true); // v7.5: each city frame appears exactly once — no loop duplicates
     stage.appendChild(col); cols.push(col); colHeights.push(h);
   });
-  var TRAVEL_VH = 480; wrap.style.height = TRAVEL_VH + "svh";
+  // v7.20: 480svh -> 620svh, into the site band (~570-680svh); river
+  // progress and the travel cap both derive from this one constant.
+  var TRAVEL_VH = 620; wrap.style.height = TRAVEL_VH + "svh";
 
   /* ---------- noir ---------- */
   var noirWrap = document.getElementById("noirWrap"), noirTrack = document.getElementById("noirTrack"),

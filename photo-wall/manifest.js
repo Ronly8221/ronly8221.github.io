@@ -1550,7 +1550,7 @@ window.__PHOTOS__ = [
   "file": "assets/od_photo-5291_singular_display_fullPicture.jpg",
   "w": 900,
   "h": 1200,
-  "tag": "od_photo-5291_singular_display_fullPicture",
+  "tag": "",
   "chapter": "city"
  },
  {
