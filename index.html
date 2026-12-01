@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Christopher Studio — A Recording Studio With Two Rooms · ronly8221.github.io</title>
-<meta name="description" content="Christopher Studio: a recording studio on the web. Studio A — ARCADE, a planet of games. Studio B — ALL THE PHOTOS, a wall of photographs.">
+<title>Christopher Studio — A Recording Studio With Four Rooms · ronly8221.github.io</title>
+<meta name="description" content="Christopher Studio: a recording studio on the web. Studio A — ARCADE, a planet of games. Studio B — ALL THE PHOTOS, a wall of photographs. Studio C — BRAIN, the knowledge library. Studio D — NOBEL, the prize archive.">
 <!-- Display type: Bricolage Grotesque + IBM Plex Mono for studio labels
      (the ONE deliberate external asset class: Google Fonts).
      Everything else in this file is self-contained. If the fonts fail,
@@ -365,6 +365,8 @@ h1 .dot{color:var(--rec);-webkit-text-stroke:0}
 }
 .tilt-a{--tilt:.45deg}
 .tilt-p{--tilt:-.6deg}
+.tilt-c{--tilt:-.35deg}
+.tilt-d{--tilt:.55deg}
 .plate{
   position:absolute;inset:0;border-radius:var(--r-lg);
   transition:transform .22s var(--spring);
@@ -518,11 +520,15 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
 @supports (backdrop-filter: url("#lgCardA")){
   #cardInA.lg-on{backdrop-filter:url("#lgCardA") blur(9px) saturate(1.02) brightness(.96)}
   #cardInP.lg-on{backdrop-filter:url("#lgCardP") blur(9px) saturate(1.02) brightness(.96)}
+  #cardInC.lg-on{backdrop-filter:url("#lgCardC") blur(9px) saturate(1.02) brightness(.96)}
+  #cardInD.lg-on{backdrop-filter:url("#lgCardD") blur(9px) saturate(1.02) brightness(.96)}
   #signBar.lg-on{backdrop-filter:url("#lgSign") blur(7px) saturate(1.02) brightness(.96)}
   #badgeGlass.lg-on{backdrop-filter:url("#lgBadge") blur(6px) saturate(1.02) brightness(.96)}
   #deskStrip.lg-on{backdrop-filter:url("#lgDesk") blur(8px) saturate(1.02) brightness(.96)}
   #roomPlateA.lg-on{backdrop-filter:url("#lgRoomA") blur(6px) saturate(1.02) brightness(.96)}
   #roomPlateP.lg-on{backdrop-filter:url("#lgRoomP") blur(6px) saturate(1.02) brightness(.96)}
+  #roomPlateC.lg-on{backdrop-filter:url("#lgRoomC") blur(6px) saturate(1.02) brightness(.96)}
+  #roomPlateD.lg-on{backdrop-filter:url("#lgRoomD") blur(6px) saturate(1.02) brightness(.96)}
   #footPill.lg-on{backdrop-filter:url("#lgFoot") blur(6px) saturate(1.02) brightness(.96)}
 }
 
@@ -545,8 +551,8 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
   .roomplate{background:var(--rack)}
   .badge-glass{background:var(--coal)}
   footer .f-pill{background:var(--coal)}
-  #cardInA.lg-on,#cardInP.lg-on,#signBar.lg-on,#badgeGlass.lg-on,
-  #deskStrip.lg-on,#roomPlateA.lg-on,#roomPlateP.lg-on,#footPill.lg-on{
+  #cardInA.lg-on,#cardInP.lg-on,#cardInC.lg-on,#cardInD.lg-on,#signBar.lg-on,#badgeGlass.lg-on,
+  #deskStrip.lg-on,#roomPlateA.lg-on,#roomPlateP.lg-on,#roomPlateC.lg-on,#roomPlateD.lg-on,#footPill.lg-on{
     -webkit-backdrop-filter:none;backdrop-filter:none;
   }
 }
@@ -649,7 +655,7 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
 <!-- studio signage plate -->
 <header class="signbar rv" id="signBar" style="--d:0s">
   <span class="sign-name"><span class="sq" aria-hidden="true"></span>CHRISTOPHER STUDIO</span>
-  <span class="sign-sub">RECORDING STUDIO · GAMES · PHOTOGRAPHS</span>
+  <span class="sign-sub">RECORDING STUDIO · GAMES · PHOTOS · BRAIN · NOBEL</span>
   <span class="sign-right">
     <span class="lamp" id="onairLamp"><span class="bulb" aria-hidden="true"></span>ON AIR</span>
     <span class="sign-jp" lang="ja">スタジオ</span>
@@ -812,10 +818,135 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
         </div>
       </div>
     </a>
+
+    <!-- ================= STUDIO C · BRAIN ================= -->
+    <a class="card rv tilt-c" style="--d:.26s" href="brain/" aria-label="Enter Studio C, BRAIN, the knowledge library">
+      <span class="plate back" aria-hidden="true"></span>
+      <span class="plate mid" aria-hidden="true"></span>
+      <div class="card-in" id="cardInC">
+        <span class="screw tl" aria-hidden="true"></span>
+        <span class="screw tr" aria-hidden="true"></span>
+        <span class="screw bl" aria-hidden="true"></span>
+        <span class="screw br" aria-hidden="true"></span>
+
+        <div class="roomplate" id="roomPlateC" aria-hidden="true">
+          <span class="no">STUDIO <em>C</em></span>
+          <span class="onair"><i></i>OPEN SHELF</span>
+        </div>
+
+        <div class="tile-window dark" aria-hidden="true">
+          <svg viewBox="0 0 480 120" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A web of connected nodes above library shelves">
+            <g stroke="#A79F8E" stroke-width="1.3" opacity=".55" fill="none">
+              <path d="M60 26 L130 44 L205 22 L286 40 L352 20 L420 38"></path>
+              <path d="M130 44 L205 62 M286 40 L352 58 M205 22 L286 40"></path>
+            </g>
+            <g fill="#EDE8DC">
+              <circle cx="60" cy="26" r="4.5"></circle>
+              <circle cx="130" cy="44" r="3.6"></circle>
+              <circle cx="205" cy="22" r="4.5"></circle>
+              <circle cx="352" cy="20" r="4.2"></circle>
+              <circle cx="420" cy="38" r="3.6"></circle>
+              <circle cx="205" cy="62" r="3"></circle>
+              <circle cx="352" cy="58" r="3"></circle>
+            </g>
+            <circle cx="286" cy="40" r="6" fill="#FF3B30"></circle>
+            <g>
+              <rect x="52" y="86" width="10" height="22" rx="2" fill="#EDE8DC"></rect>
+              <rect x="66" y="79" width="8" height="29" rx="2" fill="#A79F8E"></rect>
+              <rect x="78" y="89" width="11" height="19" rx="2" fill="#33353D"></rect>
+              <rect x="93" y="83" width="8" height="25" rx="2" fill="#EDE8DC" opacity=".7"></rect>
+              <rect x="118" y="90" width="9" height="18" rx="2" fill="#33353D"></rect>
+              <rect x="131" y="84" width="10" height="24" rx="2" fill="#EDE8DC" opacity=".85"></rect>
+              <rect x="196" y="81" width="9" height="27" rx="2" fill="#A79F8E"></rect>
+              <rect x="209" y="88" width="11" height="20" rx="2" fill="#EDE8DC"></rect>
+              <rect x="224" y="84" width="8" height="24" rx="2" fill="#33353D"></rect>
+              <rect x="248" y="90" width="10" height="18" rx="2" fill="#EDE8DC" opacity=".7"></rect>
+              <rect x="262" y="82" width="9" height="26" rx="2" fill="#A79F8E"></rect>
+              <rect x="330" y="85" width="10" height="23" rx="2" fill="#EDE8DC"></rect>
+              <rect x="344" y="80" width="8" height="28" rx="2" fill="#33353D"></rect>
+              <rect x="356" y="89" width="11" height="19" rx="2" fill="#A79F8E"></rect>
+              <rect x="371" y="83" width="9" height="25" rx="2" fill="#EDE8DC" opacity=".85"></rect>
+              <rect x="398" y="88" width="9" height="20" rx="2" fill="#EDE8DC" opacity=".7"></rect>
+              <rect x="411" y="84" width="10" height="24" rx="2" fill="#33353D"></rect>
+            </g>
+            <rect x="40" y="108" width="400" height="4" rx="2" fill="#EDE8DC" opacity=".8"></rect>
+          </svg>
+        </div>
+
+        <div class="tile-main">
+          <h2>Brain</h2>
+          <div class="tile-row">
+            <span class="tile-go">Enter
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="arr" d="M3 12 H20 M14 5 L21 12 L14 19" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="tile-sub">THE KNOWLEDGE LIBRARY · <span lang="ja">知識の棚</span></span>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <!-- ================= STUDIO D · NOBEL ================= -->
+    <a class="card rv tilt-d" style="--d:.33s" href="nobel/" aria-label="Enter Studio D, NOBEL, the prize archive">
+      <span class="plate back" aria-hidden="true"></span>
+      <span class="plate mid" aria-hidden="true"></span>
+      <div class="card-in" id="cardInD">
+        <span class="screw tl" aria-hidden="true"></span>
+        <span class="screw tr" aria-hidden="true"></span>
+        <span class="screw bl" aria-hidden="true"></span>
+        <span class="screw br" aria-hidden="true"></span>
+
+        <div class="roomplate" id="roomPlateD" aria-hidden="true">
+          <span class="no">STUDIO <em>D</em></span>
+          <span class="onair"><i></i>EST. 1901</span>
+        </div>
+
+        <div class="tile-window dark" aria-hidden="true">
+          <svg viewBox="0 0 480 120" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A medal on a ribbon above a line of year ticks">
+            <g fill="#EDE8DC">
+              <circle class="twinkle" cx="52" cy="18" r="1.8"></circle>
+              <circle cx="120" cy="34" r="1.3" opacity=".55"></circle>
+              <circle class="twinkle" cx="428" cy="16" r="1.8" style="animation-delay:-1.6s"></circle>
+              <circle cx="368" cy="36" r="1.3" opacity=".55"></circle>
+            </g>
+            <path d="M219 2 L241 40 L229 47 L203 8 Z" fill="#FF3B30"></path>
+            <path d="M261 2 L239 40 L251 47 L277 8 Z" fill="#33353D"></path>
+            <circle cx="240" cy="66" r="31" fill="#1C1D23" stroke="#EDE8DC" stroke-width="3"></circle>
+            <circle cx="240" cy="66" r="22" fill="#FFB340"></circle>
+            <path d="M240 53 L243.8 61.8 L253.4 62.6 L246.2 69 L248.4 78.4 L240 73.4 L231.6 78.4 L233.8 69 L226.6 62.6 L236.2 61.8 Z" fill="#0B0C0E"></path>
+            <g stroke="#A79F8E" stroke-width="2" stroke-linecap="round" opacity=".8">
+              <path d="M188 44 q-7 22 3 42"></path>
+              <path d="M292 44 q7 22 -3 42"></path>
+            </g>
+            <g fill="#EDE8DC" opacity=".75">
+              <rect x="70" y="102" width="3" height="8"></rect>
+              <rect x="118" y="102" width="3" height="8"></rect>
+              <rect x="166" y="102" width="3" height="8"></rect>
+              <rect x="214" y="102" width="3" height="8"></rect>
+              <rect x="262" y="102" width="3" height="8"></rect>
+              <rect x="310" y="102" width="3" height="8"></rect>
+              <rect x="358" y="102" width="3" height="8"></rect>
+              <rect x="406" y="102" width="3" height="8"></rect>
+            </g>
+            <rect x="56" y="99" width="368" height="2.5" fill="#EDE8DC" opacity=".5"></rect>
+            <rect x="232" y="97" width="16" height="6.5" fill="none" stroke="#FF3B30" stroke-width="1.6"></rect>
+          </svg>
+        </div>
+
+        <div class="tile-main">
+          <h2>Nobel</h2>
+          <div class="tile-row">
+            <span class="tile-go">Enter
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="arr" d="M3 12 H20 M14 5 L21 12 L14 19" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="tile-sub">THE PRIZE ARCHIVE · <span lang="ja">ノーベル賞</span></span>
+          </div>
+        </div>
+      </div>
+    </a>
   </div>
 
   <!-- the desk: a working turntable beside the mixing console -->
-  <div class="desk rv" id="deskStrip" style="--d:.26s" aria-label="Studio desk — turntable and room directory">
+  <div class="desk rv" id="deskStrip" style="--d:.40s" aria-label="Studio desk — turntable and room directory">
     <div class="deck" id="deck">
       <div class="deck-main">
         <div class="platter-wrap">
@@ -866,6 +997,8 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
         <span class="d-label">CONSOLE</span>
         <span class="d-item"><span class="no">STUDIO A</span> → <b>ARCADE</b> · THE GAME ROOM</span>
         <span class="d-item"><span class="no">STUDIO B</span> → <b>ALL THE PHOTOS</b> · THE GALLERY</span>
+        <span class="d-item"><span class="no">STUDIO C</span> → <b>BRAIN</b> · THE KNOWLEDGE LIBRARY</span>
+        <span class="d-item"><span class="no">STUDIO D</span> → <b>NOBEL</b> · THE PRIZE ARCHIVE</span>
         <span class="d-item d-open">ON AIR — ON THE WEB, ALWAYS</span>
       </div>
       <div class="con-row gear" aria-hidden="true">
@@ -896,7 +1029,7 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
   </div>
 
   <div class="intro">
-  <div class="badge rv" style="--d:.33s" aria-hidden="true">
+  <div class="badge rv" style="--d:.47s" aria-hidden="true">
     <div class="badge-glass" id="badgeGlass"></div>
     <svg viewBox="0 0 120 120">
       <defs>
@@ -904,21 +1037,21 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
       </defs>
       <circle class="b-ring" cx="60" cy="60" r="57"></circle>
       <circle class="b-core" cx="60" cy="60" r="26"></circle>
-      <text class="b-txt"><textPath href="#bcirc">christopher studio · two studios ·</textPath></text>
+      <text class="b-txt"><textPath href="#bcirc">christopher studio · four rooms ·</textPath></text>
       <circle class="b-dot" cx="60" cy="60" r="5"></circle>
     </svg>
   </div>
 
-  <p class="eyebrow rv" style="--d:.33s">Control Room <span class="jp" lang="ja">コントロールルーム</span></p>
-  <h1 class="rv" style="--d:.40s">Christopher<br><span class="hollow">Studio</span><span class="dot">.</span></h1>
-  <p class="lede rv" style="--d:.47s">
-    Christopher Studio, after hours — a recording studio with <span class="annot">two rooms<svg class="squig" viewBox="0 0 170 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 C 25 3, 43 11, 66 6 S 112 3, 136 8 S 160 10, 167 5" vector-effect="non-scaling-stroke"/></svg></span> behind the glass: <b>a planet of games</b> in Studio A, <b>a wall of photographs</b> in Studio B. The rooms are up top; the record is on the desk.
-    <span class="jp" lang="ja">Studio A はゲームの惑星、Studio B は写真の壁。どちらか一つを選んでください。</span>
+  <p class="eyebrow rv" style="--d:.47s">Control Room <span class="jp" lang="ja">コントロールルーム</span></p>
+  <h1 class="rv" style="--d:.54s">Christopher<br><span class="hollow">Studio</span><span class="dot">.</span></h1>
+  <p class="lede rv" style="--d:.61s">
+    Christopher Studio, after hours — a recording studio with <span class="annot">four rooms<svg class="squig" viewBox="0 0 170 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 C 25 3, 43 11, 66 6 S 112 3, 136 8 S 160 10, 167 5" vector-effect="non-scaling-stroke"/></svg></span> behind the glass: <b>a planet of games</b> in Studio A, <b>a wall of photographs</b> in Studio B, <b>a library of curious things</b> in Studio C, and <b>the Nobel archive</b> in Studio D. The rooms are up top; the record is on the desk.
+    <span class="jp" lang="ja">Studio A はゲームの惑星、Studio B は写真の壁、Studio C は知識の棚、Studio D はノーベル賞の記録。どれか一つを選んでください。</span>
   </p>
   </div>
 </main>
 
-<footer class="rv" style="--d:.54s">
+<footer class="rv" style="--d:.68s">
   <span>© <span id="yr">2026</span> CHRISTOPHER STUDIO — RECORDED ON THE WEB</span>
   <span class="f-pill" id="footPill"><span class="f-dot" aria-hidden="true"></span>RONLY8221.GITHUB.IO</span>
 </footer>
@@ -1308,6 +1441,8 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
     }
     build(document.getElementById("cardInA"), "lgCardA", 40, 26);
     build(document.getElementById("cardInP"), "lgCardP", 40, 26);
+    build(document.getElementById("cardInC"), "lgCardC", 40, 26);
+    build(document.getElementById("cardInD"), "lgCardD", 40, 26);
     /* studio round: gentler lenses for the smaller surfaces —
        sign plate 14, badge lens 18, directory 16, room plates 12,
        footer pill 10. Text is never distorted (backdrop only). */
@@ -1316,6 +1451,8 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
     build(document.getElementById("deskStrip"), "lgDesk", 16, 18);
     build(document.getElementById("roomPlateA"), "lgRoomA", 12, 12);
     build(document.getElementById("roomPlateP"), "lgRoomP", 12, 12);
+    build(document.getElementById("roomPlateC"), "lgRoomC", 12, 12);
+    build(document.getElementById("roomPlateD"), "lgRoomD", 12, 12);
     build(document.getElementById("footPill"), "lgFoot", 10, 10);
     apply();
     if(mq.addEventListener) mq.addEventListener("change", apply);
