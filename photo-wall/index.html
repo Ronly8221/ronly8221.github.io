@@ -81,6 +81,9 @@
   .print img.out{opacity:0; transform:scale(.94);}
   .print figcaption{position:absolute; left:9px; bottom:4px; font-family:Georgia,serif; font-style:italic;
     font-size:10px; color:var(--ink-soft); letter-spacing:.04em; white-space:nowrap; overflow:hidden; max-width:92%;}
+  /* v7.6: hero prints are a decorative background field — never interactive;
+     layout containment keeps a swap's aspect change from re-laying the page */
+  .print.bg{pointer-events:none; cursor:default; contain:layout;}
   /* retro-pop accents: washi tape on prints + a starburst sticker (kept sparse) */
   .tape{position:absolute; top:-9px; left:50%; width:84px; height:21px; margin-left:-42px;
     border-radius:2px; opacity:.5; z-index:3; box-shadow:0 1px 3px rgba(25,23,19,.15); pointer-events:none;}
@@ -485,7 +488,7 @@
 <div class="hud" id="hud"><b>01</b> &nbsp;THE WALL</div>
 
 <header class="wall" id="wallSec">
-  <div class="wall-stage" id="wallStage"></div>
+  <div class="wall-stage" id="wallStage" aria-hidden="true"></div>
   <svg class="badge" id="badge" viewBox="0 0 100 100" aria-hidden="true">
     <defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"></path></defs>
     <text><textPath href="#circ">CHRISTOPHER STUDIO • PHOTOGRAPHY • EST. VANCOUVER • </textPath></text>
@@ -684,12 +687,84 @@
   for(var m=0;m<6;m++) mqHTML += "<span>All the photos I took <b>·</b> <b class=\"hl\">Christopher Studio</b> <b>·</b> </span>";
   document.querySelectorAll("[data-mq] .track").forEach(function(t){ t.innerHTML = mqHTML + mqHTML; });
 
-  /* ---------- the wall (v7.5): a title door — no photos here ----------
-     Every photo lives in exactly one chapter now; the opening wall is
-     the cover: the title and the way in. */
-  var wallTiles = [], wallCursor = 0;
-  function startSwaps(){}
-  function stopSwaps(){}
+  /* ---------- the wall: a living field of prints behind the title ----------
+     v7.6 (user, 2026-11-30: 「背景だけ復活させる」+「リキッドガラスをそれを
+     背景に活かしたい」): the scattered prints are back — as pure decoration.
+     The partition governs CONTENT only: every photo still lives in exactly
+     one chapter; these background prints are not content (no captions, no
+     clicks, no lightbox, aria-hidden stage) and draw from the whole pool
+     at the small rendition. On a timer, prints crossfade to other photos
+     and take on their aspect, so the arrangement keeps re-dealing itself
+     while you watch; the liquid-glass title card refracts the field
+     moving behind it. Swaps run only while the wall is on screen
+     (ioWall below); reduced motion gets one static arrangement. */
+  var wallStage = document.getElementById("wallStage");
+  var stageW = wallStage.clientWidth || window.innerWidth, stageH = wallStage.clientHeight || window.innerHeight;
+  var WCOLS = window.innerWidth < 760 ? 3 : 4, WROWS = window.innerWidth < 760 ? 4 : 3;
+  var wallPool = shuffled.slice(), wallCursor = WCOLS*WROWS;
+  var wallTiles = [];
+  (function buildWall(){
+    var zw = stageW/WCOLS, zh = stageH/WROWS;
+    for(var i=0;i<WCOLS*WROWS;i++){
+      var p = wallPool[i]; if(!p) break;
+      var col = i%WCOLS, row = Math.floor(i/WCOLS);
+      var pw = zw*(0.68 + rnd()*0.30);
+      var ratio = p.h/Math.max(1,p.w);
+      var ph = pw*ratio + 27;
+      var lx = col*zw + Math.max(2, (zw-pw)*rnd());
+      var ty = row*zh + Math.max(2, (zh-ph)*rnd());
+      ty = Math.min(ty, stageH - ph - 6); lx = Math.min(lx, stageW - pw - 6);
+      var fig = el("figure","print bg");
+      fig.style.left = lx.toFixed(0)+"px"; fig.style.top = ty.toFixed(0)+"px";
+      fig.style.width = pw.toFixed(0)+"px"; fig.style.zIndex = 1+row;
+      var pim = el("div","pimg"); pim.style.aspectRatio = p.w+" / "+p.h;
+      var im = el("img"); im.src = xs(p); im.alt = ""; im.decoding="async";
+      pim.appendChild(im);
+      fig.appendChild(pim);
+      if(i % 3 === 1){ // washi tape — scrapbook punctuation, muted only
+        var tape = el("div","tape");
+        tape.style.background = ((i/3|0) % 2 ? "#D8C3A5" : "var(--accent)");
+        tape.style.transform = "rotate("+((rnd()*10)-5).toFixed(1)+"deg)";
+        fig.appendChild(tape);
+      }
+      wallStage.appendChild(fig);
+      wallTiles.push({ box: fig, img: im, pim: pim, photo: p,
+                       rot: (rnd()*9-4.5), depth: 0.03 + rnd()*0.10 });
+    }
+  })();
+  function preloadWall(ahead){
+    for(var q=0;q<ahead;q++){ var im=new Image(); im.src=xs(wallPool[(wallCursor+q) % wallPool.length]); }
+  }
+  preloadWall(12);
+  var swapping = false, swapGen = 0;
+  function swapTick(){
+    if(swapping || reduced) return;
+    var gen = swapGen, picks = [], tries = 0;
+    while(picks.length<2 && tries<12){
+      var idx = Math.floor(Math.random()*wallTiles.length); tries++;
+      if(picks.indexOf(idx)<0) picks.push(idx);
+    }
+    picks.forEach(function(idx, k){
+      var tile = wallTiles[idx];
+      var next = wallPool[wallCursor % wallPool.length]; wallCursor++;
+      var pre = new Image(); pre.src = xs(next);
+      setTimeout(function(){
+        if(gen !== swapGen) return; // wall left the screen mid-swap: do no work
+        tile.img.classList.add("out");
+        setTimeout(function(){
+          if(gen !== swapGen){ tile.img.classList.remove("out"); return; }
+          tile.img.src = xs(next); tile.photo = next;
+          tile.pim.style.aspectRatio = next.w+" / "+next.h;
+          tile.img.onload = function(){ tile.img.classList.remove("out"); };
+          setTimeout(function(){ tile.img.classList.remove("out"); }, 120);
+        }, 450 + k*60);
+      }, k*170);
+    });
+    preloadWall(3);
+  }
+  var swapTimer = null;
+  function startSwaps(){ if(STEP) return; if(!swapTimer && !reduced) swapTimer = setInterval(swapTick, 2000); }
+  function stopSwaps(){ swapGen++; if(swapTimer){ clearInterval(swapTimer); swapTimer = null; } }
 
   /* ---------- dive ---------- */
   var diveWrap = document.getElementById("diveWrap"), diveFrame = document.getElementById("diveFrame"),
@@ -1465,8 +1540,12 @@
       for(var i=0;i<wallTiles.length;i++){
         var t = wallTiles[i];
         var sp = reduced ? 1 : clamp01((now - wallT0 - i*70)/650);
-        t.box.style.opacity = sp.toFixed(3);
-        t.box.style.transform = "translateY("+(((1-spring01(sp))*18) - y*t.depth).toFixed(1)+"px) rotate("+(t.rot*(0.35+0.65*sp)).toFixed(2)+"deg)";
+        // v7.6 perf: write only on change — once the entrance cascade has
+        // settled and scroll is still, the field costs zero per frame
+        var op = sp.toFixed(3);
+        var tr = "translateY("+(((1-spring01(sp))*18) - y*t.depth).toFixed(1)+"px) rotate("+(t.rot*(0.35+0.65*sp)).toFixed(2)+"deg)";
+        if(t._op !== op){ t.box.style.opacity = op; t._op = op; }
+        if(t._tr !== tr){ t.box.style.transform = tr; t._tr = tr; }
       }
     }
     requestAnimationFrame(frame);
@@ -1605,8 +1684,20 @@
       return k[k.length-1][1];
     }
 
-    // v7.5: the wall is a title door — no tiles, no swap schedule
-    var tileEvents = [], tileShown = [];
+    // deterministic wall swap schedule (seeded; mirrors the live cadence)
+    var sSeed = 4242;
+    function srnd(){ sSeed = (sSeed*1103515245 + 12345) & 0x7fffffff; return sSeed/0x7fffffff; }
+    var tileEvents = wallTiles.map(function(){ return []; });
+    var sCursor = wallCursor;
+    for(var ev = 0; ev < 3; ev++){
+      var tev = 2.6 + ev*2.0, picks = [], guard = 0;
+      while(picks.length < 2 && guard < 12){ var ix = Math.floor(srnd()*wallTiles.length); guard++; if(picks.indexOf(ix) < 0) picks.push(ix); }
+      picks.forEach(function(px, kk){
+        tileEvents[px].push({ te: tev + kk*0.17, photo: wallPool[sCursor % wallPool.length] });
+        sCursor++;
+      });
+    }
+    var tileShown = wallTiles.map(function(tl){ return tl.img.getAttribute("src"); });
 
     var LB_T0 = 16.2, LB_T1 = 18.5;
     var lbIdxS = photos.indexOf(lbPhoto);
@@ -1661,7 +1752,7 @@
         }
         if(want && tileShown[ti] !== want){
           tl2.img.src = want; tileShown[ti] = want;
-          if(wantPhoto){ tl2.photo = wantPhoto; tl2.pim.style.aspectRatio = wantPhoto.w+" / "+wantPhoto.h; tl2.cap.textContent = dispTag(wantPhoto); }
+          if(wantPhoto){ tl2.photo = wantPhoto; tl2.pim.style.aspectRatio = wantPhoto.w+" / "+wantPhoto.h; }
         }
         var sp = clamp01((t - 2.3 - ti*0.06)/0.6);
         tl2.img.style.opacity = op.toFixed(3);
