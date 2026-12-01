@@ -344,7 +344,7 @@
   /* ---------- noir (horizontal, snapped panels) ---------- */
   .noir-wrap{position:relative; background:var(--dark); color:#f3efe3;}
   .noir-stage{position:sticky; top:0; height:100svh; overflow:hidden; display:flex; align-items:center;}
-  .noir-track{display:flex; gap:26px; padding:0 8vw; will-change:transform; align-items:center; position:relative; z-index:2;}
+  .noir-track{display:flex; flex-direction:row-reverse; gap:26px; padding:0 8vw; will-change:transform; align-items:center; position:relative; z-index:2;}
   .npanel{flex:none;}
   .npanel .ph{border-radius:24px; overflow:hidden; cursor:pointer; background:#2A1D17;}
   /* v7.19: the giant panel numerals are gone; in their place a large
@@ -2528,6 +2528,12 @@
       }
     }
     // noir: panels snap one at a time, like prints being flipped (Baum)
+    // v7.23 (user, 2026-12-01): travel direction reversed — the track
+    // is laid out row-reverse (exact mirror: symmetric gap + padding)
+    // and the transform runs snapped-nTravel, so prints now drift
+    // left-to-right across the screen instead of right-to-left. The
+    // snapped position, active order, dots and darkness fades are
+    // untouched functions of `snapped`; only the rendering mirrors.
     if(y > L.noirTop - vh*1.2 && y < L.noirTop + L.noirSpan + vh*0.4){
     var np = L.noirSpan>0 ? clamp01((y - L.noirTop)/L.noirSpan) : 0;
     var X = smooth(np)*L.nTravel, snapped = X, N = nightPool.length;
@@ -2544,7 +2550,7 @@
       for(var npi=0; npi<noirPanels.length; npi++)
         noirPanels[npi].style.opacity = clamp01(1.2 - Math.abs(actF - npi)*0.6).toFixed(3);
     }
-    noirTrack.style.transform = "translate3d("+(-snapped).toFixed(1)+"px,0,0)";
+    noirTrack.style.transform = "translate3d("+(snapped - L.nTravel).toFixed(1)+"px,0,0)";
     // v7.19: the moon's phase is the same progress, nothing else.
     // Waxing (np < .5): the shadow disc slides off to the left, the
     // lit crescent grows on the right. Full at np = .5 (shadow parked
