@@ -103,8 +103,8 @@ window.__PHOTOS__ = [
  },
  {
   "file": "assets/025_book-and-apple_IMG_0142.jpg",
-  "w": 900,
-  "h": 1200,
+  "w": 1200,
+  "h": 900,
   "tag": "book-and-apple"
  },
  {
@@ -319,8 +319,8 @@ window.__PHOTOS__ = [
  },
  {
   "file": "assets/064_climbing-glass-wall_9FAD810B-7858-4DAC-AB51-DC5BEAF6FF15.jpg",
-  "w": 675,
-  "h": 1200,
+  "w": 1200,
+  "h": 675,
   "tag": "climbing-glass-wall"
  },
  {
@@ -601,8 +601,8 @@ window.__PHOTOS__ = [
  },
  {
   "file": "assets/113_colorful-signs-on-ground_IMG_7018.jpg",
-  "w": 1200,
-  "h": 900,
+  "w": 900,
+  "h": 1200,
   "tag": "colorful-signs-on-ground"
  },
  {
