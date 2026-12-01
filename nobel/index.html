@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nobel — Studio D, The Prize Archive · Christopher Studio</title>
+<meta name="description" content="Studio D of Christopher Studio: the Nobel Prize archive — every prize year by year and category, in Japanese and English.">
+<!-- Display type: Bricolage Grotesque + IBM Plex Mono for studio labels
+     (the ONE deliberate external asset class: Google Fonts — same as the Studio door).
+     Everything else on this page is self-contained. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   STUDIO D — NOBEL · THE PRIZE ARCHIVE
+   A room of Christopher Studio (the portal's music-studio house).
+   Same palette as the front door, no other colours:
+     void #0B0C0E / coal #131418 / rack #1C1D23 / edge #33353D
+     bone #EDE8DC / dim #A79F8E / rec #FF3B30 (the one accent)
+     amber #FFB340 — artwork light only, unused here.
+   Motion: the house spring (easeOutBack c≈1.35), entrance cascade
+   Δt≈70ms, nothing scrolls or moves on its own.
+   ============================================================ */
+:root{
+  --void:#0B0C0E; --coal:#131418; --rack:#1C1D23; --edge:#33353D;
+  --bone:#EDE8DC; --dim:#A79F8E; --rec:#FF3B30; --amber:#FFB340;
+  --spring:cubic-bezier(.3,1.35,.45,1);
+  --press:cubic-bezier(.25,.9,.3,1);
+  --r-lg:26px; --r-md:18px;
+  --display:"Bricolage Grotesque","Archivo Black","Avenir Next","Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scrollbar-gutter:stable;color-scheme:dark}
+body{
+  font-family:"Avenir Next","Trebuchet MS","Segoe UI",system-ui,-apple-system,sans-serif;
+  color:var(--bone);background-color:var(--void);
+  background-image:
+    radial-gradient(ellipse 90% 46% at 50% -6%, rgba(237,232,220,.07), rgba(237,232,220,0) 62%),
+    radial-gradient(ellipse 55% 26% at 50% -4%, rgba(255,59,48,.05), rgba(255,59,48,0) 65%),
+    repeating-linear-gradient(45deg, rgba(237,232,220,.016) 0 2px, transparent 2px 16px),
+    repeating-linear-gradient(-45deg, rgba(237,232,220,.016) 0 2px, transparent 2px 16px);
+  background-size:100% 100%, 100% 100%, 30px 30px, 30px 30px;
+  min-height:100svh;display:flex;flex-direction:column;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--rec);color:var(--void)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rec);outline-offset:3px;border-radius:6px}
+.rv{opacity:0;animation:rise .55s var(--spring) forwards;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* ---------- signage plate (same plate as the front door) ---------- */
+.signbar{
+  position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px 22px;flex-wrap:wrap;
+  padding:11px clamp(20px,4.5vw,54px) 12px;
+  background:linear-gradient(165deg, rgba(19,20,24,.86), rgba(11,12,14,.78));
+  border-bottom:2px solid var(--edge);color:var(--bone);
+  box-shadow:0 12px 28px rgba(11,12,14,.6);
+}
+.signbar::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--rec);
+  box-shadow:0 0 12px rgba(255,59,48,.45)}
+.sign-name{font-weight:900;letter-spacing:.3em;font-size:clamp(13px,2.2vw,18px);color:var(--bone);
+  white-space:nowrap;text-decoration:none}
+.sign-name .sq{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--rec);
+  margin-right:13px;box-shadow:0 0 9px rgba(255,59,48,.55)}
+.sign-sub{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.22em;color:var(--dim);white-space:nowrap}
+.sign-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lang-toggle{display:inline-flex;border:1.5px solid var(--edge);border-radius:999px;overflow:hidden}
+.lang-toggle .lt{
+  font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;
+  background:transparent;color:var(--dim);border:0;padding:7px 13px 8px;cursor:pointer;
+  transition:background .15s ease,color .15s ease;
+}
+.lang-toggle .lt.is-on{background:var(--bone);color:var(--void)}
+.studio-btn{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--bone);
+  text-decoration:none;border:1.5px solid var(--edge);border-radius:999px;padding:6px 15px 7px;
+  background:rgba(237,232,220,.05);transition:border-color .15s ease,transform .13s var(--press);
+}
+.studio-btn:active{transform:scale(.96)}
+.studio-btn svg{width:16px;height:16px;flex:none}
+
+/* ---------- session line ---------- */
+.subhead{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:13px clamp(20px,4.5vw,54px) 0;
+  font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.2em;color:var(--dim);
+}
+.subhead b{color:var(--bone)}
+.subhead .r{text-align:right;white-space:nowrap}
+
+/* ---------- stage ---------- */
+.stage{flex:1;width:min(1240px,100%);margin:0 auto;padding:clamp(14px,3vh,30px) clamp(20px,4.5vw,54px) 26px}
+.eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.3em;color:var(--rec)}
+.eyebrow::before{content:"";width:34px;height:3px;border-radius:2px;background:var(--rec);box-shadow:0 0 8px rgba(255,59,48,.5)}
+.eyebrow .jp{letter-spacing:.3em;font-weight:600;color:var(--dim)}
+h1{margin-top:10px;font-family:var(--display);font-optical-sizing:auto;font-size:clamp(46px,8vw,92px);
+  line-height:.95;font-weight:800;letter-spacing:-.015em;color:var(--bone);text-transform:uppercase}
+h1 .dot{color:var(--rec)}
+.lede{margin-top:12px;max-width:62ch;font-size:clamp(14px,1.6vw,16.5px);line-height:1.65;color:var(--dim)}
+.lede b{color:var(--bone)}
+
+/* ---------- controls ---------- */
+.controls{margin-top:clamp(18px,3vh,28px);display:flex;flex-direction:column;gap:13px}
+.search{
+  display:flex;align-items:center;gap:11px;max-width:560px;
+  background:rgba(237,232,220,.045);border:2px solid var(--edge);border-radius:999px;padding:10px 18px;
+}
+.search svg{width:17px;height:17px;flex:none;color:var(--dim)}
+.search input{
+  flex:1;min-width:0;background:transparent;border:0;outline:none;color:var(--bone);
+  font-family:var(--mono);font-size:13.5px;letter-spacing:.04em;
+}
+.search input::placeholder{color:var(--dim)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{
+  font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.14em;
+  color:var(--dim);background:rgba(237,232,220,.04);border:1.5px solid var(--edge);
+  border-radius:999px;padding:7px 13px 8px;cursor:pointer;min-height:36px;
+  transition:color .15s ease,border-color .15s ease,background .15s ease,transform .12s var(--press);
+}
+.chip:active{transform:scale(.95)}
+.chip.is-on{color:var(--void);background:var(--bone);border-color:var(--bone);font-weight:700}
+
+/* ---------- years & prize cards ---------- */
+.year{margin-top:clamp(24px,4vh,38px)}
+.y-h{display:flex;align-items:center;gap:13px;border-bottom:2px solid var(--edge);padding-bottom:8px}
+.y-h .tick{width:9px;height:9px;border-radius:2px;background:var(--rec);flex:none}
+.y-num{font-family:var(--display);font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:.01em;color:var(--bone)}
+.grid{margin-top:15px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.ncard{
+  background:linear-gradient(160deg, rgba(237,232,220,.055), rgba(237,232,220,.02));
+  border:2px solid var(--edge);border-radius:var(--r-md);padding:14px 16px 15px;
+  content-visibility:auto;contain-intrinsic-size:auto 130px;
+}
+.ncard.is-none{opacity:.55}
+.t-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.t-genre{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.22em;color:var(--dim)}
+.n-names{margin-top:8px;font-size:16.5px;font-weight:800;line-height:1.5;color:var(--bone)}
+.n-mot{margin-top:6px;font-size:13px;line-height:1.65;color:var(--dim)}
+.n-none{margin-top:8px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--dim)}
+.empty{margin-top:34px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--dim)}
+
+/* ---------- footer ---------- */
+footer{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  padding:14px clamp(20px,4.5vw,54px) 20px;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--dim);font-weight:600;
+}
+footer .f-pill{
+  display:inline-flex;align-items:center;gap:9px;white-space:nowrap;text-decoration:none;min-height:44px;
+  background:rgba(237,232,220,.05);border:1.5px solid var(--edge);border-radius:999px;padding:6px 15px 7px;color:var(--bone);
+}
+footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:none;box-shadow:0 0 8px rgba(255,59,48,.5)}
+
+@media (max-width:820px){
+  .sign-sub{display:none}
+  .n-names{font-size:15.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .rv{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<header class="signbar rv" style="--d:0s">
+  <a class="sign-name" href="../"><span class="sq" aria-hidden="true"></span>CHRISTOPHER STUDIO</a>
+  <span class="sign-sub">STUDIO D — THE PRIZE ARCHIVE</span>
+  <span class="sign-right">
+    <span class="lang-toggle" role="group" aria-label="Language / 言語">
+      <button class="lt is-on" id="langJa" type="button">日本語</button>
+      <button class="lt" id="langEn" type="button">EN</button>
+    </span>
+    <a class="studio-btn" href="../" aria-label="Back to the Studio front door">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"/><path d="M2.5 21h19"/><circle cx="12.8" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg>
+      Studio
+    </a>
+  </span>
+</header>
+
+<div class="subhead rv" style="--d:.05s">
+  <span><b>RONLY8221.GITHUB.IO</b> — <span id="sessLine">ARCHIVE · EST. 1901</span></span>
+  <span class="r" id="countLine"></span>
+</div>
+
+<main class="stage">
+  <div class="rv" style="--d:.12s">
+    <p class="eyebrow">Studio D <span class="jp" lang="ja">記録室</span></p>
+    <h1>Nobel<span class="dot">.</span></h1>
+    <p class="lede" id="lede"></p>
+  </div>
+
+  <div class="controls rv" style="--d:.19s">
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      <input id="q" type="search" autocomplete="off" aria-label="Search the archive">
+    </label>
+    <div class="chips" id="chips" role="group" aria-label="Categories"></div>
+  </div>
+
+  <div id="years"></div>
+  <p class="empty" id="empty" hidden></p>
+</main>
+
+<footer class="rv" style="--d:.26s">
+  <span>© <span id="yr">2026</span> CHRISTOPHER STUDIO — RECORDED ON THE WEB</span>
+  <a class="f-pill" href="../"><span class="f-dot" aria-hidden="true"></span><span id="footBack">BACK TO STUDIO</span></a>
+</footer>
+
+<script src="nobel-data.js"></script>
+<script>
+(function(){
+  "use strict";
+  var CAT_ORDER = ["physics","chemistry","medicine","literature","peace","economics"];
+  var UI = {
+    ja:{ lede:"<b>ノーベル賞の全記録。</b>1901年から現在まで、部門ごとに年を追って並べたアーカイブ。受賞者名や授賞理由の言葉でも検索できます。",
+         sess:"記録室 · 1901年創設", ph:"受賞者名・授賞理由を検索", all:"すべて", empty:"見つかりませんでした。言葉を変えてみてください。",
+         none:"授賞なし", records:"件の記録", results:"件ヒット" },
+    en:{ lede:"<b>The complete Nobel record.</b> Every prize from 1901 to today, year by year and category by category. Search by laureate name or by the words of the citation.",
+         sess:"ARCHIVE · EST. 1901", ph:"Search laureates and citations", all:"All", empty:"Nothing found. Try different words.",
+         none:"NO PRIZE AWARDED", records:"RECORDS", results:"RESULTS" }
+  };
+  var D = window.__NOBEL__ || { cats:{ja:{},en:{}}, records:[] };
+  var records = D.records.slice().sort(function(a,b){
+    if (b.y !== a.y) return b.y - a.y;
+    return CAT_ORDER.indexOf(a.c) - CAT_ORDER.indexOf(b.c);
+  });
+  var lang = "ja", cat = "all", query = "";
+  var hay = records.map(function(r){
+    return ((r.l || []).join(" ") + "\n" + (r.m || "") + "\n" + (r.ja || "")).toLowerCase();
+  });
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function catName(c){ return (D.cats[lang] && D.cats[lang][c]) || c; }
+
+  var elQ = document.getElementById("q"), elChips = document.getElementById("chips"),
+      elYears = document.getElementById("years"), elEmpty = document.getElementById("empty"),
+      elCount = document.getElementById("countLine");
+
+  function matches(r, i){
+    if (cat !== "all" && r.c !== cat) return false;
+    if (!query) return true;
+    var words = query.toLowerCase().split(/\s+/).filter(Boolean), h = hay[i];
+    for (var k=0;k<words.length;k++) if (h.indexOf(words[k]) < 0) return false;
+    return true;
+  }
+  function cardHTML(r){
+    if (!r.a){
+      return '<article class="ncard is-none"><div class="t-top"><span class="t-genre">' + esc(catName(r.c)) + '</span></div>' +
+        '<p class="n-none">' + UI[lang].none + '</p></article>';
+    }
+    var mot = lang === "en" ? (r.m || r.ja) : (r.ja || r.m);
+    return '<article class="ncard"><div class="t-top"><span class="t-genre">' + esc(catName(r.c)) + '</span></div>' +
+      '<h4 class="n-names">' + esc((r.l || []).join(" · ")) + '</h4>' +
+      (mot ? '<p class="n-mot">' + esc(mot) + '</p>' : '') + '</article>';
+  }
+  function render(){
+    var byYear = {}, order = [], total = 0;
+    records.forEach(function(r,i){
+      if (!matches(r,i)) return;
+      total++;
+      if (!byYear[r.y]){ byYear[r.y] = []; order.push(r.y); }
+      byYear[r.y].push(r);
+    });
+    var html = "";
+    order.forEach(function(y){
+      html += '<section class="year"><h3 class="y-h"><span class="tick" aria-hidden="true"></span>' +
+        '<span class="y-num">' + y + '</span></h3><div class="grid">' +
+        byYear[y].map(cardHTML).join("") + '</div></section>';
+    });
+    elYears.innerHTML = html;
+    elEmpty.hidden = total > 0;
+    elEmpty.textContent = UI[lang].empty;
+    elCount.textContent = total.toLocaleString("en-US") + " " + ((cat === "all" && !query) ? UI[lang].records : UI[lang].results);
+  }
+  function renderChips(){
+    var html = '<button class="chip' + (cat === "all" ? " is-on" : "") + '" type="button" data-c="all">' + UI[lang].all + '</button>';
+    CAT_ORDER.forEach(function(c){
+      html += '<button class="chip' + (cat === c ? " is-on" : "") + '" type="button" data-c="' + c + '">' + esc(catName(c)) + '</button>';
+    });
+    elChips.innerHTML = html;
+  }
+  function applyLang(){
+    document.getElementById("lede").innerHTML = UI[lang].lede;
+    document.getElementById("sessLine").textContent = UI[lang].sess;
+    document.getElementById("footBack").textContent = lang === "en" ? "BACK TO STUDIO" : "STUDIOへ戻る";
+    elQ.placeholder = UI[lang].ph;
+    document.getElementById("langJa").classList.toggle("is-on", lang === "ja");
+    document.getElementById("langEn").classList.toggle("is-on", lang === "en");
+    document.documentElement.lang = lang === "en" ? "en" : "ja";
+    renderChips(); render();
+  }
+  elChips.addEventListener("click", function(ev){
+    var b = ev.target.closest(".chip"); if (!b) return;
+    cat = b.getAttribute("data-c"); renderChips(); render();
+  });
+  var qt = null;
+  elQ.addEventListener("input", function(){
+    clearTimeout(qt);
+    qt = setTimeout(function(){ query = elQ.value.trim(); render(); }, 120);
+  });
+  document.getElementById("langJa").addEventListener("click", function(){ lang = "ja"; applyLang(); });
+  document.getElementById("langEn").addEventListener("click", function(){ lang = "en"; applyLang(); });
+  document.getElementById("yr").textContent = String(new Date().getFullYear());
+  applyLang();
+})();
+</script>
+</body>
+</html>
