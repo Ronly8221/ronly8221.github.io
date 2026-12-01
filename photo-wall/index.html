@@ -273,9 +273,12 @@
   .l-sheet span{font-size:10.5px; font-weight:700; letter-spacing:.3em; color:#E9DFC8; text-transform:uppercase; line-height:2;}
 
   /* ---------- v7.4: THE GREEN is a grove — ink trees, composed photo leaves ----------
-     The chapter's green frames hang as foliage: stylised SVG trees
-     (trunk + branches + twigs, locked ink/anchor strokes only) carry the
-     prints in canopy clusters, a few rest on the ground as fallen leaves.
+     The chapter's green frames hang as foliage: SVG trees (v7.7: filled
+     tapered limbs, recursive forks, bark fissures clipped to the wood —
+     drawn, anchor-family browns only) carry the prints in canopy
+     clusters, a few rest on the ground as fallen leaves. v7.7 adds the
+     scroll-linked depth shuffle: each print's depth pulses forward at
+     its seeded moment in its tree's scroll window (see applyScroll).
      Prints keep their full frame and aspect — no leaf-shaped masks, no
      cover-cropping. The canopy wrapper sways with the scroll (a pure
      function of scroll position, set in applyScroll); reduced motion
@@ -952,7 +955,12 @@
      the lower third is wood only (A9); fallen leaves drift at their own
      tree's base (A10); tree heights vary for a skyline rhythm (A11).
      All randomness comes from groveRnd (seeded), so step mode
-     reproduces the arrangement exactly; sway stays in applyScroll. */
+     reproduces the arrangement exactly; sway stays in applyScroll.
+     v7.7: the wood is drawn, not diagrammed — filled tapered limbs,
+     recursive forks, bark texture clipped to the silhouettes — and
+     every print carries a seeded depth pulse for the scroll-linked
+     shuffle in applyScroll (the leaves are still the photos; no fake
+     foliage is drawn, per A13). */
   var groveCanopies = [];
   function groveRnd(seed){
     var s = seed >>> 0;
@@ -1105,31 +1113,126 @@
       slots.forEach(function(s){
         s.rot = Math.max(-8, Math.min(8, (s.x - cx) / (treeW * 0.44) * 8)) + (rnd() * 4 - 2);
       });
-      // wood: trunk to the fork, five branches ending at the lobe
-      // centres, twigs only inside each lobe (A2, A9)
+      // wood v7.7: a drawn tree, not a diagram — filled tapered limbs
+      // with recursive forks, root flare, knots, and bark fissures
+      // clipped to the wood (anchor-family browns only; palette lock
+      // holds). Branch structure still mirrors the clusters (A2, A9):
+      // limbs end at the lobe centres, secondaries spread inside their
+      // lobe, twigs run from the lobe centre to each print's top edge.
+      // All randomness comes from rnd (seeded), so step mode
+      // reproduces the tree exactly.
       var NS = "http://www.w3.org/2000/svg";
       var svg = document.createElementNS(NS, "svg");
       svg.setAttribute("class", "grove-wood");
       svg.setAttribute("width", treeW.toFixed(0)); svg.setAttribute("height", treeH.toFixed(0));
       svg.setAttribute("viewBox", "0 0 " + treeW.toFixed(0) + " " + treeH.toFixed(0));
       var sw = treeW / 380;
-      var parts = [];
-      parts.push('<ellipse cx="' + cx.toFixed(1) + '" cy="' + (groundY + 14).toFixed(1) + '" rx="' + (treeW * 0.30).toFixed(1) + '" ry="9" fill="rgba(77,43,33,.13)"/>');
+      function qPt(p0, p1, p2, t){ var u = 1 - t; return { x: u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x, y: u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y }; }
+      function qTan(p0, p1, p2, t){ return { x: 2 * (1 - t) * (p1.x - p0.x) + 2 * t * (p2.x - p1.x), y: 2 * (1 - t) * (p1.y - p0.y) + 2 * t * (p2.y - p1.y) }; }
+      function sampleLimb(p0, p1, p2, w0, w1, flare){
+        var pts = [], N = 8;
+        for(var qi = 0; qi <= N; qi++){
+          var t = qi / N, c = qPt(p0, p1, p2, t), tan = qTan(p0, p1, p2, t);
+          var tl = Math.sqrt(tan.x * tan.x + tan.y * tan.y) || 1;
+          var w = w1 + (w0 - w1) * Math.pow(1 - t, 0.85);
+          if(flare) w *= 1 + flare * Math.exp(-5.5 * t);
+          pts.push({ x: c.x, y: c.y, nx: -tan.y / tl, ny: tan.x / tl, w: w, dx: tan.x / tl, dy: tan.y / tl });
+        }
+        return pts;
+      }
+      function limbPath(pts){
+        var d = "", i2;
+        for(i2 = 0; i2 < pts.length; i2++){ var pa = pts[i2]; d += (i2 ? " L " : "M ") + (pa.x + pa.nx * pa.w).toFixed(1) + " " + (pa.y + pa.ny * pa.w).toFixed(1); }
+        for(i2 = pts.length - 1; i2 >= 0; i2--){ var pb = pts[i2]; d += " L " + (pb.x - pb.nx * pb.w).toFixed(1) + " " + (pb.y - pb.ny * pb.w).toFixed(1); }
+        return d + " Z";
+      }
+      function limbWAt(w0, w1, t){ return w1 + (w0 - w1) * Math.pow(1 - t, 0.85); }
       var forkY = ccy + treeH * 0.13;
-      parts.push('<path d="M ' + cx.toFixed(1) + ' ' + groundY.toFixed(1) + ' C ' + (cx - 7 * sw).toFixed(1) + ' ' + (groundY - treeH * 0.22).toFixed(1) + ', ' + (cx + 6 * sw).toFixed(1) + ' ' + (groundY - treeH * 0.40).toFixed(1) + ', ' + cx.toFixed(1) + ' ' + forkY.toFixed(1) + '" fill="none" stroke="#4D2B21" stroke-width="' + (13 * sw).toFixed(1) + '" stroke-linecap="round"/>');
-      lobes.forEach(function(L, li2){
-        var oy = forkY - li2 * treeH * 0.012;
-        parts.push('<path d="M ' + cx.toFixed(1) + ' ' + oy.toFixed(1) + ' Q ' + ((cx + L.x) / 2 + (L.x - cx) * 0.12).toFixed(1) + ' ' + ((oy + L.y) / 2 - 10).toFixed(1) + ', ' + L.x.toFixed(1) + ' ' + L.y.toFixed(1) + '" fill="none" stroke="#4D2B21" stroke-width="' + (5.5 * sw).toFixed(1) + '" stroke-linecap="round"/>');
+      var trunkBase = { x: cx + (rnd() * 6 - 3) * sw, y: groundY + 2 };
+      var trunkTop = { x: cx + (rnd() * 4 - 2) * sw, y: forkY };
+      var trunkCtl = { x: cx - 9 * sw, y: groundY - treeH * 0.30 };
+      var segs = []; // {pts, wt} — silhouettes, and hosts for the bark texture
+      var trunkPts = sampleLimb(trunkBase, trunkCtl, trunkTop, 13.5 * sw, 8.2 * sw, 1.05);
+      segs.push({ pts: trunkPts, wt: 3 });
+      // roots: short tapered fans along the ground line
+      [-1, 0.15, 1].forEach(function(rd){
+        var rp0 = { x: trunkBase.x + rd * 3 * sw, y: groundY - 1 };
+        var rp2 = { x: trunkBase.x + rd * (26 + rnd() * 22) * sw + (rnd() * 8 - 4) * sw, y: groundY + 3 };
+        var rp1 = { x: (rp0.x + rp2.x) / 2, y: groundY - 5 * sw };
+        segs.push({ pts: sampleLimb(rp0, rp1, rp2, 4.2 * sw, 0.7 * sw, 0), wt: 0.4 });
       });
+      var limbBaseW = [6.4, 5.4, 5.4, 4.8, 4.8];
+      lobes.forEach(function(L, li2){
+        var st = qPt(trunkBase, trunkCtl, trunkTop, 0.88 + li2 * 0.022);
+        var en = { x: L.x, y: L.y };
+        var ct = { x: (st.x + en.x) / 2 + (rnd() * 10 - 5) * sw, y: (st.y + en.y) / 2 - treeH * 0.028 - rnd() * 6 * sw };
+        var w0 = limbBaseW[li2] * sw, w1 = 1.5 * sw;
+        segs.push({ pts: sampleLimb(st, ct, en, w0, w1, 0), wt: 1.6 });
+        // secondaries: two organic forks per limb, inside the lobe
+        [0.52, 0.80].forEach(function(ft, fi2){
+          var bp = qPt(st, ct, en, ft), bt = qTan(st, ct, en, ft);
+          var bang = Math.atan2(bt.y, bt.x) + (fi2 ? -1 : 1) * (0.38 + rnd() * 0.25);
+          var blen = L.r * (0.85 + rnd() * 0.5);
+          var be = { x: bp.x + Math.cos(bang) * blen, y: bp.y + Math.sin(bang) * blen };
+          be.x = Math.max(8, Math.min(treeW - 8, be.x)); be.y = Math.max(6, Math.min(treeH * 0.60, be.y));
+          var bc = { x: bp.x + Math.cos(bang) * blen * 0.5, y: bp.y + Math.sin(bang) * blen * 0.5 - 4 * sw };
+          segs.push({ pts: sampleLimb(bp, bc, be, limbWAt(w0, w1, ft) * 0.52, 0.8 * sw, 0), wt: 0.8 });
+        });
+      });
+      var gid = "barkG" + ti, cid = "barkC" + ti;
+      var parts = [];
+      parts.push('<defs><linearGradient id="' + gid + '" gradientUnits="userSpaceOnUse" x1="' + (cx - treeW * 0.42).toFixed(0) + '" y1="0" x2="' + (cx + treeW * 0.42).toFixed(0) + '" y2="0">'
+        + '<stop offset="0" stop-color="#37211A"/><stop offset=".35" stop-color="#4D2B21"/><stop offset=".68" stop-color="#5E392A"/><stop offset="1" stop-color="#3E241B"/></linearGradient>'
+        + '<clipPath id="' + cid + '">' + segs.map(function(sg){ return '<path d="' + limbPath(sg.pts) + '"/>'; }).join("") + '</clipPath></defs>');
+      parts.push('<ellipse cx="' + cx.toFixed(1) + '" cy="' + (groundY + 14).toFixed(1) + '" rx="' + (treeW * 0.30).toFixed(1) + '" ry="9" fill="rgba(77,43,33,.13)"/>');
+      segs.forEach(function(sg){
+        parts.push('<path d="' + limbPath(sg.pts) + '" fill="url(#' + gid + ')" stroke="#42271D" stroke-width="1" stroke-linejoin="round"/>');
+      });
+      // bark texture, clipped to the wood: dark fissures + lit ridges
+      var totW = 0; segs.forEach(function(sg){ totW += sg.wt; });
+      function pickSeg(){
+        var r = rnd() * totW;
+        for(var pi = 0; pi < segs.length; pi++){ r -= segs[pi].wt; if(r <= 0) return segs[pi]; }
+        return segs[segs.length - 1];
+      }
+      var tex = [];
+      for(var fi3 = 0; fi3 < 118; fi3++){
+        var sg2 = pickSeg(), sp2 = sg2.pts[1 + Math.floor(rnd() * (sg2.pts.length - 2))];
+        var off = (rnd() * 0.62 - 0.31) * sp2.w;
+        var sx2 = sp2.x + sp2.nx * off, sy2 = sp2.y + sp2.ny * off;
+        var len = (5 + rnd() * 14) * sw * (0.6 + sp2.w / (16 * sw));
+        var ex2 = sx2 + sp2.dx * len + sp2.nx * (rnd() * 3 - 1.5) * sw, ey2 = sy2 + sp2.dy * len + sp2.ny * (rnd() * 3 - 1.5) * sw;
+        tex.push('<path d="M ' + sx2.toFixed(1) + ' ' + sy2.toFixed(1) + ' Q ' + ((sx2 + ex2) / 2 + sp2.nx * 1.2 * sw).toFixed(1) + ' ' + ((sy2 + ey2) / 2).toFixed(1) + ', ' + ex2.toFixed(1) + ' ' + ey2.toFixed(1) + '" fill="none" stroke="#241610" stroke-opacity="' + (0.16 + rnd() * 0.30).toFixed(2) + '" stroke-width="' + (0.7 + rnd() * 0.9).toFixed(1) + '" stroke-linecap="round"/>');
+      }
+      for(var ri3 = 0; ri3 < 42; ri3++){
+        var sg3 = pickSeg(), sp3 = sg3.pts[1 + Math.floor(rnd() * (sg3.pts.length - 2))];
+        var off3 = (rnd() * 0.5 - 0.06) * sp3.w;
+        var sx3 = sp3.x + sp3.nx * off3, sy3 = sp3.y + sp3.ny * off3;
+        var len3 = (4 + rnd() * 8) * sw;
+        tex.push('<path d="M ' + sx3.toFixed(1) + ' ' + sy3.toFixed(1) + ' L ' + (sx3 + sp3.dx * len3).toFixed(1) + ' ' + (sy3 + sp3.dy * len3).toFixed(1) + '" fill="none" stroke="#8A6248" stroke-opacity="' + (0.13 + rnd() * 0.17).toFixed(2) + '" stroke-width="' + (0.7 + rnd() * 0.7).toFixed(1) + '" stroke-linecap="round"/>');
+      }
+      // knots on the trunk
+      var nKnots = 1 + (rnd() < 0.6 ? 1 : 0);
+      for(var ki = 0; ki < nKnots; ki++){
+        var kp = trunkPts[2 + Math.floor(rnd() * 4)];
+        var kx = kp.x + kp.nx * (rnd() * 0.5 - 0.25) * kp.w, ky = kp.y + kp.ny * (rnd() * 0.5 - 0.25) * kp.w;
+        var krx = (2.2 + rnd() * 1.4) * sw, kry = (3.2 + rnd() * 1.6) * sw;
+        tex.push('<ellipse cx="' + kx.toFixed(1) + '" cy="' + ky.toFixed(1) + '" rx="' + (krx * 1.7).toFixed(1) + '" ry="' + (kry * 1.7).toFixed(1) + '" fill="none" stroke="#2E1A12" stroke-opacity=".55" stroke-width="' + (1.1 * sw).toFixed(1) + '"/>');
+        tex.push('<ellipse cx="' + kx.toFixed(1) + '" cy="' + ky.toFixed(1) + '" rx="' + krx.toFixed(1) + '" ry="' + kry.toFixed(1) + '" fill="#241610" fill-opacity=".5"/>');
+      }
+      parts.push('<g clip-path="url(#' + cid + ')">' + tex.join("") + '</g>');
+      // twigs: from each lobe centre to its prints' top edges (A9)
       slots.forEach(function(s){
         var L = lobes[s.lobe];
         var mxp = L.x + (s.x - L.x) * 0.5, myp = L.y + (s.y - s.h / 2 - L.y) * 0.5;
-        parts.push('<path d="M ' + L.x.toFixed(1) + ' ' + L.y.toFixed(1) + ' Q ' + mxp.toFixed(1) + ' ' + myp.toFixed(1) + ', ' + s.x.toFixed(1) + ' ' + (s.y - s.h / 2).toFixed(1) + '" fill="none" stroke="rgba(77,43,33,.55)" stroke-width="' + (2 * sw).toFixed(1) + '" stroke-linecap="round"/>');
+        parts.push('<path d="M ' + L.x.toFixed(1) + ' ' + L.y.toFixed(1) + ' Q ' + mxp.toFixed(1) + ' ' + myp.toFixed(1) + ', ' + s.x.toFixed(1) + ' ' + (s.y - s.h / 2).toFixed(1) + '" fill="none" stroke="rgba(62,36,27,.6)" stroke-width="' + (1.7 * sw).toFixed(1) + '" stroke-linecap="round"/>');
       });
       svg.innerHTML = parts.join("");
       canopy.appendChild(svg);
       // tiles are created in chunk order so the lightbox sequence and
-      // the sink order are exactly as before
+      // the sink order are exactly as before. v7.7: every print also
+      // registers as a depth leaf for the scroll-linked shuffle.
+      var treeLeaves = [];
       chunk.forEach(function(p){
         var s = null;
         slots.forEach(function(q){ if(q.p === p) s = q; });
@@ -1140,9 +1243,10 @@
         made.tile.style.zIndex = String(s.z);
         made.ph.style.transform = "rotate(" + s.rot.toFixed(1) + "deg)";
         canopy.appendChild(made.tile);
+        treeLeaves.push({ tile: made.tile, ph: made.ph, rot: s.rot, baseZ: s.z, t0: 0.5, dx: 0, dy: 0, sph: 0, sfq: 3, _z: s.z, _tr: null });
       });
-      groveCanopies.push({ el: canopy, phase: ti * 1.7, amp: 1.05 + (ti % 3) * 0.18 });
-      // a fallen leaf drifts at this tree's own base (A10)
+      // a fallen leaf drifts at this tree's own base (A10) — it joins
+      // the depth shuffle too, from its place on the ground
       var fp = fallen[ti];
       if(fp){
         var frnd = groveRnd(9917 + ti * 77);
@@ -1155,9 +1259,28 @@
         madeF.tile.style.left = Math.max(4, Math.min(W - fw - 4, fx - fw / 2)).toFixed(0) + "px";
         madeF.tile.style.top = (ty + treeH - fh - 8).toFixed(0) + "px";
         madeF.tile.style.zIndex = "60";
-        madeF.ph.style.transform = "rotate(" + (frnd() * 30 - 15).toFixed(1) + "deg)";
+        var frot = frnd() * 30 - 15;
+        madeF.ph.style.transform = "rotate(" + frot.toFixed(1) + "deg)";
         stage.appendChild(madeF.tile);
+        treeLeaves.push({ tile: madeF.tile, ph: madeF.ph, rot: frot, baseZ: 60, t0: 0.5, dx: 0, dy: 0, sph: 0, sfq: 3, _z: 60, _tr: null });
       }
+      // depth-shuffle assignment (seeded, separate stream so the
+      // layout numbers never move): peak times are a shuffled spread
+      // across the tree's scroll window — at its own peak a print's z
+      // (base + 130) clears every neighbour's (base <= ~47 + their
+      // off-peak pulse <= ~27 + shimmer <= 7), so each print is
+      // strictly front-most, and fully visible, at some scroll position
+      var drnd = groveRnd(5150 + ti * 97);
+      var ordI = treeLeaves.map(function(_, i){ return i; });
+      for(var dsh = ordI.length - 1; dsh > 0; dsh--){ var dj2 = Math.floor(drnd() * (dsh + 1)); var dtmp = ordI[dsh]; ordI[dsh] = ordI[dj2]; ordI[dj2] = dtmp; }
+      ordI.forEach(function(leafIdx, k){
+        var lf2 = treeLeaves[leafIdx];
+        lf2.t0 = 0.05 + 0.90 * (k + 0.5) / treeLeaves.length + (drnd() * 0.04 - 0.02);
+        var ang2 = drnd() * Math.PI * 2;
+        lf2.dx = Math.cos(ang2) * 7; lf2.dy = Math.sin(ang2) * 5;
+        lf2.sph = drnd() * Math.PI * 2; lf2.sfq = 2 + drnd() * 2.5;
+      });
+      groveCanopies.push({ el: canopy, phase: ti * 1.7, amp: 1.05 + (ti % 3) * 0.18, leaves: treeLeaves, h: treeH, absTop: null, _l: null });
     }
   }
 
@@ -1464,9 +1587,40 @@
       var wp = clamp01((y + vh - L.greenTop)/(L.greenH + vh));
       for(var gci = 0; gci < groveCanopies.length; gci++){
         var gc = groveCanopies[gci];
-        if(reduced){ gc.el.style.transform = "none"; continue; }
-        var gph = wp * Math.PI * 3 + gc.phase;
-        gc.el.style.transform = "rotate(" + (Math.sin(gph) * gc.amp).toFixed(2) + "deg) translateX(" + (Math.sin(gph * 0.9 + 1.3) * gc.amp * 2.4).toFixed(1) + "px)";
+        if(reduced){ gc.el.style.transform = "none"; }
+        else {
+          var gph = wp * Math.PI * 3 + gc.phase;
+          gc.el.style.transform = "rotate(" + (Math.sin(gph) * gc.amp).toFixed(2) + "deg) translateX(" + (Math.sin(gph * 0.9 + 1.3) * gc.amp * 2.4).toFixed(1) + "px)";
+        }
+        // v7.7 depth shuffle: each print's depth is a pure function of
+        // its own tree's scroll progress — a raised-cosine pulse peaks
+        // at the print's seeded moment (z jumps clear of every
+        // neighbour, scale swells, the print drifts a breath forward),
+        // over a low seeded shimmer that keeps the whole canopy's
+        // depth order quietly re-dealing as you scroll. Back prints
+        // come to the front; at its peak every print is fully visible.
+        // Writes are change-only; reduced motion restores the flat
+        // build arrangement. Step mode lands on the same state for
+        // the same y, like everything else in this engine.
+        if(gc._l !== L){ gc._l = L; gc.absTop = null; }
+        if(gc.absTop == null) gc.absTop = gc.el.getBoundingClientRect().top + y;
+        var twp = clamp01((y + vh - gc.absTop)/(gc.h + vh));
+        for(var gli = 0; gli < gc.leaves.length; gli++){
+          var lf = gc.leaves[gli], lz, ltr;
+          if(reduced){ lz = lf.baseZ; ltr = "rotate(" + lf.rot.toFixed(1) + "deg)"; }
+          else {
+            var dd = Math.abs(twp - lf.t0);
+            var pulse = dd < 0.13 ? 0.5 + 0.5 * Math.cos(Math.PI * dd / 0.13) : 0;
+            var shim = 0.5 + 0.5 * Math.sin(twp * lf.sfq * 6.2832 + lf.sph);
+            // values are quantised (scale to 0.01, drift to 0.5px) so
+            // the change-only write cache skips most frames outright
+            var lsc = Math.round((0.97 + 0.085 * pulse + 0.012 * shim) * 100) / 100;
+            lz = lf.baseZ + Math.round(pulse * 130 + shim * 7);
+            ltr = "rotate(" + lf.rot.toFixed(1) + "deg) translate(" + (Math.round((lf.dx * pulse + Math.cos(lf.sph) * 1.6 * shim) * 2) / 2).toFixed(1) + "px," + (Math.round((lf.dy * pulse + Math.sin(lf.sph) * 1.2 * shim) * 2) / 2).toFixed(1) + "px) scale(" + lsc.toFixed(2) + ")";
+          }
+          if(lf._tr !== ltr){ lf.ph.style.transform = ltr; lf._tr = ltr; }
+          if(lf._z !== lz){ lf.tile.style.zIndex = String(lz); lf._z = lz; }
+        }
       }
     }
     // still: the quiet frames crossfade as the chapter passes — a pure
