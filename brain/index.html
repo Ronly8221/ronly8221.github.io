@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Brain — Studio C, Knowledge Library Brain View · Christopher Studio</title>
-<meta name="description" content="Studio C of Christopher Studio: the knowledge library as it lived in ARCADE — the brain view: a point-cloud brain and 2D graph over every entry, with the synapse walk. English and Japanese.">
+<meta name="description" content="Studio C of Christopher Studio: the knowledge library as it lived in ARCADE — the brain view: a point-cloud brain and 2D graph over every entry. English and Japanese.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
@@ -69,14 +69,48 @@ a{color:inherit}
 .studio-btn svg{width:16px;height:16px;flex:none}
 main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 #brainView{flex:1 1 auto;min-height:0}
-/* the subbar's back control is the Studio pill on this page */
-#brainView .subbar .studio-btn{border-color:#26355a;background:#131c30;color:#cdd8ee;font-family:var(--mono)}
+/* the subbar holds only the Sculpture view button (module 144) */
 #brainView .subbar .bn377-chip{
   margin-left:auto;min-height:44px;padding:6px 14px;border-radius:999px;cursor:pointer;
   border:1.5px solid #26355a;background:#131c30;color:#cdd8ee;
   font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;
 }
 @media (max-width:820px){ .sign-sub{display:none} }
+
+/* ---------- two-stage article display (2026-12-01) ----------
+   Stage 1: the right-side panel (.bv-panel, dimensions unchanged
+   from the ARCADE port) shows a readable preview — genre, title,
+   lead. Stage 2: .bv-full, a separate full-screen overlay with
+   the complete article; the panel itself never grows. */
+.bv-a-lead{font-size:15.5px;line-height:1.8;color:#dbe5f7;margin-top:10px}
+.bv-expand{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  min-height:48px;margin-top:18px;padding:10px 16px;border-radius:12px;cursor:pointer;
+  border:1px solid #4a74c9;background:#2c4a8a;color:#fff;
+  font-family:inherit;font-size:14px;font-weight:800;
+}
+.bv-full{position:fixed;inset:0;z-index:6800;background:#080c18;display:flex;flex-direction:column}
+.bv-full[hidden]{display:none}
+.bv-full-head{
+  display:flex;align-items:center;gap:10px;flex:0 0 auto;
+  padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;
+  border-bottom:1px solid #26355a;background:#080c18;
+}
+.bv-fback{
+  min-height:44px;border:1px solid #33507a;background:#0d1730;color:#a9c2e8;border-radius:10px;
+  padding:8px 13px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;
+}
+.bv-fback.off{opacity:.35;pointer-events:none}
+.bv-ftitle{flex:1 1 auto;min-width:0;font-size:14.5px;font-weight:900;color:#e8ecf4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bv-fclose{
+  flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:1px solid #26355a;
+  background:#131c30;color:#cdd8ee;font-size:17px;cursor:pointer;font-family:inherit;
+}
+.bv-full .bv-pbody{flex:1 1 auto;min-height:0;display:block;overflow:hidden}
+.bv-farticle{
+  height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;
+  padding:16px max(18px,calc((100% - 780px)/2)) calc(48px + env(safe-area-inset-bottom,0px));
+}
 
 /* ================= app CSS for the brain view (extracted verbatim from the ARCADE build: .subview/.subbar/.bv-*/.lib-fig rules) ================= */
 
@@ -441,26 +475,17 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
          list's huge content height otherwise flex-shrinks them (the
          note, whose overflow:hidden zeroes its automatic minimum
          size, was crushed to its padding in list view). */
-      .bv-head, .bv-note, .bv-arrange-slot { flex: 0 0 auto; }
+      .bv-head, .bv-arrange-slot { flex: 0 0 auto; }
 
       .bv-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 8px 12px 6px; }
 
       .bv-title { font-family: var(--font-display); font-size: 16.5px; font-weight: 900; letter-spacing: 0.02em; }
-
-      .bv-counts { font-size: 12px; font-weight: 700; color: #9fb0cc; }
-
-      .bv-counts b { color: #e8ecf4; font-size: 13px; }
 
       .bv-views { margin-left: auto; display: flex; background: #0d1526; border: 1px solid #22335c; border-radius: 999px; padding: 3px; gap: 2px; }
 
       .bv-view-btn { border: 0; background: transparent; color: #9fb0cc; font-family: inherit; font-size: 12.5px; font-weight: 800; padding: 7px 13px; min-height: 40px; border-radius: 999px; cursor: pointer; }
 
       .bv-view-btn.on { background: #e8ecf4; color: #0a1122; }
-
-      /* BN-177: the note renders BELOW .bv-main (module 61 skeleton
-         order), so it carries top padding instead of sitting in the
-         control stack above the stage. */
-      .bv-note { padding: 8px 14px 10px; font-size: 11px; color: #7286a8; font-weight: 600; }
 
       .bv-main { flex: 1 1 auto; min-height: 0; display: flex; position: relative; }
 
@@ -478,8 +503,6 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 
       .bv-shelf .nm { flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; line-height: 1.3; }
 
-      .bv-shelf .ct { flex: 0 0 auto; color: #7286a8; font-size: 11px; font-weight: 800; }
-
       .bv-stagewrap { flex: 1 1 auto; min-width: 0; position: relative; touch-action: none; }
 
       .bv-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
@@ -487,8 +510,6 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
       .bv-hint { position: absolute; top: 8px; left: 0; right: 0; text-align: center; font-size: 11px; font-weight: 700; color: #5f7296; pointer-events: none; }
 
       .bv-label { position: absolute; transform: translate(-50%, -130%); background: none; border: 0; padding: 2px 3px; font-family: inherit; font-size: 11.5px; font-weight: 800; color: #dbe5f7; text-shadow: 0 1px 5px #000, 0 0 2px #000; cursor: pointer; white-space: nowrap; }
-
-      .bv-label small { display: block; text-align: center; font-size: 9.5px; font-weight: 700; color: #9fb0cc; }
 
       .bv-leader { position: absolute; width: 1px; background: rgba(180, 200, 235, 0.4); transform-origin: top left; pointer-events: none; }
 
@@ -539,16 +560,6 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 
       .bv-panel.open { display: flex; }
 
-      /* BN-292: minimise + refit (selection kept, restore tab;
-         wide screens shrink stage/list by panel/tab width). */
-      .bv-panel.minimized { display: none !important; }
-
-      .bv-min { position: absolute; top: 8px; right: 56px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid #26355a; background: #131c30; color: #cdd8ee; font-size: 15px; cursor: pointer; z-index: 2; }
-
-      .bv-rmin { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #26355a; background: #131c30; color: #cdd8ee; font-size: 16px; cursor: pointer; }
-
-      .bv-panel-tab { position: absolute; right: 0; top: 50%; transform: translateY(-50%); z-index: 9; writing-mode: vertical-rl; max-height: 70%; overflow: hidden; border: 1px solid #26355a; border-right: 0; border-radius: 10px 0 0 10px; background: #131c30; color: #cdd8ee; font-family: inherit; font-size: 12px; font-weight: 800; padding: 14px 9px; cursor: pointer; }
-
       .bv-stagewrap, .bv-list { transition: margin-right 280ms ease; }
 
       .bv-word-conns { margin-top: 12px; border-top: 1px solid #101a30; padding-top: 8px; }
@@ -573,8 +584,6 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
       .bv-rlabels, .bv-slabels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 
       .bv-slabel { position: absolute; left: 0; top: 0; font-size: 11.5px; font-weight: 800; white-space: nowrap; text-shadow: 0 1px 4px #000, 0 0 2px #000; pointer-events: none; line-height: 1.25; text-align: center; }
-
-      .bv-slabel small { display: block; font-size: 9.5px; font-weight: 700; color: #9fb0cc; }
 
       .bv-rlabel { position: absolute; transform: translate(-50%, -160%); font-size: 10.5px; font-weight: 700; color: #e6edf9; text-shadow: 0 1px 4px #000, 0 0 2px #000; white-space: nowrap; pointer-events: none; }
 
@@ -632,41 +641,6 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 
       .bv-conn .cdot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
 
-      .bv-walk-btn { border: 1px solid #26355a; background: #101a30; color: #cdd8ee; font-family: inherit; font-size: 12.5px; font-weight: 800; padding: 7px 13px; min-height: 36px; border-radius: 999px; cursor: pointer; }
-
-      .bv-walk-btn.on { background: #ffd166; color: #23180a; border-color: #ffd166; }
-
-      .bv-walkbar { margin: 8px 0 4px; padding: 10px 12px; border: 1px solid #26355a; border-radius: 13px; background: #0d1526; }
-
-      .bv-walk-top { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 12.5px; font-weight: 800; color: #e8ecf4; }
-
-      .bv-walk-goal { color: #ffd166; }
-
-      .bv-walk-map { display: flex; align-items: center; flex-wrap: wrap; margin-top: 9px; row-gap: 6px; }
-
-      .bv-st { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; border: 2px solid #33477a; background: #101a30; color: #9fb0cc; font-size: 11.5px; font-weight: 800; flex: none; }
-
-      .bv-st.done { border-color: #4d7a35; color: #cfe8bd; background: #1d2c17; }
-
-      .bv-st.cur { border-color: #ffd166; background: #ffd166; color: #23180a; box-shadow: 0 0 10px rgba(255,209,102,.5); }
-
-      .bv-st.goal { border-color: #b48ce8; }
-
-      .bv-st.goal-done { border-color: #ffd166; background: #ffd166; box-shadow: 0 0 12px rgba(255,209,102,.65); }
-
-      .bv-st-link { width: 12px; height: 2px; background: #33477a; flex: none; }
-
-      .bv-walk-row { display: flex; align-items: center; gap: 10px; margin-top: 9px; flex-wrap: wrap; }
-
-      .bv-walk-hint { flex: 1; min-width: 180px; font-size: 11.5px; color: #7286a8; line-height: 1.5; }
-
-      .bv-walk-btns { display: flex; gap: 8px; }
-
-      .bv-walk-next, .bv-walk-end { border: 1px solid #33477a; background: #182540; color: #e8ecf4; font-family: inherit; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 7px 13px; min-height: 36px; cursor: pointer; }
-
-      .bv-walk-next { background: linear-gradient(160deg,#ffd166,#e8a91c); color: #23180a; border-color: rgba(255,209,102,.5); }
-
-      .bv-conn-next { outline: 2px solid #ffd166; outline-offset: -2px; background: rgba(255,209,102,.09); }
 
       .bv-a-chip.bv-tag { background: #1d2c17; border-color: #4d7a35; color: #cfe8bd; }
 
@@ -687,37 +661,16 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 
         .bv-main { flex-direction: column; }
 
-        /* Compact phone header (brain-mobile round): title + counts on
-           tight rows, the view switch becomes a full-width segmented
-           control, and the data note folds to a single line — the
-           reclaimed height goes to the stage. */
+        /* Compact phone header (brain-mobile round): the view switch
+           becomes a full-width segmented control — the reclaimed
+           height goes to the stage. */
         .bv-head { gap: 6px 10px; padding: 8px 12px 6px; }
 
         .bv-title { font-size: 14px; }
 
-        .bv-counts { font-size: 11px; }
-
-        .bv-counts b { font-size: 11.5px; }
-
         .bv-views { margin-left: 0; width: 100%; }
 
         .bv-view-btn { flex: 1 1 0; padding: 7px 4px; }
-
-        /* BN-177: the shell (ghost/opaque/off) switcher and the
-           Synapse Walk button share ONE row on phones — the switcher
-           used to take a full-width row of its own, and together
-           with the daily-walk card and the note it pushed the stage
-           to the bottom strip of the screen. */
-        .bv-views.bv-shellviews { width: auto; flex: 1 1 auto; }
-
-        .bv-walk-btn { flex: 0 0 auto; }
-
-        /* BN-244: the note is a swipeable inner strip, not an
-           ellipsis-clipped line — it scrolls inside its own row
-           while the page stays vertical-only. */
-        .bv-note { padding: 6px 12px 8px; white-space: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; touch-action: pan-x pan-y; }
-
-        .bv-note::-webkit-scrollbar { display: none; }
 
         .bv-hint { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 10px; }
 
@@ -733,8 +686,6 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
         .bv-rail h5 { display: none; }
 
         .bv-shelf { flex: 0 0 auto; width: auto; padding: 6px 9px; }
-
-        .bv-shelf .ct { display: none; }
 
         .bv-stagewrap { flex: 1 1 auto; min-height: 0; }
 
@@ -779,8 +730,6 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
         .bv-a-title { font-size: 21px; margin-right: 0; }
 
         .bv-conn { min-height: 44px; font-size: 13.5px; }
-
-        .bv-shellviews { margin-left: 0; }
 }
 
       @media (min-width: 1101px) {
@@ -788,15 +737,6 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
         .bv-panel { left: auto; width: 408px; top: 0; max-height: none; border-top: 0; border-left: 1px solid #26355a; box-shadow: -14px 0 34px rgba(0, 0, 0, 0.5); }
 
         .bv-root.bv-panel-open .bv-stagewrap, .bv-root.bv-panel-open .bv-list { margin-right: 408px; }
-
-        .bv-root.bv-panel-min .bv-stagewrap, .bv-root.bv-panel-min .bv-list { margin-right: 46px; }
-}
-
-      @media (max-width: 759px) {
-
-        .bv-panel-tab { position: fixed; right: 0; top: 50%; z-index: 6700; }
-
-        .bv-panel .bv-min { display: none; }
 }
 
       @media (prefers-reduced-motion: reduce) {
@@ -838,8 +778,8 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 <main>
   <div class="subview open" id="brainView" aria-label="Knowledge Library Brain View">
     <div class="subbar">
-      <a class="studio-btn" href="../" aria-label="Back to the Studio front door"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"/><path d="M2.5 21h19"/><circle cx="12.8" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg>Studio</a>
-      <span class="gname" id="bvGname">Brain View</span>
+      <!-- simplified header (2026-12-01): the Sculpture view button is
+           injected here by module 144; nothing else lives in this bar. -->
     </div>
     <div class="bv-root" id="brainRoot"></div>
   </div>
@@ -1390,9 +1330,6 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
   "close": {"ja":"閉じる","en":"Close","ko":"닫기","zh":"关闭","zht":"關閉","es":"Cerrar","fr":"Fermer","de":"Schließen","pt":"Fechar","it":"Chiudi"},
   "connHead": {"ja":"つながり {0}件","en":"{0} connections","ko":"연결 {0}건","zh":"连接 {0} 条","zht":"連結 {0} 件","es":"{0} conexiones","fr":"{0} connexion(s)","de":"{0} Verbindungen","pt":"Conexões: {0}","it":"{0} connessioni"},
   "wordConnHead": {"ja":"言葉つながり {0}件","en":"Word links {0}","ko":"단어 연결 {0}건","zh":"词语连接 {0} 条","zht":"詞語連結 {0} 件","es":"Enlaces de palabras: {0}","fr":"Liens de mots : {0}","de":"Wortverbindungen: {0}","pt":"Ligações de palavras: {0}","it":"Collegamenti di parole: {0}"},
-  "panelMin": {"ja":"最小化","en":"Minimise","ko":"최소화","zh":"最小化","zht":"最小化","es":"Minimizar","fr":"Réduire","de":"Minimieren","pt":"Minimizar","it":"Riduci"},
-  "panelRestore": {"ja":"詳細をひらく","en":"Open details","ko":"상세 열기","zh":"打开详情","zht":"開啟詳情","es":"Abrir detalles","fr":"Ouvrir les détails","de":"Details öffnen","pt":"Abrir detalhes","it":"Apri dettagli"},
-  "counts": {"ja":"全{0}件 ・ 接続 {1} ・ 棚 {2} ・ 図解 {3} ・ オーファン {4}","en":"{0} entries · {1} links · {2} shelves · {3} diagrams · {4} orphans","ko":"전체 {0}건 ・ 연결 {1} ・ 선반 {2} ・ 도해 {3} ・ 고아 {4}","zh":"共{0}条 ・ 连接 {1} ・ 架子 {2} ・ 图解 {3} ・ 孤立项 {4}","zht":"共 {0} 件 ・ 連結 {1} ・ 書架 {2} ・ 圖解 {3} ・ 孤立 {4}","es":"Total {0} ・ Conexiones {1} ・ Estantes {2} ・ Diagramas {3} ・ Huérfanos {4}","fr":"Total {0} ・ Connexions {1} ・ Rayons {2} ・ Diagrammes {3} ・ Orphelins {4}","de":"Gesamt {0} ・ Verbindungen {1} ・ Regal {2} ・ Diagramme {3} ・ Waisen {4}","pt":"Total {0} ・ Conexões {1} ・ Estantes {2} ・ Diagramas {3} ・ Órfãos {4}","it":"Totale {0} ・ Connessioni {1} ・ Scaffali {2} ・ Diagrammi {3} ・ Orfani {4}"},
   "deg": {"ja":"つながり {0}","en":"{0} links","ko":"연결 {0}","zh":"连接 {0}","zht":"連結 {0}","es":"{0} conexiones","fr":"Connexions {0}","de":"Verbindungen {0}","pt":"Conexões {0}","it":"Connessioni {0}"},
   "diffEasy": {"ja":"易","en":"Easy","ko":"하","zh":"易","zht":"易","es":"Fácil","fr":"Facile","de":"Leicht","pt":"Fácil","it":"Facile"},
   "diffHard": {"ja":"難","en":"Hard","ko":"상","zh":"难","zht":"難","es":"Difícil","fr":"Difficile","de":"Schwer","pt":"Difícil","it":"Difficile"},
@@ -1409,7 +1346,6 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
   "linksHead": {"ja":"関連リンク","en":"Related links","ko":"관련 링크","zh":"相关链接","zht":"相關連結","es":"Enlaces relacionados","fr":"Liens associés","de":"Verwandte Links","pt":"Links relacionados","it":"Link correlati"},
   "loading": {"ja":"読み込み中…","en":"Loading…","ko":"불러오는 중…","zh":"加载中…","zht":"讀取中…","es":"Cargando...","fr":"Chargement en cours…","de":"Wird geladen…","pt":"Carregando...","it":"Caricamento in corso..."},
   "noConn": {"ja":"この項目に接続はありません（オーファン）。","en":"This entry has no connections (orphan).","ko":"이 항목에는 연결이 없습니다(고아).","zh":"此项目无连接（孤立）。","zht":"此項目無連接（孤立）。","es":"Este elemento no tiene conexión (huérfano).","fr":"Cet élément n'a pas de connexion (orphelin).","de":"Dieses Element hat keine Verbindung (verwaist).","pt":"Este item não tem conexão (órfão).","it":"Questo elemento non ha connessione (orfano)."},
-  "note": {"ja":"接続は実データ由来のみ（タイトルの共通キーワード／同じ図解タイプ）。データ：ARCADE知識ライブラリ全{0}件から生成。","en":"Links come only from real data (shared title keywords / same diagram type). Generated from all {0} entries of the ARCADE knowledge library.","ko":"연결은 실제 데이터 기반(제목의 공통 키워드/같은 도해 타입). 데이터: ARCADE 지식 라이브러리 전체 {0}건에서 생성.","zh":"连接仅来自实际数据（标题中的共同关键词/相同图解类型）。数据：由 ARCADE 知识库共{0}条记录生成。","zht":"連結僅限於實際資料來源（標題的共通關鍵字／相同圖解類型）。資料：由 ARCADE 知識庫全 {0} 件資料生成。","es":"Las conexiones provienen solo de datos reales (palabras clave comunes en el título / mismo tipo de diagrama). Datos: Generados a partir de {0} entradas de la biblioteca de conocimientos ARCADE.","fr":"Les connexions sont basées uniquement sur des données réelles (mots-clés communs dans les titres / même type de diagramme). Données : générées à partir de {0} éléments de la bibliothèque de connaissances ARCADE.","de":"Verbindungen basieren nur auf echten Daten (gemeinsame Keywords im Titel / gleicher Diagrammtyp). Daten: Generiert aus insgesamt {0} Einträgen der ARCADE-Wissensbibliothek.","pt":"As conexões são baseadas apenas em dados reais (palavras-chave comuns nos títulos/mesmo tipo de diagrama). Dados: Gerados a partir de um total de {0} itens da biblioteca de conhecimento ARCADE.","it":"Le connessioni derivano solo da dati reali (parole chiave comuni nei titoli/stesso tipo di diagramma). Dati: generati da {0} voci della libreria di conoscenza ARCADE."},
   "skip": {"ja":"タップでスキップ","en":"Tap to skip","ko":"탭하여 건너뛰기","zh":"点击跳过","zht":"點擊跳過","es":"Tocar para omitir","fr":"Appuyer pour passer","de":"Zum Überspringen tippen","pt":"Toque para pular","it":"Tocca per saltare"},
   "title": {"ja":"知識ライブラリ ブレイン・ビュー","en":"Knowledge Library Brain View","ko":"지식 라이브러리 브레인 뷰","zh":"知识库大脑视图","zht":"知識庫大腦檢視器","es":"Visor del cerebro de la biblioteca de conocimientos","fr":"Vue cérébrale de la bibliothèque de connaissances","de":"Wissensbibliothek Brain-View","pt":"Visualizador de Cérebro da Biblioteca de Conhecimento","it":"Visualizzatore della libreria di conoscenza"},
   "viewBrain": {"ja":"脳","en":"Brain","ko":"뇌","zh":"大脑","zht":"大腦","es":"Cerebro","fr":"Cerveau","de":"Gehirn","pt":"Cérebro","it":"Cervello"},
@@ -1417,35 +1353,17 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
   "arrRings": {"ja":"整列（リング）","en":"Aligned (Rings)","ko":"정렬 (링)","zh":"排列（圆环）","zht":"排列（圓環）","es":"Alineado (Anillos)","fr":"Aligné (Anneaux)","de":"Ausrichtung (Ring)","pt":"Alinhado (Anéis)","it":"Allineato (Anelli)"},
   "arrForce": {"ja":"力学","en":"Force","ko":"역학","zh":"力学","zht":"力學","es":"Mecánica","fr":"Mécanique","de":"Mechanik","pt":"Mecânica","it":"Meccanica"},
   "hubTitle": {"ja":"知識ライブラリ","en":"Knowledge Library","ko":"지식 라이브러리","zh":"知识库","zht":"知識庫","es":"Biblioteca de conocimientos","fr":"Bibliothèque de connaissances","de":"Wissensbibliothek","pt":"Biblioteca de conhecimento","it":"Libreria di conoscenze"},
-  "hubCounts": {"ja":"{0}項目 · 接続 {1}","en":"{0} items · Connected {1}","ko":"{0}개 항목 · 연결됨 {1}","zh":"{0}个项目 · 已连接 {1}","zht":"{0}個項目 · 已連接 {1}","es":"{0} elementos · Conectado {1}","fr":"{0} éléments · Connecté {1}","de":"{0} Objekte · Verbunden {1}","pt":"{0} itens · Conectado {1}","it":"{0} elementi · Connesso {1}"},
   "hintRings": {"ja":"ドラッグで移動 ・ ピンチ／ホイールでズーム ・ タップで開く（整列表示：棚が角度、項目が格子）","en":"Drag to move · Pinch/scroll to zoom · Tap to open (aligned view: shelves are angles, items are a lattice)","ko":"드래그로 이동 · 핀치/휠로 줌 · 탭으로 열기 (정렬 보기: 선반은 각도, 항목은 격자)","zh":"拖动以移动 · 双指缩放/滚轮缩放 · 点击以打开（排列视图：架子是角度，条目是格子）","zht":"拖曳以移動 · 縮放以放大縮小 · 點擊以開啟（排列檢視：書架是角度，條目是格子）","es":"Arrastra para mover · Pellizca o usa la rueda para hacer zoom · Toca para abrir (vista alineada: los estantes son ángulos, los elementos una retícula)","fr":"Faire glisser pour déplacer · Pincer/molette pour zoomer · Taper pour ouvrir (vue alignée : les rayons sont des angles, les éléments un treillis)","de":"Ziehen zum Verschieben · Zoomen mit Pinch/Rad · Tippen zum Öffnen (Ausrichtungsansicht: Regale sind Winkel, Objekte ein Gitter)","pt":"Arraste para mover · Pinça/Roda para zoom · Toque para abrir (vista alinhada: as estantes são ângulos, os itens uma grade)","it":"Trascina per spostare · Pizzica/rotella per zoomare · Tocca per aprire (vista allineata: gli scaffali sono angoli, gli elementi un reticolo)"},
   "viewList": {"ja":"棚リスト","en":"Shelf List","ko":"선반 리스트","zh":"架子列表","zht":"書架列表","es":"Lista de estantes","fr":"Liste des rayons","de":"Regalliste","pt":"Lista de estantes","it":"Elenco scaffali"},
   "searchPh": {"ja":"タイトル・本文から検索","en":"Search titles & text","ko":"제목·본문에서 검색","zh":"搜索标题和正文","zht":"搜尋標題和正文","es":"Buscar en títulos y texto","fr":"Rechercher dans les titres et le texte","de":"In Titeln & Text suchen","pt":"Pesquisar em títulos e texto","it":"Cerca in titoli e testo"},
   "searchHits": {"ja":"{0}件が見つかりました","en":"{0} found","ko":"{0}건 찾음","zh":"找到 {0} 条","zht":"找到 {0} 件","es":"{0} resultados","fr":"{0} résultat(s)","de":"{0} Treffer","pt":"{0} encontrados","it":"{0} trovati"},
   "searchNone": {"ja":"条件に合うトピックがありません。キーワードを変えてみてください。","en":"No topics match. Try different keywords.","ko":"조건에 맞는 토픽이 없습니다. 키워드를 바꿔 보세요.","zh":"没有符合条件的条目。换个关键词试试。","zht":"沒有符合條件的條目。換個關鍵字試試。","es":"Ningún tema coincide. Prueba con otras palabras.","fr":"Aucun sujet ne correspond. Essayez d'autres mots-clés.","de":"Keine Treffer. Bitte andere Suchbegriffe versuchen.","pt":"Nenhum tópico corresponde. Tente outras palavras.","it":"Nessun argomento corrisponde. Prova altre parole."},
-  "w_start": {"ja":"シナプス・ウォーク","en":"Synapse Walk","ko":"시냅스 워크","zh":"突触漫步","zht":"突觸漫步","es":"Caminata sináptica","fr":"Synapse Walk","de":"Synapsen-Spaziergang","pt":"Caminhada Sináptica","it":"Synapse Walk"},
-  "w_end": {"ja":"散歩を終える","en":"End walk","ko":"산책 종료","zh":"结束散步","zht":"結束漫步","es":"Terminar caminata","fr":"Terminer la promenade","de":"Spaziergang beenden","pt":"Encerrar caminhada","it":"Termina passeggiata"},
-  "w_stops": {"ja":"{0}件目","en":"Stop {0}","ko":"{0}번째","zh":"第{0}站","zht":"第{0}站","es":"Paso {0}","fr":"Étape {0}","de":"{0}. Station","pt":"{0}ª parada","it":"{0} tappa"},
-  "w_next": {"ja":"おすすめの次へ","en":"Suggested next","ko":"추천하는 다음으로","zh":"前往下一个建议","zht":"前往推薦的下一步","es":"Siguiente recomendación","fr":"Étape suivante recommandée","de":"Nächste Empfehlung","pt":"Próximo recomendado","it":"Vai al prossimo suggerito"},
-  "w_hint": {"ja":"実在のつながりだけを辿る散歩です。光っているボタンがおすすめの次です。","en":"A stroll along real connections only. The glowing button is the suggested next stop.","ko":"실제 연결된 경로만 따라가는 산책입니다. 빛나는 버튼이 추천하는 다음 경로입니다.","zh":"沿着真实的连接路径散步。发光的按钮是建议的下一步。","zht":"這是一場只追蹤真實連結的漫步。發光的按鈕是推薦的下一步。","es":"Es una caminata que sigue solo conexiones reales. El botón iluminado es la siguiente recomendación.","fr":"Une promenade qui suit uniquement des connexions réelles. Le bouton allumé est la prochaine étape recommandée.","de":"Ein Spaziergang entlang realer Verbindungen. Die leuchtende Schaltfläche ist die empfohlene nächste Station.","pt":"Uma caminhada seguindo apenas conexões reais. Os botões destacados são os próximos recomendados.","it":"Una passeggiata che segue solo connessioni reali. Il tasto lampeggiante è il prossimo suggerito."},
-  "w_done": {"ja":"{0}件の散歩でした","en":"A {0}-stop walk","ko":"{0}개의 산책이었습니다","zh":"共完成{0}步散步","zht":"共完成了{0}次漫步","es":"Caminata de {0} pasos","fr":"{0} étapes parcourues","de":"{0} Schritte gelaufen","pt":"Caminhada de {0} passos concluída","it":"Passeggiata di {0} passaggi completata"},
-  "w_record": {"ja":"最長記録 {0}件","en":"Longest walk: {0}","ko":"최장 기록 {0}개","zh":"最长记录 {0}步","zht":"最長紀錄 {0}次","es":"Récord máximo {0} pasos","fr":"Record : {0} étapes","de":"Rekord: {0} Schritte","pt":"Recorde máximo: {0} passos","it":"Record massimo {0} passaggi"},
   "w_from": {"ja":"「{0}」つながり","en":"via “{0}”","ko":"「{0}」 연결","zh":"来自「{0}」的连接","zht":"來自「{0}」的連結","es":"Conexión «{0}»","fr":"Connexion « {0} »","de":"Verknüpft über „{0}“","pt":"Conexão de \"{0}\"","it":"Connessione da \"{0}\""},
-  "w_goal": {"ja":"ゴール：{0}","en":"Goal: {0}","ko":"목표: {0}","zh":"目标：{0}","zht":"目標：{0}","es":"Meta: {0}","fr":"Objectif : {0}","de":"Ziel: {0}","pt":"Objetivo: {0}","it":"Obiettivo: {0}"},
-  "w_left": {"ja":"ゴールまであと{0}駅","en":"{0} stops to the goal","ko":"목표까지 {0} 정거장 남았습니다","zh":"距离目标还有{0}站","zht":"距離目標還有{0}站","es":"Faltan {0} paradas para la meta","fr":"{0} stations restantes avant l'arrivée","de":"Noch {0} Stationen bis zum Ziel","pt":"Faltam {0} paradas para o objetivo","it":"{0} tappe rimanenti"},
-  "w_reached": {"ja":"ゴール到達！{0}駅の旅でした","en":"Goal reached! A {0}-stop journey","ko":"목표 달성! {0} 정거장을 이동했습니다","zh":"到达目标！共旅行了{0}站","zht":"到達目標！共經過{0}站的旅程","es":"¡Has llegado a la meta! Fue un viaje de {0} paradas","fr":"Arrivée ! Un voyage de {0} stations","de":"Ziel erreicht! Die Reise dauerte {0} Stationen","pt":"Objetivo alcançado! Foi uma jornada de {0} paradas","it":"Obiettivo raggiunto! Un viaggio di {0} tappe"},
-  "dw_title": {"ja":"今日のシナプスウォーク","en":"Today's Synapse Walk","ko":"오늘의 시냅스 워크","zh":"今日突触漫步","zht":"今日突觸漫步","es":"Paseo sináptico de hoy","fr":"Balade synaptique du jour","de":"Heutiger Synapsen-Spaziergang","pt":"Passeio sináptico de hoje","it":"Passeggiata sinaptica di oggi"},
-  "dw_route": {"ja":"{0} → {1}","en":"{0} → {1}","ko":"{0} → {1}","zh":"{0} → {1}","zht":"{0} → {1}","es":"{0} → {1}","fr":"{0} → {1}","de":"{0} → {1}","pt":"{0} → {1}","it":"{0} → {1}"},
-  "dw_btn": {"ja":"今日のウォークを始める","en":"Start today's walk","ko":"오늘의 워크 시작","zh":"开始今日漫步","zht":"開始今日漫步","es":"Empezar el paseo de hoy","fr":"Commencer la balade du jour","de":"Heutigen Spaziergang starten","pt":"Começar o passeio de hoje","it":"Inizia la passeggiata di oggi"},
-  "dw_done": {"ja":"達成！ +20コイン（1日1回）","en":"Done! +20 coins (once a day)","ko":"달성! +20코인 (하루 1회)","zh":"达成！+20金币（每天1次）","zht":"達成！+20金幣（每天1次）","es":"¡Hecho! +20 monedas (una vez al día)","fr":"Terminé ! +20 pièces (une fois par jour)","de":"Geschafft! +20 Münzen (einmal täglich)","pt":"Feito! +20 moedas (uma vez ao dia)","it":"Fatto! +20 monete (una volta al giorno)"},
-  "dw_doing": {"ja":"ウォーク中…ゴールまでリンクをたどってください","en":"Walking… follow the links to the goal","ko":"워크 중… 링크를 따라 목표까지 가세요","zh":"漫步中…沿着链接走向目标","zht":"漫步中…沿著連結走向目標","es":"Paseando… sigue los enlaces hasta la meta","fr":"En balade… suis les liens jusqu'à l'objectif","de":"Unterwegs… folge den Links zum Ziel","pt":"Passeando… siga os links até o objetivo","it":"In passeggiata… segui i link fino all'obiettivo"},
   "t_hub": {"ja":"接続ハブ","en":"Hub","ko":"연결 허브","zh":"连接中心","zht":"連接中心","es":"Hub de conexión","fr":"Hub de connexion","de":"Verbindungs-Hub","pt":"Hub de conexão","it":"Hub di connessione"},
   "t_reel": {"ja":"リールあり","en":"Has reel","ko":"릴 있음","zh":"含卷轴","zht":"含捲軸","es":"Con carrete","fr":"Avec bobine","de":"Mit Rolle","pt":"Com carretel","it":"Con bobina"},
   "t_hot": {"ja":"よく開かれる","en":"Often opened","ko":"자주 열림","zh":"热门","zht":"熱門","es":"Más abiertos","fr":"Populaire","de":"Häufig geöffnet","pt":"Mais acessados","it":"Popolare"},
-  "shellGhost": {"ja":"半透明","en":"Ghost","ko":"반투명","zh":"半透明","zht":"半透明","es":"Fantasma","fr":"Fantôme","de":"Geist","pt":"Fantasma","it":"Fantasma"},
-  "shellOpaque": {"ja":"不透明","en":"Opaque","ko":"불투명","zh":"不透明","zht":"不透明","es":"Opaco","fr":"Opaque","de":"Deckend","pt":"Opaco","it":"Opaco"},
-  "shellOff": {"ja":"殻なし","en":"Off","ko":"끄기","zh":"关闭","zht":"關閉","es":"Apagado","fr":"Masqué","de":"Aus","pt":"Desligado","it":"Spento"},
   "readerBack": {"ja":"戻る","en":"Back","ko":"뒤로","zh":"返回","zht":"返回","es":"Atrás","fr":"Retour","de":"Zurück","pt":"Voltar","it":"Indietro"},
+  "readFull": {"ja":"全文を表示","en":"Read in full"},
   "retry": {"ja":"再試行","en":"Retry","ko":"다시 시도","zh":"重试","zht":"重試","es":"Reintentar","fr":"Réessayer","de":"Erneut versuchen","pt":"Tentar novamente","it":"Riprova"},
 };
   function lang() { try { return window.arcadeLang ? window.arcadeLang() : "ja"; } catch (e) { return "ja"; } }
@@ -1530,18 +1448,19 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
   var BV_GENERIC_WORDS = new Set(("増える 増え 増やす 決まる 決まって 決め 決める なる できる ある いる する 使う 出る 変わる 変える 生まれる 生まれ 生き 作る 作れる 作り直す 見える 見え 見る 消える 消す 止まる 止め 続く 続ける 動く 動かす 回る 回す 回し 上がる 上げ 伸びる 伸び 落ち 落ちる 落とし 死ぬ 残る 残り 溶ける 溶かす 買う 買い 売る 売れ 入る 入れ 入れる 入り 切る 引く 引き 引っ張る 運ぶ 走る 起きる 始まる 始める 終わる 開く 開ける 閉じる 食べる 食う 読む 読める 読み 書く 書き 聞こえる 聴こえる 届く 届ける 守る 助ける 探す 見つかる 見つける 忘れ 選ぶ 超える 越える 跳ね 踊る 飛ぶ 鳴る 歩く 歩き 立つ 立ち 眠る 眠り 着る 着い 吐く 吸う 噛む 叩く 取る 取り 合う 合わせ 合わせる 並ぶ 並み 乗る 同じ 違う 自分 一番 全部 全て 全体 全員 先に 最初 最後 最大 最強 最適 最古 最も 世界一 存在 本当 本当は 本当に 実は 意味 条件 場所 必ず 以上 以下 年前 年後 スマ ルー リー ポー バー 人間 会社 今日 週間 数分 毎日 毎年 毎晩 毎秒 その後 もう一度 この世 他の 上の").split(" "));
   function bvIsWordEdge(kind, word) { return kind === 2 || (kind === 0 && BV_GENERIC_WORDS.has(word)); }
   var wordAdj = [], WORD_EDGES = [];
-  var panelMin = false;
+  var fullOpen = false;
   var cam = { x: 0, y: 0, zoom: 1 };
   var baseScale = 1, stageW = 0, stageH = 0, dpr = 1, dprRaw = 1, fitCX = 0, fitCY = 0;
   var selected = -1, hover = -1, focusShelf = -1;
   /* Brain round (2026-11-17): phone reader history + cortex shell +
      idle-rotate clock. readerHist is the in-reader back stack;
      savedListScroll is the shelf-list position a fresh reader open
-     came from, restored verbatim on close. shellMode is the
-     3-detent layer switch (ghost ⇄ opaque ⇄ off); shellAlpha lerps
-     toward the ghost target so the shell fades instead of popping. */
+     came from, restored verbatim on close. The cortex shell renders
+     in ghost mode only (the ghost/opaque/off switch was removed
+     2026-12-01); shellAlpha lerps toward the ghost target so the
+     shell fades instead of popping. */
   var readerHist = [], savedListScroll = null;
-  var shellMode = "ghost", shellAlpha = 0, shellMesh = null, shellBtns = {};
+  var shellAlpha = 0, shellMesh = null;
   var elRBack = null, elRTitle = null;
   var lastGrab = 0, prevFrameNow = 0;
   var dimLevel = 1, focusDim = 1;
@@ -1565,20 +1484,15 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
   var listBuilt = false, listSecs = [];
 
   /* DOM refs (assigned in buildSkeleton) */
-  var elCounts, elNote, elHint, elRail, elStage, elCanvas, ctx, elLabels, elGLabels, elTip, elBoot, elBootPhase, elBootCounts, elList, elPanel, elArticle, elHelix, viewBtns = {}, railBtns = [], labelEls = [], gLabelPool = [];
+  var elHint, elRail, elStage, elCanvas, ctx, elLabels, elGLabels, elTip, elBoot, elBootPhase, elList, elPanel, elArticle, elHelix, viewBtns = {}, railBtns = [], labelEls = [], gLabelPool = [];
   var elSLabels, elRLabels, elHub, elArrange, sLabelEls = [], rLabelPool = [], rLabelBuilt = false, arrBtns = {};
-  var elPanelTab = null;
+  var elFull = null, elFArticle = null, elFTitle = null, elFBack = null;
 
   /* ---------- skeleton DOM (built once, lazily on first open) ---------- */
   function buildSkeleton() {
     root.innerHTML =
-      '<div class="bv-head"><span class="bv-title"></span><span class="bv-counts"></span>' +
-      '<span class="bv-views">' + BV_VIEW_ORDER.map(function (m) { return '<button type="button" class="bv-view-btn" data-bv-mode="' + m + '"></button>'; }).join("") + '</span>' +
-      '<span class="bv-views bv-shellviews"><button type="button" class="bv-view-btn" data-shell="ghost"></button><button type="button" class="bv-view-btn" data-shell="opaque"></button><button type="button" class="bv-view-btn" data-shell="off"></button></span>' +
-      '<button type="button" class="bv-walk-btn" id="bvWalkBtn"></button></div>' +
-      '<div class="bv-walkbar" hidden><div class="bv-walk-top"><span class="bv-walk-info"></span><span class="bv-walk-goal"></span></div>' +
-      '<div class="bv-walk-map"></div>' +
-      '<div class="bv-walk-row"><span class="bv-walk-hint"></span><span class="bv-walk-btns"><button type="button" class="bv-walk-next"></button><button type="button" class="bv-walk-end"></button></span></div></div>' +
+      '<div class="bv-head"><span class="bv-title"></span>' +
+      '<span class="bv-views">' + BV_VIEW_ORDER.map(function (m) { return '<button type="button" class="bv-view-btn" data-bv-mode="' + m + '"></button>'; }).join("") + '</span></div>' +
       '<div class="bv-arrange-slot"></div>' +
       '<div class="bv-main">' +
       '<div class="bv-rail"><h5></h5><div class="bv-rail-btns"></div></div>' +
@@ -1588,20 +1502,14 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
       '<div class="bv-arrange" hidden><button type="button" data-arr="rings"></button><button type="button" data-arr="force"></button></div>' +
       '<div class="bv-hint"></div><div class="bv-tip"></div>' +
       '<div class="bv-loading"></div>' +
-      '<div class="bv-boot" hidden><div class="bv-boot-card"><div class="bv-boot-name">BRAIN VIEW</div><div class="bv-boot-phase"></div><div class="bv-boot-phase bv-boot-counts"></div><div class="bv-boot-phase bv-boot-skip"></div></div></div>' +
+      '<div class="bv-boot" hidden><div class="bv-boot-card"><div class="bv-boot-name">BRAIN VIEW</div><div class="bv-boot-phase"></div><div class="bv-boot-phase bv-boot-skip"></div></div></div>' +
       '</div>' +
       '<div class="bv-list" hidden></div>' +
-      '<div class="bv-panel"><button type="button" class="bv-close" aria-label="close">✕</button><button type="button" class="bv-min" aria-label="minimise">—</button><div class="bv-rhead"><button type="button" class="bv-rback"></button><span class="bv-rtitle"></span><button type="button" class="bv-rmin" aria-label="minimise">—</button><button type="button" class="bv-rclose" aria-label="close">✕</button></div><div class="bv-pbody"><div class="bv-helix"><svg width="40" height="300" aria-hidden="true"></svg></div><div class="bv-article"></div></div></div>' +
-      '<button type="button" class="bv-panel-tab" hidden></button>' +
+      '<div class="bv-panel"><button type="button" class="bv-close" aria-label="close">✕</button><div class="bv-rhead"><button type="button" class="bv-rback"></button><span class="bv-rtitle"></span><button type="button" class="bv-rclose" aria-label="close">✕</button></div><div class="bv-pbody"><div class="bv-helix"><svg width="40" height="300" aria-hidden="true"></svg></div><div class="bv-article"></div></div></div>' +
+      '<div class="bv-full" hidden><div class="bv-full-head"><button type="button" class="bv-fback"></button><span class="bv-ftitle"></span><button type="button" class="bv-fclose" aria-label="close">✕</button></div><div class="bv-pbody"><div class="bv-farticle"></div></div></div>' +
       '</div>' +
-      /* BN-177: the data note lives BELOW the stage (it used to sit
-         in the control stack above the canvas and pushed the stage
-         down on phones). The daily-walk card joins it down here —
-         see dwEnsurePanel. */
-      '<p class="bv-note"></p>' +
-      '<p class="bv-credit433" style="margin:2px 4px 8px;font-size:10px;opacity:.62">Brain shape: "Anatomical Human Brain" by Mox3DModels (Sketchfab, CC-BY) — BN-433</p>';
-    elCounts = root.querySelector(".bv-counts");
-    elNote = root.querySelector(".bv-note");
+      /* CC-BY attribution for the brain shape (one short line). */
+      '<p class="bv-credit433" style="margin:2px 4px 8px;font-size:10px;opacity:.62">Brain shape: "Anatomical Human Brain" by Mox3DModels (Sketchfab, CC-BY)</p>';
     elHint = root.querySelector(".bv-hint");
     elRail = root.querySelector(".bv-rail-btns");
     root.querySelector(".bv-rail h5").textContent = "";
@@ -1621,7 +1529,6 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
     elTip = root.querySelector(".bv-tip");
     elBoot = root.querySelector(".bv-boot");
     elBootPhase = root.querySelector(".bv-boot-phase");
-    elBootCounts = root.querySelector(".bv-boot-counts");
     root.querySelector(".bv-boot-skip").textContent = "";
     elList = root.querySelector(".bv-list");
     elPanel = root.querySelector(".bv-panel");
@@ -1631,39 +1538,32 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
       viewBtns[b.getAttribute("data-bv-mode")] = b;
       b.addEventListener("click", function () { setMode(b.getAttribute("data-bv-mode")); });
     });
-    elWalkBar = root.querySelector(".bv-walkbar");
-    elWalkInfo = root.querySelector(".bv-walk-info");
-    elWalkGoal = root.querySelector(".bv-walk-goal");
-    elWalkMap = root.querySelector(".bv-walk-map");
-    elWalkHint = root.querySelector(".bv-walk-hint");
-    elWalkNext = root.querySelector(".bv-walk-next");
-    elWalkEnd = root.querySelector(".bv-walk-end");
-    elWalkBtn = root.querySelector("#bvWalkBtn");
-    elWalkBtn.addEventListener("click", function () { if (walk) endWalk(false); else startWalk(); });
-    elWalkEnd.addEventListener("click", function () { endWalk(false); });
-    elWalkNext.addEventListener("click", function () { walkNext(); });
     elPanel.querySelector(".bv-close").addEventListener("click", clearSelection);
-    elPanelTab = root.querySelector(".bv-panel-tab");
-    elPanelTab.addEventListener("click", function () { setPanelMin(false); });
-    elPanel.querySelector(".bv-min").addEventListener("click", function () { setPanelMin(true); });
-    var rminBtn = root.querySelector(".bv-rmin");
-    if (rminBtn) rminBtn.addEventListener("click", function () { setPanelMin(true); });
     elRBack = root.querySelector(".bv-rback");
     elRTitle = root.querySelector(".bv-rtitle");
     elRBack.addEventListener("click", readerBack);
     root.querySelector(".bv-rclose").addEventListener("click", clearSelection);
-    root.querySelectorAll("[data-shell]").forEach(function (b) {
-      shellBtns[b.getAttribute("data-shell")] = b;
-      b.addEventListener("click", function () { setShellMode(b.getAttribute("data-shell")); });
+    /* Two-stage display: tapping the preview panel (outside its own
+       buttons/links) expands the full article overlay. */
+    elPanel.addEventListener("click", function (e) {
+      if (!elPanel.classList.contains("open") || selected < 0) return;
+      if (e.target.closest(".bv-expand")) { expandFull(); return; }
+      if (e.target.closest("button, a")) return;
+      expandFull();
     });
-    if (shellBtns[shellMode]) shellBtns[shellMode].classList.add("on");
+    elFull = root.querySelector(".bv-full");
+    elFArticle = root.querySelector(".bv-farticle");
+    elFTitle = root.querySelector(".bv-ftitle");
+    elFBack = root.querySelector(".bv-fback");
+    elFBack.addEventListener("click", function () { if (readerHist.length) readerBack(); else closeFull(); });
+    root.querySelector(".bv-fclose").addEventListener("click", closeFull);
     elBoot.addEventListener("click", finishBoot);
     // region labels (brain mode); the graph node-label layer stays
     // empty since BN-177 (per-node titles abolished in the 2D graph)
     GENRE_JA.forEach(function (name, i) {
       var b = document.createElement("button");
       b.type = "button"; b.className = "bv-label";
-      b.innerHTML = esc(name) + "<small></small>";
+      b.innerHTML = esc(name);
       b.addEventListener("click", function () { toggleFocus(i); });
       elLabels.appendChild(b); labelEls.push(b);
     });
@@ -1678,7 +1578,7 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
     GENRE_JA.forEach(function (name) {
       var d = document.createElement("div");
       d.className = "bv-slabel"; d.style.display = "none";
-      d.innerHTML = esc(name) + "<small></small>";
+      d.innerHTML = esc(name);
       elSLabels.appendChild(d); sLabelEls.push(d);
     });
     bindPointer();
@@ -1750,7 +1650,6 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
     layoutGraphInit();
     layoutRings();
     stats.nodes = N; stats.edges = EDGES.length; stats.wordEdges = WORD_EDGES.length;
-    stats.figs = topics.filter(function (t) { return !!t.fig; }).length;
     stats.orphans = deg.filter(function (d) { return d === 0; }).length;
     buildRail();
     buildGraphLabels();
@@ -2205,13 +2104,10 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
     for (var fvi = 0; fvi < nv; fvi++) { if (fold[fvi] < fMin) fMin = fold[fvi]; if (fold[fvi] > fMax) fMax = fold[fvi]; }
     shellMesh = { nv: nv, nf: nf, pos: pos, nrm: nrm, faces: faces, fcol: fcol, fold: fold, foldMin: fMin, foldMax: fMax, sx: new Float32Array(nv), sy: new Float32Array(nv), sd: new Float32Array(nv), snz: new Float32Array(nv), ssh: new Float32Array(nv), sadd: new Float32Array(nv * 3), order: [] };
   }
-  function setShellMode(m) {
-    if (m !== "ghost" && m !== "opaque" && m !== "off") return;
-    shellMode = m;
-    Object.keys(shellBtns).forEach(function (k) { shellBtns[k].classList.toggle("on", k === m); });
-  }
   var SH_P = { x: 0, y: 0, s: 1, depth: 0 };
-  function drawShellFaces(now, which) {
+  /* Ghost shell only (2026-12-01): the opaque/off render paths and
+     the mode switch were removed with the toggle UI. */
+  function drawShellFaces(now) {
     var m = shellMesh; if (!m) return;
     var ang = (reduced ? 0 : Math.sin(now / 24000 * Math.PI * 2) * 0.30) + manualAng;
     var ca = Math.cos(ang), sa = Math.sin(ang), cp = Math.cos(manualPitch), sp = Math.sin(manualPitch), cr = Math.cos(manualRoll), sr = Math.sin(manualRoll);
@@ -2256,20 +2152,17 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
     var list = m.order; list.length = 0;
     for (i = 0; i < m.nf; i++) {
       var a = m.faces[i * 4], b = m.faces[i * 4 + 1], c = m.faces[i * 4 + 2], d = m.faces[i * 4 + 3];
-      var fz = (m.snz[a] + m.snz[b] + m.snz[c] + m.snz[d]) / 4;
-      if (which === "back" && fz > 0) continue;
-      if (which === "front" && fz <= 0) continue;
       list.push([(m.sd[a] + m.sd[b] + m.sd[c] + m.sd[d]) / 4, i]);
     }
     list.sort(function (p, q) { return p[0] - q[0]; });
-    ctx.globalAlpha = which === "ghost" ? shellAlpha : 1;
+    ctx.globalAlpha = shellAlpha;
     for (i = 0; i < list.length; i++) {
       var fi3 = list[i][1];
       var a2 = m.faces[fi3 * 4], b2 = m.faces[fi3 * 4 + 1], c2 = m.faces[fi3 * 4 + 2], d2 = m.faces[fi3 * 4 + 3];
-      var sh = which === "ghost" ? 0.92 : (m.ssh[a2] + m.ssh[b2] + m.ssh[c2] + m.ssh[d2]) / 4;
+      var sh = 0.92;
       /* BN-398: additive rim/spec/subsurface term (ghost keeps a
          softened share so the sheen still reads through the nodes). */
-      var ad = which === "ghost" ? 0.45 : 1;
+      var ad = 0.45;
       var ar = (m.sadd[a2 * 3] + m.sadd[b2 * 3] + m.sadd[c2 * 3] + m.sadd[d2 * 3]) / 4 * ad;
       var ag = (m.sadd[a2 * 3 + 1] + m.sadd[b2 * 3 + 1] + m.sadd[c2 * 3 + 1] + m.sadd[d2 * 3 + 1]) / 4 * ad;
       var ab = (m.sadd[a2 * 3 + 2] + m.sadd[b2 * 3 + 2] + m.sadd[c2 * 3 + 2] + m.sadd[d2 * 3 + 2]) / 4 * ad;
@@ -2478,32 +2371,26 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
     return best;
   }
 
-  /* ---------- chrome text (header / note / hints / rail) ---------- */
+  /* ---------- chrome text (header / hints / rail) ---------- */
   function refreshChrome() {
     root.querySelector(".bv-title").textContent = L("title");
-    elCounts.innerHTML = fmt("counts", stats.nodes.toLocaleString("en-US"), stats.edges.toLocaleString("en-US"), NS, stats.figs, stats.orphans).replace(/(\d[\d,]*)/g, "<b>$1</b>");
-    elNote.textContent = fmt("note", stats.nodes.toLocaleString("en-US"));
     viewBtns.brain.textContent = L("viewBrain");
     viewBtns.graph.textContent = L("viewGraph");
     viewBtns.list.textContent = L("viewList");
-    if (shellBtns.ghost) { shellBtns.ghost.textContent = L("shellGhost"); shellBtns.opaque.textContent = L("shellOpaque"); shellBtns.off.textContent = L("shellOff"); }
     if (elRBack) elRBack.textContent = "‹ " + L("readerBack");
-    if (elWalkBtn) elWalkBtn.textContent = L("w_start");
-    if (walk) renderWalkBar();
+    if (elFBack) elFBack.textContent = "‹ " + L("readerBack");
     root.querySelector(".bv-rail h5").textContent = L("legend");
     elHint.textContent = focusShelf >= 0 ? fmt("focusHint", GENRE_JA[focusShelf]) : (mode === "graph" ? (arrange === "rings" ? L("hintRings") : L("hintGraph")) : L("hintBrain"));
     if (arrBtns.rings) { arrBtns.rings.textContent = L("arrRings"); arrBtns.force.textContent = L("arrForce"); arrBtns.rings.classList.toggle("on", arrange === "rings"); arrBtns.force.classList.toggle("on", arrange === "force"); }
-    if (elHub) elHub.innerHTML = "<b>" + esc(L("hubTitle")) + "</b><span>" + esc(fmt("hubCounts", stats.nodes.toLocaleString("en-US"), stats.edges.toLocaleString("en-US"))) + "</span>";
+    if (elHub) elHub.innerHTML = "<b>" + esc(L("hubTitle")) + "</b>";
     railBtns.forEach(function (b, i) {
       b.querySelector(".nm").textContent = GENRE_JA[i];
     });
     labelEls.forEach(function (el, i) {
       el.firstChild.textContent = GENRE_JA[i];
-      el.querySelector("small").textContent = shelfCount(i);
     });
     sLabelEls.forEach(function (el, i) {
       el.firstChild.textContent = GENRE_JA[i];
-      el.querySelector("small").textContent = shelfCount(i);
       el.style.color = shelfCss[i];
     });
   }
@@ -2518,7 +2405,7 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
     GENRE_JA.forEach(function (name, i) {
       var b = document.createElement("button");
       b.type = "button"; b.className = "bv-shelf";
-      b.innerHTML = '<span class="dot" style="background:' + shelfCss[i] + '"></span><span class="nm">' + esc(name) + '</span><span class="ct">' + shelfCount(i) + "</span>";
+      b.innerHTML = '<span class="dot" style="background:' + shelfCss[i] + '"></span><span class="nm">' + esc(name) + '</span>';
       b.addEventListener("click", function () { toggleFocus(i); });
       elRail.appendChild(b); railBtns.push(b);
     });
@@ -2692,18 +2579,46 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
   function selectNode(i, nav) {
     if (!dataReady || i < 0 || i >= N) return;
     /* Reader history (Brain round): a connection-button hop inside
-       the open reader pushes the current article; any other call
+       the open full view pushes the current article; any other call
        while the panel is closed is a fresh open — the back stack
        resets and, in list mode, the list's scroll position is saved
        so close can restore it exactly. Calls while the panel is
-       already open from other routes (walk steps, language-change
-       re-select) leave the stack untouched. */
+       already open from other routes (language-change re-select)
+       leave the stack untouched. */
     var wasOpen = elPanel && elPanel.classList.contains("open");
     if (nav === "conn" && wasOpen && selected >= 0 && selected !== i) readerHist.push(selected);
     else if (!wasOpen) { readerHist = []; if (mode === "list" && elList) savedListScroll = elList.scrollTop; }
     selected = i;
     countOpen(i);
-    if (walk) walkStep(i);
+    renderPreview(i);
+    if (fullOpen) renderFull(i);
+    elPanel.classList.add("open");
+    syncPanelChrome();
+    fireSelectionPulses(i);
+  }
+  /* Stage 1 — the right-side panel's preview (2026-12-01): genre,
+     title and the opening lines, horizontal and readable, in the
+     panel's unchanged footprint. Tapping the panel expands
+     stage 2 (see the panel click wiring in buildSkeleton). */
+  function renderPreview(i) {
+    var g = genreOf[i];
+    var lead = "";
+    topicBody(i).split("\n").forEach(function (para) { if (!lead && para.trim()) lead = para.trim(); });
+    var html = "";
+    html += '<span class="bv-a-genre" style="background:' + shelfCss[g] + '">' + esc(GENRE_JA[g]) + "</span>";
+    html += '<h3 class="bv-a-title">' + esc(topicTitle(i)) + "</h3>";
+    if (lead) html += '<p class="bv-a-lead">' + esc(lead) + "</p>";
+    html += '<button type="button" class="bv-expand">' + esc(L("readFull")) + " ›</button>";
+    elArticle.innerHTML = html;
+    elArticle.scrollTop = 0;
+    if (elRTitle) elRTitle.textContent = topicTitle(i);
+    if (elRBack) elRBack.classList.toggle("off", !readerHist.length);
+    buildHelix(HUE[g]);
+  }
+  /* Stage 2 — the full display (2026-12-01): a separate full-screen
+     overlay carrying the complete article (chips, body, diagram,
+     connections, links). The panel itself never grows. */
+  function renderFull(i) {
     var t = topics[i], g = genreOf[i];
     var html = "";
     html += '<span class="bv-a-genre" style="background:' + shelfCss[g] + '">' + esc(GENRE_JA[g]) + "</span>";
@@ -2740,8 +2655,8 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
       });
       html += "</div>";
     }
-    elArticle.innerHTML = html;
-    var bodyEl = elArticle.querySelector("#bvBody");
+    elFArticle.innerHTML = html;
+    var bodyEl = elFArticle.querySelector("#bvBody");
     topicBody(i).split("\n").forEach(function (para) {
       if (!para.trim()) return;
       var p = document.createElement("p");
@@ -2751,28 +2666,32 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
     if (t.fig && window.__libDiagram) {
       try { var fg = window.__libDiagram(t.fig); if (fg) bodyEl.appendChild(fg); } catch (e) {}
     }
-    elArticle.scrollTop = 0;
-    if (elRTitle) elRTitle.textContent = topicTitle(i);
-    if (elRBack) elRBack.classList.toggle("off", !readerHist.length);
-    elArticle.querySelectorAll(".bv-conn").forEach(function (btn) {
+    elFArticle.scrollTop = 0;
+    if (elFTitle) elFTitle.textContent = topicTitle(i);
+    if (elFBack) elFBack.textContent = "‹ " + L("readerBack");
+    elFArticle.querySelectorAll(".bv-conn").forEach(function (btn) {
       btn.addEventListener("click", function () { selectNode(parseInt(btn.getAttribute("data-to"), 10), "conn"); });
     });
-    markSuggested();
-    elPanel.classList.add("open");
-    syncPanelChrome();
     /* Wave 5 (BN-179): the learning-language mode (module 77)
        listens for this to add companion-language paragraphs to
        the freshly rendered article. Presentation only. */
     try { document.dispatchEvent(new CustomEvent("arcade-article-open", { detail: { index: i } })); } catch (e) {}
-    buildHelix(HUE[g]);
-    fireSelectionPulses(i);
+  }
+  function expandFull() {
+    if (selected < 0 || !elFull) return;
+    fullOpen = true;
+    renderFull(selected);
+    elFull.hidden = false;
+  }
+  function closeFull() {
+    fullOpen = false;
+    if (elFull) elFull.hidden = true;
   }
   /* Opening/selecting an entry fires a pulse along each of its REAL
      edges (presentation only — the H!V3MYND-style firing layer,
-     adopted cheaply from the reel study; the full activity-replay /
-     plasticity system stays deferred to the D-9 synapse-walk round).
-     Pulses are staggered so the firing reads as a volley, and drawn
-     in the node's own blended shelf colour. */
+     adopted cheaply from the reel study). Pulses are staggered so
+     the firing reads as a volley, and drawn in the node's own
+     blended shelf colour. */
   function fireSelectionPulses(i) {
     if (reduced || mode === "list") return;
     if (mode === "graph" && arrange === "force") return;
@@ -2785,29 +2704,16 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
     if (!readerHist.length) return;
     selectNode(readerHist.pop(), "back");
   }
-  /* BN-292 minimise: keeps the selection (unlike close); panel
-     collapses to a restore tab; stage re-fits via root classes. */
   function syncPanelChrome() {
     if (!elPanel) return;
     var open = elPanel.classList.contains("open");
-    root.classList.toggle("bv-panel-open", open && !panelMin);
-    root.classList.toggle("bv-panel-min", open && panelMin);
-    elPanel.classList.toggle("minimized", open && panelMin);
-    if (elPanelTab) {
-      elPanelTab.hidden = !(open && panelMin);
-      elPanelTab.textContent = L("panelRestore") + (selected >= 0 ? " — " + topicTitle(selected) : "");
-    }
+    root.classList.toggle("bv-panel-open", open);
     resize();
-  }
-  function setPanelMin(min) {
-    if (!elPanel || !elPanel.classList.contains("open")) return;
-    panelMin = !!min;
-    syncPanelChrome();
   }
   function clearSelection() {
     selected = -1;
     readerHist = [];
-    panelMin = false;
+    closeFull();
     if (elPanel) elPanel.classList.remove("open");
     syncPanelChrome();
     if (savedListScroll !== null && elList) { elList.scrollTop = savedListScroll; savedListScroll = null; }
@@ -2904,285 +2810,7 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
   window.__libTagsFor = function (i) { return tagsFor(i).map(function (k) { return L(k); }); };
   window.__libHubThreshold = function () { if (hubThresh < 0) computeHubThresh(); return hubThresh; };
 
-  /* ---------- synapse walk (D-9, meta2 round) ----------
-     A guided stroll along REAL edges only (adj[] — no invented
-     links), presented as a level map (roadmap grammar adopted
-     from the 2026-11-16 @ai_gyakusyu roadmap-reel study): the
-     walk has a goal — a hub in another shelf at BFS distance
-     4–7 — and the planned route is the BFS shortest path,
-     rendered as numbered station chips with the current
-     position filled, visited stations checked and the goal
-     marked with a gem. Any real connection button may be
-     tapped instead (a detour); the route is then recomputed
-     from the new position. The record (walks / longest /
-     goals / last titles) persists in arcade-synapse-walk-v1.
-     The per-item quiz from the original idea is NOT
-     implemented: no quiz bank is keyed to library items, and
-     inventing questions would fabricate content. */
-  var WALK_KEY = "arcade-synapse-walk-v1";
-  var walk = null; /* { path:[i...], goal:i, route:[i...], done:bool } */
-  var elWalkBar, elWalkInfo, elWalkGoal, elWalkMap, elWalkHint, elWalkNext, elWalkEnd, elWalkBtn;
-  function walkRecord() {
-    try { return JSON.parse(localStorage.getItem(WALK_KEY) || "{}") || {}; } catch (e) { return {}; }
-  }
-  function saveWalkRecord(patch) {
-    var r = walkRecord();
-    Object.keys(patch).forEach(function (k) { r[k] = patch[k]; });
-    try { localStorage.setItem(WALK_KEY, JSON.stringify(r)); } catch (e) {}
-    return r;
-  }
-  function bfsPath(from, to) {
-    if (from === to) return [from];
-    var prev = {}, seen = {}, q = [from];
-    seen[from] = 1;
-    while (q.length) {
-      var cur = q.shift();
-      for (var k = 0; k < adj[cur].length; k++) {
-        var nb = adj[cur][k].to;
-        if (seen[nb]) continue;
-        seen[nb] = 1; prev[nb] = cur;
-        if (nb === to) {
-          var path = [to], c = to;
-          while (c !== from) { c = prev[c]; path.unshift(c); }
-          return path;
-        }
-        q.push(nb);
-      }
-    }
-    return null;
-  }
-  function bfsDist(from) {
-    var dist = {}, q = [from];
-    dist[from] = 0;
-    while (q.length) {
-      var cur = q.shift();
-      for (var k = 0; k < adj[cur].length; k++) {
-        var nb = adj[cur][k].to;
-        if (dist[nb] === undefined) { dist[nb] = dist[cur] + 1; q.push(nb); }
-      }
-    }
-    return dist;
-  }
-  function pickGoal(start) {
-    var dist = bfsDist(start), best = -1, bestDeg = -1, far = -1, farDist = -1, i, d;
-    for (i = 0; i < N; i++) {
-      d = dist[i];
-      if (d === undefined || i === start) continue;
-      if (d > farDist) { farDist = d; far = i; }
-      if (d >= 4 && d <= 7 && genreOf[i] !== genreOf[start] && deg[i] > bestDeg) { bestDeg = deg[i]; best = i; }
-    }
-    if (best >= 0) return best;
-    if (far >= 0 && farDist >= 2) return far;
-    var alt = -1, ad = -1;
-    for (i = 0; i < N; i++) if (i !== start && genreOf[i] !== genreOf[start] && deg[i] > ad) { ad = deg[i]; alt = i; }
-    return alt;
-  }
-  function topDegNode() {
-    var best = -1, bd = -1;
-    for (var i = 0; i < N; i++) if (deg[i] > bd) { bd = deg[i]; best = i; }
-    return best;
-  }
-  function startWalk() {
-    if (!dataReady) return;
-    var start = (selected >= 0 && deg[selected] > 0) ? selected : topDegNode();
-    if (start < 0) return;
-    var goal = pickGoal(start);
-    if (goal < 0 || goal === start) return;
-    var route = bfsPath(start, goal);
-    if (!route) return;
-    var rec = walkRecord();
-    walk = { path: [start], goal: goal, route: route, done: false };
-    saveWalkRecord({ walks: (rec.walks || 0) + 1 });
-    if (selected !== start) selectNode(start);
-    else { renderWalkBar(); markSuggested(); }
-  }
-  function walkStep(i) {
-    if (!walk || walk.done) return;
-    var end = walk.path[walk.path.length - 1];
-    if (i === end) { renderWalkBar(); return; }
-    var adjacent = adj[end].some(function (nb) { return nb.to === i; });
-    if (!adjacent) {
-      /* jumped elsewhere (search / list / node tap): restart the
-         stroll from here with a fresh goal, if one is reachable */
-      var g2 = pickGoal(i), rt = (g2 >= 0 && g2 !== i) ? bfsPath(i, g2) : null;
-      if (!rt) { endWalk(); return; }
-      walk.path = [i]; walk.goal = g2; walk.route = rt;
-      renderWalkBar();
-      return;
-    }
-    walk.path.push(i);
-    if (i === walk.goal) {
-      walk.done = true;
-      var rec = walkRecord();
-      saveWalkRecord({ goals: (rec.goals || 0) + 1, longest: Math.max(rec.longest || 0, walk.path.length), last: walk.path.map(topicTitle) });
-      renderWalkBar();
-      return;
-    }
-    walk.route = bfsPath(i, walk.goal) || [i];
-    var rec2 = walkRecord();
-    if (walk.path.length > (rec2.longest || 0)) saveWalkRecord({ longest: walk.path.length, last: walk.path.map(topicTitle) });
-    renderWalkBar();
-  }
-  function walkNext() {
-    if (!walk || walk.done || !walk.route || walk.route.length < 2) return;
-    selectNode(walk.route[1]);
-  }
-  function endWalk() {
-    if (!walk) return;
-    var n = walk.path.length, wasDone = walk.done;
-    var rec = saveWalkRecord({ longest: Math.max(walkRecord().longest || 0, n), last: walk.path.map(topicTitle) });
-    walk = null;
-    if (elWalkBar) {
-      elWalkInfo.textContent = wasDone ? fmt("w_reached", n) : fmt("w_done", n);
-      elWalkGoal.textContent = fmt("w_record", rec.longest || n);
-      elWalkMap.innerHTML = "";
-      elWalkHint.textContent = "";
-      elWalkNext.hidden = true; elWalkEnd.hidden = true;
-      setTimeout(function () { if (!walk && elWalkBar) elWalkBar.hidden = true; }, 3600);
-    }
-    if (elWalkBtn) elWalkBtn.classList.remove("on");
-  }
-  function markSuggested() {
-    if (!elArticle) return;
-    elArticle.querySelectorAll(".bv-conn-next").forEach(function (b) { b.classList.remove("bv-conn-next"); });
-    if (!walk || walk.done || !walk.route || walk.route.length < 2) return;
-    var btn = elArticle.querySelector('.bv-conn[data-to="' + walk.route[1] + '"]');
-    if (btn) btn.classList.add("bv-conn-next");
-  }
-  function renderWalkBar() {
-    if (!elWalkBar || !walk) return;
-    elWalkBar.hidden = false;
-    if (elWalkBtn) elWalkBtn.classList.add("on");
-    elWalkNext.hidden = false; elWalkEnd.hidden = false;
-    if (walk.done) {
-      elWalkInfo.textContent = fmt("w_reached", walk.path.length);
-      elWalkGoal.textContent = fmt("w_record", walkRecord().longest || walk.path.length);
-      elWalkNext.hidden = true;
-    } else {
-      elWalkInfo.textContent = fmt("w_stops", walk.path.length) + " · " + fmt("w_left", Math.max(0, walk.route.length - 1));
-      elWalkGoal.textContent = fmt("w_goal", topicTitle(walk.goal));
-      elWalkNext.textContent = L("w_next");
-    }
-    elWalkEnd.textContent = L("w_end");
-    elWalkHint.textContent = L("w_hint");
-    /* level map: visited stations numbered (current filled),
-       then the planned remaining route; the goal carries a gem */
-    var seq = walk.path.slice();
-    if (!walk.done && walk.route) for (var r = 1; r < walk.route.length; r++) seq.push(walk.route[r]);
-    var html = "";
-    seq.forEach(function (node, idx) {
-      var cls = "bv-st";
-      if (idx < walk.path.length - 1) cls += " done";
-      if (idx === walk.path.length - 1) cls += walk.done ? " goal-done" : " cur";
-      if (node === walk.goal && !walk.done) cls += " goal";
-      html += (idx ? '<span class="bv-st-link"></span>' : "") + '<span class="' + cls + '" title="' + esc(topicTitle(node)) + '">' + (node === walk.goal ? "◆" : String(idx + 1)) + "</span>";
-    });
-    elWalkMap.innerHTML = html;
-  }
-  window.__walkState = function () {
-    if (!walk) return null;
-    return { path: walk.path.slice(), goal: walk.goal, route: walk.route ? walk.route.slice() : [], done: !!walk.done };
-  };
-  window.__walkStart = startWalk;
-  window.__walkEnd = function () { endWalk(); };
 
-  /* ================================================================
-     WAVE 3 (BN-176) — daily synapse walk. One seeded route per
-     day: the start node is picked by a date hash from all linked
-     nodes, and the goal is whatever pickGoal deterministically
-     chooses from that start (real edges only, distance 4–7 into
-     another shelf, as the base walk does). First completion each
-     day pays the bounded synapseWalkDay bonus via the economy.
-     ================================================================ */
-  var DW_KEY = "arcade-synapse-daily-v1";
-  var dwEl = null, dwPoll = null;
-  function dwToday() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
-  function dwSeed() { var s = dwToday(), h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
-  function dwRec() {
-    try { var r = JSON.parse(localStorage.getItem(DW_KEY) || "null"); if (r && r.date === dwToday()) return r; } catch (e) {}
-    return { date: dwToday(), start: -1, goal: -1, done: false };
-  }
-  function dwSave(r) { try { localStorage.setItem(DW_KEY, JSON.stringify(r)); } catch (e) {} }
-  function dwStartNode() {
-    var cands = [];
-    for (var i = 0; i < N; i++) if (deg[i] > 0) cands.push(i);
-    if (!cands.length) return -1;
-    return cands[dwSeed() % cands.length];
-  }
-  function dwEnsurePanel() {
-    if (dwEl || !elWalkBar || !elWalkBar.parentElement) return;
-    dwEl = document.createElement("div");
-    dwEl.className = "bv-dailywalk";
-    dwEl.innerHTML = '<span class="bv-dw-t"></span><span class="bv-dw-r"></span><button type="button" class="bv-dw-btn"></button>';
-    var st = document.createElement("style");
-    st.textContent = ".bv-dailywalk{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:8px 0 0;padding:9px 12px;border-radius:12px;background:rgba(24,32,58,.82);border:1px solid rgba(140,170,255,.35);color:#e8ecf4}" +
-      ".bv-dailywalk .bv-dw-t{font-weight:800;font-size:13.5px}" +
-      ".bv-dailywalk .bv-dw-r{font-size:12.5px;color:#b9c4da;flex:1;min-width:120px}" +
-      ".bv-dailywalk .bv-dw-btn{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid #4a74c9;background:#2c4a8a;color:#fff;font-weight:700;font-size:13px;cursor:pointer}" +
-      ".bv-dailywalk.done{border-color:rgba(126,231,135,.6)}" +
-      ".bv-dailywalk.done .bv-dw-r{color:#7ee787;font-weight:700}";
-    dwEl.appendChild(st);
-    /* BN-177: the card used to be inserted above the stage (before
-       the walk bar), where its ~100px pushed the canvas to the
-       bottom strip of a phone screen. It now sits BELOW .bv-main,
-       just above the data note — the stage starts right under the
-       header. Fallback: append at the root end. */
-    if (elNote && elNote.parentElement === elWalkBar.parentElement) elWalkBar.parentElement.insertBefore(dwEl, elNote);
-    else elWalkBar.parentElement.appendChild(dwEl);
-    dwEl.querySelector(".bv-dw-btn").addEventListener("click", function () { dwBegin(); });
-  }
-  function dwRender() {
-    dwEnsurePanel();
-    if (!dwEl) return;
-    var rec = dwRec();
-    dwEl.querySelector(".bv-dw-t").textContent = L("dw_title");
-    var rEl = dwEl.querySelector(".bv-dw-r"), btn = dwEl.querySelector(".bv-dw-btn");
-    dwEl.classList.toggle("done", !!rec.done);
-    if (rec.done) {
-      rEl.textContent = (rec.start >= 0 && rec.goal >= 0) ? fmt("dw_route", topicTitle(rec.start), topicTitle(rec.goal)) + " — " + L("dw_done") : L("dw_done");
-      btn.hidden = true;
-    } else if (rec.goal >= 0) {
-      rEl.textContent = fmt("dw_route", topicTitle(rec.start), topicTitle(rec.goal)) + " — " + L("dw_doing");
-      btn.hidden = false; btn.textContent = L("dw_btn");
-    } else {
-      var s = dataReady ? dwStartNode() : -1;
-      rEl.textContent = s >= 0 ? fmt("dw_route", topicTitle(s), "◆") : "…";
-      btn.hidden = false; btn.textContent = L("dw_btn");
-    }
-  }
-  function dwBegin() {
-    if (!dataReady) return;
-    var start = dwStartNode();
-    if (start < 0) return;
-    selectNode(start);
-    startWalk();
-    var st = window.__walkState();
-    if (st) {
-      var rec = dwRec();
-      rec.start = start; rec.goal = st.goal; rec.done = false;
-      dwSave(rec);
-    }
-    dwRender(); dwWatch();
-  }
-  function dwWatch() {
-    if (dwPoll) return;
-    dwPoll = setInterval(function () {
-      var rec = dwRec();
-      if (rec.done || rec.goal < 0) return;
-      var st = window.__walkState();
-      if (st && st.done && st.goal === rec.goal) {
-        rec.done = true; dwSave(rec);
-        var P = window.ARCADE_points;
-        if (P && typeof P.earn === "function") { try { P.earn("synapseWalkDay", {}); } catch (e) {} }
-        dwRender();
-      }
-    }, 800);
-  }
-  window.__synapseDaily = {
-    state: function () { var r = dwRec(); return { date: r.date, start: r.start, goal: r.goal, done: r.done, startTitle: r.start >= 0 ? topicTitle(r.start) : "", goalTitle: r.goal >= 0 ? topicTitle(r.goal) : "", dataReady: dataReady }; },
-    begin: function () { dwBegin(); },
-    render: function () { dwRender(); }
-  };
 
   /* ---------- shelf list view -------------------------------------- */
   /* List search (2026-11-16, library unification): the abolished
@@ -3258,7 +2886,7 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
         if (t.fig) chip = (chip ? chip + " · " : "") + L("figChip");
         var tags = tagsFor(idx).map(function (tk) { return L(tk); }).join(" · ");
         row.innerHTML = '<span>' + esc(topicTitle(idx)) + '</span><span class="dg">' + (tags ? esc(tags) + " · " : "") + (chip ? esc(chip) + " · " : "") + esc(fmt("deg", deg[idx])) + "</span>";
-        row.addEventListener("click", function () { selectNode(idx); });
+        row.addEventListener("click", function () { selectNode(idx); expandFull(); });
         sec.appendChild(row);
         listRows[si].push({ el: row, idx: idx });
       });
@@ -3583,7 +3211,7 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
        fades instead of popping; idle auto-rotate turns the specimen
        slowly after 5 s with no grab, glide, camera flight or open
        article — any pointer grab resets the clock (bindPointer). */
-    var shTarget = shellMode === "ghost" ? 0.35 : 0;
+    var shTarget = 0.35;
     shellAlpha += (shTarget - shellAlpha) * 0.12;
     if (Math.abs(shTarget - shellAlpha) < 0.005) shellAlpha = shTarget;
     if (mode === "brain" && !reduced && !gesture && !glide.active && !camAnim && selected < 0 && now - lastGrab > 5000) manualAng += dtF * 0.000045;
@@ -3735,8 +3363,7 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
       }
     }
     if (mode === "brain" && shellMesh) {
-      if (shellMode === "opaque") drawShellFaces(now, "back");
-      else if (shellAlpha > 0.01) drawShellFaces(now, "ghost");
+      if (shellAlpha > 0.01) drawShellFaces(now);
     }
     for (var i = 0; i < N; i++) {
       var px = projCache[i * 2], py = projCache[i * 2 + 1];
@@ -3796,7 +3423,7 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
         ctx.beginPath(); ctx.arc(px, py, pr + 3.5, 0, 6.2832); ctx.stroke();
       }
     }
-    if (mode === "brain" && shellMesh && shellMode === "opaque") drawShellFaces(now, "front");
+
     if (mode === "brain") {
       for (var li2 = 0; li2 < NS; li2++) {
         var el = labelEls[li2];
@@ -3842,10 +3469,20 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
       }
       var orderS = sPos.slice().sort(function (a, b) { return sectors[b.s].count - sectors[a.s].count; });
       var shownS = [];
+      /* 2026-12-01: the centre hub and (on narrow stages) the hint
+         line at the top are blockers too — a sector label that
+         would sit on either is hidden instead of colliding. */
+      var hubBlk = null;
+      if (elHub && !elHub.hidden && elHub.offsetWidth > 0) {
+        hubBlk = { x: parseFloat(elHub.style.left) || 0, y: parseFloat(elHub.style.top) || 0, w: elHub.offsetWidth, h: elHub.offsetHeight };
+      }
+      var topRes = stageW < 760 ? 36 : 0;
       orderS.forEach(function (p3) {
         var clash = shownS.some(function (o) {
           return Math.abs(o.x - p3.x) < (sSizes[o.s][0] + sSizes[p3.s][0]) / 2 + 2 && Math.abs(o.y - p3.y) < (sSizes[o.s][1] + sSizes[p3.s][1]) / 2 + 2;
         });
+        if (!clash && hubBlk) clash = Math.abs(hubBlk.x - p3.x) < (hubBlk.w + sSizes[p3.s][0]) / 2 + 4 && Math.abs(hubBlk.y - p3.y) < (hubBlk.h + sSizes[p3.s][1]) / 2 + 4;
+        if (!clash && topRes) clash = p3.y - sSizes[p3.s][1] / 2 < topRes;
         p3.show = !clash;
         if (!clash) shownS.push(p3);
       });
@@ -3874,14 +3511,6 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
     steps.forEach(function (delay, k) {
       setTimeout(function () { if (!bootDone) elBootPhase.textContent = phases[k]; }, delay);
     });
-    var t0 = performance.now();
-    (function tick() {
-      if (bootDone) return;
-      var p = Math.min(1, (performance.now() - t0) / 1300);
-      var n = Math.round(stats.nodes * ease(p)), e2 = Math.round(stats.edges * ease(Math.max(0, p - 0.15) / 0.85));
-      elBootCounts.textContent = n.toLocaleString("en-US") + " / " + e2.toLocaleString("en-US");
-      if (p < 1) requestAnimationFrame(tick);
-    })();
     setTimeout(finishBoot, 1560);
   }
   function finishBoot() {
@@ -3928,7 +3557,6 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
     if (!dataReady && !loadFailed) startLoad();
     if (dataReady && lang() !== builtLang) onLangChanged();
     resize();
-    try { dwRender(); dwWatch(); } catch (e) {}
     if (!rafId) rafId = requestAnimationFrame(frame);
   }
   window.__brain = { enter: enter };
@@ -3956,13 +3584,12 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
   /* verification hook: live view state for headless probes */
   window.__BRAIN_VIEW__ = {
     getState: function () {
-      return { mode: mode, arrange: arrange, yaw: manualAng, pitch: manualPitch, roll: manualRoll, zoom: cam.zoom, camX: cam.x, camY: cam.y, selected: selected, panelOpen: elPanel ? elPanel.classList.contains("open") : false, panelMin: panelMin, viewOrder: BV_VIEW_ORDER.slice(), focusShelf: focusShelf, gliding: glide.active, dataReady: dataReady, nodes: N, edges: EDGES.length, wordEdges: WORD_EDGES.length, orphans: stats.orphans, graphSource: graphSource, loadFailed: loadFailed, pulses: pulses.length, search: { q: searchQuery, hits: searchHitsNow } };
+      return { mode: mode, arrange: arrange, yaw: manualAng, pitch: manualPitch, roll: manualRoll, zoom: cam.zoom, camX: cam.x, camY: cam.y, selected: selected, panelOpen: elPanel ? elPanel.classList.contains("open") : false, fullOpen: fullOpen, viewOrder: BV_VIEW_ORDER.slice(), focusShelf: focusShelf, gliding: glide.active, dataReady: dataReady, nodes: N, edges: EDGES.length, wordEdges: WORD_EDGES.length, orphans: stats.orphans, graphSource: graphSource, loadFailed: loadFailed, pulses: pulses.length, search: { q: searchQuery, hits: searchHitsNow } };
     },
-    resetView: resetView, clearSelection: clearSelection, selectNode: selectNode, setMode: setMode, toggleFocus: toggleFocus, setArrange: setArrange, setPanelMin: setPanelMin,
+    resetView: resetView, clearSelection: clearSelection, selectNode: selectNode, setMode: setMode, toggleFocus: toggleFocus, setArrange: setArrange, openFull: expandFull, closeFull: closeFull,
     getConnections: function (i) { return { main: (adj[i] || []).map(function (nb) { return { to: nb.to, kind: nb.kind, word: nb.word, title: topicTitle(nb.to) }; }), word: (wordAdj[i] || []).map(function (nb) { return { to: nb.to, kind: nb.kind, word: nb.word, title: topicTitle(nb.to) }; }) }; },
     setAngles: function (yaw, pitch, roll) { manualAng = yaw; manualPitch = pitch; manualRoll = roll || 0; camAnim = null; stopGlide(); },
-    getShell: function () { var mx = 0; if (shellMesh) { for (var v = 0; v < shellMesh.nv; v++) { var dx = shellMesh.pos[v * 3] - 500, dy = shellMesh.pos[v * 3 + 1] - 247, dz = shellMesh.pos[v * 3 + 2]; var dd = Math.sqrt(dx * dx + dy * dy + dz * dz); if (dd > mx) mx = dd; } } return { mode: shellMode, alpha: +shellAlpha.toFixed(3), verts: shellMesh ? shellMesh.nv : 0, faces: shellMesh ? shellMesh.nf : 0, maxR: Math.round(mx), beauty: { version: "bn433-1", shapeBase: "bn433-glb-profile", lat: SH_LAT, lon: SH_LON, foldOctaves: 3, foldMin: shellMesh ? +shellMesh.foldMin.toFixed(3) : null, foldMax: shellMesh ? +shellMesh.foldMax.toFixed(3) : null, lighting: "wrap-key+rim+spec-crown+sss-warm", ambient: reduced ? "reduced-motion" : "breath+rim-pulse+activation-wave" } }; },
-    setShell: function (m) { setShellMode(m); },
+    getShell: function () { var mx = 0; if (shellMesh) { for (var v = 0; v < shellMesh.nv; v++) { var dx = shellMesh.pos[v * 3] - 500, dy = shellMesh.pos[v * 3 + 1] - 247, dz = shellMesh.pos[v * 3 + 2]; var dd = Math.sqrt(dx * dx + dy * dy + dz * dz); if (dd > mx) mx = dd; } } return { mode: "ghost", alpha: +shellAlpha.toFixed(3), verts: shellMesh ? shellMesh.nv : 0, faces: shellMesh ? shellMesh.nf : 0, maxR: Math.round(mx), beauty: { version: "bn433-1", shapeBase: "bn433-glb-profile", lat: SH_LAT, lon: SH_LON, foldOctaves: 3, foldMin: shellMesh ? +shellMesh.foldMin.toFixed(3) : null, foldMax: shellMesh ? +shellMesh.foldMax.toFixed(3) : null, lighting: "wrap-key+rim+spec-crown+sss-warm", ambient: reduced ? "reduced-motion" : "breath+rim-pulse+activation-wave" } }; },
     getReader: function () { return { hist: readerHist.length, savedScroll: savedListScroll }; },
     getFraming: function () {
       if (!dataReady) return null;
@@ -4377,7 +4004,11 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
     ensureOverlay();
     kind = kind === "notes" ? "notes" : "brain";
     overlay.hidden = false;
-    overlay.querySelectorAll("[data-k]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-k") === kind); });
+    /* 2026-12-01: the top-bar labels follow the live language (the
+       overlay DOM is built once, so re-label on every open). */
+    var tb = overlay.querySelector(".bn377-top b"); if (tb) tb.textContent = L("知識の彫刻", "Knowledge sculpture");
+    var cb = overlay.querySelector("#bn377Close"); if (cb) cb.textContent = L("戻る", "Back");
+    overlay.querySelectorAll("[data-k]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-k") === kind); b.textContent = b.getAttribute("data-k") === "notes" ? L("製作ノート", "Build notes") : L("知識ライブラリ", "Library"); });
     detailEl.hidden = true;
     if (kind === "notes") {
       var doneN = function () {
@@ -4443,10 +4074,16 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
       var sub2 = nv.querySelector(".subbar");
       if (sub2) sub2.appendChild(b2); else nv.appendChild(b2);
     }
+    /* 2026-12-01: the label follows the live language — it was set
+       once at injection and stayed English in JA mode. */
+    document.querySelectorAll(".bn377-btn-brain, .bn377-btn-notes").forEach(function (x) { x.textContent = L("彫刻表示", "Sculpture view"); });
   }
   var injTimer = setInterval(inject, 1200);
   setTimeout(function () { clearInterval(injTimer); }, 120000);
   inject();
+  if ("MutationObserver" in window) {
+    new MutationObserver(function () { inject(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  }
 
   window.__bn377 = {
     SPEC: SPEC, buildRings: buildRings, lodForZoom: lodForZoom, resolveLabels: resolveLabels, threadsFor: threadsFor,

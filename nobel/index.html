@@ -99,8 +99,6 @@ a{color:inherit}
 h1{margin-top:10px;font-family:var(--display);font-optical-sizing:auto;font-size:clamp(42px,7.4vw,84px);
   line-height:.95;font-weight:800;letter-spacing:-.015em;color:var(--bone);text-transform:uppercase}
 h1 .dot{color:var(--rec)}
-.lede{margin-top:12px;max-width:66ch;font-size:clamp(14px,1.6vw,16.5px);line-height:1.65;color:var(--dim)}
-.lede b{color:var(--bone)}
 
 /* ---------- the table frame (Nobel Wall grammar) ---------- */
 .nb-frame{margin-top:clamp(18px,3vh,28px);border:1px solid var(--line);border-radius:14px;
@@ -111,10 +109,6 @@ h1 .dot{color:var(--rec)}
   font:900 20px/1 Georgia,serif;border-radius:50%}
 .nb-bname{font:700 12px/1.3 var(--mono);letter-spacing:.14em;color:var(--gold)}
 .nb-thesis{font-size:13px;color:var(--ink);margin-top:2px}
-.nb-hcount{margin-left:auto;display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
-.nb-hcount b{font:700 20px/1 var(--mono);color:#fff;display:block}
-.nb-hcount span{font-size:10px;color:var(--ink-dim);letter-spacing:.08em}
-.nb-lede{font-size:12.5px;line-height:1.7;color:#a9bedd;margin:12px 0 4px;max-width:88ch}
 
 /* controls: chips dim, never remove — the figure never changes shape */
 .nb-tools{margin:12px 0 12px;display:flex;flex-direction:column;gap:10px}
@@ -196,8 +190,6 @@ table.pt{border-collapse:separate;border-spacing:3px;width:100%;min-width:600px;
   .pt .names{font-size:8.5px;-webkit-line-clamp:3}
   .pt .medal{width:11px;height:11px}
   .pt thead th{font-size:9px;padding:6px 2px 7px}
-  .nb-hcount{gap:11px}
-  .nb-hcount b{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
@@ -241,7 +233,6 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
 <main class="stage">
   <div class="eyebrow rv" style="--d:.1s">STUDIO D <span class="jp">ノーベル賞の表</span></div>
   <h1 class="rv" style="--d:.16s">Nobel<span class="dot">.</span></h1>
-  <p class="lede rv" style="--d:.22s">Every Nobel Prize since 1901, in <b>one table</b> — a medal in every awarded cell, and the gaps left visible: the years with no prize, and the long blank before Economics existed.</p>
 
   <section class="nb-frame rv" style="--d:.28s" aria-label="The Nobel table">
     <div id="nbRoot"><p class="nb-loading">Loading…</p></div>
@@ -282,14 +273,6 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
   var LANGS = ["en", "ja"];
   var STR = {
     thesis: { en: "Every Nobel Prize, in one table", ja: "すべてのノーベル賞を、1枚の表に" },
-    lede: {
-      en: "Every prize from 1901 to 2026, laid out as one table: years down the side, the six categories across the top. A medal marks every awarded cell — and the empty cells stay empty, because the gaps are part of the record: the war years with no prize, and the long blank where Economics did not yet exist (it begins in 1969). Tap any cell to read its laureates and motivation. The motivation is shown as the official English text next to its translation into your display language. Summaries stay strictly within the original wording, and the 16 prizes whose official text is cut off at its core carry none. Each prize also has an 'In plain words' explanation (not added to the 16 without a summary, nor to the 49 that were not awarded).",
-      ja: "1901年から2026年までの全賞を、年×分野の1枚の表に並べました。授与されたセルにはメダルが付き、空のセルは空のままにしてあります。空白も記録の一部だからです — 賞のなかった戦争の年々、そして経済学賞がまだ存在しなかった長い空白（始まりは1969年）。セルを押すと受賞者と受賞理由が読めます。受賞理由は、英語の原文と、いまの表示言語への訳を並べて出します。要約は原文の範囲だけで書いたもので、原文が途中で途切れて核心が読めない16件には付けていません。また、それぞれの賞には、むずかしい言葉をかみくだいた『やさしい説明』も付けました（要約のない16件と、不授与の49件には付けていません）。"
-    },
-    cntPrize: { en: "Prizes", ja: "賞" },
-    cntAwarded: { en: "Awarded", ja: "授与" },
-    cntLaureates: { en: "Laureates", ja: "受賞者" },
-    cntYears: { en: "Years", ja: "年" },
     all: { en: "All", ja: "すべて" },
     searchPh: { en: "Search by laureate name", ja: "受賞者名で検索" },
     notAwarded: { en: "Not awarded", ja: "不授与" },
@@ -307,12 +290,9 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
     en: { physics: "Physics", chemistry: "Chemistry", medicine: "Medicine", literature: "Literature", peace: "Peace", economics: "Economics" },
     ja: { physics: "物理学", chemistry: "化学", medicine: "生理学・医学", literature: "文学", peace: "平和", economics: "経済学" }
   };
-  var LAUREATES_OFFICIAL = 1036;
-
   function lang() { try { var l = window.arcadeLang && window.arcadeLang(); if (l && LANGS.indexOf(l) >= 0) return l; } catch (e) {} return "en"; }
   function L(k) { var a = STR[k]; return a ? (a[lang()] || a.en) : k; }
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
-  function fmt(n) { return Number(n).toLocaleString("en-US"); }
 
   var DATA = null, builtLang = null;
   var state = { cat: null, q: "", sel: null };
@@ -329,9 +309,34 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
     var cut = s.split(/[。．.!?]/)[0];
     return (cut || s).trim();
   }
+  /* Suffix-aware surname (2026-12-01): trailing generational
+     suffixes (Jr. / Sr. / II / III / IV) are not the surname —
+     "William G. Kaelin Jr" must read "Kaelin", and a surname left
+     with a trailing comma ("Sutherland," from "…, Jr.") is cleaned. */
+  var NAME_SUFFIX = { jr: 1, sr: 1, ii: 1, iii: 1, iv: 1 };
   function surname(name) {
-    var parts = String(name || "").trim().split(" ").filter(function (p) { return p.length > 0; });
-    return parts.length > 1 ? parts[parts.length - 1] : String(name || "").trim();
+    var parts = String(name || "").trim().split(/\s+/).filter(function (p) { return p.length > 0; });
+    while (parts.length > 1 && NAME_SUFFIX[parts[parts.length - 1].replace(/[.,]+$/, "").toLowerCase()]) parts.pop();
+    return parts.length ? parts[parts.length - 1].replace(/,+$/, "") : String(name || "").trim();
+  }
+  /* Japanese laureate name forms (2026-12-01): nobel-data.js carries
+     NO Japanese name forms at all (verified across all 688 records),
+     so the only JA forms available are the ones the owner supplied.
+     Every other name stays Latin in JA mode — data-absent, listed in
+     the round report, never invented. Keys are the data's exact EN
+     full names. */
+  var JA_NAMES = {
+    "Shimon Sakaguchi": { full: "坂口志文", sur: "坂口" },
+    "Syukuro Manabe": { full: "真鍋淑郎", sur: "真鍋" },
+    "Tasuku Honjo": { full: "本庶佑", sur: "本庶" }
+  };
+  function cellName(n) {
+    if (lang() === "ja" && JA_NAMES[n]) return JA_NAMES[n].sur;
+    return surname(n);
+  }
+  function detailName(n) {
+    if (lang() === "ja" && JA_NAMES[n]) return JA_NAMES[n].full;
+    return n;
   }
 
   var root = document.getElementById("nbRoot");
@@ -341,17 +346,8 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
     builtLang = lang();
     var lg = lang();
     var recs = DATA.records;
-    var awarded = 0, years = {};
-    recs.forEach(function (r) { if (r.a) awarded++; years[r.y] = 1; });
     var h = "";
-    h += '<div class="nb-band"><div class="nb-mark">N</div><div><div class="nb-bname">NOBEL TABLE</div><div class="nb-thesis">' + esc(L("thesis")) + '</div></div>';
-    h += '<div class="nb-hcount">' +
-      '<div><b>' + fmt(recs.length) + '</b><span>' + esc(L("cntPrize")) + '</span></div>' +
-      '<div><b>' + fmt(awarded) + '</b><span>' + esc(L("cntAwarded")) + '</span></div>' +
-      '<div><b>' + fmt(LAUREATES_OFFICIAL) + '</b><span>' + esc(L("cntLaureates")) + '</span></div>' +
-      '<div><b>' + fmt(Object.keys(years).length) + '</b><span>' + esc(L("cntYears")) + '</span></div>' +
-      '</div></div>';
-    h += '<p class="nb-lede">' + esc(L("lede")) + '</p>';
+    h += '<div class="nb-band"><div class="nb-mark">N</div><div><div class="nb-bname">NOBEL TABLE</div><div class="nb-thesis">' + esc(L("thesis")) + '</div></div></div>';
     h += '<div class="nb-tools"><div class="nb-chips">';
     h += '<button type="button" class="nb-chip' + (state.cat === null ? " on" : "") + '" data-cat="">' + esc(L("all")) + '</button>';
     CATS.forEach(function (c) {
@@ -379,7 +375,10 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
         if (state.cat && state.cat !== c) dim = " dim";
         if (state.q) {
           var q = state.q.toLowerCase(), hit = false;
-          (r.l || []).forEach(function (n) { if (n.toLowerCase().indexOf(q) >= 0) hit = true; });
+          (r.l || []).forEach(function (n) {
+            if (n.toLowerCase().indexOf(q) >= 0) hit = true;
+            if (JA_NAMES[n] && (JA_NAMES[n].full.indexOf(state.q) >= 0 || JA_NAMES[n].sur.indexOf(state.q) >= 0)) hit = true;
+          });
           if (titleOf(r).toLowerCase().indexOf(q) >= 0) hit = true;
           if (!hit) dim = " dim";
         }
@@ -389,7 +388,7 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
         } else {
           var dots = "";
           (r.l || []).forEach(function () { dots += "●"; });
-          var names = (r.l || []).map(surname).join(" · ");
+          var names = (r.l || []).map(cellName).join(" · ");
           h += '<td><button type="button" class="cell' + dim + sel + '" data-y="' + y + '" data-c="' + c + '" style="--cat:' + CATCOLOR[c] + '" aria-label="' + y + ' ' + esc(catName(c)) + ' ' + esc(titleOf(r)) + '"><span class="mrow"><span class="medal"></span><span class="dots">' + dots + '</span></span><span class="names">' + esc(names) + '</span></button></td>';
         }
       });
@@ -414,7 +413,7 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
       h += '<p class="nb-d-na">' + esc(L("notAwarded")) + ' — ' + esc(L("notAwardedBody")) + '</p>';
     } else {
       h += '<p class="nb-d-title">' + esc(titleOf(r)) + '</p>';
-      h += '<div class="nb-d-laureates">' + (r.l || []).map(function (n) { return '<span class="nb-d-name">' + esc(n) + '</span>'; }).join("") + '</div>';
+      h += '<div class="nb-d-laureates">' + (r.l || []).map(function (n) { return '<span class="nb-d-name">' + esc(detailName(n)) + '</span>'; }).join("") + '</div>';
       if (r.s && r.s[lg]) h += '<div class="nb-d-sum"><span class="nb-d-sumhead">' + esc(L("sumHead")) + '</span><p>' + esc(r.s[lg]) + '</p></div>';
       if (r.p && r.p[lg]) h += '<div class="nb-d-plain"><span class="nb-d-plainhead">' + esc(L("plainHead")) + '</span><p>' + esc(r.p[lg]) + '</p></div>';
       h += '<div class="nb-d-mot"><span class="nb-d-mothead">' + esc(L("motEn")) + '</span><p>' + esc(r.m) + '</p></div>';
