@@ -29,6 +29,21 @@
   --font-display:"Bricolage Grotesque","Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans",sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
+/* No selection, anywhere (owner 2026-12-01: make it so selection
+   itself can never start): no text/element selection, no iOS
+   selection handles or long-press callout, no tap-highlight flash.
+   Form fields keep native editing behaviour. Every interaction on
+   this page (tap to open, shelf focus, drag orbit) is pointer-
+   driven and unaffected. */
+*:not(input):not(textarea){
+  -webkit-user-select:none;user-select:none;
+  -webkit-touch-callout:none;
+}
+*{-webkit-tap-highlight-color:transparent}
+/* Form fields explicitly opt back into text selection for editing:
+   user-select:auto would otherwise resolve to none under the
+   unselectable ancestors above. */
+input,textarea{-webkit-user-select:text;user-select:text}
 html{height:100%;color-scheme:dark}
 body{
   height:100dvh;display:flex;flex-direction:column;overflow:hidden;
@@ -2233,8 +2248,7 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
      the mode switch were removed with the toggle UI. */
   function drawShellFaces(now) {
     var m = shellMesh; if (!m) return;
-    var ang = (reduced ? 0 : Math.sin(now / 24000 * Math.PI * 2) * 0.30) + manualAng;
-    var ca = Math.cos(ang), sa = Math.sin(ang), cp = Math.cos(manualPitch), sp = Math.sin(manualPitch), cr = Math.cos(manualRoll), sr = Math.sin(manualRoll);
+    var M = rotMatrix(now);
     /* BN-398 lighting model (wet organic tissue, DEPTH SET for 3D):
        key diffuse with wrap (soft terminator, no flat fill) + rim
        light (fresnel by view-facing ratio) + Blinn-style specular
@@ -2251,9 +2265,9 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
       project(m.pos[v * 3], m.pos[v * 3 + 1], m.pos[v * 3 + 2], now, SH_P);
       m.sx[v] = fitCX + (SH_P.x - fitCX) * breath; m.sy[v] = fitCY + (SH_P.y - fitCY) * breath; m.sd[v] = SH_P.depth;
       var nx = m.nrm[v * 3], ny = m.nrm[v * 3 + 1], nz = m.nrm[v * 3 + 2];
-      var x1 = nx * ca - nz * sa, z1 = nx * sa + nz * ca;
-      var y2 = ny * cp - z1 * sp, z2 = ny * sp + z1 * cp;
-      var xr = x1 * cr - y2 * sr, yr = x1 * sr + y2 * cr;
+      var xr = M[0] * nx + M[1] * ny + M[2] * nz;
+      var yr = M[3] * nx + M[4] * ny + M[5] * nz;
+      var z2 = M[6] * nx + M[7] * ny + M[8] * nz;
       m.snz[v] = z2;
       var ndl = xr * -0.45 + yr * -0.55 + z2 * 0.70;
       var wrap = Math.max(0, Math.min(1, (ndl + 0.35) / 1.35));
@@ -2397,23 +2411,89 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
      brain render. The side profile, the top fissure and the volume's
      thickness all read at once; resetView returns here. */
   var HOME_YAW = 0.55, HOME_PITCH = -0.35;
-  var manualAng = HOME_YAW, manualPitch = HOME_PITCH, manualRoll = 0;
+  /* Orientation is a quaternion trackball operating in the VIEW
+     frame — the ARCADE Rubik's Cube's exact apparent motion
+     (module 08): in camera space the cube's drag composes
+     RotX(dy·gain) ⊗ RotY(dx·gain), a yaw about the view's up axis
+     and a pitch about the view's right axis, and applyOrbitDelta
+     pre-multiplies the same pair here (brain coords: view right =
+     +X, view up = −Y, toward the viewer = +Z). The axes stay glued
+     to the screen at every orientation: no poles, no clamps, no
+     snap-back, no gimbal flip; dragging keeps going over the top
+     for as many full circles as the player wants.
+     (Until 2026-12-01 the view accumulated Euler yaw/pitch/roll:
+     its yaw turned about the pitch-tilted home axis instead of the
+     view's, which is what felt different from the cube.) */
+  var oriQ = null; /* [x, y, z, w] object orientation, sway excluded */
+  function qAxisAngle(ax, ay, az, ang) { var h = ang / 2, s = Math.sin(h); return [ax * s, ay * s, az * s, Math.cos(h)]; }
+  function qMul(a, b) { /* a ⊗ b: b applies first to vectors */
+    return [
+      a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1],
+      a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0],
+      a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3],
+      a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]
+    ];
+  }
+  function qNorm(q) { var l = Math.sqrt(q[0] * q[0] + q[1] * q[1] + q[2] * q[2] + q[3] * q[3]) || 1; return [q[0] / l, q[1] / l, q[2] / l, q[3] / l]; }
+  function qFromEuler(yaw, pitch, roll) { /* the old Euler composition, M = Rz(roll)·Rx(pitch)·Ry(−yaw) */
+    return qMul(qAxisAngle(0, 0, 1, roll || 0), qMul(qAxisAngle(1, 0, 0, pitch), qAxisAngle(0, 1, 0, -yaw)));
+  }
+  function ensureOri() { if (!oriQ) oriQ = qFromEuler(HOME_YAW, HOME_PITCH, 0); return oriQ; }
+  /* One orbit step: pre-multiply the view-frame delta — pitch
+     about +X by dPitch, yaw about the view's up (−Y) by dYaw. */
+  function applyOrbitDelta(dYaw, dPitch) {
+    if (!dYaw && !dPitch) return;
+    ensureOri();
+    oriQ = qNorm(qMul(qMul(qAxisAngle(1, 0, 0, dPitch), qAxisAngle(0, 1, 0, -dYaw)), oriQ));
+  }
+  /* Twist roll: about the view axis (screen Z), pre-multiplied —
+     the object rolls on screen with the fingers, as in the cube. */
+  function applyRollDelta(dAng) {
+    if (!dAng) return;
+    ensureOri();
+    oriQ = qNorm(qMul(qAxisAngle(0, 0, 1, dAng), oriQ));
+  }
+  var frameM = null, frameMFor = -1;
+  /* The frame's rotation matrix (row-major 3x3): the manual
+     orientation with the idle sway (a slow yaw about the view's
+     up axis, −Y in brain coords) pre-multiplied. */
+  function rotMatrix(now) {
+    if (frameMFor === now && frameM) return frameM;
+    ensureOri();
+    var sway = reduced ? 0 : Math.sin(now / 24000 * Math.PI * 2) * 0.30;
+    var q = sway ? qMul(qAxisAngle(0, 1, 0, -sway), oriQ) : oriQ;
+    var x = q[0], y = q[1], z = q[2], w = q[3];
+    frameM = [
+      1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w),
+      2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w),
+      2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)
+    ];
+    frameMFor = now;
+    return frameM;
+  }
+  /* Euler readout of the manual orientation (the same
+     Rz·Rx·Ry(−yaw) decomposition qFromEuler builds) for state
+     reporting/probes. Exact for setAngles-built orientations;
+     trackball-built ones are reported in the nearest equivalent
+     decomposition. */
+  function oriEuler() {
+    ensureOri();
+    var x = oriQ[0], y = oriQ[1], z = oriQ[2], w = oriQ[3];
+    var pitch = Math.asin(Math.max(-1, Math.min(1, 2 * (y * z + x * w))));
+    var yaw = Math.atan2(2 * (x * z - y * w), 1 - 2 * (x * x + y * y));
+    var roll = Math.atan2(-(2 * (x * y - z * w)), 1 - 2 * (x * x + z * z));
+    return { yaw: yaw, pitch: pitch, roll: roll };
+  }
   function curX(i) { return mode === "graph" ? (morph.active ? mx[i] : (arrange === "rings" ? rx[i] : gx[i])) : bx[i]; }
   function curY(i) { return mode === "graph" ? (morph.active ? my[i] : (arrange === "rings" ? ry[i] : gy[i])) : by[i]; }
   function project(x, y, z, now, out) {
     if (mode === "brain") {
-      var ang = (reduced ? 0 : Math.sin(now / 24000 * Math.PI * 2) * 0.30) + manualAng;
       var dx = x - CX, dy = y - CY, dz = z;
-      var ca = Math.cos(ang), sa = Math.sin(ang);
-      var x1 = dx * ca - dz * sa;
-      var z1 = dx * sa + dz * ca;
-      var cp = Math.cos(manualPitch), sp = Math.sin(manualPitch);
-      var y2 = dy * cp - z1 * sp;
-      var z2 = dy * sp + z1 * cp;
-      var cr = Math.cos(manualRoll), sr = Math.sin(manualRoll);
-      var xr = x1 * cr - y2 * sr;
-      var yr = x1 * sr + y2 * cr;
-      var depth = z2 / 430;
+      var M = rotMatrix(now);
+      var xr = M[0] * dx + M[1] * dy + M[2] * dz;
+      var yr = M[3] * dx + M[4] * dy + M[5] * dz;
+      var zr = M[6] * dx + M[7] * dy + M[8] * dz;
+      var depth = zr / 430;
       var persp = 1 + depth * 0.18;
       out.x = fitCX + cam.x + xr * baseScale * cam.zoom * persp;
       out.y = fitCY + cam.y + yr * baseScale * cam.zoom * persp;
@@ -2670,7 +2750,7 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
   }
   function resetView() {
     clearFocus(); clearSelection();
-    manualAng = HOME_YAW; manualPitch = HOME_PITCH; manualRoll = 0;
+    oriQ = qFromEuler(HOME_YAW, HOME_PITCH, 0);
     stopGlide();
   }
   function scrollListToShelf(i) {
@@ -3090,6 +3170,10 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
        the drag itself: dYaw = -dx*0.008 / dPitch = -dy*0.008 in
        camera space == +dx*0.008 / +dy*0.008 applied to the object.
        0.008 rad/px on BOTH axes, no poles, no clamps, no snap-back.
+       The orientation is a quaternion trackball composed in the
+       view frame (applyOrbitDelta: yaw about the view's up axis,
+       pitch about the view's right, pre-multiplied) — the cube's
+       apparent motion itself, not accumulated Euler angles.
      - Flick velocity captured per move (instantaneous velocity
        clamped to +/-0.007 rad/ms, smoothed vel = vel*0.55 +
        inst*0.45); on release the view glides with exp(-dt/170)
@@ -3186,7 +3270,7 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
         }
         pinchD = d;
         var cNow = { x: (ps[0].x + ps[1].x) / 2, y: (ps[0].y + ps[1].y) / 2 };
-        if (pinchC) { manualAng += (cNow.x - pinchC.x) * ORBIT_GAIN; manualPitch += (cNow.y - pinchC.y) * ORBIT_GAIN; }
+        if (pinchC) applyOrbitDelta((cNow.x - pinchC.x) * ORBIT_GAIN, (cNow.y - pinchC.y) * ORBIT_GAIN);
         pinchC = cNow;
         var angNow = Math.atan2(ps[1].y - ps[0].y, ps[1].x - ps[0].x);
         if (pinchAng === null) { pinchAng = angNow; }
@@ -3195,7 +3279,7 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
           if (dAng > Math.PI) dAng -= Math.PI * 2; else if (dAng < -Math.PI) dAng += Math.PI * 2;
           pinchAng = angNow;
           if (!(Math.abs(dDist) > 2.5 && Math.abs(dAng) < 0.02)) twistAccum += dAng;
-          if (Math.abs(twistAccum) >= 0.045) { manualRoll += twistAccum; twistAccum = 0; }
+          if (Math.abs(twistAccum) >= 0.045) { applyRollDelta(twistAccum); twistAccum = 0; }
         }
         camAnim = null;
         return;
@@ -3212,7 +3296,7 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
           var dtEv = Math.max(1, now2 - gesture.lastT); gesture.lastT = now2;
           if (mode === "brain" && !ev.shiftKey) {
             var dYawO = dxEv * ORBIT_GAIN, dPitchO = dyEv * ORBIT_GAIN;
-            manualAng += dYawO; manualPitch += dPitchO;
+            applyOrbitDelta(dYawO, dPitchO);
             var instYaw = Math.max(-VEL_CAP, Math.min(VEL_CAP, dYawO / dtEv));
             var instPitch = Math.max(-VEL_CAP, Math.min(VEL_CAP, dPitchO / dtEv));
             orbitVel.yaw = orbitVel.yaw * 0.55 + instYaw * 0.45;
@@ -3333,22 +3417,23 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
     var shTarget = 0.35;
     shellAlpha += (shTarget - shellAlpha) * 0.12;
     if (Math.abs(shTarget - shellAlpha) < 0.005) shellAlpha = shTarget;
-    if (mode === "brain" && !reduced && !gesture && !glide.active && !camAnim && selected < 0 && now - lastGrab > 5000) manualAng += dtF * 0.000045;
+    if (mode === "brain" && !reduced && !gesture && !glide.active && !camAnim && selected < 0 && now - lastGrab > 5000) { ensureOri(); oriQ = qNorm(qMul(qAxisAngle(0, 1, 0, -dtF * 0.000045), oriQ)); }
     if (glide.active && !gesture && mode === "brain") {
       var dtG = glide.last ? Math.min(50, Math.max(1, now - glide.last)) : 16;
       glide.last = now;
       var dYawG = glide.vYaw * dtG, dPitchG = glide.vPitch * dtG;
       if (Math.abs(dYawG) < 0.00004 && Math.abs(dPitchG) < 0.00004) { stopGlide(); }
       else {
-        manualAng += dYawG; manualPitch += dPitchG;
+        applyOrbitDelta(dYawG, dPitchG);
         var decayG = Math.exp(-dtG / 170);
         glide.vYaw *= decayG; glide.vPitch *= decayG;
         if (Math.abs(glide.vYaw) <= 0.000015 && Math.abs(glide.vPitch) <= 0.000015) stopGlide();
       }
     }
     if (frameCount % 6 === 0) {
-      elCanvas.dataset.yaw = manualAng.toFixed(3); elCanvas.dataset.pitch = manualPitch.toFixed(3);
-      elCanvas.dataset.roll = manualRoll.toFixed(3); elCanvas.dataset.zoom = cam.zoom.toFixed(3);
+      var oeD = oriEuler();
+      elCanvas.dataset.yaw = oeD.yaw.toFixed(3); elCanvas.dataset.pitch = oeD.pitch.toFixed(3);
+      elCanvas.dataset.roll = oeD.roll.toFixed(3); elCanvas.dataset.zoom = cam.zoom.toFixed(3);
       elCanvas.dataset.sel = String(selected);
     }
     refreshProj(now);
@@ -3703,11 +3788,12 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
   /* verification hook: live view state for headless probes */
   window.__BRAIN_VIEW__ = {
     getState: function () {
-      return { mode: mode, arrange: arrange, yaw: manualAng, pitch: manualPitch, roll: manualRoll, zoom: cam.zoom, camX: cam.x, camY: cam.y, selected: selected, panelOpen: elPanel ? elPanel.classList.contains("open") : false, fullOpen: fullOpen, viewOrder: BV_VIEW_ORDER.slice(), focusShelf: focusShelf, gliding: glide.active, dataReady: dataReady, nodes: N, edges: EDGES.length, wordEdges: WORD_EDGES.length, orphans: stats.orphans, graphSource: graphSource, loadFailed: loadFailed, pulses: pulses.length, search: { q: searchQuery, hits: searchHitsNow } };
+      var oe = oriEuler();
+      return { mode: mode, arrange: arrange, yaw: oe.yaw, pitch: oe.pitch, roll: oe.roll, zoom: cam.zoom, camX: cam.x, camY: cam.y, selected: selected, panelOpen: elPanel ? elPanel.classList.contains("open") : false, fullOpen: fullOpen, viewOrder: BV_VIEW_ORDER.slice(), focusShelf: focusShelf, gliding: glide.active, dataReady: dataReady, nodes: N, edges: EDGES.length, wordEdges: WORD_EDGES.length, orphans: stats.orphans, graphSource: graphSource, loadFailed: loadFailed, pulses: pulses.length, search: { q: searchQuery, hits: searchHitsNow } };
     },
     resetView: resetView, clearSelection: clearSelection, selectNode: selectNode, setMode: setMode, toggleFocus: toggleFocus, setArrange: setArrange, openFull: expandFull, closeFull: closeFull,
     getConnections: function (i) { return { main: (adj[i] || []).map(function (nb) { return { to: nb.to, kind: nb.kind, word: nb.word, title: topicTitle(nb.to) }; }), word: (wordAdj[i] || []).map(function (nb) { return { to: nb.to, kind: nb.kind, word: nb.word, title: topicTitle(nb.to) }; }) }; },
-    setAngles: function (yaw, pitch, roll) { manualAng = yaw; manualPitch = pitch; manualRoll = roll || 0; camAnim = null; stopGlide(); },
+    setAngles: function (yaw, pitch, roll) { oriQ = qFromEuler(yaw, pitch, roll || 0); camAnim = null; stopGlide(); },
     getShell: function () { var mx = 0; if (shellMesh) { for (var v = 0; v < shellMesh.nv; v++) { var dx = shellMesh.pos[v * 3] - 500, dy = shellMesh.pos[v * 3 + 1] - 247, dz = shellMesh.pos[v * 3 + 2]; var dd = Math.sqrt(dx * dx + dy * dy + dz * dz); if (dd > mx) mx = dd; } } return { mode: "ghost", alpha: +shellAlpha.toFixed(3), verts: shellMesh ? shellMesh.nv : 0, faces: shellMesh ? shellMesh.nf : 0, maxR: Math.round(mx), beauty: { version: "bn433-1", shapeBase: "bn433-glb-profile", lat: SH_LAT, lon: SH_LON, foldOctaves: 3, foldMin: shellMesh ? +shellMesh.foldMin.toFixed(3) : null, foldMax: shellMesh ? +shellMesh.foldMax.toFixed(3) : null, lighting: "wrap-key+rim+spec-crown+sss-warm", ambient: reduced ? "reduced-motion" : "breath+rim-pulse+activation-wave" } }; },
     getReader: function () { return { hist: readerHist.length, savedScroll: savedListScroll }; },
     getFraming: function () {
