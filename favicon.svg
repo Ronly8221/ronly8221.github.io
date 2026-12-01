@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#131418"/>
+      <stop offset="1" stop-color="#0B0C0E"/>
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="97" height="97" rx="22" fill="url(#tile)" stroke="#33353D" stroke-width="1"/>
+  <circle cx="50" cy="50" r="33.5" fill="#26272E"/>
+  <circle cx="50" cy="50" r="31.5" fill="#17181C"/>
+  <circle cx="50" cy="50" r="28.8" fill="none" stroke="#33353D" stroke-width="0.9"/>
+  <circle cx="50" cy="50" r="24.8" fill="none" stroke="#33353D" stroke-width="0.9"/>
+  <circle cx="50" cy="50" r="20.8" fill="none" stroke="#33353D" stroke-width="0.9"/>
+  <circle cx="50" cy="50" r="33.5" fill="none" stroke="#33353D" stroke-width="1"/>
+  <circle cx="50" cy="50" r="13.4" fill="#FF3B30"/>
+  <circle cx="50" cy="50" r="1.6" fill="#EDE8DC"/>
+  <circle cx="79.5" cy="20.5" r="6" fill="#FF3B30" opacity="0.18"/>
+  <circle cx="79.5" cy="20.5" r="3" fill="#FF3B30"/>
+</svg>
