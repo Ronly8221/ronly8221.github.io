@@ -236,7 +236,13 @@
      short side on desktop, 15.5% -> 20% on phones; ring radius 66% ->
      72% desktop) and the captions ride a separate overlay layer above
      every frame, positioned by the same loop, so a larger frame below
-     can never bury the label of the frame above it. */
+     can never bury the label of the frame above it.
+     v7.21: bigger again at the user's word — shared height 21.5% ->
+     34% of the short side on desktop, 20% -> 31.6% on phones (frame
+     area x2.5 vs v7.18); ring radius 72% -> 75% desktop, 85% -> 87%
+     phones, just enough spread to carry the added bulk. The front
+     frames now dominate the stage; the sun still reads through the
+     ring's open middle and in the gaps. */
   .sun-wrap{width:100%; position:relative;}
   .sun-stage{position:sticky; top:0; height:100svh; overflow:hidden; border-radius:20px;
     background:#251722; box-shadow:0 30px 80px rgba(46,20,10,.35);}
@@ -1107,7 +1113,7 @@
       sunSkyAmber = document.getElementById("sunSkyAmber"),
       sunGround = document.getElementById("sunGround");
   var sunPool = gRank(byChapter.sunset);
-  var sunFH = Math.round(Math.min(window.innerWidth, window.innerHeight) * (window.innerWidth < 760 ? 0.20 : 0.215));
+  var sunFH = Math.round(Math.min(window.innerWidth, window.innerHeight) * (window.innerWidth < 760 ? 0.316 : 0.34));
   var sunFrames = [];
   sunPool.forEach(function(p, i){
     var fr = el("div", "sun-frame");
@@ -2162,7 +2168,7 @@
       roomTravel: Math.max(0, roomWall.offsetWidth - roomStage.clientWidth),
       sunCX: sunStage.clientWidth/2, sunCY: sunStage.clientHeight * 0.52,
       sunStageH: sunStage.clientHeight,
-      sunR: Math.round(Math.min(window.innerWidth, vh) * (window.innerWidth < 760 ? 0.85 : 0.72)),
+      sunR: Math.round(Math.min(window.innerWidth, vh) * (window.innerWidth < 760 ? 0.87 : 0.75)),
       sunD: Math.round(Math.min(window.innerWidth, vh) * 0.24),
       diveTop: diveWrap.offsetTop, riverTop: wrap.offsetTop,
       stillTop: stillSec.offsetTop, stillH: stillSec.offsetHeight, featTop: featSec.offsetTop, noirTop: noirWrap.offsetTop,
