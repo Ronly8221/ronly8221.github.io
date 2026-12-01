@@ -1002,7 +1002,11 @@
      forest pass behind/around the trees (far stand, haze, floor,
      undergrowth, near giants, dappled light) turns the grove into a
      forest you move through. Placement, tiers and the depth shuffle
-     are untouched. */
+     are untouched.
+     v7.11: the leaf mask becomes a family of thirteen silhouettes,
+     assigned spatially so neighbours never match (see leafClip).
+     The forest scenery stays: it never touches the masks, and the
+     varied leaves read better inside it. */
   var groveCanopies = [];
   var forestFx = null; // v7.9: dappled-light layer registered by buildGrove
   function groveRnd(seed){
@@ -1015,37 +1019,171 @@
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
   }
-  /* v7.9: a leaf outline for one print, generated from its own seeded
-     stream — pointed tip (its x-offset is the vein tilt), widest bulge
-     below the middle, a soft stem notch at the base, and a breath of
-     left/right asymmetry, like a real leaf. Percentages, so the shape
-     follows each print's own aspect. Display mask only: it clips the
-     .ph on the GREEN surface; the photo file and the lightbox frame
-     stay rectangular and untouched. */
-  function leafClip(r){
+  /* v7.9: every GREEN print wears a generated leaf silhouette — a
+     display mask on this surface only; the photo file and the
+     lightbox frame stay rectangular and untouched.
+     v7.11: one stamp is not a forest. The mask is now drawn from a
+     FAMILY of leaf archetypes — classic pointed, oval, round,
+     lanceolate, teardrop, heart, trefoil, oak-lobed, wavy-edged,
+     serrated, split-tip, spade and oblique — each with its own
+     seeded per-print variation, and buildGrove assigns them
+     spatially (see leafClip): a print never takes the archetype of
+     a print it touches or nearly touches, so the canopy reads as a
+     collection of different leaves, not one leaf repeated.
+     Percentages throughout, so each shape follows the print's own
+     aspect. All randomness comes from the print's seeded stream and
+     the deterministic build order, so step mode reproduces the
+     assignment exactly. */
+  function leafPoly(pts){
+    return "polygon(" + pts.map(function(p){ return p[0].toFixed(1) + "% " + p[1].toFixed(1) + "%"; }).join(", ") + ")";
+  }
+  function leafJit(pts, r, amt){
+    return pts.map(function(p, i){
+      if(i === 0 || i === pts.length - 1) return p;
+      return [p[0] + (r() * 2 - 1) * amt, p[1] + (r() * 2 - 1) * amt * 0.7];
+    });
+  }
+  /* right: [x, y] points from the TIP down the right edge to the
+     base corner. The outline mirrors them for the left edge and
+     bridges the base with a soft stem notch (or a caller-supplied
+     bridge, e.g. the heart's deep basal notch). */
+  function leafMirror(right, bridge){
+    var pts = right.slice(), br = bridge || [[52.5, 100], [50, 97.4], [47.5, 100]], b, i;
+    for(b = 0; b < br.length; b++) pts.push(br[b]);
+    for(i = right.length - 1; i >= 1; i--) pts.push([100 - right[i][0], right[i][1]]);
+    return pts;
+  }
+  function leafWob(right, wob){
+    return right.map(function(p, i){ return i === 0 ? p : [50 + (p[0] - 50) * wob, p[1]]; });
+  }
+  /* the v7.9 leaf, kept as one archetype of the family: pointed tip
+     (its x-offset is the vein tilt), widest bulge below the middle,
+     a soft stem notch at the base, a breath of asymmetry */
+  function leafClassic(r){
     var tilt = (r() * 6 - 3), wide = 84 + r() * 10, bulge = 56 + r() * 10;
     var notch = 2 + r() * 2.5, asym = (r() * 5 - 2.5), sh = 24 + r() * 6;
-    function P(x, y){ return x.toFixed(1) + "% " + y.toFixed(1) + "%"; }
-    return "polygon(" + [
-      P(47.5, 100),
-      P(50 + tilt * 0.3, 100 - notch),
-      P(52.5, 100),
-      P(50 + wide * 0.34, 93),
-      P(50 + wide * 0.50, bulge + 13),
-      P(50 + wide * 0.52 + asym, bulge),
-      P(50 + wide * 0.44, bulge - 19),
-      P(50 + wide * 0.31, sh),
-      P(50 + wide * 0.16, 11),
-      P(50 + tilt, 1),
-      P(50 - wide * 0.16 + tilt * 0.6, 11),
-      P(50 - wide * 0.31, sh),
-      P(50 - wide * 0.44 - asym, bulge - 19),
-      P(50 - wide * 0.52, bulge),
-      P(50 - wide * 0.50, bulge + 13),
-      P(50 - wide * 0.34, 93)
-    ].join(", ") + ")";
+    return [
+      [47.5, 100], [50 + tilt * 0.3, 100 - notch], [52.5, 100],
+      [50 + wide * 0.34, 93], [50 + wide * 0.50, bulge + 13],
+      [50 + wide * 0.52 + asym, bulge], [50 + wide * 0.44, bulge - 19],
+      [50 + wide * 0.31, sh], [50 + wide * 0.16, 11], [50 + tilt, 1],
+      [50 - wide * 0.16 + tilt * 0.6, 11], [50 - wide * 0.31, sh],
+      [50 - wide * 0.44 - asym, bulge - 19], [50 - wide * 0.52, bulge],
+      [50 - wide * 0.50, bulge + 13], [50 - wide * 0.34, 93]
+    ];
+  }
+  function leafEllipse(r, rx, ry, drip){
+    var pts = [], tilt = (r() * 4 - 2), n = 18, i, a;
+    for(i = 0; i < n; i++){
+      a = (i / n) * Math.PI * 2;
+      pts.push([50 + rx * Math.sin(a) + (i === 0 ? tilt * 0.3 : (r() * 1.2 - 0.6)), 50 - ry * Math.cos(a) + (r() * 1.2 - 0.6)]);
+    }
+    if(drip){ // a round leaf with a tiny drip tip
+      pts[1][0] = 50 + (pts[1][0] - 50) * 0.7;
+      pts[n - 1][0] = 50 + (pts[n - 1][0] - 50) * 0.7;
+      pts.unshift([50 + tilt * 0.4, Math.max(0.8, 50 - ry - 2.2)]);
+    }
+    return pts;
+  }
+  function leafOval(r){ return leafEllipse(r, 43.5 + r() * 3, 46 + r() * 2, false); }
+  function leafRound(r){ return leafEllipse(r, 45 + r() * 2.5, 43 + r() * 2.5, true); }
+  function leafLance(r){ // long and narrow, widest just below the middle
+    var right = [[50 + (r() * 5 - 2.5), 1.5], [58, 14], [64, 30], [66.5, 48], [65, 66], [59.5, 83], [52.8, 94.5]];
+    return leafMirror(leafJit(leafWob(right, 0.94 + r() * 0.14), r, 0.8));
+  }
+  function leafTeardrop(r){ // broad rounded crown tapering to a narrow base
+    var right = [[50 + (r() * 4 - 2), 2.5], [58, 5], [66.5, 11], [72.5, 21], [74.5, 35], [72, 51], [65.5, 69], [57.5, 86], [52.4, 95]];
+    return leafMirror(leafJit(leafWob(right, 0.95 + r() * 0.13), r, 0.8));
+  }
+  function leafHeart(r){ // two basal lobes, the stem notch rising between them
+    var right = [[50 + (r() * 4 - 2), 2], [63, 10.5], [75.5, 23], [85.5, 39], [90, 57], [88.5, 73], [81, 86], [69, 94.5], [59.5, 97.5]];
+    return leafMirror(leafJit(right, r, 0.9), [[50, 89 + r() * 2]]);
+  }
+  function leafTrefoil(r){ // three rounded lobes with scalloped junctions
+    return leafJit([
+      [50, 99], [45, 92.5], [33, 89.5], [19.5, 83.5], [10.5, 72.5], [8.5, 59.5],
+      [12.5, 48.5], [21.5, 44.5], [26, 36], [24.5, 25.5], [29.5, 15], [38.5, 7],
+      [50, 4.5], [61.5, 7], [70.5, 15], [75.5, 25.5], [74, 36], [78.5, 44.5],
+      [87.5, 48.5], [91.5, 59.5], [89.5, 72.5], [80.5, 83.5], [67, 89.5], [55, 92.5]
+    ], r, 0.9);
+  }
+  function leafLobed(r){ // oak-like: a smooth envelope bitten by rounded lobes
+    var maxHW = 29 + r() * 3.5, ph = r() * 1.6, right = [], k, s, y;
+    for(k = 0; k <= 12; k++){
+      s = k / 12; y = 96.5 - s * 93;
+      var env = Math.pow(Math.sin(Math.PI * (0.10 + 0.84 * s)), 0.75);
+      var lob = 0.79 + 0.21 * Math.pow(Math.abs(Math.sin(s * Math.PI * 3.6 + ph)), 0.8);
+      right.push([50 + Math.max(2.4, maxHW * env * lob), y]);
+    }
+    right.reverse(); right.unshift([50 + (r() * 4 - 2), 1.6]);
+    return leafMirror(right);
+  }
+  function leafWavy(r){ // an oval whose edges ripple
+    var maxHW = 30 + r() * 3, ph = r() * 2, right = [], k, s, y;
+    for(k = 0; k <= 16; k++){
+      s = k / 16; y = 97 - s * 94;
+      var env = Math.pow(Math.sin(Math.PI * (0.05 + 0.90 * s)), 0.6);
+      var wav = 0.925 + 0.075 * Math.sin(s * Math.PI * 11 + ph);
+      right.push([50 + Math.max(2.2, maxHW * env * wav), y]);
+    }
+    right.reverse(); right.unshift([50 + (r() * 4 - 2), 1.6]);
+    return leafMirror(right);
+  }
+  function leafSerrated(r){ // a classic envelope with toothed edges
+    var maxHW = 29.5 + r() * 3, right = [], k, s, y;
+    for(k = 0; k <= 18; k++){
+      s = k / 18; y = 96.5 - s * 93.5;
+      var env = Math.pow(Math.sin(Math.PI * (0.07 + 0.88 * s)), 0.7);
+      right.push([50 + Math.max(2.2, maxHW * env) * (k % 2 ? 0.895 : 1), y]);
+    }
+    right.reverse(); right.unshift([50 + (r() * 4 - 2), 1.4]);
+    return leafMirror(right);
+  }
+  function leafSplit(r){ // fishtail: the tip is cleft by a deep V notch
+    return leafJit([
+      [47.5, 100], [50, 97.2], [52.5, 100], [70, 93], [81.5, 76], [84.5, 57],
+      [80.5, 38], [72.5, 22], [63, 3], [55.5, 11.5], [50, 17.5], [44.5, 11.5],
+      [37, 3], [27.5, 22], [19.5, 38], [15.5, 57], [18.5, 76], [30, 93]
+    ], r, 0.9);
+  }
+  function leafSpade(r){ // angular shoulders, straight tapering sides
+    var right = [[50 + (r() * 4 - 2), 2], [64.5, 9], [81, 21], [87.5, 32.5], [82.5, 44.5], [69, 65], [58, 85], [52.6, 95]];
+    return leafMirror(leafJit(right, r, 0.8));
+  }
+  function leafOblique(r){ // one side swells, the other stays shy; tip off-centre
+    return leafJit([
+      [47, 100], [50, 96.8], [53, 100], [63, 90.5], [75.5, 72], [83.5, 50],
+      [82.5, 29.5], [72, 12.5], [58.5, 2.5], [41.5, 10], [29.5, 25.5], [25, 45],
+      [27.5, 65], [35.5, 84], [43, 95]
+    ], r, 0.9);
+  }
+  var LEAF_SHAPES = [leafClassic, leafOval, leafRound, leafLance, leafTeardrop, leafHeart, leafTrefoil, leafLobed, leafWavy, leafSerrated, leafSplit, leafSpade, leafOblique];
+  var leafPlaced = []; // {x, y, reach, shape} in stage coords; reset per grove
+  /* Assign one print its leaf: the print's own seeded stream shuffles
+     its preference order over the family; the first archetype that no
+     touching (or nearly touching) earlier print already wears wins.
+     If every archetype is taken nearby, the one whose nearest wearer
+     is farthest away wins — neighbours still never match. */
+  function leafClip(r, sx, sy, reach){
+    var order = LEAF_SHAPES.map(function(_, i){ return i; }), i, j, t;
+    for(i = order.length - 1; i > 0; i--){ j = Math.floor(r() * (i + 1)); t = order[i]; order[i] = order[j]; order[j] = t; }
+    var best = order[0], bestGap = -Infinity;
+    for(i = 0; i < order.length; i++){
+      var idx = order[i], gap = Infinity;
+      for(j = 0; j < leafPlaced.length; j++){
+        var q = leafPlaced[j];
+        if(q.shape !== idx) continue;
+        var dx = q.x - sx, dy = q.y - sy;
+        gap = Math.min(gap, Math.sqrt(dx * dx + dy * dy) - (q.reach + reach) * 1.06);
+      }
+      if(gap > 0){ best = idx; break; }
+      if(gap > bestGap){ bestGap = gap; best = idx; }
+    }
+    leafPlaced.push({ x: sx, y: sy, reach: reach, shape: best });
+    return leafPoly(LEAF_SHAPES[best](r));
   }
   function buildGrove(mz, list, sink){
+    leafPlaced.length = 0; // v7.11: fresh spatial registry for the leaf assignment
     var W = mz.clientWidth || (window.innerWidth - 44);
     var rowMode = W >= 700;
     var nTrees = rowMode ? (W >= 1600 ? 4 : 3) : 3;
@@ -1322,7 +1460,7 @@
         made.tile.style.top = (s.y - s.h / 2).toFixed(0) + "px";
         made.tile.style.zIndex = String(s.z);
         made.ph.style.transform = "rotate(" + s.rot.toFixed(1) + "deg)";
-        made.ph.style.clipPath = leafClip(groveRnd(8181 + ti * 613 + ci2 * 7));
+        made.ph.style.clipPath = leafClip(groveRnd(8181 + ti * 613 + ci2 * 7), tx + s.x, ty + s.y, 0.5 * Math.sqrt(s.w * s.w + s.h * s.h));
         canopy.appendChild(made.tile);
         treeLeaves.push({ tile: made.tile, ph: made.ph, rot: s.rot, baseZ: s.z, t0: 0.5, dx: 0, dy: 0, sph: 0, sfq: 3, _z: s.z, _tr: null });
       });
@@ -1337,12 +1475,13 @@
         madeF.tile.style.width = fw.toFixed(0) + "px";
         var dirIn = ti < nTrees / 2 ? 1 : -1;
         var fx = tx + cx + dirIn * treeW * (0.13 + 0.08 * frnd());
-        madeF.tile.style.left = Math.max(4, Math.min(W - fw - 4, fx - fw / 2)).toFixed(0) + "px";
+        var fLeft = Math.max(4, Math.min(W - fw - 4, fx - fw / 2));
+        madeF.tile.style.left = fLeft.toFixed(0) + "px";
         madeF.tile.style.top = (ty + treeH - fh - 8).toFixed(0) + "px";
         madeF.tile.style.zIndex = "60";
         var frot = frnd() * 30 - 15;
         madeF.ph.style.transform = "rotate(" + frot.toFixed(1) + "deg)";
-        madeF.ph.style.clipPath = leafClip(groveRnd(8181 + ti * 613 + 401));
+        madeF.ph.style.clipPath = leafClip(groveRnd(8181 + ti * 613 + 401), fLeft + fw / 2, ty + treeH - fh / 2 - 8, 0.5 * Math.sqrt(fw * fw + fh * fh));
         stage.appendChild(madeF.tile);
         treeLeaves.push({ tile: madeF.tile, ph: madeF.ph, rot: frot, baseZ: 60, t0: 0.5, dx: 0, dy: 0, sph: 0, sfq: 3, _z: 60, _tr: null });
       }
