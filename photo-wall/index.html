@@ -329,11 +329,32 @@
   /* ---------- noir (horizontal, snapped panels) ---------- */
   .noir-wrap{position:relative; background:var(--dark); color:#f3efe3;}
   .noir-stage{position:sticky; top:0; height:100svh; overflow:hidden; display:flex; align-items:center;}
-  .noir-track{display:flex; gap:26px; padding:0 8vw; will-change:transform; align-items:center;}
+  .noir-track{display:flex; gap:26px; padding:0 8vw; will-change:transform; align-items:center; position:relative; z-index:2;}
   .npanel{flex:none;}
-  .npanel .num{font-size:clamp(70px,17vw,150px); font-weight:800; line-height:.9; color:transparent;
-    -webkit-text-stroke:2px rgba(243,239,227,.75);}
-  .npanel .ph{border-radius:24px; overflow:hidden; margin-top:14px; cursor:pointer; background:#2A1D17;}
+  .npanel .ph{border-radius:24px; overflow:hidden; cursor:pointer; background:#2A1D17;}
+  /* v7.19: the giant panel numerals are gone; in their place a large
+     moon hangs in the stage behind the prints. Its phase is a pure
+     function of chapter progress, written in applyScroll: a shadow
+     disc of the moon's own size slides across the lit face (offset
+     circle geometry, blurred edge for a soft terminator) — waxing
+     crescent at the chapter head, full at mid-chapter, waning
+     crescent at the tail. Transform/opacity writes only. */
+  .noir-moon{position:absolute; z-index:1; right:5vw; top:6svh; width:60vmin; height:60vmin; pointer-events:none;}
+  .moon-glow{position:absolute; inset:-42%; border-radius:50%;
+    background:radial-gradient(circle, rgba(233,223,200,.32), rgba(233,223,200,.09) 46%, transparent 68%); opacity:.35;}
+  .moon-disc{position:absolute; inset:0; border-radius:50%; overflow:hidden; background:#17100d;
+    box-shadow:0 0 70px rgba(233,223,200,.10), inset 0 0 46px rgba(23,16,13,.45);}
+  .moon-face{position:absolute; inset:0; border-radius:50%;
+    background:
+      radial-gradient(circle at 33% 31%, rgba(122,102,80,.20) 0 5.5%, transparent 6.5%),
+      radial-gradient(circle at 63% 22%, rgba(122,102,80,.16) 0 3.5%, transparent 4.5%),
+      radial-gradient(circle at 71% 55%, rgba(122,102,80,.19) 0 7%, transparent 8%),
+      radial-gradient(circle at 44% 68%, rgba(122,102,80,.15) 0 4.5%, transparent 5.5%),
+      radial-gradient(circle at 25% 58%, rgba(122,102,80,.13) 0 3%, transparent 4%),
+      radial-gradient(circle at 56% 82%, rgba(122,102,80,.12) 0 3.5%, transparent 4.5%),
+      radial-gradient(circle at 52% 44%, #f5eddB, #E9DFC8 58%, #d8c9a4 100%);}
+  .moon-shadow{position:absolute; inset:0; border-radius:50%; background:var(--dark);
+    filter:blur(7px); will-change:transform;}
   .npanel .ph img{width:100%; height:100%; object-fit:cover; display:block;}
   .npanel .tag{margin-top:12px; font-size:12px; letter-spacing:.24em; text-transform:uppercase; opacity:.85;}
   .noir-label{position:absolute; left:22px; top:11svh; z-index:4; pointer-events:none;}
@@ -751,6 +772,13 @@
 
 <section class="noir-wrap" id="noirWrap">
   <div class="noir-stage">
+    <div class="noir-moon" aria-hidden="true">
+      <div class="moon-glow" id="moonGlow"></div>
+      <div class="moon-disc">
+        <div class="moon-face"></div>
+        <div class="moon-shadow" id="moonShadow"></div>
+      </div>
+    </div>
     <div class="noir-label">
       <div class="no">chapter 10</div>
       <h2>NIGHT</h2>
@@ -1192,12 +1220,14 @@
   /* ---------- noir ---------- */
   var noirWrap = document.getElementById("noirWrap"), noirTrack = document.getElementById("noirTrack"),
       noirDots = document.getElementById("noirDots");
+  var moonShadow = document.getElementById("moonShadow"), moonGlow = document.getElementById("moonGlow");
   var nightPool = gRank(byChapter.night); // v7.5: every night frame, not a top six
-  noirWrap.style.height = (160 + nightPool.length * 26) + "svh";
+  // v7.19: 758svh -> ~640svh, into the middle of the site band; the
+  // moon's full phase journey maps across the shorter span
+  noirWrap.style.height = (150 + nightPool.length * 21.3) + "svh";
   var noirPanels = [];
   nightPool.forEach(function(p, i){
     var panel = el("div","npanel");
-    var num = el("div","num"); num.textContent = "0"+(i+1);
     var ph = el("div","ph");
     var vw = window.innerWidth, vh0 = window.innerHeight;
     var bw = Math.min(vw*0.62, 520), bh = bw * (p.h/Math.max(1,p.w));
@@ -1206,7 +1236,7 @@
     var im = el("img"); im.src = window.innerWidth < 760 ? sm(p) : p.file; im.alt = dispTag(p); im.loading="lazy"; im.decoding="async";
     ph.appendChild(im);
     var tag = el("div","tag"); tag.textContent = prettyTag(p);
-    panel.appendChild(num); panel.appendChild(ph); panel.appendChild(tag);
+    panel.appendChild(ph); panel.appendChild(tag);
     (function(pp){ ph.addEventListener("click", function(){ openLB(photos.indexOf(pp)); }); })(p);
     noirTrack.appendChild(panel); noirPanels.push(panel);
     noirDots.appendChild(el("i"));
@@ -2152,7 +2182,7 @@
     for(var si = 0; si < L.secs.length; si++){ if(mid >= L.secs[si][0]) cur = L.secs[si]; }
     return [cur[1], cur[2]];
   }
-  var devCount = 0, lastDevShown = -1, lastDot = -1;
+  var devCount = 0, lastDevShown = -1, lastDot = -1, lastMoonKey = "";
   function applyScroll(y){
     if(!L) computeL();
     var vh = L.vh, vw = window.innerWidth;
@@ -2406,6 +2436,23 @@
         noirPanels[npi].style.opacity = clamp01(1.2 - Math.abs(actF - npi)*0.6).toFixed(3);
     }
     noirTrack.style.transform = "translate3d("+(-snapped).toFixed(1)+"px,0,0)";
+    // v7.19: the moon's phase is the same progress, nothing else.
+    // Waxing (np < .5): the shadow disc slides off to the left, the
+    // lit crescent grows on the right. Full at np = .5 (shadow parked
+    // fully off-disc either side, so the hand-off is invisible).
+    // Waning: the shadow returns from the right and the lit part
+    // shrinks to a left crescent. Offsets are % of the disc diameter:
+    // 15% offset leaves a ~19% lit crescent (equal-circle geometry).
+    // Reduced motion rests the moon full for the whole chapter.
+    var mp = reduced ? 0.5 : np;
+    var mOff, mGlow = 0.35 + 0.65 * (1 - Math.abs(2 * mp - 1));
+    if(mp <= 0.5) mOff = -(15 + 95 * smooth(mp / 0.5));
+    else mOff = 110 - 95 * smooth((mp - 0.5) / 0.5);
+    var mKey = (Math.round(mOff * 2) / 2).toFixed(1) + "/" + mGlow.toFixed(3);
+    if(mKey !== lastMoonKey){ lastMoonKey = mKey;
+      moonShadow.style.transform = "translate3d(" + mOff.toFixed(1) + "%,0,0)";
+      moonGlow.style.opacity = mGlow.toFixed(3);
+    }
     }
     // photo chapters: prints develop mono -> colour as you pass (S5)
     var cnt = 0;
