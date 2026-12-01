@@ -267,6 +267,60 @@
     color:#FFEFD2; text-shadow:0 1px 10px rgba(30,10,4,.65);}
   @media (max-width:760px){ .sun-cap{max-width:21vmin; font-size:9.5px; letter-spacing:.16em;} }
 
+  /* ---------- v7.17: INDOORS is a room's wall of framed pictures ----------
+     The chapter's prints hang as real frames — a dark wood moulding,
+     an off-white mat, a soft shadow cast on the wall — on one wide
+     gallery wall inside a sticky stage. A picture rail caps the wall,
+     a skirting board and a wood floor run its whole length, and
+     scrolling walks the wall past in one slow lateral pan (written in
+     applyScroll as a pure function of scroll position — no timers, so
+     step mode replays the same wall for the same y). Frames hang on
+     one centre line in three sizes (a few heroes, the rest
+     supporting), each frame's mat and moulding adapting to the
+     photo's natural aspect — photos are never cropped. Captions are
+     museum wall labels on the wall under each frame, title only.
+     The wall carries no motion of its own (no sway, no flicker):
+     reduced motion changes nothing — the pan is scroll-coupled and
+     follows the reader, exactly like the film strip's advance. */
+  .rm-wrap{width:100%; position:relative;}
+  .rm-stage{position:sticky; top:0; height:100svh; overflow:hidden; border-radius:20px;
+    background:#F3E7CF; box-shadow:0 30px 80px rgba(77,43,33,.22);}
+  .rm-wall{position:absolute; left:0; top:0; height:100%; will-change:transform;
+    background:
+      repeating-linear-gradient(90deg, rgba(77,43,33,0) 0, rgba(77,43,33,0) 338px, rgba(77,43,33,.055) 339px, rgba(77,43,33,0) 340px),
+      linear-gradient(180deg, #F8EEDA 0%, #F4E9D2 52%, #EDDFC2 86%, #E9D9B9 100%);}
+  .rm-rail{position:absolute; left:0; right:0; top:5.2%; height:11px;
+    background:linear-gradient(180deg, #6E4930 0%, #4D2B21 55%, #38200F 100%);
+    box-shadow:0 2px 4px rgba(42,29,23,.35), inset 0 1px 0 rgba(255,214,150,.35);}
+  .rm-floor{position:absolute; left:0; right:0; bottom:0; height:11.5%;
+    background:
+      repeating-linear-gradient(90deg, rgba(0,0,0,0) 0, rgba(0,0,0,0) 116px, rgba(20,10,4,.22) 117px, rgba(0,0,0,0) 119px),
+      repeating-linear-gradient(0deg, rgba(0,0,0,0) 0, rgba(0,0,0,0) 26px, rgba(20,10,4,.10) 27px, rgba(0,0,0,0) 28px),
+      linear-gradient(180deg, #5D3A24 0%, #4A2C1B 34%, #38200F 100%);
+    box-shadow:inset 0 10px 18px rgba(0,0,0,.28);}
+  .rm-floor::before{content:""; position:absolute; left:0; right:0; top:-26px; height:26px; pointer-events:none;
+    background:linear-gradient(180deg, rgba(42,29,23,0), rgba(42,29,23,.13));}
+  .rm-skirt{position:absolute; left:0; right:0; top:0; height:24%;
+    background:linear-gradient(180deg, #FCF5E4 0%, #F1E5C9 70%, #E2D2AC 100%);
+    border-top:1px solid rgba(77,43,33,.28);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.75), 0 3px 5px rgba(42,29,23,.20);}
+  .rm-frame{position:absolute;}
+  .rm-mould{position:relative; border-radius:3px;
+    background:linear-gradient(135deg, #64452C 0%, #4D2B21 46%, #33200F 100%);
+    box-shadow:14px 18px 30px rgba(42,29,23,.30), 3px 5px 9px rgba(42,29,23,.22), inset 0 0 0 1px rgba(255,216,150,.14);}
+  .rm-frame.hero .rm-mould::after{content:""; position:absolute; inset:0; border-radius:3px; pointer-events:none;
+    background:linear-gradient(112deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.05) 30%, rgba(255,255,255,0) 48%);}
+  .rm-mat{background:#FDFAF0; box-shadow:inset 0 0 0 1px rgba(77,43,33,.10), inset 0 2px 7px rgba(42,29,23,.16);}
+  .rm-ph{overflow:hidden; background:#EDE3D0; cursor:pointer;}
+  .rm-ph img{display:block;}
+  .rm-ph:active img{transform:scale(.99);}
+  .rm-label{position:absolute; background:#FFFDF7; color:var(--ink-soft); border-radius:2px;
+    font-size:9.5px; font-weight:650; letter-spacing:.15em; text-transform:uppercase;
+    padding:5px 8px 4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    box-shadow:0 2px 6px rgba(42,29,23,.20), inset 0 0 0 1px rgba(77,43,33,.06);}
+  .rm-shade{position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(112% 92% at 50% 40%, rgba(58,35,22,0) 60%, rgba(58,35,22,.17) 100%);}
+
   /* ---------- noir (horizontal, snapped panels) ---------- */
   .noir-wrap{position:relative; background:var(--dark); color:#f3efe3;}
   .noir-stage{position:sticky; top:0; height:100svh; overflow:hidden; display:flex; align-items:center;}
@@ -294,16 +348,9 @@
   .masonry .mcol{flex:1; min-width:0; display:flex; flex-direction:column;}
   .masonry .tile{width:100%; margin:0 0 12px;
     background:#fff; border-radius:10px; box-shadow:0 8px 22px rgba(25,23,19,.10); padding:6px 6px 0;}
-  /* per-chapter grid character: street packs tighter,
-     indoors stands on shelves (justified rows built by JS) */
+  /* per-chapter grid character: street packs tighter */
   #streetSec .masonry{gap:8px;}
   #streetSec .masonry .tile{margin-bottom:8px;}
-  #indSec .masonry{display:block;}
-  .shelfrow{display:flex; gap:10px; align-items:flex-start; padding-bottom:14px; margin-bottom:14px;
-    border-bottom:2px solid rgba(77,43,33,.30);}
-  .shelfrow:last-child{border-bottom:none; margin-bottom:0; padding-bottom:0;}
-  .shelfrow .tile{flex:none;}
-  #indSec .masonry .tile{margin-bottom:0;}
   .masonry .tile .ph{overflow:hidden; border-radius:6px; background:#EDE3D0;}
   .masonry .tile img{width:100%; display:block; filter:grayscale(1) contrast(1.02);}
   .masonry .tile.dev img{filter:grayscale(0); transition:filter 1.4s var(--ease);}
@@ -430,8 +477,7 @@
   .rv{opacity:0; transform:translateY(26px); transition:opacity .9s var(--ease), transform .9s var(--spring-soft);}
   .rv.in{opacity:1; transform:translateY(0);}
   /* v7.2: per-chapter reveal tempers — one spring family, different moods.
-     green drifts in soft, street snaps, creatures pop on the full spring,
-     indoors barely moves (domestic rhythm). */
+     green drifts in soft, street snaps, creatures pop on the full spring. */
   #greenSec .rv{transition:opacity 1.15s var(--ease), transform 1.15s var(--spring-soft);}
   #creatSec .tile.rv{transform:translateY(26px) rotate(var(--tilt,0deg));}
   #creatSec .tile.rv.in{transform:translateY(0) rotate(var(--tilt,0deg));}
@@ -442,8 +488,6 @@
      its card for a moment, so creature cards do not clip at the top
      edge — the photo's own corners stay rounded via .ph. */
   #creatSec .tile{overflow:visible;}
-  #indSec .rv{transform:translateY(8px); transition:opacity .7s var(--ease), transform .7s var(--spring-soft);}
-  #indSec .rv.in{transform:translateY(0);}
   /* ---------- v7.1: button state timings (trial #52 — hover 150–200ms,
      pressed feedback lands within 100–150ms, focus ring is immediate) ---------- */
   :focus-visible{outline:3px solid var(--accent); outline-offset:3px;}
@@ -687,7 +731,15 @@
 
 <section class="gchap" id="indSec">
   <div class="chead"><div class="no">chapter 09</div><h2>INDOORS</h2></div>
-  <div class="masonry" data-genre="indoors"></div>
+  <div class="rm-wrap" id="roomWrap">
+    <div class="rm-stage" id="roomStage">
+      <div class="rm-wall" id="roomWall">
+        <div class="rm-rail"></div>
+        <div class="rm-floor"><div class="rm-skirt"></div></div>
+      </div>
+      <div class="rm-shade"></div>
+    </div>
+  </div>
 </section>
 
 <div class="marquee dark" data-mq><div class="track"></div></div>
@@ -1048,6 +1100,59 @@
   });
   sunWrap.style.height = "540svh";
 
+  /* ---------- indoors: v7.17 — framed pictures on a room's wall ----------
+     All of the chapter's prints hang as framed pictures on one wide
+     gallery wall inside a sticky stage; scrolling pans the wall past
+     (applyScroll). Frame sizes are set explicitly from the manifest,
+     so the wall's width and the chapter's height are fixed before any
+     image loads and step mode sees the same wall. Every frame keeps
+     its photo's natural aspect — the mat and moulding adapt to the
+     photo, never the other way round. Order is gRank; sizes follow a
+     fixed tier pattern (a few heroes among mediums and smalls), hung
+     on one centre line with a whisper of salon offset per frame. */
+  var roomWrap = document.getElementById("roomWrap"),
+      roomStage = document.getElementById("roomStage"),
+      roomWall = document.getElementById("roomWall");
+  var roomPool = gRank(byChapter.indoors);
+  var roomPhone = window.innerWidth < 760;
+  var roomU = Math.min(window.innerWidth, window.innerHeight);
+  var roomTierH = roomPhone ? [0.52, 0.42, 0.32] : [0.50, 0.38, 0.29]; // hero / medium / small photo heights, in roomU units
+  var roomTierPad = [[13, 20], [11, 16], [9, 12]]; // [moulding, mat] px per tier
+  var roomTierOf = [0, 1, 2, 1, 2, 0, 2, 1, 2, 1, 0, 1, 2, 1, 2, 0, 2, 1, 0, 2, 1, 2];
+  var roomOff = [0, -14, 10, -6, 14, 0, -10, 6];
+  var roomGap = Math.round(roomU * 0.055);
+  var roomX = Math.round(roomStage.clientWidth * 0.06);
+  var roomFrames = [];
+  roomPool.forEach(function(p, i){
+    var tier = roomTierOf[i % roomTierOf.length];
+    var phH = Math.round(roomU * roomTierH[tier]);
+    var phW = Math.round(phH * (p.w / Math.max(1, p.h)));
+    var mould = roomTierPad[tier][0], mat = roomTierPad[tier][1];
+    var fr = el("div", "rm-frame" + (tier === 0 ? " hero" : ""));
+    var mo = el("div", "rm-mould"); mo.style.padding = mould + "px";
+    var ma = el("div", "rm-mat"); ma.style.padding = mat + "px";
+    var ph = el("div", "rm-ph"); ph.style.width = phW + "px"; ph.style.height = phH + "px";
+    var im = el("img"); im.src = roomPhone ? sm(p) : p.file; im.alt = dispTag(p); im.loading = "lazy"; im.decoding = "async";
+    im.style.width = phW + "px"; im.style.height = phH + "px";
+    ph.appendChild(im); ma.appendChild(ph); mo.appendChild(ma); fr.appendChild(mo);
+    var lab = el("div", "rm-label"); lab.textContent = prettyTag(p);
+    lab.style.left = (mould + mat) + "px";
+    lab.style.top = (phH + (mould + mat) * 2 + 9) + "px";
+    lab.style.maxWidth = (phW + roomGap - 8) + "px";
+    fr.appendChild(lab);
+    fr.style.left = roomX + "px";
+    roomFrames.push({ el: fr, outerH: phH + (mould + mat) * 2, off: roomOff[i % roomOff.length] });
+    roomX += phW + (mould + mat) * 2 + roomGap;
+    (function(pp){ ph.addEventListener("click", function(){ openLB(photos.indexOf(pp)); }); })(p);
+    roomWall.appendChild(fr);
+  });
+  roomWall.style.width = (roomX - roomGap + Math.round(roomStage.clientWidth * 0.06)) + "px";
+  var roomStageH = roomStage.clientHeight;
+  roomFrames.forEach(function(rf){
+    rf.el.style.top = Math.round(roomStageH * 0.44 + rf.off - rf.outerH / 2) + "px";
+  });
+  roomWrap.style.height = "540svh";
+
   /* ---------- river ---------- */
   var stage = document.getElementById("riverStage"), wrap = document.getElementById("riverWrap");
   var NCOL = window.innerWidth < 760 ? 2 : 4;
@@ -1106,8 +1211,8 @@
      height — a pure function of the manifest, so step mode sees the same
      layout). Every column starts at the top: the first row is always
      full. Per-chapter character: green scatters (tilted prints, staggered
-     drops), street packs tight, creatures sits a little irregular,
-     indoors stands on justified shelf rows. */
+     drops), street packs tight, creatures sits a little irregular.
+     (Indoors is not a grid — it hangs framed on a room's wall, v7.17.) */
   function makeTile(p, sink){
     var idx = photos.indexOf(p);
     var tile = el("div","tile rv");
@@ -1830,37 +1935,6 @@
     })();
   }
 
-  function buildShelves(mz, list, sink){
-    var W = mz.clientWidth || window.innerWidth - 44;
-    var target = window.innerWidth < 760 ? 168 : 238, gap = 10;
-    var row = [], rowAspects = 0;
-    function flush(last){
-      if(!row.length) return;
-      var n = row.length, sumA = 0;
-      row.forEach(function(p){ sumA += p.w/Math.max(1, p.h); });
-      var fitH = (W - 12*n - gap*(n - 1)) / sumA;
-      var h = last ? Math.min(target, fitH) : Math.min(fitH, target*1.45);
-      var rd = el("div","shelfrow");
-      row.forEach(function(p){
-        var made = makeTile(p, sink);
-        var a = p.w/Math.max(1, p.h);
-        made.tile.style.width = (h*a + 12).toFixed(1) + "px";
-        made.ph.style.height = h.toFixed(1) + "px";
-        rd.appendChild(made.tile);
-      });
-      mz.appendChild(rd);
-      row = [];
-    }
-    list.forEach(function(p){
-      var a = p.w/Math.max(1, p.h);
-      row.push(p); rowAspects += a;
-      var estH = (W - 12*row.length - gap*(row.length - 1)) / rowAspects;
-      if(estH <= target) flush(false);
-      if(row.length === 0) rowAspects = 0;
-    });
-    flush(true);
-  }
-
   /* ---------- photo chapters: each holds exactly its own partition ---------- */
   var gTiles = [];
   var hopTiles = []; // v7.12: ANIMALS prints registered for the scroll hop (buildColumns)
@@ -1868,8 +1942,7 @@
   document.querySelectorAll(".masonry[data-genre]").forEach(function(mz){
     var gname = mz.getAttribute("data-genre");
     var list = byChapter[CH_OF_GENRE[gname]] || [];
-    if(gname === "indoors") buildShelves(mz, list, gTiles);
-    else if(gname === "nature") buildGrove(mz, list, gTiles);
+    if(gname === "nature") buildGrove(mz, list, gTiles);
     else buildColumns(mz, list, gTiles);
   });
 
@@ -2030,6 +2103,7 @@
   var menuItems = [], lastSecName = "";
   var lastFilmTr = "", lastFilmFl = "";
   var lastSunBall = "", lastSunSky = "";
+  var lastRoomTr = "";
 
   var L = null;
   function computeL(){
@@ -2044,6 +2118,8 @@
       greenTop: document.getElementById("greenSec").offsetTop, greenH: document.getElementById("greenSec").offsetHeight,
       creatTop: document.getElementById("creatSec").offsetTop, creatH: document.getElementById("creatSec").offsetHeight,
       sunTop: sunWrap.offsetTop, sunSpan: sunWrap.offsetHeight - vh,
+      roomTop: roomWrap.offsetTop, roomSpan: roomWrap.offsetHeight - vh,
+      roomTravel: Math.max(0, roomWall.offsetWidth - roomStage.clientWidth),
       sunCX: sunStage.clientWidth/2, sunCY: sunStage.clientHeight * 0.52,
       sunStageH: sunStage.clientHeight,
       sunR: Math.round(Math.min(window.innerWidth, vh) * (window.innerWidth < 760 ? 0.80 : 0.66)),
@@ -2182,6 +2258,18 @@
         var fha = ((0.30 + 0.70 * front) * (1 - sp * 0.35)).toFixed(3);
         if(sf2._h !== fha){ sf2.halo.style.opacity = fha; sf2._h = fha; }
       }
+    }
+    // v7.17 indoors: the wall pan — the wide gallery wall (frames,
+    // rail, skirting and floor on one surface) slides past as a pure
+    // function of the chapter's scroll progress. One quiet behaviour
+    // for the calm chapter. Change-only, quantised. The wall has no
+    // motion of its own, so reduced motion changes nothing here: the
+    // pan is scroll-coupled and follows the reader, exactly like the
+    // film strip's advance.
+    if(y > L.roomTop - vh*1.2 && y < L.roomTop + L.roomSpan + vh*0.4){
+      var rp2 = L.roomSpan > 0 ? clamp01((y - L.roomTop)/L.roomSpan) : 0;
+      var rtr = "translate3d(" + (-smooth(rp2) * L.roomTravel).toFixed(1) + "px,0,0)";
+      if(rtr !== lastRoomTr){ lastRoomTr = rtr; roomWall.style.transform = rtr; }
     }
     // v7.3 the grove: canopies sway as the chapter passes — a breeze
     // written as a pure function of scroll position (step mode lands on
