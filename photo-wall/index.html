@@ -257,8 +257,17 @@
   /* ---------- chapter menu (v7.5) ---------- */
   .menu-btn{width:44px; height:44px; flex:none; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
     background:rgba(255,248,235,.42); backdrop-filter:blur(14px) saturate(1.25); -webkit-backdrop-filter:blur(14px) saturate(1.25);
-    border:1px solid rgba(255,255,255,.65); border-radius:14px; cursor:pointer; padding:0;}
+    border:1px solid rgba(255,255,255,.65); border-radius:14px; cursor:pointer; padding:0; pointer-events:auto;}
   .menu-btn i{display:block; width:20px; height:2px; background:var(--ink); border-radius:2px;}
+  /* v7.8: nav is pointer-events:none (click-through chrome) — every control
+     inside it must re-enable hit-testing or real taps fall through to the
+     page (the v7.5–v7.7 menu bug: .click() probes passed, fingers didn't). */
+  .nav-actions{display:flex; align-items:center; gap:10px; flex:none;}
+  .studio-btn{height:44px; display:inline-flex; align-items:center; gap:8px; padding:0 16px; pointer-events:auto;
+    background:rgba(255,248,235,.42); backdrop-filter:blur(14px) saturate(1.25); -webkit-backdrop-filter:blur(14px) saturate(1.25);
+    border:1px solid rgba(255,255,255,.65); border-radius:999px; cursor:pointer; text-decoration:none;
+    color:var(--ink); font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;}
+  .studio-btn svg{display:block; flex:none;}
   .chapter-menu{position:fixed; top:62px; right:14px; z-index:130; width:min(302px,86vw); max-height:calc(100svh - 84px); overflow-y:auto;
     overscroll-behavior:contain; background:rgba(255,248,235,.42); backdrop-filter:blur(18px) saturate(1.25);
     -webkit-backdrop-filter:blur(18px) saturate(1.25); border:1px solid rgba(255,255,255,.65); border-radius:20px;
@@ -484,7 +493,10 @@
 <div class="progress" id="progress"></div>
 <nav>
   <div class="brand">CHRISTOPHER <em>studio</em></div>
-  <button class="menu-btn" id="menuBtn" type="button" aria-label="Chapters" aria-expanded="false" aria-controls="chapterMenu"><i></i><i></i><i></i></button>
+  <div class="nav-actions">
+    <a class="studio-btn" id="studioBtn" href="../" aria-label="Back to Studio"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M3 21h18"/><circle cx="14" cy="12" r=".6" fill="currentColor"/></svg><span>Studio</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Chapters" aria-expanded="false" aria-controls="chapterMenu"><i></i><i></i><i></i></button>
+  </div>
 </nav>
 <div class="chapter-menu" id="chapterMenu" role="navigation" aria-label="Chapters"></div>
 <div class="road" aria-hidden="true"><div class="rtrack"><div class="rdot" id="roadDot"></div></div><div class="rcap">THE ARCHIVE ROAD</div></div>
