@@ -99,7 +99,7 @@ a{color:inherit}
 .signbar{
   position:relative;
   display:flex;align-items:center;justify-content:space-between;gap:14px 22px;flex-wrap:wrap;
-  padding:15px clamp(20px,4.5vw,54px) 16px;
+  padding:11px clamp(20px,4.5vw,54px) 12px;
   background:linear-gradient(165deg, rgba(19,20,24,.86), rgba(11,12,14,.78));
   -webkit-backdrop-filter:blur(7px) saturate(1.02) brightness(.96);
   backdrop-filter:blur(7px) saturate(1.02) brightness(.96);
@@ -188,6 +188,11 @@ h1 .dot{color:var(--rec);-webkit-text-stroke:0}
 }
 .lede b{color:var(--bone)}
 .lede .jp{display:block;margin-top:2px;font-size:12.5px;letter-spacing:.08em}
+
+/* the intro block now lives under the desk — the first view
+   belongs to the two destination tiles */
+.intro{position:relative;margin-top:clamp(22px,3.6vh,36px)}
+.intro .badge{top:0;right:0}
 
 /* rotating badge — now a still glass lens seal (rotation retired
    with the ambient budget; the seal sits quiet on the wall) */
@@ -344,7 +349,7 @@ h1 .dot{color:var(--rec);-webkit-text-stroke:0}
 
 /* ---------- doors grid ---------- */
 .doors{
-  margin-top:clamp(18px,3vh,32px);
+  margin-top:clamp(12px,2vh,22px);
   display:grid;grid-template-columns:1fr 1fr;
   gap:clamp(20px,3vw,36px);
 }
@@ -386,7 +391,7 @@ h1 .dot{color:var(--rec);-webkit-text-stroke:0}
   -webkit-backdrop-filter:blur(9px) saturate(1.02) brightness(.96);
   backdrop-filter:blur(9px) saturate(1.02) brightness(.96);
   box-shadow:0 20px 38px rgba(11,12,14,.55);
-  padding:14px 14px 20px;
+  padding:14px 14px 16px;
   transform:rotate(var(--tilt));
   transition:transform .22s var(--spring), box-shadow .2s ease;
 }
@@ -410,10 +415,6 @@ h1 .dot{color:var(--rec);-webkit-text-stroke:0}
   white-space:nowrap;
 }
 .roomplate .no em{font-style:normal;color:var(--rec)}
-.roomplate .nm{
-  font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.24em;color:var(--dim);
-  white-space:nowrap;
-}
 .onair{
   margin-left:auto;display:inline-flex;align-items:center;gap:6px;flex:none;
   font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.18em;color:var(--rec);
@@ -436,87 +437,50 @@ h1 .dot{color:var(--rec);-webkit-text-stroke:0}
 .screw.bl{bottom:9px;left:9px;--rot:74deg}
 .screw.br{bottom:9px;right:9px;--rot:158deg}
 
-/* motif windows — the view through each studio door's window */
-.motif{
+/* tile windows — a simplified motif band on each button tile:
+   the view through the studio door, flattened to a strip */
+.tile-window{
   position:relative;border-radius:var(--r-md);overflow:hidden;
-  border:3px solid var(--edge);
+  border:3px solid var(--edge);height:104px;background:var(--coal);
   box-shadow:inset 0 0 0 2px rgba(11,12,14,.8), 0 10px 24px rgba(11,12,14,.45);
 }
-.motif svg{display:block;width:100%;height:auto}
-.motif.dark{background:var(--coal)}
-.motif.light{ /* the gallery wall: acoustic foam diamonds behind the prints */
+.tile-window svg{display:block;width:100%;height:100%}
+.tile-window.light{ /* the gallery wall: acoustic foam diamonds behind the prints */
   background-color:var(--coal);
   background-image:
     repeating-linear-gradient(45deg, rgba(237,232,220,.035) 0 10px, transparent 10px 20px),
     repeating-linear-gradient(-45deg, rgba(237,232,220,.035) 0 10px, transparent 10px 20px);
 }
-/* orbiting satellite (ambient life — kept) */
-.sat{
-  transform-box:view-box;
-  transform-origin:200px 158px;
-  animation:orbit 16s linear infinite;
-}
-@keyframes orbit{to{transform:rotate(360deg)}}
 .twinkle{animation:tw 3.4s ease-in-out infinite alternate}
 @keyframes tw{from{opacity:.35}to{opacity:.95}}
 
-/* track-sheet label under each motif */
-.spec{
-  display:flex;justify-content:space-between;gap:10px;
-  font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.18em;
-  color:var(--dim);padding:8px 2px 0;
-}
-.spec .s-no{color:var(--rec);font-weight:700}
-
-/* card body */
-.card-body{padding:13px 8px 2px;display:flex;flex-direction:column;gap:7px;flex:1}
-.kick{
-  display:flex;align-items:center;gap:10px;
-  font-size:11px;font-weight:800;letter-spacing:.3em;color:var(--dim);
-}
-.kick .jp{
-  letter-spacing:.22em;font-weight:700;color:var(--bone);
-  background:var(--rack);border:1.5px solid var(--edge);
-  border-radius:999px;padding:2px 9px 3px;font-size:10.5px;
-}
-.kick .rule{flex:1;height:2px;border-radius:1px;background:rgba(237,232,220,.22)}
+/* tile body: the name, one short line, the press chip — nothing else */
+.tile-main{padding:11px 8px 2px;display:flex;flex-direction:column}
 .card h2{
   font-family:var(--display);font-optical-sizing:auto;
-  font-size:clamp(34px,4.2vw,50px);font-weight:800;letter-spacing:-.01em;
+  font-size:clamp(32px,4vw,46px);font-weight:800;letter-spacing:-.01em;
   line-height:1;color:var(--bone);text-transform:uppercase;
 }
-.card h2 .thin{
-  display:block;font-size:.42em;font-weight:800;letter-spacing:.18em;
-  color:var(--dim);margin-top:5px;
-}
-.desc{font-size:13.5px;line-height:1.65;color:var(--dim);max-width:44ch}
-.desc b{color:var(--bone)}
-.cta{
-  margin-top:auto;padding-top:12px;
-  display:flex;align-items:center;gap:12px;
-}
-.cta .chip{
+.tile-row{margin-top:9px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tile-go{
   display:inline-flex;align-items:center;gap:9px;
   font-size:12.5px;font-weight:900;letter-spacing:.26em;
   color:var(--void);background:var(--bone);
   border:2px solid var(--bone);border-radius:999px;
-  padding:10px 18px 11px;
+  padding:9px 17px 10px;
   transition:background .18s ease,border-color .18s ease,transform .13s var(--press);
 }
-.cta .chip svg{width:17px;height:17px;flex:none}
-.cta .chip .arr{stroke:var(--rec);transition:transform .18s var(--spring)}
-.card:hover .cta .chip,.card:focus-visible .cta .chip{background:var(--rec);border-color:var(--rec)}
-.card:hover .cta .chip .arr,.card:focus-visible .cta .chip .arr{transform:translateX(4px);stroke:var(--void)}
-.card:active .cta .chip{transform:scale(.96)}
-.cta .path{
-  font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--dim);
-  font-weight:600;
+.tile-go svg{width:17px;height:17px;flex:none}
+.tile-go .arr{stroke:var(--rec);transition:transform .18s var(--spring)}
+.card:hover .tile-go,.card:focus-visible .tile-go{background:var(--rec);border-color:var(--rec)}
+.card:hover .tile-go .arr,.card:focus-visible .tile-go .arr{transform:translateX(4px);stroke:var(--void)}
+.card:active .tile-go{transform:scale(.96)}
+.tile-sub{
+  font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.22em;color:var(--dim);
 }
 
-/* ---------- hand-drawn imperfections — kept, rationed ----------
-   1. a wobbly red squiggle under one lede phrase
-   2. a hand-drawn arrow + casual note beside the ARCADE Enter chip
-   3. tape pieces stuck across the PHOTOS card's top edge   */
+/* ---------- hand-drawn imperfection — kept, rationed ----------
+   one wobbly red squiggle under a phrase in the intro lede */
 .annot{position:relative;white-space:nowrap}
 .squig{
   position:absolute;left:-3px;top:calc(100% - .1em);
@@ -524,29 +488,6 @@ h1 .dot{color:var(--rec);-webkit-text-stroke:0}
 }
 .squig path{
   fill:none;stroke:var(--rec);stroke-width:3.4;stroke-linecap:round;
-}
-.handnote{
-  margin-left:auto;display:flex;align-items:center;gap:7px;flex:none;
-  transform:rotate(-4deg);
-  font-size:11.5px;font-style:italic;font-weight:700;letter-spacing:.05em;
-  color:var(--dim);white-space:nowrap;
-}
-.handnote .harrow{width:44px;height:21px;flex:none;overflow:visible}
-.handnote .harrow path{
-  fill:none;stroke:var(--bone);stroke-width:2.4;stroke-linecap:round;
-}
-.tape{
-  position:absolute;top:-8px;width:92px;height:24px;z-index:4;pointer-events:none;
-  background-color:rgba(237,232,220,.16);
-  background-image:radial-gradient(rgba(11,12,14,.28) 1px, transparent 1.2px);
-  background-size:9px 9px;
-  clip-path:polygon(1% 18%, 5% 2%, 93% 5%, 98% 26%, 100% 74%, 95% 98%, 6% 95%, 0% 68%);
-  box-shadow:0 1px 3px rgba(11,12,14,.4);
-}
-.tape.t1{left:36px;transform:rotate(-7deg)}
-.tape.t2{right:40px;width:76px;transform:rotate(6deg)}
-@media (max-width:560px){
-  .handnote{display:none}
 }
 
 /* ---------- footer ---------- */
@@ -641,15 +582,14 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
   .console{gap:7px}
   .con-row.gear{padding-top:6px}
   .doors{margin-top:6px}
-  .motif{width:min(100%,228px);margin-inline:auto}
+  .intro{margin-top:14px}
+  .tile-window{height:84px}
   .card-in{padding:8px 12px 11px}
   .roomplate{margin-bottom:6px;padding-top:3px;padding-bottom:4px}
   .roomplate .no{font-size:15px}
-  .spec{padding-top:4px}
-  .card-body{padding-top:6px;gap:3px}
+  .tile-main{padding-top:7px}
+  .tile-row{margin-top:6px}
   .card h2{font-size:29px}
-  .desc{font-size:12.5px;line-height:1.42}
-  .cta{padding-top:4px}
   footer{padding-top:6px;padding-bottom:8px}
   .badge{width:84px;height:84px}
 }
@@ -663,7 +603,6 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
    The plate now wraps its pill/subtitle onto a second line instead. */
 @media (max-width:1100px){
   .roomplate{flex-wrap:wrap;row-gap:3px}
-  .roomplate .nm{min-width:0}
 }
 
 /* ---------- phone: stack, everything scroll-reachable, zero overlap ---------- */
@@ -679,9 +618,13 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
   .sleeve{width:38px;height:38px}
   .desk .d-item{white-space:normal}
   .desk .d-open{margin-left:0}
-  /* the plate goes two-row on phones: STUDIO A ··· pill, room name under */
-  .roomplate .nm{order:3;flex:1 1 100%;white-space:normal}
-  .spec{flex-wrap:wrap;row-gap:2px}
+  .roomplate{margin-bottom:10px}
+  .sign-jp{display:none}
+  .doors{gap:14px}
+  .card-in{padding:12px 12px 14px}
+  .tile-window{height:72px}
+  .tile-main{padding:9px 4px 0}
+  .card h2{font-size:30px}
   footer{flex-wrap:wrap}
 }
 @media (max-width:420px){
@@ -719,28 +662,160 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
 </div>
 
 <main class="stage">
-  <div class="badge rv" style="--d:.14s" aria-hidden="true">
-    <div class="badge-glass" id="badgeGlass"></div>
-    <svg viewBox="0 0 120 120">
-      <defs>
-        <path id="bcirc" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"></path>
-      </defs>
-      <circle class="b-ring" cx="60" cy="60" r="57"></circle>
-      <circle class="b-core" cx="60" cy="60" r="26"></circle>
-      <text class="b-txt"><textPath href="#bcirc">christopher studio · two studios ·</textPath></text>
-      <circle class="b-dot" cx="60" cy="60" r="5"></circle>
-    </svg>
+  <div class="doors">
+
+    <!-- ================= STUDIO A · ARCADE ================= -->
+    <a class="card rv tilt-a" style="--d:.12s" href="arcade/" aria-label="Enter Studio A, ARCADE, the game collection">
+      <span class="plate back" aria-hidden="true"></span>
+      <span class="plate mid" aria-hidden="true"></span>
+      <div class="card-in" id="cardInA">
+        <span class="screw tl" aria-hidden="true"></span>
+        <span class="screw tr" aria-hidden="true"></span>
+        <span class="screw bl" aria-hidden="true"></span>
+        <span class="screw br" aria-hidden="true"></span>
+
+        <div class="roomplate" id="roomPlateA" aria-hidden="true">
+          <span class="no">STUDIO <em>A</em></span>
+          <span class="onair"><i></i>IN SESSION</span>
+        </div>
+
+        <div class="tile-window dark" aria-hidden="true">
+          <svg viewBox="0 0 480 120" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A planet of game buildings with a satellite">
+            <g fill="#EDE8DC">
+              <circle class="twinkle" cx="40" cy="20" r="2"></circle>
+              <circle cx="96" cy="38" r="1.4" opacity=".6"></circle>
+              <circle class="twinkle" cx="170" cy="14" r="1.7" style="animation-delay:-1.4s"></circle>
+              <circle cx="300" cy="18" r="1.4" opacity=".55"></circle>
+              <circle class="twinkle" cx="356" cy="42" r="1.9" style="animation-delay:-2.2s"></circle>
+              <circle cx="446" cy="16" r="1.3" opacity=".6"></circle>
+              <circle cx="66" cy="58" r="1.2" opacity=".5"></circle>
+              <circle cx="424" cy="60" r="1.2" opacity=".5"></circle>
+            </g>
+            <circle cx="396" cy="24" r="10" fill="#EDE8DC"></circle>
+            <circle cx="392" cy="21" r="2.4" fill="#0B0C0E" opacity=".35"></circle>
+            <circle cx="400" cy="28" r="1.8" fill="#0B0C0E" opacity=".3"></circle>
+            <circle cx="240" cy="178" r="112" fill="none" stroke="#EDE8DC" stroke-width="1.4" stroke-dasharray="3 7" opacity=".5"></circle>
+            <circle cx="240" cy="300" r="195" fill="#1C1D23"></circle>
+            <circle cx="240" cy="300" r="195" fill="none" stroke="#EDE8DC" stroke-width="2.5" opacity=".8"></circle>
+            <g fill="#EDE8DC">
+              <rect x="126" y="72" width="18" height="33" rx="3"></rect>
+              <rect x="150" y="60" width="24" height="45" rx="3"></rect>
+              <rect x="180" y="80" width="15" height="25" rx="3"></rect>
+              <rect x="285" y="78" width="16" height="27" rx="3"></rect>
+              <rect x="307" y="58" width="24" height="47" rx="3"></rect>
+              <rect x="337" y="74" width="18" height="31" rx="3"></rect>
+            </g>
+            <rect x="228" y="52" width="24" height="53" rx="4" fill="#EDE8DC"></rect>
+            <path d="M240 38 L254 54 L226 54 Z" fill="#EDE8DC"></path>
+            <circle cx="240" cy="32" r="5" fill="#FF3B30"></circle>
+            <g fill="#0B0C0E">
+              <rect x="155" y="68" width="5" height="7"></rect>
+              <rect x="165" y="82" width="5" height="7"></rect>
+              <rect x="131" y="80" width="5" height="7"></rect>
+              <rect x="312" y="66" width="5" height="7"></rect>
+              <rect x="322" y="80" width="5" height="7"></rect>
+              <rect x="342" y="82" width="5" height="7"></rect>
+              <rect x="290" y="86" width="5" height="7"></rect>
+            </g>
+            <g fill="#FFB340">
+              <rect x="234" y="64" width="5" height="7"></rect>
+              <rect x="243" y="82" width="5" height="7"></rect>
+              <rect x="155" y="94" width="5" height="7"></rect>
+            </g>
+            <path d="M50 105 A190 15 0 0 0 430 105" fill="none" stroke="#EDE8DC" stroke-width="3" opacity=".85"></path>
+            <g transform="translate(240 66)">
+              <rect x="-16" y="-4" width="11" height="8" rx="1.5" fill="#33353D"></rect>
+              <rect x="5" y="-4" width="11" height="8" rx="1.5" fill="#33353D"></rect>
+              <rect x="-6" y="-6" width="12" height="12" rx="2.5" fill="#EDE8DC"></rect>
+              <circle cx="0" cy="0" r="2.4" fill="#FF3B30"></circle>
+            </g>
+          </svg>
+        </div>
+
+        <div class="tile-main">
+          <h2>Arcade</h2>
+          <div class="tile-row">
+            <span class="tile-go">Enter
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="arr" d="M3 12 H20 M14 5 L21 12 L14 19" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="tile-sub">THE GAME ROOM · <span lang="ja">遊戯室</span></span>
+          </div>
+        </div>
+      </div>
+    </a>
+
+        <!-- ================= STUDIO B · ALL THE PHOTOS ================= -->
+    <a class="card rv tilt-p" style="--d:.19s" href="photo-wall/" aria-label="Enter Studio B, ALL THE PHOTOS, the Christopher Studio photo wall">
+      <span class="plate back" aria-hidden="true"></span>
+      <span class="plate mid" aria-hidden="true"></span>
+      <div class="card-in" id="cardInP">
+        <span class="screw tl" aria-hidden="true"></span>
+        <span class="screw tr" aria-hidden="true"></span>
+        <span class="screw bl" aria-hidden="true"></span>
+        <span class="screw br" aria-hidden="true"></span>
+        <div class="roomplate" id="roomPlateP" aria-hidden="true">
+          <span class="no">STUDIO <em>B</em></span>
+          <span class="onair"><i></i>NOW SHOWING</span>
+        </div>
+
+        <div class="tile-window light" aria-hidden="true">
+          <svg viewBox="0 0 480 120" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A fanned stack of photo prints above a contact sheet strip">
+            <defs>
+              <pattern id="ht" width="9" height="9" patternUnits="userSpaceOnUse">
+                <circle cx="4.5" cy="4.5" r="1.9" fill="#0B0C0E" opacity=".5"></circle>
+              </pattern>
+            </defs>
+            <g transform="rotate(-11 240 66)">
+              <rect x="158" y="12" width="132" height="88" rx="8" fill="#EDE8DC" stroke="#0B0C0E" stroke-width="3"></rect>
+              <rect x="169" y="21" width="110" height="54" rx="3" fill="url(#ht)"></rect>
+              <circle cx="224" cy="46" r="15" fill="#131418" opacity=".8"></circle>
+              <rect x="169" y="82" width="52" height="5.5" rx="2.75" fill="#131418" opacity=".55"></rect>
+            </g>
+            <g transform="rotate(11 240 66)">
+              <rect x="190" y="12" width="132" height="88" rx="8" fill="#EDE8DC" stroke="#0B0C0E" stroke-width="3"></rect>
+              <rect x="201" y="21" width="110" height="54" rx="3" fill="#131418"></rect>
+              <circle cx="272" cy="36" r="7.5" fill="#EDE8DC"></circle>
+              <path d="M201 62 L230 36 L254 52 L276 40 L311 58 L311 75 L201 75 Z" fill="#EDE8DC" opacity=".85"></path>
+              <rect x="201" y="82" width="52" height="5.5" rx="2.75" fill="#131418" opacity=".55"></rect>
+            </g>
+            <rect x="174" y="6" width="132" height="96" rx="8" fill="#EDE8DC" stroke="#0B0C0E" stroke-width="3"></rect>
+            <rect x="185" y="15" width="110" height="63" rx="3" fill="#A79F8E"></rect>
+            <circle cx="264" cy="36" r="10" fill="#FFB340"></circle>
+            <path d="M185 68 L218 34 L246 56 L264 42 L295 64 L295 78 L185 78 Z" fill="#131418"></path>
+            <path d="M185 78 L214 54 L238 70 L260 58 L295 74 L295 78 Z" fill="#33353D" opacity=".55"></path>
+            <rect x="185" y="84" width="66" height="5.5" rx="2.75" fill="#131418" opacity=".55"></rect>
+            <rect x="185" y="93" width="40" height="4.5" rx="2.25" fill="#131418" opacity=".35"></rect>
+            <g>
+              <rect x="92" y="106" width="296" height="12" rx="5" fill="#131418" stroke="#33353D" stroke-width="1"></rect>
+              <g fill="#EDE8DC">
+                <rect x="106" y="109.5" width="26" height="5" rx="1.5"></rect>
+                <rect x="140" y="109.5" width="26" height="5" rx="1.5" opacity=".75"></rect>
+                <rect x="174" y="109.5" width="26" height="5" rx="1.5"></rect>
+                <rect x="208" y="109.5" width="26" height="5" rx="1.5" opacity=".75"></rect>
+                <rect x="242" y="109.5" width="26" height="5" rx="1.5"></rect>
+                <rect x="276" y="109.5" width="26" height="5" rx="1.5" opacity=".75"></rect>
+                <rect x="310" y="109.5" width="26" height="5" rx="1.5"></rect>
+              </g>
+              <rect x="207" y="108.5" width="28" height="7" rx="1.5" fill="none" stroke="#FF3B30" stroke-width="1.6"></rect>
+            </g>
+          </svg>
+        </div>
+
+        <div class="tile-main">
+          <h2>All the Photos</h2>
+          <div class="tile-row">
+            <span class="tile-go">Enter
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="arr" d="M3 12 H20 M14 5 L21 12 L14 19" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="tile-sub">THE GALLERY · <span lang="ja">展示室</span></span>
+          </div>
+        </div>
+      </div>
+    </a>
   </div>
 
-  <p class="eyebrow rv" style="--d:.07s">Control Room <span class="jp" lang="ja">コントロールルーム</span></p>
-  <h1 class="rv" style="--d:.07s">Christopher<br><span class="hollow">Studio</span><span class="dot">.</span></h1>
-  <p class="lede rv" style="--d:.14s">
-    Christopher Studio, after hours — a recording studio with <span class="annot">two rooms<svg class="squig" viewBox="0 0 170 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 C 25 3, 43 11, 66 6 S 112 3, 136 8 S 160 10, 167 5" vector-effect="non-scaling-stroke"/></svg></span> behind the glass: <b>a planet of games</b> in Studio A, <b>a wall of photographs</b> in Studio B. The tape is always rolling. Pick a room.
-    <span class="jp" lang="ja">Studio A はゲームの惑星、Studio B は写真の壁。どちらか一つを選んでください。</span>
-  </p>
-
   <!-- the desk: a working turntable beside the mixing console -->
-  <div class="desk rv" id="deskStrip" style="--d:.18s" aria-label="Studio desk — turntable and room directory">
+  <div class="desk rv" id="deskStrip" style="--d:.26s" aria-label="Studio desk — turntable and room directory">
     <div class="deck" id="deck">
       <div class="deck-main">
         <div class="platter-wrap">
@@ -820,202 +895,30 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
     </div>
   </div>
 
-  <div class="doors">
+  <div class="intro">
+  <div class="badge rv" style="--d:.33s" aria-hidden="true">
+    <div class="badge-glass" id="badgeGlass"></div>
+    <svg viewBox="0 0 120 120">
+      <defs>
+        <path id="bcirc" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"></path>
+      </defs>
+      <circle class="b-ring" cx="60" cy="60" r="57"></circle>
+      <circle class="b-core" cx="60" cy="60" r="26"></circle>
+      <text class="b-txt"><textPath href="#bcirc">christopher studio · two studios ·</textPath></text>
+      <circle class="b-dot" cx="60" cy="60" r="5"></circle>
+    </svg>
+  </div>
 
-    <!-- ================= STUDIO A · ARCADE ================= -->
-    <a class="card rv tilt-a" style="--d:.24s" href="arcade/" aria-label="Enter Studio A, ARCADE, the game collection">
-      <span class="plate back" aria-hidden="true"></span>
-      <span class="plate mid" aria-hidden="true"></span>
-      <div class="card-in" id="cardInA">
-        <span class="screw tl" aria-hidden="true"></span>
-        <span class="screw tr" aria-hidden="true"></span>
-        <span class="screw bl" aria-hidden="true"></span>
-        <span class="screw br" aria-hidden="true"></span>
-
-        <div class="roomplate" id="roomPlateA" aria-hidden="true">
-          <span class="no">STUDIO <em>A</em></span>
-          <span class="nm">THE GAME ROOM · 遊戯室</span>
-          <span class="onair"><i></i>IN SESSION</span>
-        </div>
-
-        <div class="motif dark" aria-hidden="true">
-          <svg viewBox="0 0 400 250" role="img" aria-label="A planet of game buildings with an orbiting satellite">
-            <!-- stars -->
-            <g fill="#EDE8DC">
-              <circle class="twinkle" cx="36" cy="34" r="2.2"></circle>
-              <circle cx="86" cy="66" r="1.5" opacity=".6"></circle>
-              <circle class="twinkle" cx="150" cy="26" r="1.8" style="animation-delay:-1.4s"></circle>
-              <circle cx="252" cy="38" r="1.5" opacity=".55"></circle>
-              <circle class="twinkle" cx="330" cy="70" r="2" style="animation-delay:-2.2s"></circle>
-              <circle cx="368" cy="28" r="1.4" opacity=".6"></circle>
-              <circle cx="58" cy="112" r="1.3" opacity=".5"></circle>
-              <circle cx="352" cy="122" r="1.3" opacity=".5"></circle>
-            </g>
-            <!-- moon -->
-            <circle cx="326" cy="40" r="13" fill="#EDE8DC"></circle>
-            <circle cx="321" cy="36" r="3" fill="#0B0C0E" opacity=".35"></circle>
-            <circle cx="331" cy="45" r="2.2" fill="#0B0C0E" opacity=".3"></circle>
-            <!-- orbit path -->
-            <circle cx="200" cy="158" r="118" fill="none" stroke="#EDE8DC" stroke-width="1.4" stroke-dasharray="3 7" opacity=".5"></circle>
-            <!-- ring, back half -->
-            <path d="M28 196 A176 40 0 0 1 372 196" fill="none" stroke="#EDE8DC" stroke-width="3" opacity=".45"></path>
-            <!-- planet -->
-            <circle cx="200" cy="330" r="168" fill="#1C1D23"></circle>
-            <circle cx="200" cy="330" r="168" fill="none" stroke="#EDE8DC" stroke-width="2.5" opacity=".8"></circle>
-            <!-- building silhouettes on the horizon -->
-            <g fill="#EDE8DC">
-              <rect x="86" y="128" width="20" height="42" rx="3"></rect>
-              <rect x="112" y="112" width="26" height="56" rx="3"></rect>
-              <rect x="144" y="136" width="16" height="32" rx="3"></rect>
-              <rect x="238" y="132" width="18" height="36" rx="3"></rect>
-              <rect x="262" y="108" width="26" height="60" rx="3"></rect>
-              <rect x="294" y="126" width="20" height="42" rx="3"></rect>
-            </g>
-            <!-- tower + beacon -->
-            <rect x="188" y="92" width="24" height="76" rx="4" fill="#EDE8DC"></rect>
-            <path d="M200 74 L214 94 L186 94 Z" fill="#EDE8DC"></path>
-            <circle cx="200" cy="68" r="5" fill="#FF3B30"></circle>
-            <!-- lit windows: warm lamplight inside the artwork -->
-            <g fill="#0B0C0E">
-              <rect x="118" y="120" width="5" height="7"></rect>
-              <rect x="128" y="134" width="5" height="7"></rect>
-              <rect x="92" y="136" width="5" height="7"></rect>
-              <rect x="268" y="118" width="5" height="7"></rect>
-              <rect x="278" y="134" width="5" height="7"></rect>
-              <rect x="300" y="134" width="5" height="7"></rect>
-              <rect x="244" y="140" width="5" height="7"></rect>
-            </g>
-            <g fill="#FFB340">
-              <rect x="194" y="104" width="5" height="7"></rect>
-              <rect x="203" y="122" width="5" height="7"></rect>
-              <rect x="118" y="146" width="5" height="7"></rect>
-            </g>
-            <!-- ring, front arc -->
-            <path d="M28 196 A176 40 0 0 0 372 196" fill="none" stroke="#EDE8DC" stroke-width="3" opacity=".85"></path>
-            <!-- orbiting satellite -->
-            <g class="sat">
-              <g transform="translate(200 40)">
-                <rect x="-16" y="-4" width="11" height="8" rx="1.5" fill="#33353D"></rect>
-                <rect x="5" y="-4" width="11" height="8" rx="1.5" fill="#33353D"></rect>
-                <rect x="-6" y="-6" width="12" height="12" rx="2.5" fill="#EDE8DC"></rect>
-                <circle cx="0" cy="0" r="2.4" fill="#FF3B30"></circle>
-              </g>
-            </g>
-          </svg>
-        </div>
-        <p class="spec" aria-hidden="true"><span><span class="s-no">TRACK A</span> · THE GAME PLANET, NIGHT SIDE</span><span>TAKE 01 · SIDE A</span></p>
-
-        <div class="card-body">
-          <p class="kick">Game Collection <span class="jp" lang="ja">ゲーム</span><span class="rule"></span></p>
-          <h2>Arcade<span class="thin">The Game Planet</span></h2>
-          <p class="desc">Studio A — the game room. A whole planet of small games:
-            chess, mahjong, cards, puzzles and more. Coins, rankings, and a
-            library of things worth knowing.</p>
-          <div class="cta">
-            <span class="chip">Enter
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="arr" d="M3 12 H20 M14 5 L21 12 L14 19" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-            <span class="path">/arcade/</span>
-            <span class="handnote" aria-hidden="true">
-              <svg class="harrow" viewBox="0 0 46 22"><path d="M44 4 C 35 15, 23 20, 10 15 M10 15 l9 -2 M10 15 l3 -8"/></svg>
-              start here
-            </span>
-          </div>
-        </div>
-      </div>
-    </a>
-
-    <!-- ================= STUDIO B · ALL THE PHOTOS ================= -->
-    <a class="card rv tilt-p" style="--d:.31s" href="photo-wall/" aria-label="Enter Studio B, ALL THE PHOTOS, the Christopher Studio photo wall">
-      <span class="plate back" aria-hidden="true"></span>
-      <span class="plate mid" aria-hidden="true"></span>
-      <div class="card-in" id="cardInP">
-        <span class="screw tl" aria-hidden="true"></span>
-        <span class="screw tr" aria-hidden="true"></span>
-        <span class="screw bl" aria-hidden="true"></span>
-        <span class="screw br" aria-hidden="true"></span>
-        <span class="tape t1" aria-hidden="true"></span>
-        <span class="tape t2" aria-hidden="true"></span>
-
-        <div class="roomplate" id="roomPlateP" aria-hidden="true">
-          <span class="no">STUDIO <em>B</em></span>
-          <span class="nm">THE GALLERY · 展示室</span>
-          <span class="onair"><i></i>NOW SHOWING</span>
-        </div>
-
-        <div class="motif light" aria-hidden="true">
-          <svg viewBox="0 0 400 250" role="img" aria-label="A fanned stack of photo prints above a contact sheet strip">
-            <defs>
-              <pattern id="ht" width="9" height="9" patternUnits="userSpaceOnUse">
-                <circle cx="4.5" cy="4.5" r="1.9" fill="#0B0C0E" opacity=".5"></circle>
-              </pattern>
-            </defs>
-            <g>
-              <!-- back print, fanned left: halftone study -->
-              <g transform="rotate(-11 200 138)">
-                <rect x="118" y="42" width="132" height="168" rx="9" fill="#EDE8DC" stroke="#0B0C0E" stroke-width="3"></rect>
-                <rect x="130" y="54" width="108" height="118" rx="4" fill="url(#ht)"></rect>
-                <circle cx="184" cy="98" r="26" fill="#131418" opacity=".8"></circle>
-                <rect x="130" y="186" width="62" height="7" rx="3.5" fill="#131418" opacity=".55"></rect>
-              </g>
-              <!-- back print, fanned right: night strip -->
-              <g transform="rotate(11 200 138)">
-                <rect x="150" y="42" width="132" height="168" rx="9" fill="#EDE8DC" stroke="#0B0C0E" stroke-width="3"></rect>
-                <rect x="162" y="54" width="108" height="118" rx="4" fill="#131418"></rect>
-                <circle cx="238" cy="82" r="11" fill="#EDE8DC"></circle>
-                <path d="M162 148 L196 108 L222 132 L244 112 L270 140 L270 172 L162 172 Z" fill="#EDE8DC" opacity=".85"></path>
-                <rect x="162" y="186" width="62" height="7" rx="3.5" fill="#131418" opacity=".55"></rect>
-              </g>
-              <!-- front print: landscape, low amber sun -->
-              <rect x="134" y="34" width="132" height="176" rx="9" fill="#EDE8DC" stroke="#0B0C0E" stroke-width="3"></rect>
-              <rect x="146" y="46" width="108" height="124" rx="4" fill="#A79F8E"></rect>
-              <circle cx="228" cy="74" r="13" fill="#FFB340"></circle>
-              <path d="M146 146 L182 100 L210 128 L228 110 L254 138 L254 170 L146 170 Z" fill="#131418"></path>
-              <path d="M146 158 L176 124 L200 146 L222 128 L254 152 L254 170 L146 170 Z" fill="#33353D" opacity=".55"></path>
-              <rect x="146" y="184" width="74" height="7" rx="3.5" fill="#131418" opacity=".55"></rect>
-              <rect x="146" y="196" width="46" height="6" rx="3" fill="#131418" opacity=".35"></rect>
-            </g>
-            <!-- contact-sheet strip, one frame marked in red -->
-            <g>
-              <rect x="52" y="222" width="296" height="24" rx="6" fill="#131418" stroke="#33353D" stroke-width="1"></rect>
-              <g fill="#EDE8DC">
-                <rect x="66" y="228" width="26" height="12" rx="2"></rect>
-                <rect x="102" y="228" width="26" height="12" rx="2" opacity=".75"></rect>
-                <rect x="138" y="228" width="26" height="12" rx="2"></rect>
-                <rect x="174" y="228" width="26" height="12" rx="2" opacity=".75"></rect>
-                <rect x="210" y="228" width="26" height="12" rx="2"></rect>
-                <rect x="246" y="228" width="26" height="12" rx="2" opacity=".75"></rect>
-                <rect x="282" y="228" width="26" height="12" rx="2"></rect>
-              </g>
-              <rect x="173" y="227" width="28" height="14" rx="2" fill="none" stroke="#FF3B30" stroke-width="2"></rect>
-              <g fill="#EDE8DC">
-                <circle cx="60" cy="228" r="1.6"></circle><circle cx="60" cy="240" r="1.6"></circle>
-                <circle cx="340" cy="228" r="1.6"></circle><circle cx="340" cy="240" r="1.6"></circle>
-              </g>
-            </g>
-          </svg>
-        </div>
-        <p class="spec" aria-hidden="true"><span><span class="s-no">TRACK B</span> · THE PHOTO WALL, FULL ARCHIVE</span></p>
-
-        <div class="card-body">
-          <p class="kick">Photo Wall <span class="jp" lang="ja">写真</span><span class="rule"></span></p>
-          <h2>All the Photos<span class="thin">Christopher Studio</span></h2>
-          <p class="desc">Studio B — the gallery. Every photograph on one long
-            wall: Vancouver streets, journeys, cats and skies, printed at
-            full frame.</p>
-          <div class="cta">
-            <span class="chip">Enter
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="arr" d="M3 12 H20 M14 5 L21 12 L14 19" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-            <span class="path">/photo-wall/</span>
-          </div>
-        </div>
-      </div>
-    </a>
+  <p class="eyebrow rv" style="--d:.33s">Control Room <span class="jp" lang="ja">コントロールルーム</span></p>
+  <h1 class="rv" style="--d:.40s">Christopher<br><span class="hollow">Studio</span><span class="dot">.</span></h1>
+  <p class="lede rv" style="--d:.47s">
+    Christopher Studio, after hours — a recording studio with <span class="annot">two rooms<svg class="squig" viewBox="0 0 170 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 C 25 3, 43 11, 66 6 S 112 3, 136 8 S 160 10, 167 5" vector-effect="non-scaling-stroke"/></svg></span> behind the glass: <b>a planet of games</b> in Studio A, <b>a wall of photographs</b> in Studio B. The rooms are up top; the record is on the desk.
+    <span class="jp" lang="ja">Studio A はゲームの惑星、Studio B は写真の壁。どちらか一つを選んでください。</span>
+  </p>
   </div>
 </main>
 
-<footer class="rv" style="--d:.31s">
+<footer class="rv" style="--d:.54s">
   <span>© <span id="yr">2026</span> CHRISTOPHER STUDIO — RECORDED ON THE WEB</span>
   <span class="f-pill" id="footPill"><span class="f-dot" aria-hidden="true"></span>RONLY8221.GITHUB.IO</span>
 </footer>
