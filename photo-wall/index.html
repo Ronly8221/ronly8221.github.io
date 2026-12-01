@@ -372,6 +372,10 @@
   #streetSec .rv{transform:translateY(10px); transition:opacity .45s var(--ease), transform .45s var(--ease);}
   #streetSec .rv.in{transform:translateY(0);}
   #creatSec .rv{transition:opacity .8s var(--ease), transform .8s var(--spring);}
+  /* v7.12: the scroll hop (applyScroll) lifts the photo itself out of
+     its card for a moment, so creature cards do not clip at the top
+     edge — the photo's own corners stay rounded via .ph. */
+  #creatSec .tile{overflow:visible;}
   #goldSec .rv{transition:opacity 1.4s var(--ease), transform 1.4s var(--spring-soft);}
   #indSec .rv{transform:translateY(8px); transition:opacity .7s var(--ease), transform .7s var(--spring-soft);}
   #indSec .rv.in{transform:translateY(0);}
@@ -973,6 +977,11 @@
       } else if(secId === "creatSec"){
         made.tile.style.setProperty("--tilt", POP_TILT[i % 5] + "deg"); // tilt the whole print, card and photo together
         if(i % 4 === 3){ made.tile.style.width = "92%"; made.tile.style.alignSelf = (i % 8 === 3) ? "flex-end" : "center"; }
+        // v7.12: register the print for the scroll hop — seeded hop
+        // count, phase and lean direction, all from its place in the
+        // chapter, so step mode replays the same hops for the same y
+        var hrnd = groveRnd(9176 + i * 131);
+        hopTiles.push({ tile: made.tile, ph: made.ph, cyc: 2 + Math.floor(hrnd() * 3), ph0: hrnd(), dir: hrnd() < 0.5 ? -1 : 1, absTop: null, h: 0, _l: null, _tr: null });
       }
       cols[best].appendChild(made.tile);
       sums[best] += p.h/Math.max(1, p.w);
@@ -1708,6 +1717,7 @@
 
   /* ---------- photo chapters: each holds exactly its own partition ---------- */
   var gTiles = [];
+  var hopTiles = []; // v7.12: ANIMALS prints registered for the scroll hop (buildColumns)
   var CH_OF_GENRE = { nature: "green", street: "street", animals: "animals", sunset: "sunset", indoors: "indoors" };
   document.querySelectorAll(".masonry[data-genre]").forEach(function(mz){
     var gname = mz.getAttribute("data-genre");
@@ -1871,6 +1881,7 @@
     });
     L = { vh: vh, maxY: maxY, rvPast: rvPast,
       greenTop: document.getElementById("greenSec").offsetTop, greenH: document.getElementById("greenSec").offsetHeight,
+      creatTop: document.getElementById("creatSec").offsetTop, creatH: document.getElementById("creatSec").offsetHeight,
       goldTop: document.getElementById("goldSec").offsetTop, goldH: document.getElementById("goldSec").offsetHeight,
       diveTop: diveWrap.offsetTop, riverTop: wrap.offsetTop,
       stillTop: stillSec.offsetTop, stillH: stillSec.offsetHeight, featTop: featSec.offsetTop, noirTop: noirWrap.offsetTop,
@@ -2023,6 +2034,35 @@
       var spos = spp * (stillPool.length - 1), si2 = Math.floor(spos), sf = spos - si2;
       if(sf > 0.72 && si2 < stillPool.length - 1) setStill(si2, (sf - 0.72) / 0.28);
       else setStill(si2);
+    }
+    // v7.12 animals: the prints hop as they pass through the view —
+    // ぴょんぴょん, a pure function of scroll position like everything
+    // else in this engine. Each print runs its own seeded count of
+    // raised-cosine hops across its passage, leaning a little at the
+    // top of each hop; an envelope holds it exactly at rest while it
+    // enters and while it leaves, so the chapter starts and ends
+    // standing still and every print lands back on its laid-out spot.
+    // The transform rides on .ph (the photo) only — the card, the
+    // caption and the reveal spring on .tile are untouched. Writes
+    // are change-only and quantised; reduced motion keeps them still.
+    if(hopTiles.length && y + vh > L.creatTop - vh && y < L.creatTop + L.creatH + vh){
+      for(var hi = 0; hi < hopTiles.length; hi++){
+        var hp = hopTiles[hi], htr;
+        if(hp._l !== L){ hp._l = L; hp.absTop = null; }
+        if(hp.absTop == null){ hp.absTop = hp.tile.getBoundingClientRect().top + y; hp.h = hp.tile.offsetHeight; }
+        if(reduced){ htr = "none"; }
+        else {
+          var pp = clamp01((y + vh - hp.absTop)/((hp.h || 1) + vh));
+          var env = smooth(clamp01((pp - 0.05)/0.15)) * smooth(clamp01((0.95 - pp)/0.15));
+          var bb = 0.5 - 0.5 * Math.cos(6.2832 * (pp * hp.cyc + hp.ph0));
+          var lift = bb * env;
+          var amp = Math.max(8, Math.min(20, (hp.h || 160) * 0.07));
+          var ty = Math.round(-lift * amp * 2) / 2;
+          var rr = Math.round(hp.dir * lift * 2.4 * 10) / 10;
+          htr = (ty === 0 && rr === 0) ? "none" : "translateY(" + ty.toFixed(1) + "px) rotate(" + rr.toFixed(1) + "deg)";
+        }
+        if(hp._tr !== htr){ hp.ph.style.transform = htr; hp._tr = htr; }
+      }
     }
     // noir: panels snap one at a time, like prints being flipped (Baum)
     if(y > L.noirTop - vh*1.2 && y < L.noirTop + L.noirSpan + vh*0.4){
