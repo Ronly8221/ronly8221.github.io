@@ -288,11 +288,16 @@
      clusters, a few rest on the ground as fallen leaves. v7.7 adds the
      scroll-linked depth shuffle: each print's depth pulses forward at
      its seeded moment in its tree's scroll window (see applyScroll).
-     Prints keep their full frame and aspect — no leaf-shaped masks, no
-     cover-cropping. The canopy wrapper sways with the scroll (a pure
-     function of scroll position, set in applyScroll); reduced motion
-     flattens it. Captions step aside here — the lightbox still names
-     every frame. */
+     v7.9: the grove becomes a FOREST — the prints wear a leaf
+     silhouette (a display mask on the chapter surface only, generated
+     per print in buildGrove; the lightbox still shows the full
+     rectangular frame, and no image file is ever altered), drawn far
+     trees stand hazier behind the photo trees, dark near giants frame
+     the wide stage edges, a shadowed floor with undergrowth runs along
+     the bases, and dappled light shifts with the scroll. The canopy
+     wrapper sways with the scroll (a pure function of scroll position,
+     set in applyScroll); reduced motion flattens it. Captions step
+     aside here — the lightbox still names every frame. */
   #greenSec .masonry{display:block;}
   .grove-stage{position:relative; width:100%;}
   .grove-ground{position:absolute; left:0; right:0; bottom:0; height:30px;
@@ -300,9 +305,21 @@
   .grove-tree{position:absolute;}
   .grove-wood{position:absolute; left:0; top:0; display:block;}
   .grove-canopy{position:absolute; left:0; top:0; width:100%; height:100%; will-change:transform;}
-  #greenSec .tile{position:absolute; margin:0; padding:0; border-radius:0; background:transparent; box-shadow:none;}
+  #greenSec .tile{position:absolute; margin:0; padding:0; border-radius:0; background:transparent; box-shadow:none;
+    filter:drop-shadow(0 12px 13px rgba(25,23,19,.20));}
   #greenSec .tile .cap{display:none;}
-  #greenSec .tile .ph{border-radius:4px; box-shadow:0 12px 26px rgba(25,23,19,.17), 0 0 0 1px rgba(77,43,33,.16);}
+  #greenSec .tile .ph{border-radius:4px;}
+  /* v7.9 forest scenery: one seeded SVG behind the trees (far stand,
+     haze, floor, undergrowth), dark near giants at the wide edges, and
+     the dappled-light layer above everything (light may touch photos;
+     scenery never takes a click). */
+  .grove-scenery{position:absolute; left:0; top:0; display:block; pointer-events:none;}
+  .grove-near{position:absolute; top:0; display:block; z-index:5; pointer-events:none;}
+  .grove-dapple{position:absolute; inset:0; overflow:hidden; z-index:6; pointer-events:none;}
+  .fx-ray{position:absolute; top:-3%; transform-origin:50% 0; border-radius:50%;
+    background:linear-gradient(to bottom, rgba(255,243,214,.34), rgba(255,243,214,0) 78%);}
+  .fx-patch{position:absolute; border-radius:50%;
+    background:radial-gradient(ellipse at center, rgba(255,243,214,.40), rgba(255,243,214,0) 68%);}
 
   /* ---------- finale ---------- */
   .finale{padding:13svh 22px 15svh;}
@@ -972,8 +989,15 @@
      recursive forks, bark texture clipped to the silhouettes — and
      every print carries a seeded depth pulse for the scroll-linked
      shuffle in applyScroll (the leaves are still the photos; no fake
-     foliage is drawn, per A13). */
+     foliage is drawn, per A13).
+     v7.9: every print also wears a generated leaf silhouette (a
+     display mask on this surface only — see leafClip), and a seeded
+     forest pass behind/around the trees (far stand, haze, floor,
+     undergrowth, near giants, dappled light) turns the grove into a
+     forest you move through. Placement, tiers and the depth shuffle
+     are untouched. */
   var groveCanopies = [];
+  var forestFx = null; // v7.9: dappled-light layer registered by buildGrove
   function groveRnd(seed){
     var s = seed >>> 0;
     return function(){
@@ -984,11 +1008,47 @@
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
   }
+  /* v7.9: a leaf outline for one print, generated from its own seeded
+     stream — pointed tip (its x-offset is the vein tilt), widest bulge
+     below the middle, a soft stem notch at the base, and a breath of
+     left/right asymmetry, like a real leaf. Percentages, so the shape
+     follows each print's own aspect. Display mask only: it clips the
+     .ph on the GREEN surface; the photo file and the lightbox frame
+     stay rectangular and untouched. */
+  function leafClip(r){
+    var tilt = (r() * 6 - 3), wide = 84 + r() * 10, bulge = 56 + r() * 10;
+    var notch = 2 + r() * 2.5, asym = (r() * 5 - 2.5), sh = 24 + r() * 6;
+    function P(x, y){ return x.toFixed(1) + "% " + y.toFixed(1) + "%"; }
+    return "polygon(" + [
+      P(47.5, 100),
+      P(50 + tilt * 0.3, 100 - notch),
+      P(52.5, 100),
+      P(50 + wide * 0.34, 93),
+      P(50 + wide * 0.50, bulge + 13),
+      P(50 + wide * 0.52 + asym, bulge),
+      P(50 + wide * 0.44, bulge - 19),
+      P(50 + wide * 0.31, sh),
+      P(50 + wide * 0.16, 11),
+      P(50 + tilt, 1),
+      P(50 - wide * 0.16 + tilt * 0.6, 11),
+      P(50 - wide * 0.31, sh),
+      P(50 - wide * 0.44 - asym, bulge - 19),
+      P(50 - wide * 0.52, bulge),
+      P(50 - wide * 0.50, bulge + 13),
+      P(50 - wide * 0.34, 93)
+    ].join(", ") + ")";
+  }
   function buildGrove(mz, list, sink){
     var W = mz.clientWidth || (window.innerWidth - 44);
     var rowMode = W >= 700;
     var nTrees = rowMode ? (W >= 1600 ? 4 : 3) : 3;
-    var treeW = rowMode ? W / nTrees : W;
+    // v7.9: on wide layouts the photo trees stand in the middle of the
+    // stage and two dark near giants frame the outer edges (drawn in
+    // the forest pass below); tree heights still come from the full W,
+    // so the chapter's length does not move.
+    var marginW = rowMode ? Math.round(W * 0.07) : 0;
+    var treeW = rowMode ? (W - marginW * 2) / nTrees : W;
+    var forestSlots = [];
     var skyS = [0.95, 1.05, 0.98, 1.02];
     var treeHBase = rowMode ? Math.min(1020, Math.max(700, W * 0.62)) : Math.round(W * 1.26);
     var treeHs = [], stageH = 0;
@@ -1010,10 +1070,11 @@
     for(var ti = 0; ti < nTrees; ti++){
       var chunk = canopyList.slice(ti * per, (ti + 1) * per);
       var treeH = treeHs[ti];
+      var tx = rowMode ? marginW + ti * treeW : 0, ty = rowMode ? stageH - treeH : yOff;
+      forestSlots.push({ tx: tx, ty: ty, w: treeW, h: treeH, ground: ty + treeH - 26 });
       if(!chunk.length){ if(!rowMode) yOff += treeH; continue; }
       var rnd = groveRnd(7301 + ti * 131);
       var tree = el("div", "grove-tree");
-      var tx = rowMode ? ti * treeW : 0, ty = rowMode ? stageH - treeH : yOff;
       if(!rowMode) yOff += treeH;
       tree.style.left = tx.toFixed(0) + "px"; tree.style.top = ty.toFixed(0) + "px";
       tree.style.width = treeW.toFixed(0) + "px"; tree.style.height = treeH.toFixed(0) + "px";
@@ -1245,7 +1306,7 @@
       // the sink order are exactly as before. v7.7: every print also
       // registers as a depth leaf for the scroll-linked shuffle.
       var treeLeaves = [];
-      chunk.forEach(function(p){
+      chunk.forEach(function(p, ci2){
         var s = null;
         slots.forEach(function(q){ if(q.p === p) s = q; });
         var made = makeTile(p, sink);
@@ -1254,6 +1315,7 @@
         made.tile.style.top = (s.y - s.h / 2).toFixed(0) + "px";
         made.tile.style.zIndex = String(s.z);
         made.ph.style.transform = "rotate(" + s.rot.toFixed(1) + "deg)";
+        made.ph.style.clipPath = leafClip(groveRnd(8181 + ti * 613 + ci2 * 7));
         canopy.appendChild(made.tile);
         treeLeaves.push({ tile: made.tile, ph: made.ph, rot: s.rot, baseZ: s.z, t0: 0.5, dx: 0, dy: 0, sph: 0, sfq: 3, _z: s.z, _tr: null });
       });
@@ -1273,6 +1335,7 @@
         madeF.tile.style.zIndex = "60";
         var frot = frnd() * 30 - 15;
         madeF.ph.style.transform = "rotate(" + frot.toFixed(1) + "deg)";
+        madeF.ph.style.clipPath = leafClip(groveRnd(8181 + ti * 613 + 401));
         stage.appendChild(madeF.tile);
         treeLeaves.push({ tile: madeF.tile, ph: madeF.ph, rot: frot, baseZ: 60, t0: 0.5, dx: 0, dy: 0, sph: 0, sfq: 3, _z: 60, _tr: null });
       }
@@ -1294,6 +1357,155 @@
       });
       groveCanopies.push({ el: canopy, phase: ti * 1.7, amp: 1.05 + (ti % 3) * 0.18, leaves: treeLeaves, h: treeH, absTop: null, _l: null });
     }
+    /* ---------- v7.9: the grove becomes a forest ----------
+       One seeded scenery pass behind the photo trees: a farther stand
+       of smaller, hazier drawn trees whose canopies overlap the sky
+       behind the photo canopies, a cream haze band between the layers,
+       a shadowed forest floor with undergrowth silhouettes along each
+       base, and (stacked layouts) a dark framing trunk behind one edge
+       of each band. On wide layouts two near giants — darker and
+       larger than the photo trees, cropped by the stage edges — frame
+       the stand from the foreground margins. Above everything, the
+       dappled light: rays through the canopy and pools on the floor,
+       whose scroll-shift is written in applyScroll (a pure function of
+       chapter progress, like every other motion here). Drawn
+       vegetation is structure only — the foliage content is still the
+       photos themselves (A13); no drawn leaf cluster ever covers one. */
+    (function buildForest(){
+      var NS = "http://www.w3.org/2000/svg";
+      var sc = document.createElementNS(NS, "svg");
+      sc.setAttribute("class", "grove-scenery");
+      sc.setAttribute("width", W.toFixed(0)); sc.setAttribute("height", stageH.toFixed(0));
+      sc.setAttribute("viewBox", "0 0 " + W.toFixed(0) + " " + stageH.toFixed(0));
+      var sp = [];
+      sp.push('<defs>'
+        + '<radialGradient id="hazeG"><stop offset="0" stop-color="#FFF8EB" stop-opacity=".5"/><stop offset=".55" stop-color="#FFF8EB" stop-opacity=".26"/><stop offset="1" stop-color="#FFF8EB" stop-opacity="0"/></radialGradient>'
+        + '<linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4D2B21" stop-opacity=".05"/><stop offset="1" stop-color="#3A2016" stop-opacity=".34"/></linearGradient>'
+        + '</defs>');
+      if(rowMode && forestSlots.length){
+        var maxH = 0; forestSlots.forEach(function(fq){ maxH = Math.max(maxH, fq.h); });
+        sp.push('<rect x="0" y="' + (stageH - 26 - maxH * 0.115).toFixed(1) + '" width="' + W.toFixed(0) + '" height="' + (26 + maxH * 0.115 + 2).toFixed(1) + '" fill="url(#floorG)"/>');
+      }
+      forestSlots.forEach(function(fs2, ti2){
+        var fr = groveRnd(4242 + ti2 * 271);
+        var base = fs2.ground; // stage y of this slot's ground line
+        function farTree(cxF, fH, op){
+          // the far stand roots on a raised horizon line, not on the
+          // near ground — that lift, the smaller mass held high, and
+          // the low opacity are what make it read as distance
+          var fb = base - fs2.h * 0.16;
+          var tw = fs2.w * 0.026 * (fH / fs2.h) + 2.5;
+          var ccy2 = fb - fH + fH * 0.26, lean = (fr() * 10 - 5);
+          var g = [];
+          for(var ei = 0; ei < 5; ei++){
+            var ea = (ei / 5) * Math.PI * 2 + fr() * 0.7;
+            var er = fH * (0.13 + fr() * 0.07);
+            g.push('<ellipse cx="' + (cxF + Math.cos(ea) * fH * 0.11).toFixed(1) + '" cy="' + (ccy2 + Math.sin(ea) * fH * 0.06).toFixed(1) + '" rx="' + er.toFixed(1) + '" ry="' + (er * 0.78).toFixed(1) + '"/>');
+          }
+          g.push('<ellipse cx="' + cxF.toFixed(1) + '" cy="' + ccy2.toFixed(1) + '" rx="' + (fH * 0.20).toFixed(1) + '" ry="' + (fH * 0.155).toFixed(1) + '"/>');
+          return '<path d="M ' + (cxF - tw).toFixed(1) + ' ' + fb.toFixed(1)
+            + ' Q ' + (cxF - tw * 0.4 + lean).toFixed(1) + ' ' + (fb - fH * 0.5).toFixed(1) + ', ' + (cxF - tw * 0.35).toFixed(1) + ' ' + (ccy2 + fH * 0.10).toFixed(1)
+            + ' L ' + (cxF + tw * 0.35).toFixed(1) + ' ' + (ccy2 + fH * 0.10).toFixed(1)
+            + ' Q ' + (cxF + tw * 0.4 + lean).toFixed(1) + ' ' + (fb - fH * 0.5).toFixed(1) + ', ' + (cxF + tw).toFixed(1) + ' ' + fb.toFixed(1) + ' Z" fill="#3A2016" fill-opacity="' + (op + 0.10).toFixed(2) + '"/>'
+            + '<g fill="#4D2B21" fill-opacity="' + op.toFixed(2) + '">' + g.join("") + '</g>';
+        }
+        var side = ti2 % 2 ? -1 : 1;
+        sp.push(farTree(fs2.tx + fs2.w * (0.5 + side * (0.38 + fr() * 0.09)), fs2.h * (0.46 + fr() * 0.11), 0.30));
+        if(fr() < 0.75) sp.push(farTree(fs2.tx + fs2.w * (0.5 - side * (0.42 + fr() * 0.07)), fs2.h * (0.32 + fr() * 0.09), 0.24));
+        // haze between the far stand and the photo trees — a soft
+        // radial pool, no hard edges to betray the layer boundary
+        sp.push('<ellipse cx="' + (fs2.tx + fs2.w * 0.5).toFixed(1) + '" cy="' + (base - fs2.h * 0.30).toFixed(1) + '" rx="' + (fs2.w * 0.58).toFixed(1) + '" ry="' + (fs2.h * 0.19).toFixed(1) + '" fill="url(#hazeG)"/>');
+        // stacked layouts: a dark framing trunk behind one band edge
+        if(!rowMode){
+          var exx = (ti2 % 2 === 0) ? fs2.tx + fs2.w * 0.045 : fs2.tx + fs2.w * 0.955;
+          var ew = fs2.w * 0.052, eTop = fs2.ty + fs2.h * 0.06, eBot = fs2.ty + fs2.h;
+          sp.push('<path d="M ' + (exx - ew).toFixed(1) + ' ' + eBot.toFixed(1)
+            + ' Q ' + (exx - ew * 0.3).toFixed(1) + ' ' + (fs2.ty + fs2.h * 0.45).toFixed(1) + ', ' + (exx - ew * 0.2).toFixed(1) + ' ' + eTop.toFixed(1)
+            + ' L ' + (exx + ew * 0.2).toFixed(1) + ' ' + eTop.toFixed(1)
+            + ' Q ' + (exx + ew * 0.3).toFixed(1) + ' ' + (fs2.ty + fs2.h * 0.45).toFixed(1) + ', ' + (exx + ew).toFixed(1) + ' ' + eBot.toFixed(1) + ' Z" fill="#241610" fill-opacity=".78"/>');
+        }
+        // the forest floor for this slot, then undergrowth along its base
+        var floorTop = base - fs2.h * 0.115;
+        sp.push('<rect x="' + fs2.tx.toFixed(0) + '" y="' + floorTop.toFixed(1) + '" width="' + fs2.w.toFixed(0) + '" height="' + (fs2.ty + fs2.h - floorTop + 2).toFixed(1) + '" fill="url(#floorG)"/>');
+        var ur = groveRnd(909 + ti2 * 389);
+        var nU = 4 + Math.floor(ur() * 3);
+        for(var ui = 0; ui < nU; ui++){
+          var ux = fs2.tx + 14 + ur() * (fs2.w - 28), uy = base + 3 + ur() * 8, uk = ur();
+          var uo = (0.45 + ur() * 0.3).toFixed(2), us = 0.7 + ur() * 0.9;
+          if(uk < 0.42){ // fern: fanning fronds
+            var nf = 5 + Math.floor(ur() * 3), fr2 = [];
+            for(var ffi = 0; ffi < nf; ffi++){
+              var fa = -Math.PI * (0.14 + 0.72 * (ffi / (nf - 1)));
+              var fl = (30 + ur() * 26) * us;
+              fr2.push('<path d="M ' + ux.toFixed(1) + ' ' + uy.toFixed(1) + ' Q ' + (ux + Math.cos(fa) * fl * 0.5).toFixed(1) + ' ' + (uy + Math.sin(fa) * fl * 0.62 - 3).toFixed(1) + ', ' + (ux + Math.cos(fa) * fl).toFixed(1) + ' ' + (uy + Math.sin(fa) * fl * 0.82).toFixed(1) + '"/>');
+            }
+            sp.push('<g fill="none" stroke="#2A1D17" stroke-opacity="' + uo + '" stroke-width="' + (2.2 * us).toFixed(1) + '" stroke-linecap="round">' + fr2.join("") + '</g>');
+          } else if(uk < 0.72){ // sapling: a young trunk with two limbs
+            var sh2 = (44 + ur() * 30) * us, sl = (ur() * 14 - 7);
+            sp.push('<g fill="none" stroke="#2A1D17" stroke-opacity="' + uo + '" stroke-width="' + (2.6 * us).toFixed(1) + '" stroke-linecap="round"><path d="M ' + ux.toFixed(1) + ' ' + uy.toFixed(1) + ' Q ' + (ux + sl * 0.4).toFixed(1) + ' ' + (uy - sh2 * 0.55).toFixed(1) + ', ' + (ux + sl).toFixed(1) + ' ' + (uy - sh2).toFixed(1) + '"/><path d="M ' + (ux + sl * 0.5).toFixed(1) + ' ' + (uy - sh2 * 0.5).toFixed(1) + ' L ' + (ux + sl - 13 * us).toFixed(1) + ' ' + (uy - sh2 * 0.78).toFixed(1) + '"/><path d="M ' + (ux + sl * 0.7).toFixed(1) + ' ' + (uy - sh2 * 0.72).toFixed(1) + ' L ' + (ux + sl + 12 * us).toFixed(1) + ' ' + (uy - sh2 * 0.95).toFixed(1) + '"/></g>');
+          } else { // bush: a scalloped mound
+            var bw = (30 + ur() * 30) * us, bh = bw * (0.42 + ur() * 0.14), bpts = [];
+            for(var bi = 0; bi <= 5; bi++){
+              bpts.push((bi ? " L " : "M ") + (ux - bw / 2 + bw * (bi / 5)).toFixed(1) + " " + (uy - Math.sin(Math.PI * (bi / 5)) * bh * (0.8 + ur() * 0.35)).toFixed(1));
+            }
+            sp.push('<path d="' + bpts.join("") + ' L ' + (ux + bw / 2).toFixed(1) + ' ' + uy.toFixed(1) + ' Z" fill="#332016" fill-opacity="' + uo + '"/>');
+          }
+        }
+      });
+      sc.innerHTML = sp.join("");
+      var firstTree = stage.querySelector(".grove-tree");
+      if(firstTree) stage.insertBefore(sc, firstTree); else stage.appendChild(sc);
+      // near giants (wide layouts): darker and larger than the photo
+      // trees, cropped by the stage edges, standing in the margins the
+      // photo slots vacated — their canopies hug the top-outer corners
+      if(rowMode && marginW > 0){
+        [-1, 1].forEach(function(sd){
+          var nr = groveRnd(sd < 0 ? 606 : 707);
+          var nw = marginW + treeW * 0.17, nh = stageH;
+          var nsvg = document.createElementNS(NS, "svg");
+          nsvg.setAttribute("class", "grove-near");
+          nsvg.setAttribute("width", nw.toFixed(0)); nsvg.setAttribute("height", nh.toFixed(0));
+          nsvg.setAttribute("viewBox", "0 0 " + nw.toFixed(0) + " " + nh.toFixed(0));
+          if(sd < 0) nsvg.style.left = "0"; else { nsvg.style.right = "0"; nsvg.style.transform = "scaleX(-1)"; }
+          var bx = nw * 0.34, bw0 = nw * 0.52, np2 = [];
+          for(var ni = 0; ni < 6; ni++){
+            var na = nr() * Math.PI * 2, ner = nh * (0.07 + nr() * 0.06);
+            np2.push('<ellipse cx="' + (nw * 0.18 + Math.cos(na) * nw * 0.35).toFixed(1) + '" cy="' + (nh * 0.075 + Math.sin(na) * nh * 0.05).toFixed(1) + '" rx="' + ner.toFixed(1) + '" ry="' + (ner * 0.8).toFixed(1) + '"/>');
+          }
+          nsvg.innerHTML = '<path d="M ' + (bx - bw0 / 2).toFixed(1) + ' ' + nh.toFixed(1)
+            + ' Q ' + (bx - bw0 * 0.16).toFixed(1) + ' ' + (nh * 0.55).toFixed(1) + ', ' + (bx - bw0 * 0.10).toFixed(1) + ' ' + (nh * 0.10).toFixed(1)
+            + ' L ' + (bx + bw0 * 0.10).toFixed(1) + ' ' + (nh * 0.10).toFixed(1)
+            + ' Q ' + (bx + bw0 * 0.16).toFixed(1) + ' ' + (nh * 0.55).toFixed(1) + ', ' + (bx + bw0 / 2).toFixed(1) + ' ' + nh.toFixed(1) + ' Z" fill="#241610"/>'
+            + '<path d="M ' + bx.toFixed(1) + ' ' + (nh * 0.14).toFixed(1) + ' Q ' + (nw * 0.45).toFixed(1) + ' ' + (nh * 0.09).toFixed(1) + ', ' + (nw * 0.62).toFixed(1) + ' ' + (nh * 0.085).toFixed(1) + '" fill="none" stroke="#241610" stroke-width="' + (nw * 0.09).toFixed(1) + '" stroke-linecap="round"/>'
+            + '<g fill="#241610" fill-opacity=".94">' + np2.join("") + '</g>';
+          stage.appendChild(nsvg);
+        });
+      }
+      // dappled light （木漏れ日）: seeded rays + floor pools; the
+      // scroll-linked shift itself is written in applyScroll
+      var dap = el("div", "grove-dapple");
+      var dr = groveRnd(31337), rays = [], patches = [];
+      for(var ri = 0; ri < 3; ri++){
+        var ray = el("div", "fx-ray");
+        ray.style.left = (W * (0.16 + ri * 0.24) + dr() * W * 0.08).toFixed(0) + "px";
+        ray.style.width = (90 + dr() * 80).toFixed(0) + "px";
+        ray.style.height = (stageH * 0.66).toFixed(0) + "px";
+        ray.style.transform = "rotate(" + (9 + dr() * 6).toFixed(1) + "deg)";
+        dap.appendChild(ray);
+        rays.push({ el: ray, ph: dr() * 6.28, _o: null });
+      }
+      for(var pi2 = 0; pi2 < 5; pi2++){
+        var pat = el("div", "fx-patch");
+        var pw = 130 + dr() * 150;
+        pat.style.width = pw.toFixed(0) + "px"; pat.style.height = (pw * 0.34).toFixed(0) + "px";
+        pat.style.left = (dr() * Math.max(1, W - pw)).toFixed(0) + "px";
+        pat.style.top = (stageH - 42 - dr() * 74).toFixed(0) + "px";
+        dap.appendChild(pat);
+        patches.push({ el: pat, ph: dr() * 6.28, amp: 6 + dr() * 7, _t: null });
+      }
+      stage.appendChild(dap);
+      forestFx = { rays: rays, patches: patches, done: false };
+    })();
   }
 
   function buildShelves(mz, list, sink){
@@ -1632,6 +1844,29 @@
           }
           if(lf._tr !== ltr){ lf.ph.style.transform = ltr; lf._tr = ltr; }
           if(lf._z !== lz){ lf.tile.style.zIndex = String(lz); lf._z = lz; }
+        }
+        // v7.9: the dappled light breathes with the same chapter
+        // progress — rays wax and wane, the floor pools drift a few
+        // px. Change-only, quantised; reduced motion leaves the
+        // light still. Pure function of wp, so step mode agrees.
+        if(forestFx){
+          if(reduced){
+            if(!forestFx.done){ forestFx.done = true;
+              forestFx.rays.forEach(function(r2){ r2.el.style.opacity = ".8"; });
+              forestFx.patches.forEach(function(p2){ p2.el.style.transform = "none"; });
+            }
+          } else {
+            forestFx.rays.forEach(function(r2){
+              var ro = Math.round((0.55 + 0.45 * Math.sin(wp * 3.14 + r2.ph)) * 100) / 100;
+              if(r2._o !== ro){ r2.el.style.opacity = ro.toFixed(2); r2._o = ro; }
+            });
+            forestFx.patches.forEach(function(p2){
+              var px2 = Math.round(Math.sin(wp * 6.283 + p2.ph) * p2.amp * 2) / 2;
+              var py2 = Math.round(Math.cos(wp * 4.4 + p2.ph) * 5) / 2;
+              var pt = "translate(" + px2.toFixed(1) + "px," + py2.toFixed(1) + "px)";
+              if(p2._t !== pt){ p2.el.style.transform = pt; p2._t = pt; }
+            });
+          }
         }
       }
     }
