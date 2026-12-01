@@ -3,44 +3,64 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ronly — Two Doors · ronly8221.github.io</title>
-<meta name="description" content="The entrance to Ronly's two worlds: ARCADE, a game collection, and ALL THE PHOTOS, a Christopher Studio photo wall.">
-<!-- Display type: Bricolage Grotesque (the ONE deliberate external asset).
-     Everything else in this file is self-contained. If the font fails,
-     the fallback stack (Archivo Black → system) still carries the page. -->
+<title>Christopher Studio — Two Rooms · ronly8221.github.io</title>
+<meta name="description" content="Christopher Studio: the front door. Room 01 — ARCADE, a planet of games. Room 02 — ALL THE PHOTOS, a wall of photographs.">
+<!-- Display type: Bricolage Grotesque + IBM Plex Mono for studio labels
+     (the ONE deliberate external asset class: Google Fonts).
+     Everything else in this file is self-contained. If the fonts fail,
+     the fallback stacks still carry the page. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
-   RONLY8221.GITHUB.IO — PORTAL / TWO DOORS
-   Locked palette (photo-wall v7 system, user-decided 2026-11-30):
-     ground #FFF8EB · anchor #4D2B21 · ink #2A1D17
-     pop    #FF7C80 (one pop colour, rationed)
-     dark   #211511 · warm cream #E9DFC8
+   CHRISTOPHER STUDIO — PORTAL / FRONT DOOR (2026-11-30 redesign)
+   The front door of a working creative studio: signage plate,
+   front desk, a room directory, and two studio rooms —
+   ROOM 01 ARCADE (the game room) and ROOM 02 ALL THE PHOTOS
+   (the darkroom & gallery).
+
+   Studio palette (THIS PAGE ONLY, user-directed 2026-11-30):
+     paper    #EFEAE0  warm studio paper / cyclorama white
+     print    #F7F3EA  print white, light surfaces
+     mat      #DED5C0  mat board, warm neutral panel
+     ink      #191B1D  matte charcoal ink (text, borders)
+     char     #232529  backdrop charcoal (dark surfaces)
+     graphite #33373D  secondary dark
+     muted    #5C574C  warm graphite (secondary text on light)
+     accent   #B53A17  safelight vermilion — ONE accent, rationed
+     accent-d #9E2F12  accent for small text on light
    No other colours anywhere. Translucency is expressed only as
    rgba() of these exact palette colours.
+   Contrast (checked): ink/paper 14.4 · muted/paper 6.0 ·
+   paper/char 12.8 · white/accent 5.9 · accent/paper 4.9.
+
    Motion: shared spring family (easeOutBack, c≈1.35) — the
-   MOTION LAB / BN-492 pattern. Response budget: press ≤150ms,
-   hover 150–200ms, small-element settle ≈220ms, entrances <1s.
-   Display type: Bricolage Grotesque (webfont, the one external
-   asset). Finish: deliberate imperfections （崩し） — asymmetric
-   card tilt that straightens on hover, one hand-drawn squiggle,
-   one hand-drawn arrow note, washi tape on the PHOTOS card.
+   MOTION LAB / BN-492 pattern. Press ≤150ms, hover 150–200ms,
+   small-element settle ≈220ms, entrance cascade Δt≈70ms.
+   Liquid glass (trial #56): toy-lens SVG refraction on the two
+   door cards (scale 40) and, from the studio round, gentler
+   refraction on the sign plate, badge lens, directory strip,
+   room plates and footer pill (scale 10–18 — text never warps;
+   refraction touches the backdrop only).
    ============================================================ */
 :root{
-  --ground:#FFF8EB;
-  --anchor:#4D2B21;
-  --ink:#2A1D17;
-  --pop:#FF7C80;
-  --dark:#211511;
-  --cream:#E9DFC8;
+  --paper:#EFEAE0;
+  --print:#F7F3EA;
+  --mat:#DED5C0;
+  --ink:#191B1D;
+  --char:#232529;
+  --graphite:#33373D;
+  --muted:#5C574C;
+  --accent:#B53A17;
+  --accent-d:#9E2F12;
   --spring:cubic-bezier(.3,1.35,.45,1);       /* easeOutBack, c≈1.35 */
   --spring-soft:cubic-bezier(.3,1.18,.45,1);
   --press:cubic-bezier(.25,.9,.3,1);
-  --r-lg:28px;
-  --r-md:20px;
+  --r-lg:26px;
+  --r-md:18px;
   --display:"Bricolage Grotesque","Archivo Black","Avenir Next","Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scrollbar-gutter:stable}
@@ -48,108 +68,162 @@ html,body{overflow-x:hidden}
 body{
   font-family:"Avenir Next","Trebuchet MS","Segoe UI",system-ui,-apple-system,sans-serif;
   color:var(--ink);
-  background-color:var(--ground);
-  /* halftone (網点) — paper surface only, never over imagery */
-  background-image:radial-gradient(rgba(77,43,33,.13) 1.3px, transparent 1.45px);
-  background-size:22px 22px;
+  background-color:var(--paper);
+  /* worktable graph paper + a soft studio spotlight from top centre.
+     Paper cues only — never over the door artwork. */
+  background-image:
+    radial-gradient(ellipse 90% 46% at 50% -6%, rgba(247,243,234,.95), rgba(247,243,234,0) 62%),
+    linear-gradient(rgba(25,27,29,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(25,27,29,.055) 1px, transparent 1px);
+  background-size:100% 100%, 26px 26px, 26px 26px;
   min-height:100svh;
   display:flex;
   flex-direction:column;
   -webkit-font-smoothing:antialiased;
 }
-::selection{background:var(--pop);color:var(--dark)}
+::selection{background:var(--accent);color:var(--print)}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--pop);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:3px solid var(--accent-d);outline-offset:3px;border-radius:6px}
 
-/* ---------- entrance reveal: phase-lag cascade Δt≈70ms, cap ≈300ms ---------- */
+/* ---------- entrance reveal: phase-lag cascade Δt≈70ms ---------- */
 .rv{opacity:0;animation:rise .55s var(--spring) forwards;animation-delay:var(--d,0s)}
 @keyframes rise{
   from{opacity:0;transform:translateY(16px) scale(.985)}
   to{opacity:1;transform:translateY(0) scale(1)}
 }
 
-/* ---------- header ---------- */
-header{
+/* ---------- studio signage plate (glass) ---------- */
+.signbar{
+  position:relative;
+  display:flex;align-items:center;justify-content:space-between;gap:14px 22px;flex-wrap:wrap;
+  padding:15px clamp(20px,4.5vw,54px) 16px;
+  background:linear-gradient(165deg, rgba(35,37,41,.82), rgba(35,37,41,.74));
+  -webkit-backdrop-filter:blur(7px) saturate(1.03);
+  backdrop-filter:blur(7px) saturate(1.03);
+  border-bottom:3px solid var(--ink);
+  color:var(--paper);
+  box-shadow:0 10px 26px rgba(25,27,29,.22);
+}
+.signbar::after{ /* a thin safelight line under the sign, like a darkroom door seal */
+  content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:var(--accent);
+}
+.sign-name{
+  font-weight:900;letter-spacing:.3em;font-size:clamp(14px,2.2vw,18px);
+  color:var(--print);white-space:nowrap;
+}
+.sign-name .amp{color:var(--accent)}
+.sign-sub{
+  font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.22em;
+  color:var(--mat);white-space:nowrap;
+}
+.sign-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sign-jp{
+  font-size:11px;letter-spacing:.3em;color:var(--print);
+  border:1.5px solid var(--mat);border-radius:999px;padding:3px 10px 4px;white-space:nowrap;
+}
+.lamp{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);
+  font-size:10.5px;font-weight:700;letter-spacing:.22em;color:var(--print);white-space:nowrap}
+.lamp .bulb{width:9px;height:9px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 0 3px rgba(181,58,23,.3);flex:none}
+
+/* ---------- sub-header: the address line ---------- */
+.subhead{
   display:flex;align-items:center;justify-content:space-between;gap:16px;
-  padding:20px clamp(20px,4.5vw,54px) 4px;
+  padding:13px clamp(20px,4.5vw,54px) 0;
+  font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.2em;color:var(--muted);
 }
-.wordmark{display:flex;align-items:baseline;gap:12px;min-width:0}
-.wordmark .wm-name{
-  font-weight:900;letter-spacing:.14em;font-size:15px;color:var(--anchor);
-  white-space:nowrap;
-}
-.wordmark .wm-jp{
-  font-size:11px;letter-spacing:.3em;color:var(--anchor);
-  border:1.5px solid var(--anchor);border-radius:999px;padding:3px 10px 4px;
-  white-space:nowrap;
-}
-.head-note{
-  font-size:11px;letter-spacing:.24em;color:var(--anchor);text-align:right;
-  white-space:nowrap;
-}
-.head-note b{color:var(--ink)}
+.subhead b{color:var(--ink)}
+.subhead .r{text-align:right;white-space:nowrap}
 
 /* ---------- stage / headline ---------- */
 .stage{
   flex:1;display:flex;flex-direction:column;justify-content:center;
-  width:min(1220px,100%);margin:0 auto;
-  padding:clamp(10px,2.5vh,26px) clamp(20px,4.5vw,54px) 8px;
+  width:min(1240px,100%);margin:0 auto;
+  padding:clamp(12px,2.5vh,26px) clamp(20px,4.5vw,54px) 10px;
   position:relative;
 }
 .eyebrow{
   display:flex;align-items:center;gap:12px;
-  font-size:12px;font-weight:800;letter-spacing:.34em;color:var(--anchor);
+  font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.3em;color:var(--accent-d);
 }
-.eyebrow::before{content:"";width:34px;height:3px;border-radius:2px;background:var(--pop)}
-.eyebrow .jp{letter-spacing:.3em;font-weight:600}
+.eyebrow::before{content:"";width:34px;height:3px;border-radius:2px;background:var(--accent)}
+.eyebrow .jp{letter-spacing:.3em;font-weight:600;color:var(--muted)}
 h1{
   margin-top:10px;
   font-family:var(--display);font-optical-sizing:auto;
-  font-size:clamp(56px,10.5vw,124px);
-  line-height:.94;font-weight:800;letter-spacing:-.015em;color:var(--ink);
+  font-size:clamp(50px,9.2vw,112px);
+  line-height:.95;font-weight:800;letter-spacing:-.015em;color:var(--ink);
   text-transform:uppercase;
 }
 h1 .hollow{
   color:transparent;
-  -webkit-text-stroke:3px var(--anchor);
-  text-stroke:3px var(--anchor);
+  -webkit-text-stroke:3px var(--ink);
+  text-stroke:3px var(--ink);
 }
-h1 .dot{color:var(--pop);-webkit-text-stroke:0}
+h1 .dot{color:var(--accent);-webkit-text-stroke:0}
 .lede{
-  margin-top:14px;max-width:56ch;
-  font-size:clamp(14px,1.6vw,16.5px);line-height:1.65;color:var(--anchor);
+  margin-top:14px;max-width:58ch;
+  font-size:clamp(14px,1.6vw,16.5px);line-height:1.65;color:var(--muted);
 }
+.lede b{color:var(--ink)}
 .lede .jp{display:block;margin-top:2px;font-size:12.5px;letter-spacing:.08em}
 
-/* rotating badge (photo-wall P8 grammar) */
+/* rotating badge on a glass lens (photo-wall P8 grammar) */
 .badge{
-  position:absolute;top:clamp(2px,1vh,14px);right:clamp(20px,4.5vw,54px);
+  position:absolute;top:clamp(2px,1vh,12px);right:clamp(20px,4.5vw,54px);
   width:118px;height:118px;pointer-events:none;
 }
-.badge svg{width:100%;height:100%;animation:spin 26s linear infinite}
-.badge .b-ring{fill:none;stroke:var(--anchor);stroke-width:1.6}
+.badge-glass{
+  position:absolute;inset:7px;border-radius:50%;
+  background:rgba(247,243,234,.4);
+  -webkit-backdrop-filter:blur(6px) saturate(1.04);
+  backdrop-filter:blur(6px) saturate(1.04);
+  border:1.5px solid rgba(25,27,29,.5);
+}
+.badge svg{position:relative;width:100%;height:100%;animation:spin 26s linear infinite}
+.badge .b-ring{fill:none;stroke:var(--ink);stroke-width:1.6}
 .badge .b-txt{
-  font-size:12.5px;font-weight:800;letter-spacing:3.5px;fill:var(--anchor);
+  font-size:12.5px;font-weight:800;letter-spacing:3.5px;fill:var(--ink);
   font-family:inherit;text-transform:uppercase;
 }
-.badge .b-dot{fill:var(--pop)}
-.badge .b-core{fill:none;stroke:var(--anchor);stroke-width:1.6}
+.badge .b-dot{fill:var(--accent)}
+.badge .b-core{fill:none;stroke:var(--ink);stroke-width:1.6}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* ---------- cards grid ---------- */
+/* ---------- front desk: room directory strip (glass) ---------- */
+.desk{
+  margin-top:clamp(16px,2.6vh,26px);
+  display:flex;align-items:center;gap:10px 26px;flex-wrap:wrap;
+  background:rgba(247,243,234,.5);
+  -webkit-backdrop-filter:blur(8px) saturate(1.04);
+  backdrop-filter:blur(8px) saturate(1.04);
+  border:2px solid var(--ink);border-radius:14px;
+  padding:11px 18px 12px;
+  box-shadow:0 8px 20px rgba(25,27,29,.1);
+  font-family:var(--mono);
+}
+.desk .d-label{
+  font-size:10.5px;font-weight:700;letter-spacing:.28em;color:var(--print);
+  background:var(--ink);border-radius:7px;padding:5px 10px 6px;white-space:nowrap;
+}
+.desk .d-item{font-size:11.5px;font-weight:600;letter-spacing:.12em;color:var(--muted);white-space:nowrap}
+.desk .d-item b{color:var(--ink)}
+.desk .d-item .no{color:var(--accent-d);font-weight:700}
+.desk .d-open{margin-left:auto}
+
+/* ---------- doors grid ---------- */
 .doors{
-  margin-top:clamp(20px,3.5vh,36px);
+  margin-top:clamp(18px,3vh,32px);
   display:grid;grid-template-columns:1fr 1fr;
   gap:clamp(20px,3vw,36px);
 }
 
 /* stacked-plate construction: layers separate slightly on hover
-   (exploded / machine-internals grammar) */
+   (exploded / machine-internals grammar, kept from the old door) */
 .card{
   position:relative;display:block;text-decoration:none;
   border-radius:var(--r-lg);
-  --px:0;--py:0;
-  --tilt:0deg;   /* deliberate imperfection （崩し）: each door leans a little */
+  --tilt:0deg;   /* deliberate imperfection: each door leans a little */
 }
 .tilt-a{--tilt:.45deg}
 .tilt-p{--tilt:-.6deg}
@@ -158,12 +232,12 @@ h1 .dot{color:var(--pop);-webkit-text-stroke:0}
   transition:transform .22s var(--spring);
 }
 .plate.back{
-  background:var(--anchor);
+  background:var(--char);
   transform:translate(9px,11px) rotate(calc(.6deg + var(--tilt)));
 }
 .plate.mid{
-  background:var(--cream);
-  border:2px solid var(--anchor);
+  background:var(--mat);
+  border:2px solid var(--ink);
   transform:translate(4px,5px) rotate(calc(.25deg + var(--tilt)));
 }
 .card:hover .plate.back,
@@ -173,30 +247,51 @@ h1 .dot{color:var(--pop);-webkit-text-stroke:0}
 .card-in{
   position:relative;height:100%;
   display:flex;flex-direction:column;
-  border:2.5px solid var(--anchor);border-radius:var(--r-lg);
-  /* glass over the halftone paper (layered texture, A/B profile) */
-  background:linear-gradient(160deg, rgba(255,248,235,.44), rgba(255,248,235,.33));
+  border:2.5px solid var(--ink);border-radius:var(--r-lg);
+  /* liquid glass over the graph paper (clearer tint, studio round) */
+  background:linear-gradient(160deg, rgba(247,243,234,.44), rgba(239,234,224,.33));
   -webkit-backdrop-filter:blur(9px) saturate(1.05);
   backdrop-filter:blur(9px) saturate(1.05);
-  box-shadow:0 18px 34px rgba(42,29,23,.16);
+  box-shadow:0 18px 34px rgba(25,27,29,.16);
   padding:14px 14px 20px;
   transform:rotate(var(--tilt));
   transition:transform .22s var(--spring), box-shadow .2s ease;
 }
 .card:hover .card-in,.card:focus-visible .card-in{
   transform:translateY(-5px) rotate(0deg);   /* straightens up as it lifts */
-  box-shadow:0 26px 44px rgba(42,29,23,.2);
+  box-shadow:0 26px 44px rgba(25,27,29,.2);
 }
 .card:active .card-in{transform:translateY(-1px) scale(.988) rotate(0deg);transition-duration:.12s}
+
+/* room plate: the numbered sign screwed over each door (glass) */
+.roomplate{
+  display:flex;align-items:center;gap:11px;
+  background:rgba(247,243,234,.45);
+  -webkit-backdrop-filter:blur(6px) saturate(1.04);
+  backdrop-filter:blur(6px) saturate(1.04);
+  border:2px solid var(--ink);border-radius:11px;
+  padding:7px 13px 8px;margin-bottom:12px;
+}
+.roomplate .no{
+  font-family:var(--mono);font-size:19px;font-weight:700;letter-spacing:.06em;color:var(--ink);
+  white-space:nowrap;
+}
+.roomplate .no em{font-style:normal;color:var(--accent-d)}
+.roomplate .nm{
+  font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.24em;color:var(--muted);
+  white-space:nowrap;
+}
+.roomplate .pin{margin-left:auto;width:9px;height:9px;border-radius:50%;
+  background:var(--mat);border:2px solid var(--ink);flex:none}
 
 /* corner screw dots */
 .screw{
   position:absolute;width:11px;height:11px;border-radius:50%;
-  background:var(--cream);border:2px solid var(--anchor);z-index:3;
+  background:var(--mat);border:2px solid var(--ink);z-index:3;
 }
 .screw::after{
   content:"";position:absolute;left:50%;top:50%;width:7px;height:2px;
-  background:var(--anchor);border-radius:1px;
+  background:var(--ink);border-radius:1px;
   transform:translate(-50%,-50%) rotate(var(--rot,40deg));
 }
 .screw.tl{top:9px;left:9px;--rot:38deg}
@@ -207,18 +302,18 @@ h1 .dot{color:var(--pop);-webkit-text-stroke:0}
 /* motif windows */
 .motif{
   position:relative;border-radius:var(--r-md);overflow:hidden;
-  border:2.5px solid var(--anchor);
+  border:2.5px solid var(--ink);
 }
 .motif svg{display:block;width:100%;height:auto}
-.motif.dark{background:var(--dark)}
+.motif.dark{background:var(--char)}
 .motif.light{
-  background-color:var(--cream);
-  background-image:radial-gradient(rgba(77,43,33,.10) 1.1px, transparent 1.25px);
+  background-color:var(--mat);
+  background-image:radial-gradient(rgba(25,27,29,.1) 1.1px, transparent 1.25px);
   background-size:16px 16px;
 }
 .motif .float-slow{animation:floaty 7s ease-in-out infinite alternate}
 @keyframes floaty{from{transform:translateY(0)}to{transform:translateY(-4px)}}
-/* orbiting satellite (ambient life) */
+/* orbiting satellite (ambient life — kept) */
 .sat{
   transform-box:view-box;
   transform-origin:200px 158px;
@@ -228,18 +323,26 @@ h1 .dot{color:var(--pop);-webkit-text-stroke:0}
 .twinkle{animation:tw 3.4s ease-in-out infinite alternate}
 @keyframes tw{from{opacity:.35}to{opacity:.95}}
 
+/* specimen label under each motif */
+.spec{
+  display:flex;justify-content:space-between;gap:10px;
+  font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.18em;
+  color:var(--muted);padding:8px 2px 0;
+}
+.spec .s-no{color:var(--accent-d);font-weight:700}
+
 /* card body */
-.card-body{padding:16px 8px 2px;display:flex;flex-direction:column;gap:7px;flex:1}
+.card-body{padding:13px 8px 2px;display:flex;flex-direction:column;gap:7px;flex:1}
 .kick{
   display:flex;align-items:center;gap:10px;
-  font-size:11px;font-weight:800;letter-spacing:.3em;color:var(--anchor);
+  font-size:11px;font-weight:800;letter-spacing:.3em;color:var(--muted);
 }
 .kick .jp{
   letter-spacing:.22em;font-weight:700;color:var(--ink);
-  background:var(--cream);border:1.5px solid var(--anchor);
+  background:var(--mat);border:1.5px solid var(--ink);
   border-radius:999px;padding:2px 9px 3px;font-size:10.5px;
 }
-.kick .rule{flex:1;height:2px;border-radius:1px;background:rgba(77,43,33,.3)}
+.kick .rule{flex:1;height:2px;border-radius:1px;background:rgba(25,27,29,.28)}
 .card h2{
   font-family:var(--display);font-optical-sizing:auto;
   font-size:clamp(34px,4.2vw,50px);font-weight:800;letter-spacing:-.01em;
@@ -247,9 +350,10 @@ h1 .dot{color:var(--pop);-webkit-text-stroke:0}
 }
 .card h2 .thin{
   display:block;font-size:.42em;font-weight:800;letter-spacing:.18em;
-  color:var(--anchor);margin-top:5px;
+  color:var(--muted);margin-top:5px;
 }
-.desc{font-size:13.5px;line-height:1.65;color:var(--anchor);max-width:44ch}
+.desc{font-size:13.5px;line-height:1.65;color:var(--muted);max-width:44ch}
+.desc b{color:var(--ink)}
 .cta{
   margin-top:auto;padding-top:12px;
   display:flex;align-items:center;gap:12px;
@@ -257,103 +361,136 @@ h1 .dot{color:var(--pop);-webkit-text-stroke:0}
 .cta .chip{
   display:inline-flex;align-items:center;gap:9px;
   font-size:12.5px;font-weight:900;letter-spacing:.26em;
-  color:var(--ground);background:var(--anchor);
-  border:2px solid var(--anchor);border-radius:999px;
+  color:var(--print);background:var(--ink);
+  border:2px solid var(--ink);border-radius:999px;
   padding:10px 18px 11px;
   transition:background .18s ease,color .18s ease,transform .13s var(--press);
 }
 .cta .chip svg{width:17px;height:17px;flex:none}
-.cta .chip .arr{stroke:var(--pop);transition:transform .18s var(--spring)}
-.card:hover .cta .chip,.card:focus-visible .cta .chip{background:var(--dark)}
-.card:hover .cta .chip .arr,.card:focus-visible .cta .chip .arr{transform:translateX(4px)}
+.cta .chip .arr{stroke:var(--accent);transition:transform .18s var(--spring)}
+.card:hover .cta .chip,.card:focus-visible .cta .chip{background:var(--accent)}
+.card:hover .cta .chip .arr,.card:focus-visible .cta .chip .arr{transform:translateX(4px);stroke:var(--print)}
 .card:active .cta .chip{transform:scale(.96)}
 .cta .path{
-  font-size:11px;letter-spacing:.14em;color:var(--anchor);
-  font-weight:700;
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--muted);
+  font-weight:600;
 }
 
-/* ---------- hand-drawn imperfections （崩し） — three touches, no more ----------
-   1. a wobbly pop squiggle under one lede phrase
+/* ---------- hand-drawn imperfections — kept, rationed ----------
+   1. a wobbly accent squiggle under one lede phrase
    2. a hand-drawn arrow + casual note beside the ARCADE Enter chip
-   3. washi-tape pieces stuck across the PHOTOS card's top edge          */
+   3. washi-tape pieces stuck across the PHOTOS card's top edge   */
 .annot{position:relative;white-space:nowrap}
 .squig{
   position:absolute;left:-3px;top:calc(100% - .1em);
   width:calc(100% + 6px);height:.32em;overflow:visible;pointer-events:none;
 }
 .squig path{
-  fill:none;stroke:var(--pop);stroke-width:3.4;stroke-linecap:round;
+  fill:none;stroke:var(--accent);stroke-width:3.4;stroke-linecap:round;
 }
 .handnote{
   margin-left:auto;display:flex;align-items:center;gap:7px;flex:none;
   transform:rotate(-4deg);
   font-size:11.5px;font-style:italic;font-weight:700;letter-spacing:.05em;
-  color:var(--anchor);white-space:nowrap;
+  color:var(--muted);white-space:nowrap;
 }
 .handnote .harrow{width:44px;height:21px;flex:none;overflow:visible}
 .handnote .harrow path{
-  fill:none;stroke:var(--anchor);stroke-width:2.4;stroke-linecap:round;
+  fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;
 }
 .tape{
   position:absolute;top:-8px;width:92px;height:24px;z-index:4;pointer-events:none;
-  background-color:rgba(233,223,200,.85);
-  background-image:radial-gradient(rgba(77,43,33,.15) 1px, transparent 1.2px);
+  background-color:rgba(222,213,192,.88);
+  background-image:radial-gradient(rgba(25,27,29,.14) 1px, transparent 1.2px);
   background-size:9px 9px;
   clip-path:polygon(1% 18%, 5% 2%, 93% 5%, 98% 26%, 100% 74%, 95% 98%, 6% 95%, 0% 68%);
-  box-shadow:0 1px 3px rgba(42,29,23,.15);
+  box-shadow:0 1px 3px rgba(25,27,29,.15);
 }
 .tape.t1{left:36px;transform:rotate(-7deg)}
 .tape.t2{right:40px;width:76px;transform:rotate(6deg)}
 @media (max-width:560px){
-  .handnote{display:none}   /* the tilt, tape and squiggle still carry the 崩し on phones */
+  .handnote{display:none}
 }
 
 /* ---------- footer ---------- */
 footer{
   display:flex;align-items:center;justify-content:space-between;gap:14px;
   padding:14px clamp(20px,4.5vw,54px) 20px;
-  font-size:11px;letter-spacing:.22em;color:var(--anchor);font-weight:700;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--muted);font-weight:600;
 }
-footer .f-right{display:flex;align-items:center;gap:9px;white-space:nowrap}
-footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--pop);flex:none}
+footer .f-pill{
+  display:inline-flex;align-items:center;gap:9px;white-space:nowrap;
+  background:rgba(247,243,234,.45);
+  -webkit-backdrop-filter:blur(6px) saturate(1.04);
+  backdrop-filter:blur(6px) saturate(1.04);
+  border:1.5px solid var(--ink);border-radius:999px;padding:6px 13px 7px;color:var(--ink);
+}
+footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
 
 /* ---------- trial #56: liquid glass (hand-rolled SVG refraction) ----------
-   Toy-lens / candy glass for the doors: a springier rim warp than the
-   photo wall's darkroom plate — same technique family, its own character.
-   The displacement filters are built per card by the lg script at the end
-   of the body; everywhere the url() form is not understood — and under
+   Toy-lens / candy glass. Doors keep the strong character (scale 40);
+   the studio round adds gentler lenses for the smaller surfaces —
+   sign plate 14, badge lens 18, directory 16, room plates 12,
+   footer pill 10 — so small text is never near a hard warp.
+   Refraction touches the backdrop only; text is never distorted.
+   The filters are built per element by the lg script at the end of
+   the body; everywhere the url() form is not understood — and under
    reduced transparency below — the plain glass renders unchanged. */
 @supports (backdrop-filter: url("#lgCardA")){
   #cardInA.lg-on{backdrop-filter:url("#lgCardA") blur(9px) saturate(1.05)}
   #cardInP.lg-on{backdrop-filter:url("#lgCardP") blur(9px) saturate(1.05)}
+  #signBar.lg-on{backdrop-filter:url("#lgSign") blur(7px) saturate(1.03)}
+  #badgeGlass.lg-on{backdrop-filter:url("#lgBadge") blur(6px) saturate(1.04)}
+  #deskStrip.lg-on{backdrop-filter:url("#lgDesk") blur(8px) saturate(1.04)}
+  #roomPlateA.lg-on{backdrop-filter:url("#lgRoomA") blur(6px) saturate(1.04)}
+  #roomPlateP.lg-on{backdrop-filter:url("#lgRoomP") blur(6px) saturate(1.04)}
+  #footPill.lg-on{backdrop-filter:url("#lgFoot") blur(6px) saturate(1.04)}
 }
 
-/* ---------- glass fallbacks (deep-study trial #54) ---------- */
+/* ---------- glass fallbacks ---------- */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .card-in{background:var(--ground)}
+  .card-in{background:var(--paper)}
+  .signbar{background:var(--char)}
+  .desk{background:var(--print)}
+  .roomplate{background:var(--mat)}
+  .badge-glass{background:var(--print)}
+  footer .f-pill{background:var(--print)}
 }
 @media (prefers-reduced-transparency:reduce){
-  .card-in{
-    background:var(--ground);
+  .card-in,.signbar,.desk,.roomplate,.badge-glass,footer .f-pill{
     -webkit-backdrop-filter:none;backdrop-filter:none;
   }
-  #cardInA.lg-on,#cardInP.lg-on{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .card-in{background:var(--paper)}
+  .signbar{background:var(--char)}
+  .desk{background:var(--print)}
+  .roomplate{background:var(--print)}
+  .badge-glass{background:var(--print)}
+  footer .f-pill{background:var(--print)}
+  #cardInA.lg-on,#cardInP.lg-on,#signBar.lg-on,#badgeGlass.lg-on,
+  #deskStrip.lg-on,#roomPlateA.lg-on,#roomPlateP.lg-on,#footPill.lg-on{
+    -webkit-backdrop-filter:none;backdrop-filter:none;
+  }
 }
 
 /* ---------- short desktop viewports: compact fit, still one screen ---------- */
 @media (min-width:821px) and (max-height:1000px){
-  header{padding-top:12px}
-  .stage{padding-top:4px}
-  h1{font-size:80px;margin-top:6px}
-  .lede{margin-top:8px;font-size:14.5px;max-width:74ch}
-  .doors{margin-top:18px}
-  .motif{width:min(100%,396px);margin-inline:auto}
-  .card-in{padding:12px 12px 14px}
-  .card-body{padding-top:11px;gap:5px}
-  .card h2{font-size:38px}
-  .desc{font-size:13px;line-height:1.55}
-  .cta{padding-top:8px}
-  footer{padding-top:10px;padding-bottom:14px}
+  .signbar{padding-top:8px;padding-bottom:9px}
+  .subhead{padding-top:8px}
+  .stage{padding-top:2px}
+  h1{font-size:60px;margin-top:4px}
+  .lede{margin-top:6px;font-size:14px;max-width:74ch}
+  .desk{margin-top:10px;padding-top:6px;padding-bottom:7px}
+  .doors{margin-top:12px}
+  .motif{width:min(100%,300px);margin-inline:auto}
+  .card-in{padding:10px 12px}
+  .roomplate{margin-bottom:8px;padding-top:4px;padding-bottom:5px}
+  .roomplate .no{font-size:15px}
+  .spec{padding-top:5px}
+  .card-body{padding-top:8px;gap:4px}
+  .card h2{font-size:34px}
+  .desc{font-size:12.5px;line-height:1.5}
+  .cta{padding-top:6px}
+  footer{padding-top:8px;padding-bottom:10px}
   .badge{width:96px;height:96px}
 }
 
@@ -363,12 +500,14 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--pop);flex:
   .stage{justify-content:flex-start}
   .badge{width:86px;height:86px;top:0}
   .badge .b-txt{font-size:13px}
-  h1{font-size:clamp(52px,17vw,84px)}
-  .head-note{display:none}
+  h1{font-size:clamp(38px,11.2vw,64px);letter-spacing:-.03em}
+  .subhead .r{display:none}
+  .desk .d-item{white-space:normal}
+  .desk .d-open{margin-left:0}
   footer{flex-wrap:wrap}
 }
 @media (max-width:420px){
-  .wordmark .wm-jp{display:none}
+  .sign-sub{display:none}
   .badge{display:none}
 }
 
@@ -386,38 +525,54 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--pop);flex:
 <body>
 <svg class="lg-defs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="lgDefs"></defs></svg>
 
-<header class="rv" style="--d:0s">
-  <div class="wordmark">
-    <span class="wm-name">RONLY8221.GITHUB.IO</span>
-    <span class="wm-jp" lang="ja">入口</span>
-  </div>
-  <p class="head-note">TWO WORLDS · <b>ONE FRONT DOOR</b></p>
+<!-- studio signage plate -->
+<header class="signbar rv" id="signBar" style="--d:0s">
+  <span class="sign-name">CHRISTOPHER STUDIO</span>
+  <span class="sign-sub">PHOTOGRAPHS · GAMES · WEB WORKS</span>
+  <span class="sign-right">
+    <span class="lamp"><span class="bulb" aria-hidden="true"></span>STUDIO OPEN</span>
+    <span class="sign-jp" lang="ja">スタジオ</span>
+  </span>
 </header>
+
+<div class="subhead rv" style="--d:.05s">
+  <span><b>RONLY8221.GITHUB.IO</b> — THE FRONT DOOR</span>
+  <span class="r">EST. 2026 · VANCOUVER, BC → THE WEB</span>
+</div>
 
 <main class="stage">
   <div class="badge rv" style="--d:.14s" aria-hidden="true">
+    <div class="badge-glass" id="badgeGlass"></div>
     <svg viewBox="0 0 120 120">
       <defs>
         <path id="bcirc" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"></path>
       </defs>
       <circle class="b-ring" cx="60" cy="60" r="57"></circle>
       <circle class="b-core" cx="60" cy="60" r="26"></circle>
-      <text class="b-txt"><textPath href="#bcirc">ronly8221.github.io · two doors · </textPath></text>
+      <text class="b-txt"><textPath href="#bcirc">christopher studio · two rooms · </textPath></text>
       <circle class="b-dot" cx="60" cy="60" r="5"></circle>
     </svg>
   </div>
 
-  <p class="eyebrow rv" style="--d:.07s">Portal <span class="jp" lang="ja">玄関</span></p>
-  <h1 class="rv" style="--d:.07s">Two<br><span class="hollow">Doors</span><span class="dot">.</span></h1>
+  <p class="eyebrow rv" style="--d:.07s">Front Desk <span class="jp" lang="ja">受付</span></p>
+  <h1 class="rv" style="--d:.07s">Christopher<br><span class="hollow">Studio</span><span class="dot">.</span></h1>
   <p class="lede rv" style="--d:.14s">
-    Everything Ronly builds on the web lives behind this door — a <span class="annot">planet of games<svg class="squig" viewBox="0 0 170 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 C 25 3, 43 11, 66 6 S 112 3, 136 8 S 160 10, 167 5" vector-effect="non-scaling-stroke"/></svg></span> on the left, a wall of photographs on the right. Pick one.
-    <span class="jp" lang="ja">左はゲームの惑星、右は写真の壁。どちらか一つを選んでください。</span>
+    A small studio on the web, with <span class="annot">two rooms<svg class="squig" viewBox="0 0 170 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 C 25 3, 43 11, 66 6 S 112 3, 136 8 S 160 10, 167 5" vector-effect="non-scaling-stroke"/></svg></span> behind this desk — <b>a planet of games</b> in Room 01, <b>a wall of photographs</b> in Room 02. Pick a room.
+    <span class="jp" lang="ja">Room 01 はゲームの惑星、Room 02 は写真の壁。どちらか一つを選んでください。</span>
   </p>
+
+  <!-- front desk directory -->
+  <div class="desk rv" id="deskStrip" style="--d:.18s" aria-label="Studio directory">
+    <span class="d-label">DIRECTORY</span>
+    <span class="d-item"><span class="no">ROOM 01</span> → <b>ARCADE</b> · THE GAME ROOM</span>
+    <span class="d-item"><span class="no">ROOM 02</span> → <b>ALL THE PHOTOS</b> · DARKROOM &amp; GALLERY</span>
+    <span class="d-item d-open">OPEN — ON THE WEB, ALWAYS</span>
+  </div>
 
   <div class="doors">
 
-    <!-- ================= ARCADE ================= -->
-    <a class="card rv tilt-a" style="--d:.21s" href="./space-6.html" aria-label="Enter ARCADE, the game collection">
+    <!-- ================= ROOM 01 · ARCADE ================= -->
+    <a class="card rv tilt-a" style="--d:.24s" href="./space-6.html" aria-label="Enter Room 01, ARCADE, the game collection">
       <span class="plate back" aria-hidden="true"></span>
       <span class="plate mid" aria-hidden="true"></span>
       <div class="card-in" id="cardInA">
@@ -426,10 +581,16 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--pop);flex:
         <span class="screw bl" aria-hidden="true"></span>
         <span class="screw br" aria-hidden="true"></span>
 
+        <div class="roomplate" id="roomPlateA" aria-hidden="true">
+          <span class="no">ROOM <em>01</em></span>
+          <span class="nm">THE GAME ROOM · 遊戯室</span>
+          <span class="pin"></span>
+        </div>
+
         <div class="motif dark" aria-hidden="true">
           <svg viewBox="0 0 400 250" role="img" aria-label="A planet of game buildings with an orbiting satellite">
             <!-- stars -->
-            <g fill="#E9DFC8">
+            <g fill="#F7F3EA">
               <circle class="twinkle" cx="36" cy="34" r="2.2"></circle>
               <circle cx="86" cy="66" r="1.5" opacity=".6"></circle>
               <circle class="twinkle" cx="150" cy="26" r="1.8" style="animation-delay:-1.4s"></circle>
@@ -440,18 +601,18 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--pop);flex:
               <circle cx="352" cy="122" r="1.3" opacity=".5"></circle>
             </g>
             <!-- moon -->
-            <circle cx="326" cy="40" r="13" fill="#E9DFC8"></circle>
-            <circle cx="321" cy="36" r="3" fill="#4D2B21" opacity=".35"></circle>
-            <circle cx="331" cy="45" r="2.2" fill="#4D2B21" opacity=".3"></circle>
+            <circle cx="326" cy="40" r="13" fill="#F7F3EA"></circle>
+            <circle cx="321" cy="36" r="3" fill="#232529" opacity=".35"></circle>
+            <circle cx="331" cy="45" r="2.2" fill="#232529" opacity=".3"></circle>
             <!-- orbit path -->
-            <circle cx="200" cy="158" r="118" fill="none" stroke="#E9DFC8" stroke-width="1.4" stroke-dasharray="3 7" opacity=".5"></circle>
+            <circle cx="200" cy="158" r="118" fill="none" stroke="#F7F3EA" stroke-width="1.4" stroke-dasharray="3 7" opacity=".5"></circle>
             <!-- ring, back half -->
-            <path d="M28 196 A176 40 0 0 1 372 196" fill="none" stroke="#E9DFC8" stroke-width="3" opacity=".45"></path>
+            <path d="M28 196 A176 40 0 0 1 372 196" fill="none" stroke="#F7F3EA" stroke-width="3" opacity=".45"></path>
             <!-- planet -->
-            <circle cx="200" cy="330" r="168" fill="#4D2B21"></circle>
-            <circle cx="200" cy="330" r="168" fill="none" stroke="#E9DFC8" stroke-width="2.5" opacity=".8"></circle>
+            <circle cx="200" cy="330" r="168" fill="#33373D"></circle>
+            <circle cx="200" cy="330" r="168" fill="none" stroke="#F7F3EA" stroke-width="2.5" opacity=".8"></circle>
             <!-- building silhouettes on the horizon -->
-            <g fill="#E9DFC8">
+            <g fill="#F7F3EA">
               <rect x="86" y="128" width="20" height="42" rx="3"></rect>
               <rect x="112" y="112" width="26" height="56" rx="3"></rect>
               <rect x="144" y="136" width="16" height="32" rx="3"></rect>
@@ -460,11 +621,11 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--pop);flex:
               <rect x="294" y="126" width="20" height="42" rx="3"></rect>
             </g>
             <!-- tower + beacon -->
-            <rect x="188" y="92" width="24" height="76" rx="4" fill="#E9DFC8"></rect>
-            <path d="M200 74 L214 94 L186 94 Z" fill="#E9DFC8"></path>
-            <circle cx="200" cy="68" r="5" fill="#FF7C80"></circle>
+            <rect x="188" y="92" width="24" height="76" rx="4" fill="#F7F3EA"></rect>
+            <path d="M200 74 L214 94 L186 94 Z" fill="#F7F3EA"></path>
+            <circle cx="200" cy="68" r="5" fill="#B53A17"></circle>
             <!-- lit windows -->
-            <g fill="#211511">
+            <g fill="#232529">
               <rect x="118" y="120" width="5" height="7"></rect>
               <rect x="128" y="134" width="5" height="7"></rect>
               <rect x="92" y="136" width="5" height="7"></rect>
@@ -473,31 +634,32 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--pop);flex:
               <rect x="300" y="134" width="5" height="7"></rect>
               <rect x="244" y="140" width="5" height="7"></rect>
             </g>
-            <g fill="#FF7C80">
+            <g fill="#B53A17">
               <rect x="194" y="104" width="5" height="7"></rect>
               <rect x="203" y="122" width="5" height="7"></rect>
               <rect x="118" y="146" width="5" height="7"></rect>
             </g>
             <!-- ring, front arc -->
-            <path d="M28 196 A176 40 0 0 0 372 196" fill="none" stroke="#E9DFC8" stroke-width="3" opacity=".85"></path>
+            <path d="M28 196 A176 40 0 0 0 372 196" fill="none" stroke="#F7F3EA" stroke-width="3" opacity=".85"></path>
             <!-- orbiting satellite -->
             <g class="sat">
               <g transform="translate(200 40)">
-                <rect x="-16" y="-4" width="11" height="8" rx="1.5" fill="#4D2B21"></rect>
-                <rect x="5" y="-4" width="11" height="8" rx="1.5" fill="#4D2B21"></rect>
-                <rect x="-6" y="-6" width="12" height="12" rx="2.5" fill="#E9DFC8"></rect>
-                <circle cx="0" cy="0" r="2.4" fill="#FF7C80"></circle>
+                <rect x="-16" y="-4" width="11" height="8" rx="1.5" fill="#33373D"></rect>
+                <rect x="5" y="-4" width="11" height="8" rx="1.5" fill="#33373D"></rect>
+                <rect x="-6" y="-6" width="12" height="12" rx="2.5" fill="#F7F3EA"></rect>
+                <circle cx="0" cy="0" r="2.4" fill="#B53A17"></circle>
               </g>
             </g>
           </svg>
         </div>
+        <p class="spec" aria-hidden="true"><span><span class="s-no">SPECIMEN A</span> · THE GAME PLANET, NIGHT SIDE</span><span>SCALE 1 : MANY</span></p>
 
         <div class="card-body">
           <p class="kick">Game Collection <span class="jp" lang="ja">ゲーム</span><span class="rule"></span></p>
           <h2>Arcade<span class="thin">The Game Planet</span></h2>
-          <p class="desc">A whole planet of small games — chess, mahjong, cards,
-            puzzles and more, all in one place. Coins, rankings, and a library
-            of things worth knowing.</p>
+          <p class="desc">The studio's game room — a whole planet of small games:
+            chess, mahjong, cards, puzzles and more. Coins, rankings, and a
+            library of things worth knowing.</p>
           <div class="cta">
             <span class="chip">Enter
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="arr" d="M3 12 H20 M14 5 L21 12 L14 19" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -512,8 +674,8 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--pop);flex:
       </div>
     </a>
 
-    <!-- ================= ALL THE PHOTOS ================= -->
-    <a class="card rv tilt-p" style="--d:.28s" href="photo-wall/" aria-label="Enter ALL THE PHOTOS, the Christopher Studio photo wall">
+    <!-- ================= ROOM 02 · ALL THE PHOTOS ================= -->
+    <a class="card rv tilt-p" style="--d:.31s" href="photo-wall/" aria-label="Enter Room 02, ALL THE PHOTOS, the Christopher Studio photo wall">
       <span class="plate back" aria-hidden="true"></span>
       <span class="plate mid" aria-hidden="true"></span>
       <div class="card-in" id="cardInP">
@@ -524,42 +686,48 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--pop);flex:
         <span class="tape t1" aria-hidden="true"></span>
         <span class="tape t2" aria-hidden="true"></span>
 
+        <div class="roomplate" id="roomPlateP" aria-hidden="true">
+          <span class="no">ROOM <em>02</em></span>
+          <span class="nm">DARKROOM &amp; GALLERY · 暗室・展示室</span>
+          <span class="pin"></span>
+        </div>
+
         <div class="motif light" aria-hidden="true">
           <svg viewBox="0 0 400 250" role="img" aria-label="A fanned stack of photo prints above a contact sheet strip">
             <defs>
               <pattern id="ht" width="9" height="9" patternUnits="userSpaceOnUse">
-                <circle cx="4.5" cy="4.5" r="1.9" fill="#4D2B21" opacity=".5"></circle>
+                <circle cx="4.5" cy="4.5" r="1.9" fill="#191B1D" opacity=".5"></circle>
               </pattern>
             </defs>
             <g class="float-slow">
               <!-- back print, fanned left: halftone study -->
               <g transform="rotate(-11 200 138)">
-                <rect x="118" y="42" width="132" height="168" rx="9" fill="#FFF8EB" stroke="#4D2B21" stroke-width="3"></rect>
+                <rect x="118" y="42" width="132" height="168" rx="9" fill="#F7F3EA" stroke="#191B1D" stroke-width="3"></rect>
                 <rect x="130" y="54" width="108" height="118" rx="4" fill="url(#ht)"></rect>
-                <circle cx="184" cy="98" r="26" fill="#4D2B21" opacity=".8"></circle>
-                <rect x="130" y="186" width="62" height="7" rx="3.5" fill="#4D2B21" opacity=".55"></rect>
+                <circle cx="184" cy="98" r="26" fill="#191B1D" opacity=".8"></circle>
+                <rect x="130" y="186" width="62" height="7" rx="3.5" fill="#191B1D" opacity=".55"></rect>
               </g>
               <!-- back print, fanned right: night strip -->
               <g transform="rotate(11 200 138)">
-                <rect x="150" y="42" width="132" height="168" rx="9" fill="#FFF8EB" stroke="#4D2B21" stroke-width="3"></rect>
-                <rect x="162" y="54" width="108" height="118" rx="4" fill="#211511"></rect>
-                <circle cx="238" cy="82" r="11" fill="#E9DFC8"></circle>
-                <path d="M162 148 L196 108 L222 132 L244 112 L270 140 L270 172 L162 172 Z" fill="#E9DFC8" opacity=".85"></path>
-                <rect x="162" y="186" width="62" height="7" rx="3.5" fill="#4D2B21" opacity=".55"></rect>
+                <rect x="150" y="42" width="132" height="168" rx="9" fill="#F7F3EA" stroke="#191B1D" stroke-width="3"></rect>
+                <rect x="162" y="54" width="108" height="118" rx="4" fill="#232529"></rect>
+                <circle cx="238" cy="82" r="11" fill="#F7F3EA"></circle>
+                <path d="M162 148 L196 108 L222 132 L244 112 L270 140 L270 172 L162 172 Z" fill="#F7F3EA" opacity=".85"></path>
+                <rect x="162" y="186" width="62" height="7" rx="3.5" fill="#191B1D" opacity=".55"></rect>
               </g>
               <!-- front print: landscape -->
-              <rect x="134" y="34" width="132" height="176" rx="9" fill="#FFF8EB" stroke="#4D2B21" stroke-width="3"></rect>
-              <rect x="146" y="46" width="108" height="124" rx="4" fill="#E9DFC8"></rect>
-              <circle cx="228" cy="74" r="13" fill="#FF7C80"></circle>
-              <path d="M146 146 L182 100 L210 128 L228 110 L254 138 L254 170 L146 170 Z" fill="#4D2B21"></path>
-              <path d="M146 158 L176 124 L200 146 L222 128 L254 152 L254 170 L146 170 Z" fill="#211511" opacity=".55"></path>
-              <rect x="146" y="184" width="74" height="7" rx="3.5" fill="#4D2B21" opacity=".55"></rect>
-              <rect x="146" y="196" width="46" height="6" rx="3" fill="#4D2B21" opacity=".35"></rect>
+              <rect x="134" y="34" width="132" height="176" rx="9" fill="#F7F3EA" stroke="#191B1D" stroke-width="3"></rect>
+              <rect x="146" y="46" width="108" height="124" rx="4" fill="#DED5C0"></rect>
+              <circle cx="228" cy="74" r="13" fill="#B53A17"></circle>
+              <path d="M146 146 L182 100 L210 128 L228 110 L254 138 L254 170 L146 170 Z" fill="#191B1D"></path>
+              <path d="M146 158 L176 124 L200 146 L222 128 L254 152 L254 170 L146 170 Z" fill="#33373D" opacity=".55"></path>
+              <rect x="146" y="184" width="74" height="7" rx="3.5" fill="#191B1D" opacity=".55"></rect>
+              <rect x="146" y="196" width="46" height="6" rx="3" fill="#191B1D" opacity=".35"></rect>
             </g>
             <!-- contact-sheet strip -->
             <g>
-              <rect x="52" y="222" width="296" height="24" rx="6" fill="#211511"></rect>
-              <g fill="#E9DFC8">
+              <rect x="52" y="222" width="296" height="24" rx="6" fill="#232529"></rect>
+              <g fill="#F7F3EA">
                 <rect x="66" y="228" width="26" height="12" rx="2"></rect>
                 <rect x="102" y="228" width="26" height="12" rx="2" opacity=".75"></rect>
                 <rect x="138" y="228" width="26" height="12" rx="2"></rect>
@@ -568,26 +736,27 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--pop);flex:
                 <rect x="246" y="228" width="26" height="12" rx="2" opacity=".75"></rect>
                 <rect x="282" y="228" width="26" height="12" rx="2"></rect>
               </g>
-              <g fill="#FFF8EB">
+              <g fill="#EFEAE0">
                 <circle cx="60" cy="228" r="1.6"></circle><circle cx="60" cy="240" r="1.6"></circle>
                 <circle cx="340" cy="228" r="1.6"></circle><circle cx="340" cy="240" r="1.6"></circle>
               </g>
             </g>
             <!-- sticker badge -->
             <g transform="rotate(10 316 66)">
-              <circle cx="316" cy="66" r="25" fill="#FF7C80" stroke="#4D2B21" stroke-width="2.5"></circle>
-              <text x="316" y="63" text-anchor="middle" font-size="14" font-weight="900" fill="#211511" font-family="inherit">224</text>
-              <text x="316" y="77" text-anchor="middle" font-size="7.5" font-weight="800" letter-spacing="1.5" fill="#211511" font-family="inherit">PHOTOS</text>
+              <circle cx="316" cy="66" r="25" fill="#B53A17" stroke="#191B1D" stroke-width="2.5"></circle>
+              <text x="316" y="63" text-anchor="middle" font-size="14" font-weight="900" fill="#F7F3EA" font-family="inherit">224</text>
+              <text x="316" y="77" text-anchor="middle" font-size="7.5" font-weight="800" letter-spacing="1.5" fill="#F7F3EA" font-family="inherit">PHOTOS</text>
             </g>
           </svg>
         </div>
+        <p class="spec" aria-hidden="true"><span><span class="s-no">SPECIMEN B</span> · THE PHOTO WALL, FULL ARCHIVE</span><span>224 FRAMES</span></p>
 
         <div class="card-body">
           <p class="kick">Photo Wall <span class="jp" lang="ja">写真</span><span class="rule"></span></p>
           <h2>All the Photos<span class="thin">Christopher Studio</span></h2>
-          <p class="desc">Every photograph, developed on one long wall —
-            Vancouver streets, journeys, cats and skies, shot on walks and
-            trips and printed at full frame.</p>
+          <p class="desc">The studio's darkroom and gallery — every photograph,
+            developed on one long wall: Vancouver streets, journeys, cats and
+            skies, printed at full frame.</p>
           <div class="cta">
             <span class="chip">Enter
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="arr" d="M3 12 H20 M14 5 L21 12 L14 19" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -600,9 +769,9 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--pop);flex:
   </div>
 </main>
 
-<footer class="rv" style="--d:.28s">
-  <span>© <span id="yr">2026</span> RONLY</span>
-  <span class="f-right"><span class="f-dot" aria-hidden="true"></span>RONLY8221.GITHUB.IO</span>
+<footer class="rv" style="--d:.31s">
+  <span>© <span id="yr">2026</span> CHRISTOPHER STUDIO</span>
+  <span class="f-pill" id="footPill"><span class="f-dot" aria-hidden="true"></span>RONLY8221.GITHUB.IO</span>
 </footer>
 
 <script>
@@ -697,6 +866,15 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--pop);flex:
     }
     build(document.getElementById("cardInA"), "lgCardA", 40, 26);
     build(document.getElementById("cardInP"), "lgCardP", 40, 26);
+    /* studio round: gentler lenses for the smaller surfaces —
+       sign plate 14, badge lens 18, directory 16, room plates 12,
+       footer pill 10. Text is never distorted (backdrop only). */
+    build(document.getElementById("signBar"), "lgSign", 14, 18);
+    build(document.getElementById("badgeGlass"), "lgBadge", 18, 14);
+    build(document.getElementById("deskStrip"), "lgDesk", 16, 18);
+    build(document.getElementById("roomPlateA"), "lgRoomA", 12, 12);
+    build(document.getElementById("roomPlateP"), "lgRoomP", 12, 12);
+    build(document.getElementById("footPill"), "lgFoot", 10, 10);
     apply();
     if(mq.addEventListener) mq.addEventListener("change", apply);
     window.addEventListener("load", function(){
