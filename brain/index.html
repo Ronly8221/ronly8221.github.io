@@ -1683,6 +1683,15 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
     buildRail();
     buildGraphLabels();
     refreshChrome();
+    /* The arrange toggle starts hidden in the skeleton and only
+       setMode() unhides it — but setMode() no-ops for the initial
+       mode, so on first open the rings/sphere buttons never
+       appeared until a mode round-trip. Sync visibility here,
+       exactly as setMode() does for the current mode. */
+    elArrange.hidden = mode !== "graph";
+    var slotEl0 = root.querySelector(".bv-arrange-slot");
+    if (slotEl0) slotEl0.classList.toggle("on", mode === "graph");
+    placeArrange();
     var loadEl = root.querySelector(".bv-loading");
     if (loadEl) loadEl.remove();
     dataReady = true;
