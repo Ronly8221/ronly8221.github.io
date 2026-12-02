@@ -34670,11 +34670,91 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
          the wheel centre before the transform). The result math
          below uses the identical basis, so the pocket under the
          pointer at rest is exactly the settled number. */
+      /* BN-510: pocket depth for the wheel face — metal frets
+         between the pockets and recessed shading over the pocket
+         band, drawn as one SVG that rotates with the rotor. */
+      function bn510DepthSvg(step) {
+        var NS = "http://www.w3.org/2000/svg";
+        var svg = document.createElementNS(NS, "svg");
+        svg.setAttribute("viewBox", "0 0 248 248");
+        svg.setAttribute("class", "bn510-depth");
+        svg.setAttribute("aria-hidden", "true");
+        var parts = ['<defs><radialGradient id="bn510shade"><stop offset="52%" stop-color="rgba(0,0,0,0)"/><stop offset="72%" stop-color="rgba(0,0,0,0.05)"/><stop offset="85%" stop-color="rgba(0,0,0,0.20)"/><stop offset="93%" stop-color="rgba(0,0,0,0.30)"/><stop offset="97.5%" stop-color="rgba(255,255,255,0.10)"/><stop offset="100%" stop-color="rgba(0,0,0,0)"/></radialGradient></defs>'];
+        parts.push('<circle cx="124" cy="124" r="124" fill="url(#bn510shade)"/>');
+        for (var i = 0; i < 37; i++) {
+          var a = (i * step) * Math.PI / 180;
+          var x1 = 124 + 87 * Math.sin(a), y1 = 124 - 87 * Math.cos(a);
+          var x2 = 124 + 122.5 * Math.sin(a), y2 = 124 - 122.5 * Math.cos(a);
+          parts.push('<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="rgba(10,8,6,0.42)" stroke-width="1.7"/>');
+        }
+        parts.push('<circle cx="124" cy="124" r="87" fill="none" stroke="rgba(0,0,0,0.32)" stroke-width="2"/>');
+        svg.innerHTML = parts.join("");
+        return svg;
+      }
+      /* BN-510: the ball — an ivorine sphere that races around the
+         rim against the rotor, decelerates, drops and settles in
+         the winning pocket (which the result math always parks at
+         the pointer). Presentation only: the draw, the rotation
+         and the settlement are exactly as before. */
+      var bn510Arm = null, bn510Ball = null;
+      (function bn510Init() {
+        var st = document.createElement("style");
+        st.id = "bn510Css";
+        st.textContent =
+          ".bn510-depth{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}" +
+          ".bn510-turret{position:absolute;left:50%;top:50%;width:calc(var(--rou-pocket-r,105px)*1.52);height:calc(var(--rou-pocket-r,105px)*1.52);transform:translate(-50%,-50%);pointer-events:none}" +
+          ".bn510-turret::before{content:\"\";position:absolute;left:50%;top:0;width:11px;height:100%;transform:translateX(-50%);border-radius:5px;background:linear-gradient(90deg,#8f8578,#ece5d1 45%,#a79c86);box-shadow:0 1px 3px rgba(0,0,0,0.35)}" +
+          ".bn510-turret::after{content:\"\";position:absolute;top:50%;left:0;height:11px;width:100%;transform:translateY(-50%);border-radius:5px;background:linear-gradient(180deg,#8f8578,#ece5d1 45%,#a79c86);box-shadow:0 1px 3px rgba(0,0,0,0.35)}" +
+          ".bn510-ball-arm{position:absolute;inset:0;z-index:3;pointer-events:none;visibility:hidden}" +
+          ".bn510-ball{position:absolute;left:50%;top:50%;width:calc(var(--rou-pocket-r,105px)*0.13);height:calc(var(--rou-pocket-r,105px)*0.13);margin:calc(var(--rou-pocket-r,105px)*-0.065) 0 0 calc(var(--rou-pocket-r,105px)*-0.065);border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff,#ececf0 40%,#c2c5cd 72%,#92969f);box-shadow:0 1px 3px rgba(0,0,0,0.5),inset 0 -1px 2px rgba(0,0,0,0.3)}";
+        document.head.appendChild(st);
+        var wrap = wheelEl.parentElement;
+        if (!wrap) return;
+        bn510Arm = document.createElement("div");
+        bn510Arm.className = "bn510-ball-arm";
+        bn510Arm.setAttribute("aria-hidden", "true");
+        bn510Ball = document.createElement("div");
+        bn510Ball.className = "bn510-ball";
+        bn510Arm.appendChild(bn510Ball);
+        wrap.appendChild(bn510Arm);
+      })();
+      function bn510StartBall() {
+        if (!bn510Arm || !bn510Ball) return;
+        var wrap = wheelEl.parentElement;
+        var wrapW = wrap ? wrap.clientWidth : 248;
+        var pocketR = parseFloat(getComputedStyle(wrap).getPropertyValue("--rou-pocket-r")) || wrapW * 0.423;
+        var rimR = wrapW / 2 - wrapW * 0.032;
+        bn510Arm.getAnimations().forEach(function (a) { a.cancel(); });
+        bn510Ball.getAnimations().forEach(function (a) { a.cancel(); });
+        bn510Arm.style.visibility = "visible";
+        if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          bn510Arm.style.transform = "rotate(0deg)";
+          bn510Ball.style.transform = "translateY(" + (-pocketR) + "px)";
+          return;
+        }
+        bn510Arm.animate([
+          { transform: "rotate(1410deg)" },
+          { transform: "rotate(0deg)" }
+        ], { duration: 2900, easing: "cubic-bezier(0.12, 0.55, 0.08, 1)", fill: "forwards" });
+        bn510Ball.animate([
+          { transform: "translateY(" + (-rimR) + "px)" },
+          { transform: "translateY(" + (-rimR) + "px)", offset: 0.70 },
+          { transform: "translateY(" + (-(pocketR + wrapW * 0.016)) + "px)", offset: 0.90 },
+          { transform: "translateY(" + (-pocketR) + "px)", offset: 0.96 },
+          { transform: "translateY(" + (-pocketR) + "px)" }
+        ], { duration: 2900, easing: "ease-out", fill: "forwards" });
+      }
       function buildWheel() {
         var tid = rouThemeId();
         var pal = ROU_PALETTES[tid || "default"];
         wheelEl.innerHTML = "";
         var step = 360 / 37, stops = [];
+        /* BN-510: frets + shading and the turret cross ride the
+           rotor, under the pocket numbers. */
+        wheelEl.appendChild(bn510DepthSvg(step));
+        var tur510 = document.createElement("div");
+        tur510.className = "bn510-turret"; tur510.setAttribute("aria-hidden", "true");
+        wheelEl.appendChild(tur510);
         for (var i = 0; i < 37; i++) {
           var c = pal[rouColor(WHEEL[i])];
           stops.push(c + " " + (i * step).toFixed(2) + "deg " + ((i + 1) * step).toFixed(2) + "deg");
@@ -34868,6 +34948,7 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
         rotation = rotation + 360 * 5 + delta;
         wheelEl.style.transition = "transform 2800ms cubic-bezier(0.12, 0.6, 0.08, 1)";
         wheelEl.style.transform = "rotate(" + rotation + "deg)";
+        bn510StartBall();
         sfx("spin");
         var ticks = 0;
         var tickTimer = setInterval(function () { sfx("tick"); if (++ticks > 16) clearInterval(tickTimer); }, 150);
@@ -75440,6 +75521,13 @@ window.__gqData.BANK.push({"id":"s51","cat":"science","q":{"ja":"フィボナッ
 
     /* ================= renderer ================= */
     var GLYPH = { K: "♔", Q: "♕", R: "♖", B: "♗", N: "♘", P: "♙", k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" };
+    /* BN-508: the canonical Staunton piece art via the shared
+       chess component (module 258, ported from the standalone
+       chess bundle); the font glyphs stay as fallback. */
+    function pieceArt(p) {
+      if (window.__bn508) return window.__bn508.piece(p.toLowerCase(), isWhite(p) ? "w" : "b");
+      return GLYPH[p];
+    }
     var sel = null; // {sq, targets:[{to, mv}]}
     function renderChess(boardEl, snap, mySeat, onMove) {
       var flip = mySeat === 1;
@@ -75455,7 +75543,7 @@ window.__gqData.BANK.push({"id":"s51","cat":"science","q":{"ja":"フィボナッ
           var isTarget = sel && sel.targets.some(function (tg) { return tg.to === i; });
           if (isTarget) cls += " target";
           html += '<button type="button" class="' + cls + '" data-i="' + i + '"' + (onMove ? "" : " disabled") + ">" +
-            (p ? '<span class="bmp-piece ' + (isWhite(p) ? "w" : "b") + '">' + GLYPH[p] + "</span>" : "") +
+            (p ? '<span class="bmp-piece ' + (isWhite(p) ? "w" : "b") + '">' + pieceArt(p) + "</span>" : "") +
             (isTarget && !p ? '<span class="bmp-dot"></span>' : "") + "</button>";
         }
       }
@@ -82242,6 +82330,14 @@ window.__gqData.BANK.push({"id":"s51","cat":"science","q":{"ja":"フィボナッ
     if (modeBar) modeBar.refresh();
   }
   function dieFace(v) { return ["", "⚀", "⚁", "⚂", "⚃", "⚄", "⚅"][v]; }
+  /* BN-506: dice faces come from the canonical dice component
+     (module 256, sic-bo variant — the 1 and 4 pips are red, the
+     Chinese-dice standard); the font glyph stays as fallback. */
+  function setDie(de, v) {
+    if (window.__bn506) { de.innerHTML = window.__bn506.face(v, "sicbo"); de.classList.add("bn506-on"); }
+    else de.textContent = dieFace(v);
+    de.setAttribute("data-v", String(v));
+  }
 
   function roll() {
     if (rolling) return;
@@ -82260,7 +82356,7 @@ window.__gqData.BANK.push({"id":"s51","cat":"science","q":{"ja":"フィボナッ
       var d = [1 + Math.floor(rng() * 6), 1 + Math.floor(rng() * 6), 1 + Math.floor(rng() * 6)];
       for (var i = 0; i < 3; i++) {
         var de = el("sicDie" + i);
-        if (de) { de.textContent = dieFace(d[i]); de.setAttribute("data-v", String(d[i])); }
+        if (de) setDie(de, d[i]);
       }
       if (cover) cover.hidden = true;
       var T = d[0] + d[1] + d[2];
@@ -83086,6 +83182,14 @@ window.__gqData.BANK.push({"id":"s51","cat":"science","q":{"ja":"フィボナッ
       }).join("");
     } else brk.hidden = true;
   }
+  /* BN-506: dice faces come from the canonical dice component
+     (module 256, casino variant); the numeral text is the fallback. */
+  function setDie(de, v) {
+    if (!de) return;
+    if (window.__bn506) { de.innerHTML = window.__bn506.face(v, "casino"); de.classList.add("bn506-on"); }
+    else de.textContent = v;
+    de.setAttribute("data-v", String(v));
+  }
   var CONTRACT = { pass: 1, dontpass: 1, fire: 1, all: 1, tall: 1, small: 1 };
   function roll() {
     if (rolling) return;
@@ -83106,12 +83210,12 @@ window.__gqData.BANK.push({"id":"s51","cat":"science","q":{"ja":"フィボナッ
     var steps = CZ.rm() ? 0 : 7, i = 0;
     function tick() {
       if (i < steps) {
-        de0.textContent = 1 + Math.floor(Math.random() * 6);
-        de1.textContent = 1 + Math.floor(Math.random() * 6);
+        setDie(de0, 1 + Math.floor(Math.random() * 6));
+        setDie(de1, 1 + Math.floor(Math.random() * 6));
         CZ.sfx("tick"); i++; setTimeout(tick, 55);
         return;
       }
-      de0.textContent = d1; de1.textContent = d2;
+      setDie(de0, d1); setDie(de1, d2);
       de0.classList.toggle("red", d1 === 1); de1.classList.toggle("red", d2 === 1);
       var T = d1 + d2;
       el("crLastRoll").textContent = "出目 " + d1 + " + " + d2 + " = " + T;
@@ -83205,6 +83309,8 @@ window.__gqData.BANK.push({"id":"s51","cat":"science","q":{"ja":"フィボナッ
        natively-disabled spots, and their odds-cap pre-checks are
        already enforced (with the same messages) by canPlace. */
     el("crRoll").addEventListener("click", roll);
+    /* BN-506: rest a pair of real dice on the table before the first roll. */
+    if (window.__bn506) { setDie(el("crDie0"), 5); setDie(el("crDie1"), 2); }
     el("crUndo").addEventListener("click", function () {
       /* BN-289: contract bets can be taken back before the
          shooter starts; once locked (see isLockedContract) the
@@ -133557,8 +133663,10 @@ window.__bn355 = {
    dominoWin) with a unique key per finished game, so a game pays once.
    Records ride arcade-hanafuda-v1 / arcade-backgammon-v1 /
    arcade-domino-v1. No emoji anywhere. BN-504: the hanafuda faces are
-   real card artwork (see HANA_ART); backgammon / domino art is still
-   drawn with styled text and CSS shapes. */
+   real card artwork (see HANA_ART). BN-506: the backgammon dice
+   render through the canonical dice component (module 256).
+   BN-507: the domino tiles render through the canonical domino
+   component (module 257). */
 (function () {
   "use strict";
   var LANGS = ["ja", "en", "ko", "zh", "zht", "es", "fr", "de", "pt", "it"];
@@ -134015,7 +134123,13 @@ window.__bn355 = {
       var botRow = document.createElement("div"); botRow.className = "bg-row";
       for (var j = 11; j >= 0; j--) botRow.appendChild(pointEl(j));
       board.appendChild(topRow); board.appendChild(botRow);
-      $("bgDice").textContent = S.rolled ? S.rolled.join(" ・ ") + (S.dice.length ? "（残り " + S.dice.length + " 手）" : "") : "—";
+      /* BN-506: the rolled pair renders as real dice via the canonical
+         dice component (module 256); the numeral text is the fallback. */
+      var bgd = $("bgDice");
+      if (S.rolled && window.__bn506) {
+        bgd.innerHTML = S.rolled.map(function (v) { return '<span class="bn506-bgdie">' + window.__bn506.face(v, "bg") + "</span>"; }).join("") + (S.dice.length ? "（残り " + S.dice.length + " 手）" : "");
+        bgd.setAttribute("aria-label", S.rolled.join(" と "));
+      } else bgd.textContent = S.rolled ? S.rolled.join(" ・ ") + (S.dice.length ? "（残り " + S.dice.length + " 手）" : "") : "—";
       $("bgInfo").textContent = "バー: あなた " + S.barP + " / CPU " + S.barC + "　ゴール: " + S.offP + " / " + S.offC;
       $("bgMsg").textContent = S.over ? "" : (S.msg || (S.turn === "p" ? T("yourTurn") + (S.rolled ? " — コマを選んでください（ゴールは下のボタン）" : " — サイコロを振ってください") : T("cpuTurn")));
       var rb = $("bgRollBtn"); if (rb) rb.disabled = !(S.turn === "p" && !S.rolled && !S.over);
@@ -134173,7 +134287,14 @@ window.__bn355 = {
     function tileEl(t, cls) {
       var d = document.createElement("span");
       d.className = "dom-tile" + (cls ? " " + cls : "");
-      d.textContent = t[0] + " | " + t[1];
+      /* BN-507: real pip tiles via the canonical domino component
+         (module 257); the numeral text stays as fallback. Hand
+         tiles render vertically, table tiles horizontally. */
+      if (window.__bn507) {
+        d.innerHTML = window.__bn507.tile(t[0], t[1], cls === "v");
+        d.classList.add("bn507-on");
+        d.setAttribute("aria-label", t[0] + " と " + t[1]);
+      } else d.textContent = t[0] + " | " + t[1];
       return d;
     }
     function render() {
@@ -134187,7 +134308,7 @@ window.__bn355 = {
       S.pHand.forEach(function (t, i) {
         var b = document.createElement("button");
         b.type = "button"; b.className = "dom-handbtn" + (selTile === i ? " sel" : "");
-        b.appendChild(tileEl(t));
+        b.appendChild(tileEl(t, "v"));
         var my = plays.filter(function (p) { return p.idx === i; });
         b.disabled = S.turn !== "p" || S.over || !my.length;
         b.addEventListener("click", function () {
@@ -134837,7 +134958,8 @@ window.__bn355 = {
      historyClear 25.
    - Jigsaw (ジグソー, puzzle): the picture is generated in code (three
      procedural SVG scenes: mountain / sea / forest), cut into a 3x3 or
-     4x4 grid. The tray order is a seeded permutation of the pieces, so
+     4x4 grid with real knobbed piece outlines (BN-509: seeded tab /
+     blank signs, complementary across every shared edge). The tray order is a seeded permutation of the pieces, so
      the puzzle is solvable by construction and the identity mapping is
      the solution. A piece dropped on its own cell locks in place.
      Completing a picture pays jigsawClear 30 (once per
@@ -135218,8 +135340,15 @@ window.__bn355 = {
       var n = size * size;
       var perm = shuffled(Array.from({ length: n }, function (_, i) { return i; }), rnd);
       if (perm.every(function (v, i) { return v === i; })) { var t = perm[0]; perm[0] = perm[1]; perm[1] = t; }
+      /* BN-509: knob signs for the cut — hSign[r][c] is the edge
+         above cell (r,c) (+1 = the piece above tabs down into this
+         one), vSign[r][c] the edge left of cell (r,c) (+1 = the
+         piece on the left tabs right). Seeded, so neighbours always
+         carry complementary tab / blank pairs. */
+      var hSign = [], vSign = [], r2, c2;
+      for (r2 = 0; r2 < size; r2++) { hSign.push([]); vSign.push([]); for (c2 = 0; c2 < size; c2++) { hSign[r2].push(r2 > 0 ? (rnd() < 0.5 ? 1 : -1) : 0); vSign[r2].push(c2 > 0 ? (rnd() < 0.5 ? 1 : -1) : 0); } }
       S = { seed: sd, size: size, scene: Math.abs(sd) % 3, perm: perm, board: Array(n).fill(-1),
-            locked: Array(n).fill(false), sel: -1, over: false, paid: 0, msg: "" };
+            locked: Array(n).fill(false), sel: -1, over: false, paid: 0, msg: "", hSign: hSign, vSign: vSign };
       render();
     }
     function place(piece, cell) {
@@ -135251,10 +135380,39 @@ window.__bn355 = {
       if (p) { p.hidden = false; $("jgOverMeta").textContent = T("clear") + " — " + SCENE_NAMES[S.scene] + "（" + S.size + "x" + S.size + "）" + (S.paid ? " / " + T("paid").replace("{n}", S.paid) : ""); }
       var sp = $("jgStartPanel"); if (sp) sp.hidden = true;
     }
+    /* BN-509: real jigsaw cuts — every interior edge carries a
+       knob (tab or blank, about a third of the piece wide), and the
+       picture is clipped to the knobbed outline so neighbours
+       visibly interlock. Edge signs come from S.hSign / S.vSign and
+       are complementary across every shared edge by construction. */
+    function edgeSeg(x0, y0, x1, y1, nx, ny, s, cell) {
+      if (!s) return "L " + x1 + " " + y1;
+      var h = cell * 0.22;
+      function P(t, w) { return (x0 + (x1 - x0) * t + nx * w * s).toFixed(1) + " " + (y0 + (y1 - y0) * t + ny * w * s).toFixed(1); }
+      return "L " + P(0.35, 0) + " C " + P(0.44, 0) + " " + P(0.40, h) + " " + P(0.50, h) +
+             " C " + P(0.60, h) + " " + P(0.56, 0) + " " + P(0.65, 0) + " L " + x1 + " " + y1;
+    }
+    function piecePath(piece) {
+      var sz = S.size, cell = 300 / sz;
+      var col = piece % sz, row = Math.floor(piece / sz);
+      var top = row === 0 ? 0 : -S.hSign[row][col];
+      var bottom = row === sz - 1 ? 0 : S.hSign[row + 1][col];
+      var left = col === 0 ? 0 : -S.vSign[row][col];
+      var right = col === sz - 1 ? 0 : S.vSign[row][col + 1];
+      return "M 0 0 " +
+        edgeSeg(0, 0, cell, 0, 0, -1, top, cell) +
+        edgeSeg(cell, 0, cell, cell, 1, 0, right, cell) +
+        edgeSeg(cell, cell, 0, cell, 0, 1, bottom, cell) +
+        edgeSeg(0, cell, 0, 0, -1, 0, left, cell) + " Z";
+    }
     function pieceSVG(piece) {
       var sz = S.size, cell = 300 / sz;
       var cx = (piece % sz) * cell, cy = Math.floor(piece / sz) * cell;
-      return '<svg viewBox="' + cx + " " + cy + " " + cell + " " + cell + '" preserveAspectRatio="none" aria-hidden="true">' + sceneSVG(S.scene) + "</svg>";
+      var o = cell * 0.24, d = piecePath(piece), id = "jgC" + gameId + "_" + piece;
+      return '<svg viewBox="' + (-o) + " " + (-o) + " " + (cell + 2 * o) + " " + (cell + 2 * o) + '" aria-hidden="true">' +
+        '<defs><clipPath id="' + id + '"><path d="' + d + '"/></clipPath></defs>' +
+        '<g clip-path="url(#' + id + ')"><g transform="translate(' + (-cx) + " " + (-cy) + ')">' + sceneSVG(S.scene) + "</g></g>" +
+        '<path d="' + d + '" fill="none" stroke="rgba(20,20,30,0.45)" stroke-width="1.6"/></svg>';
     }
     function render() {
       if (!S) return;
@@ -135304,7 +135462,7 @@ window.__bn355 = {
     $("jgSize4").addEventListener("click", function () { newGame(S ? S.seed : null, 4); });
     $("jgStartDesc").textContent = T("desc");
     window.__jigsaw = { enter: enter,
-      debug: function () { return S ? { size: S.size, scene: S.scene, perm: S.perm.slice(), locked: S.locked.filter(Boolean).length, over: S.over, paid: S.paid } : { size: -1 }; },
+      debug: function () { return S ? { size: S.size, scene: S.scene, perm: S.perm.slice(), locked: S.locked.filter(Boolean).length, over: S.over, paid: S.paid, hSign: S.hSign, vSign: S.vSign } : { size: -1 }; },
       start: function (seed, size) { newGame(seed, size); var sp = $("jgStartPanel"); if (sp) sp.hidden = true; },
       place: place, unplace: unplace, autoSolve: autoSolve,
       isPermutation: function () { if (!S) return false; var seen = {}; for (var i = 0; i < S.perm.length; i++) { if (seen[S.perm[i]]) return false; seen[S.perm[i]] = 1; } return Object.keys(seen).length === S.perm.length; } };
@@ -166061,7 +166219,17 @@ if (typeof module !== "undefined" && module.exports) module.exports = createBase
       var g = document.createElementNS(NS, "g");
       g.setAttribute("data-cell", i); g.style.cursor = "pointer";
       var size = SCALE * 0.62;
-      if (kind === "u") {
+      if (window.__bn508) {
+        /* BN-508: canonical Staunton art (module 258) embedded as a
+           nested SVG; the unicorn comes from the same family. */
+        var sub = document.createElementNS(NS, "svg");
+        sub.setAttribute("viewBox", "0 0 45 45");
+        sub.setAttribute("x", sx(c.x) - size / 2); sub.setAttribute("y", sy(c.y) - size / 2);
+        sub.setAttribute("width", size); sub.setAttribute("height", size);
+        sub.setAttribute("pointer-events", "none");
+        sub.innerHTML = window.__bn508.inner(kind, color);
+        g.appendChild(sub);
+      } else if (kind === "u") {
         var fo = document.createElementNS(NS, "foreignObject");
         fo.setAttribute("x", sx(c.x) - size / 2); fo.setAttribute("y", sy(c.y) - size / 2);
         fo.setAttribute("width", size); fo.setAttribute("height", size);
@@ -166098,7 +166266,9 @@ if (typeof module !== "undefined" && module.exports) module.exports = createBase
       var label = document.createElement("span"); label.textContent = t("promo"); els.promoRow.appendChild(label);
       S.pendingPromo.forEach(function (mv) {
         var b = document.createElement("button"); b.type = "button"; b.className = "tri-promo-btn";
-        b.textContent = mv.promotion === "u" ? "U" : GLYPH[mv.promotion];
+        /* BN-508: promotion choices show the canonical piece art. */
+        if (window.__bn508) b.innerHTML = window.__bn508.piece(mv.promotion, S.state.turn);
+        else b.textContent = mv.promotion === "u" ? "U" : GLYPH[mv.promotion];
         b.setAttribute("aria-label", "promote-" + mv.promotion);
         b.addEventListener("click", function () { applyChosen(mv); });
         els.promoRow.appendChild(b);
@@ -169646,6 +169816,246 @@ function face(rank, suit) {
   st.id = "bn505Css"; st.textContent = css;
   document.head.appendChild(st);
   window.__bn505 = { marker: "bn505-1", face: faceOf };
+})();
+/* ================= BN-506: canonical dice faces =================
+   One shared dice component for every title that shows dice (the
+   BN-488 / BN-505 pattern: one canonical design, every consumer
+   renders through it). Faces are generated SVG in the real dice
+   language: the standard pip arrangement for 1-6 (opposite faces
+   sum to 7 on a real die: 1-6, 2-5, 3-4), drawn per game family:
+     - "casino" (craps): translucent red casino die, sharp corners,
+       white flush pips — the precision-dice look of a real table.
+     - "sicbo": white Chinese die — the 1 pip is one large red dot
+       and the 4 pips are red, the actual sic-bo dice standard.
+     - "bg" (backgammon): small white rounded die, black pips.
+   Consumers: module 48 (craps, #crDie0/#crDie1), module 50
+   (sic bo, #sicDie0..2), module 126 (backgammon, #bgDice). Each
+   consumer keeps its own element, size and roll flow; only the
+   face drawing is shared. If this module is missing, consumers
+   fall back to their old text faces. Artwork is drawn in-house;
+   no external assets. */
+(function () {
+  "use strict";
+  var LAY = {
+    1: [[24, 24]],
+    2: [[13, 13], [35, 35]],
+    3: [[13, 13], [24, 24], [35, 35]],
+    4: [[13, 13], [35, 13], [13, 35], [35, 35]],
+    5: [[13, 13], [35, 13], [24, 24], [13, 35], [35, 35]],
+    6: [[13, 13], [13, 24], [13, 35], [35, 13], [35, 24], [35, 35]]
+  };
+  function pipRow(v, color, r) {
+    var s = "";
+    var pts = LAY[v];
+    for (var i = 0; i < pts.length; i++) s += '<circle cx="' + pts[i][0] + '" cy="' + pts[i][1] + '" r="' + r + '"/>';
+    return '<g fill="' + color + '">' + s + "</g>";
+  }
+  function face(v, variant) {
+    v = Math.max(1, Math.min(6, Math.round(Number(v) || 1)));
+    var body = "", pips = "";
+    if (variant === "casino") {
+      body = '<defs><linearGradient id="bn506cg" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0" stop-color="#d43a42"/><stop offset="0.55" stop-color="#b3232e"/><stop offset="1" stop-color="#8c1622"/></linearGradient></defs>' +
+        '<rect x="1.4" y="1.4" width="45.2" height="45.2" rx="4" fill="url(#bn506cg)" stroke="#6d0f18" stroke-width="1"/>' +
+        '<path d="M5 5 L43 5 L30 19 L10 19 Z" fill="#ffffff" opacity="0.10"/>';
+      pips = pipRow(v, "#ffffff", 5.6);
+    } else if (variant === "sicbo") {
+      body = '<rect x="1.2" y="1.2" width="45.6" height="45.6" rx="8" fill="#f7f3e8" stroke="#c9c2ae" stroke-width="1"/>' +
+        '<rect x="4.5" y="4.5" width="39" height="39" rx="6" fill="none" stroke="#e3dcc6" stroke-width="1"/>';
+      if (v === 1) pips = '<g fill="#c0272d"><circle cx="24" cy="24" r="10.5"/></g>';
+      else if (v === 4) pips = pipRow(v, "#c0272d", 5.6);
+      else pips = pipRow(v, "#26262e", 5.6);
+    } else { /* bg / standard */
+      body = '<rect x="1.2" y="1.2" width="45.6" height="45.6" rx="9" fill="#ffffff" stroke="#b9bec8" stroke-width="1"/>';
+      pips = pipRow(v, "#26262e", 5.6);
+    }
+    return '<svg class="bn506-die" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + body + pips + "</svg>";
+  }
+  var css = ".bn506-die{display:block;width:100%;height:100%}" +
+    ".cz2-die.bn506-on{background:transparent;box-shadow:none;font-size:0;padding:0;overflow:visible}" +
+    ".cz2-die.bn506-on .bn506-die{filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}" +
+    ".bn506-bgdie{display:inline-block;width:23px;height:23px;vertical-align:-6px;margin:0 2px}" +
+    ".bn506-bgdie .bn506-die{filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}";
+  var st = document.createElement("style");
+  st.id = "bn506Css"; st.textContent = css;
+  document.head.appendChild(st);
+  window.__bn506 = { marker: "bn506-1", face: face, opposite: function (v) { return 7 - v; } };
+})();
+/* ================= BN-507: canonical domino tiles =================
+   One shared domino-tile component (the BN-488 pattern: one
+   canonical design, every consumer renders through it). Tiles are
+   generated SVG in the real domino language: an ivory body with a
+   bottom edge (the tile's thickness), a centre bar dividing the
+   two ends, standard pip layouts for 0-6 on each end, and a small
+   brass pin at the centre of doubles. Table tiles render
+   horizontally (the chain reads left to right: the right half of
+   each tile matches the left half of the next), hand tiles render
+   vertically, the way dominoes are held. Consumer: module 126
+   (dominoes, via tileEl). If this module is missing, the consumer
+   falls back to its old numeral text. Artwork is drawn in-house;
+   no external assets. */
+(function () {
+  "use strict";
+  var OFF = {
+    0: [],
+    1: [[0, 0]],
+    2: [[-6, -6], [6, 6]],
+    3: [[-6, -6], [0, 0], [6, 6]],
+    4: [[-6, -6], [6, -6], [-6, 6], [6, 6]],
+    5: [[-6, -6], [6, -6], [0, 0], [-6, 6], [6, 6]],
+    6: [[-6, -6], [-6, 0], [-6, 6], [6, -6], [6, 0], [6, 6]]
+  };
+  function half(v, cx, cy) {
+    var s = '<g fill="#26262e">';
+    var pts = OFF[Math.max(0, Math.min(6, v | 0))];
+    for (var i = 0; i < pts.length; i++) s += '<circle cx="' + (cx + pts[i][0]) + '" cy="' + (cy + pts[i][1]) + '" r="2.9"/>';
+    return s + "</g>";
+  }
+  function tile(a, b, vert) {
+    a = Math.max(0, Math.min(6, a | 0)); b = Math.max(0, Math.min(6, b | 0));
+    var dbl = a === b;
+    if (vert) {
+      return '<svg class="bn507-tile bn507-v" viewBox="0 0 28 56" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+        '<rect x="0.7" y="2.2" width="26.6" height="53" rx="4" fill="#cfc8b2"/>' +
+        '<rect x="0.7" y="0.7" width="26.6" height="53" rx="4" fill="#f4f1e6" stroke="#a49d86" stroke-width="0.8"/>' +
+        '<line x1="4" y1="28" x2="24" y2="28" stroke="#b9b198" stroke-width="1.6"/>' +
+        half(a, 14, 14) + half(b, 14, 42) +
+        (dbl ? '<circle class="bn507-pin" cx="14" cy="28" r="1.7" fill="#b08d3c" stroke="#7d6425" stroke-width="0.5"/>' : "") + "</svg>";
+    }
+    return '<svg class="bn507-tile bn507-h" viewBox="0 0 56 28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<rect x="2.2" y="0.7" width="53" height="26.6" rx="4" fill="#cfc8b2"/>' +
+      '<rect x="0.7" y="0.7" width="53" height="26.6" rx="4" fill="#f4f1e6" stroke="#a49d86" stroke-width="0.8"/>' +
+      '<line x1="28" y1="4" x2="28" y2="24" stroke="#b9b198" stroke-width="1.6"/>' +
+      half(a, 14, 14) + half(b, 42, 14) +
+      (dbl ? '<circle class="bn507-pin" cx="28" cy="14" r="1.7" fill="#b08d3c" stroke="#7d6425" stroke-width="0.5"/>' : "") + "</svg>";
+  }
+  var css = ".bn507-tile{display:block}" +
+    ".bn507-h{width:56px;height:28px}.bn507-v{width:32px;height:64px}" +
+    ".dom-tile.bn507-on{padding:0;background:none;border:none;box-shadow:none;line-height:0}" +
+    ".dom-tile.bn507-on .bn507-tile{filter:drop-shadow(0 2px 3px rgba(30,30,40,.25))}";
+  var st = document.createElement("style");
+  st.id = "bn507Css"; st.textContent = css;
+  document.head.appendChild(st);
+  window.__bn507 = { marker: "bn507-1", tile: tile };
+})();
+/* ================= BN-508: canonical chess pieces =================
+   One shared chess-piece component (the BN-488 pattern: one
+   canonical design, every consumer renders through it). The piece
+   art is the standalone chess bundle's Staunton set
+   (assets/chess/chess-main.js SHAPES + pieceSVG), ported verbatim —
+   the same port module 78 (chaos board, BN-275) made — plus the
+   triangular-chess Unicorn, brought into the canonical family: the
+   knight's head and base with a gold horn, drawn to the same
+   gradient / edge / gloss recipe. Consumers: module 45 (chess MP)
+   and module 228 (triangular chess). piece() returns a standalone
+   SVG for HTML surfaces; inner() returns the same artwork's inner
+   markup for embedding as a nested <svg> inside an SVG board.
+   Gradient/clip ids carry a g508-/c508- prefix and a per-call uid
+   so they can never collide with the standalone bundle's own ids.
+   If this module is missing, consumers fall back to their old
+   font glyphs. Artwork is the bundle's own in-house art; no
+   external assets. */
+(function () {
+  "use strict";
+  var SHAPES = {
+    k: {
+      body: [
+        "M 22.5,25 C 22.5,25 27,17.5 25.5,14.5 C 25.5,14.5 24.5,12 22.5,12 C 20.5,12 19.5,14.5 19.5,14.5 C 18,17.5 22.5,25 22.5,25 z",
+        "M 12.5,37 C 18,40.5 27,40.5 32.5,37 L 32.5,30 C 32.5,30 41.5,25.5 38.5,19.5 C 34.5,13 25,16 22.5,23.5 L 22.5,27 L 22.5,23.5 C 20,16 10.5,13 6.5,19.5 C 3.5,25.5 12.5,30 12.5,30 L 12.5,37 z"
+      ],
+      details: ["M 22.5,11.5 L 22.5,5.5", "M 20,7.5 L 25,7.5", "M 12.5,30 C 18,27 27,27 32.5,30", "M 12.5,33.5 C 18,30.5 27,30.5 32.5,33.5", "M 12.5,37 C 18,34 27,34 32.5,37"]
+    },
+    q: {
+      body: [
+        "M 9,26 C 17.5,24.5 30,24.5 36,26 L 38.5,13.5 L 31,25 L 30.5,10.5 L 25.5,24.5 L 22.5,10 L 19.5,24.5 L 14.5,10.5 L 14,25 L 6.5,13.5 L 9,26 z",
+        "M 9,26 C 9,28 10.5,28 11.5,30 C 12.5,31.5 12.5,30.5 12.5,33.5 C 18,31 27,31 32.5,33.5 C 32.5,30.5 32.5,31.5 33.5,30 C 34.5,28 36,28 36,26 C 27.5,24.5 17.5,24.5 9,26 z",
+        "M 12.5,37 C 18,40.5 27,40.5 32.5,37 L 32.5,33.5 C 27,30.5 18,30.5 12.5,33.5 L 12.5,37 z"
+      ],
+      bodyCircles: [{ cx: 6, cy: 12, r: 2 }, { cx: 14, cy: 9, r: 2 }, { cx: 22.5, cy: 8, r: 2 }, { cx: 31, cy: 9, r: 2 }, { cx: 39, cy: 12, r: 2 }],
+      details: ["M 11.5,30 C 15,29 30,29 33.5,30", "M 12,33.5 C 18,32.5 27,32.5 33,33.5"]
+    },
+    r: {
+      body: [
+        "M 9,39 L 36,39 L 36,36 L 9,36 L 9,39 z",
+        "M 12,36 L 12,32 L 33,32 L 33,36 L 12,36 z",
+        "M 11,14 L 11,9 L 15,9 L 15,11 L 20,11 L 20,9 L 25,9 L 25,11 L 30,11 L 30,9 L 34,9 L 34,14 z",
+        "M 34,14 L 31,17 L 14,17 L 11,14 z",
+        "M 31,17 L 31,29.5 L 14,29.5 L 14,17 z",
+        "M 31,29.5 L 32.5,32 L 12.5,32 L 14,29.5 z"
+      ],
+      details: ["M 11,14 L 34,14"]
+    },
+    b: {
+      body: [
+        "M 9,36 C 12.39,35.03 19.11,36.43 22.5,34 C 25.89,36.43 32.61,35.03 36,36 C 36,36 37.65,36.54 39,38 C 38.32,38.97 37.35,38.99 36,38.5 C 32.61,37.53 25.89,38.96 22.5,37.5 C 19.11,38.96 12.39,37.53 9,38.5 C 7.65,38.99 6.68,38.97 6,38 C 7.35,36.54 9,36 9,36 z",
+        "M 15,32 C 17.5,34.5 27.5,34.5 30,32 C 30.5,30.5 30,30 30,30 C 30,27.5 27.5,26 27.5,26 C 33,24.5 33.5,14.5 22.5,10.5 C 11.5,14.5 12,24.5 17.5,26 C 17.5,26 15,27.5 15,30 C 15,30 14.5,30.5 15,32 z",
+        "M 25,8 A 2.5,2.5 0 1,1 20,8 A 2.5,2.5 0 1,1 25,8 z"
+      ],
+      details: ["M 17.5,26 L 27.5,26", "M 15,30 L 30,30", "M 22.5,15.5 L 22.5,20.5", "M 20,18 L 25,18"]
+    },
+    n: {
+      body: [
+        "M 22,10 C 32.5,11 38.5,18 38,39 L 15,39 C 15,30 25,32.5 23,18 z",
+        "M 24,18 C 24.38,20.91 18.45,25.37 16,27 C 13,29 13.18,31.34 11,31 C 9.96,30.06 12.41,27.96 11,28 C 10,28 11.19,29.23 10,30 C 9,30 5.997,31 6,26 C 6,24 12,14 12,14 C 12,14 13.89,12.1 14,10.5 C 13.27,9.51 13.5,8.5 13.5,7.5 C 14.5,6.5 16.5,10 16.5,10 L 18.5,10 C 18.5,10 19.28,8.01 21,7 C 22,7 22,10 22,10 z"
+      ],
+      details: [],
+      detailDots: [{ cx: 9, cy: 25.5, r: 0.7 }, { cx: 14.8, cy: 15.4, r: 0.9 }]
+    },
+    p: {
+      body: ["M 22.5,9 C 20.29,9 18.5,10.79 18.5,13 C 18.5,13.89 18.79,14.71 19.28,15.38 C 17.33,16.5 16,18.59 16,21 C 16,23.03 16.94,24.84 18.41,26.03 C 15.41,27.09 11,31.58 11,39.5 L 34,39.5 C 34,31.58 29.59,27.09 26.59,26.03 C 28.06,24.84 29,23.03 29,21 C 29,18.59 27.67,16.5 25.72,15.38 C 26.21,14.71 26.5,13.89 26.5,13 C 26.5,10.79 24.71,9 22.5,9 z"],
+      details: []
+    },
+    /* The Unicorn (triangular chess): the canonical knight's head
+       and base, plus a gold horn on the forehead — the same recipe
+       as the rest of the family (BN-508; supersedes the BN-466
+       one-off flat artwork inside module 228). */
+    u: {
+      body: [
+        "M 22,10 C 32.5,11 38.5,18 38,39 L 15,39 C 15,30 25,32.5 23,18 z",
+        "M 24,18 C 24.38,20.91 18.45,25.37 16,27 C 13,29 13.18,31.34 11,31 C 9.96,30.06 12.41,27.96 11,28 C 10,28 11.19,29.23 10,30 C 9,30 5.997,31 6,26 C 6,24 12,14 12,14 C 12,14 13.89,12.1 14,10.5 C 13.27,9.51 13.5,8.5 13.5,7.5 C 14.5,6.5 16.5,10 16.5,10 L 18.5,10 C 18.5,10 19.28,8.01 21,7 C 22,7 22,10 22,10 z"
+      ],
+      gold: ["M 14.5,10.5 L 17.5,1 L 21,9 Z"],
+      details: ["M 16,8.5 L 19.5,7.5"],
+      detailDots: [{ cx: 9, cy: 25.5, r: 0.7 }, { cx: 14.8, cy: 15.4, r: 0.9 }]
+    }
+  };
+  var uid = 0;
+  function buildInner(kind, color) {
+    uid += 1;
+    var gradId = "g508-" + uid, clipId = "c508-" + uid;
+    var isWhite = color === "w";
+    var shape = SHAPES[kind] || SHAPES.p;
+    var edge = isWhite ? "#26354d" : "#090f1a";
+    var detail = isWhite ? "#26354d" : "#c9d8ec";
+    var stops = isWhite
+      ? '<stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#e3ebf5"/><stop offset="100%" stop-color="#b4c4da"/>'
+      : '<stop offset="0%" stop-color="#637893"/><stop offset="55%" stop-color="#33445e"/><stop offset="100%" stop-color="#131f31"/>';
+    var bodyPaths = shape.body.map(function (d) { return '<path d="' + d + '"/>'; }).join("");
+    var bodyCircles = (shape.bodyCircles || []).map(function (c) { return '<circle cx="' + c.cx + '" cy="' + c.cy + '" r="' + c.r + '"/>'; }).join("");
+    var fillBody = shape.body.map(function (d) { return '<path d="' + d + '" fill="url(#' + gradId + ')"/>'; }).join("");
+    var fillCircles = (shape.bodyCircles || []).map(function (c) { return '<circle cx="' + c.cx + '" cy="' + c.cy + '" r="' + c.r + '" fill="url(#' + gradId + ')"/>'; }).join("");
+    var goldPaths = (shape.gold || []).map(function (d) { return '<path d="' + d + '" fill="#d9a92c"/>'; }).join("");
+    var detailPaths = shape.details.map(function (d) { return '<path d="' + d + '"/>'; }).join("");
+    var detailDots = (shape.detailDots || []).map(function (c) { return '<circle cx="' + c.cx + '" cy="' + c.cy + '" r="' + c.r + '" fill="' + detail + '"/>'; }).join("");
+    return '<defs><linearGradient id="' + gradId + '" x1="0" y1="0" x2="0.35" y2="1">' + stops + "</linearGradient>"
+      + '<clipPath id="' + clipId + '">' + bodyPaths + bodyCircles + "</clipPath></defs>"
+      + '<g stroke="' + edge + '" stroke-width="1.5" stroke-linejoin="round">' + fillBody + fillCircles + goldPaths + "</g>"
+      + '<g clip-path="url(#' + clipId + ')"><ellipse cx="16" cy="10" rx="15" ry="9" fill="#ffffff" opacity="' + (isWhite ? 0.55 : 0.28) + '" transform="rotate(-18 16 10)"/>'
+      + '<ellipse cx="30" cy="42" rx="16" ry="7" fill="#000000" opacity="' + (isWhite ? 0.1 : 0.25) + '"/></g>'
+      + '<g fill="none" stroke="' + detail + '" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">' + detailPaths + "</g>"
+      + detailDots;
+  }
+  function piece(kind, color) {
+    return '<svg class="bn508-piece" viewBox="0 0 45 45" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="filter:drop-shadow(0 2px 3px rgba(0,0,0,0.4))">' + buildInner(kind, color) + "</svg>";
+  }
+  var css = ".bn508-piece{display:block}" +
+    ".bmp-piece{display:flex;align-items:center;justify-content:center;width:100%;height:100%}" +
+    ".bmp-piece .bn508-piece{width:94%;height:94%}" +
+    ".tri-promo-btn .bn508-piece{width:30px;height:30px}";
+  var st = document.createElement("style");
+  st.id = "bn508Css"; st.textContent = css;
+  document.head.appendChild(st);
+  window.__bn508 = { marker: "bn508-1", piece: piece, inner: buildInner };
 })();
 </script>
 <style id="csheet-style">
