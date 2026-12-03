@@ -805,6 +805,19 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
 .wm-box{display:block;max-width:620px;margin-top:12px}
 .wm-box svg{width:100%;height:auto;display:block}
 
+/* the Control Room wordmark stands on the studio's black floor, not on
+   the cream sign plate the FINAL artwork was drawn for: its two tones
+   (#161616 ink / #EAEAEA bone) swap presentation in this placement —
+   the dark-ground variant of the same mark. The artwork bytes are
+   untouched; fill/stroke here are presentation attributes, and these
+   rules simply present the ink parts in bone and the bone parts in
+   ink, so every letter reads on the dark ground. (User-caught,
+   2026-12-03: the wordmark rendered dark-on-dark and vanished.) */
+#ctrlWordmark [fill="#161616"]{fill:#EAEAEA}
+#ctrlWordmark [fill="#EAEAEA"]{fill:#161616}
+#ctrlWordmark [stroke="#161616"]{stroke:#EAEAEA}
+#ctrlWordmark [stroke="#EAEAEA"]{stroke:#161616}
+
 /* the 8-ball now scales around its own centre (fill-box) — with the
    default SVG origin the old drop keyframes dragged it past the pocket */
 .mot-ball{transform-box:fill-box;transform-origin:center}
