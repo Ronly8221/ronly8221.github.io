@@ -479,6 +479,8 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 
 .lib-fig-num { font-size: 11px; font-weight: 800; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
 
+.lib-fig-steplab { font-size: 9px; font-weight: 700; fill: #3d5a80; text-anchor: middle; }
+
 .lib-fig-orbit { transform-box: view-box; transform-origin: center; animation: libOrbitSpin 9s linear infinite; }
 
 @keyframes libOrbitSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
@@ -1099,6 +1101,8 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
     var REDUCED = false;
     try { REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
     function lab(x, y, txt, cls) { return '<text x="' + x + '" y="' + y + '" class="' + (cls || "lib-fig-lab") + '">' + txt + "</text>"; }
+    function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    function labW(t) { var w = 0; for (var ci = 0; ci < t.length; ci++) w += (t.charCodeAt(ci) < 128 ? 5 : 9); return w; }
     function labL(x, y, txt) { return '<text x="' + x + '" y="' + y + '" class="lib-fig-lab" style="text-anchor:start">' + txt + "</text>"; }
     var s = null, i, a, cx, cy;
     if (fig.type === "hexring") {
@@ -1124,13 +1128,25 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
       s += lab(108, 112, "±");
       s += "</svg>";
     } else if (fig.type === "cycle") {
-      cx = 108; cy = 62; s = '<svg viewBox="0 0 216 124" class="lib-fig-svg" role="img" aria-label="diagram">';
-      s += '<circle cx="' + cx + '" cy="' + cy + '" r="40" class="lib-fig-ring"/>';
-      for (i = 0; i < 4; i++) { a = (-90 + i * 90) * Math.PI / 180; var nx = cx + 40 * Math.cos(a), ny = cy + 40 * Math.sin(a); s += '<circle cx="' + nx.toFixed(1) + '" cy="' + ny.toFixed(1) + '" r="9" class="lib-fig-o"/><text x="' + nx.toFixed(1) + '" y="' + ny.toFixed(1) + '" class="lib-fig-num" style="font-size:9px">' + (i + 1) + "</text>"; var aa = a + 0.5; s += '<path d="M' + (cx + 40 * Math.cos(a + 0.28)).toFixed(1) + " " + (cy + 40 * Math.sin(a + 0.28)).toFixed(1) + " l" + (7 * Math.cos(aa + 1.2)).toFixed(1) + " " + (7 * Math.sin(aa + 1.2)).toFixed(1) + '" class="lib-fig-arrow"/>'; }
+      var clabs = (fig.labels && fig.labels.length === 4) ? fig.labels : null;
+      cx = 108; cy = clabs ? 78 : 62; var cr = clabs ? 38 : 40;
+      s = '<svg viewBox="0 0 216 ' + (clabs ? 156 : 124) + '" class="lib-fig-svg" role="img" aria-label="diagram">';
+      s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + cr + '" class="lib-fig-ring"/>';
+      for (i = 0; i < 4; i++) { a = (-90 + i * 90) * Math.PI / 180; var nx = cx + cr * Math.cos(a), ny = cy + cr * Math.sin(a); s += '<circle cx="' + nx.toFixed(1) + '" cy="' + ny.toFixed(1) + '" r="' + (clabs ? 8.5 : 9) + '" class="lib-fig-o"/>'; if (!clabs) s += '<text x="' + nx.toFixed(1) + '" y="' + ny.toFixed(1) + '" class="lib-fig-num" style="font-size:9px">' + (i + 1) + "</text>"; var aa = a + 0.5; s += '<path d="M' + (cx + cr * Math.cos(a + 0.28)).toFixed(1) + " " + (cy + cr * Math.sin(a + 0.28)).toFixed(1) + " l" + (7 * Math.cos(aa + 1.2)).toFixed(1) + " " + (7 * Math.sin(aa + 1.2)).toFixed(1) + '" class="lib-fig-arrow"/>'; }
+      if (clabs) {
+        s += '<text x="108" y="25" class="lib-fig-steplab">' + esc(clabs[0]) + "</text>";
+        s += '<text x="159" y="78" class="lib-fig-steplab" style="text-anchor:start;dominant-baseline:central">' + esc(clabs[1]) + "</text>";
+        s += '<text x="108" y="141" class="lib-fig-steplab">' + esc(clabs[2]) + "</text>";
+        s += '<text x="57" y="78" class="lib-fig-steplab" style="text-anchor:end;dominant-baseline:central">' + esc(clabs[3]) + "</text>";
+      }
       s += "</svg>";
     } else if (fig.type === "flow") {
-      var n = fig.n || 4; s = '<svg viewBox="0 0 216 90" class="lib-fig-svg" role="img" aria-label="diagram">';
-      for (i = 0; i < n; i++) { var fx = 18 + i * (180 / Math.max(1, n - 1)); s += '<circle cx="' + fx + '" cy="42" r="11" class="lib-fig-o"/><text x="' + fx + '" y="42" class="lib-fig-num">' + (i + 1) + "</text>"; if (i < n - 1) s += '<line x1="' + (fx + 13) + '" y1="42" x2="' + (fx + (180 / Math.max(1, n - 1)) - 13) + '" y2="42" class="lib-fig-bond"/><path d="M' + (fx + (180 / Math.max(1, n - 1)) - 19) + ' 37 l7 5 -7 5" class="lib-fig-arrow"/>'; }
+      var n = fig.n || 4, flabs = (fig.labels && fig.labels.length === n) ? fig.labels : null;
+      var inset = 18, stepMin = 56;
+      if (flabs) { var maxHalf = 0; flabs.forEach(function (L) { var hw = labW(L) / 2; if (hw > maxHalf) maxHalf = hw; }); inset = Math.max(18, Math.ceil(maxHalf) + 3); stepMin = Math.max(56, Math.ceil(maxHalf * 2) + 2); }
+      var fw = Math.max(216, inset * 2 + (n - 1) * stepMin), fh = flabs ? 76 : 90, fcy = flabs ? 30 : 42, step = n > 1 ? (fw - inset * 2) / (n - 1) : 0;
+      s = '<svg viewBox="0 0 ' + fw + ' ' + fh + '" class="lib-fig-svg" role="img" aria-label="diagram">';
+      for (i = 0; i < n; i++) { var fx = n > 1 ? inset + i * step : fw / 2; s += '<circle cx="' + fx.toFixed(1) + '" cy="' + fcy + '" r="11" class="lib-fig-o"/>'; if (!flabs) s += '<text x="' + fx.toFixed(1) + '" y="' + fcy + '" class="lib-fig-num">' + (i + 1) + "</text>"; if (i < n - 1) s += '<line x1="' + (fx + 13) + '" y1="' + fcy + '" x2="' + (fx + step - 13) + '" y2="' + fcy + '" class="lib-fig-bond"/><path d="M' + (fx + step - 19) + " " + (fcy - 5) + ' l7 5 -7 5" class="lib-fig-arrow"/>'; if (flabs) s += '<text x="' + fx.toFixed(1) + '" y="62" class="lib-fig-steplab">' + esc(flabs[i]) + "</text>"; }
       s += "</svg>";
     } else if (fig.type === "layers") {
       s = '<svg viewBox="0 0 216 124" class="lib-fig-svg" role="img" aria-label="diagram">';
