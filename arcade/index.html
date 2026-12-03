@@ -1195,7 +1195,7 @@
       .retro-last-resume:active { transform: scale(0.97); }
       .retro-last-resume[disabled] { background: #d9d2e8; color: #655091; box-shadow: none; cursor: default; }
       /* ---------- Drive library (quick launch + catalogue) ----------
-         One-tap launch from the author's own Drive library: six face
+         One-tap launch from the owner's own Drive library: six face
          titles of the big series as quick buttons, then the full
          8,647-title catalogue with series chips + title search.
          Rows render in chunks so the 7,819-title 「その他」 group
@@ -14872,7 +14872,7 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
   window.confetti = module.exports;
 }(window, {}));
     </script>
-    <!-- @lucasmarkes/hairline v0.5.1 (MIT) — the full library, all 33 figures,
+    <!-- hairline v0.5.1 (MIT) — the full library, all 33 figures,
          bundled from dist/index.js and inlined as a classic script —
          window.Hairline (one mount function per figure) and
          window.HairlineFigure (the keyboard figure, as before) -->
@@ -86513,7 +86513,7 @@ window.__gqData.BANK.push({"id":"s51","cat":"science","q":{"ja":"フィボナッ
   /* ---------- synapse walk (D-9, meta2 round) ----------
      A guided stroll along REAL edges only (adj[] — no invented
      links), presented as a level map (roadmap grammar adopted
-     from the 2026-11-16 @ai_gyakusyu roadmap-reel study): the
+     from the 2026-11-16 ai gyakusyu roadmap-reel study): the
      walk has a goal — a hub in another shelf at BFS distance
      4–7 — and the planned route is the BFS shortest path,
      rendered as numbered station chips with the current
@@ -88457,7 +88457,7 @@ window.__BN_VIEW__ = {
 </script>
 <script>/* ============================================================
    Module 64 — Global settings: master volume + settings panel.
-   (2026-11-16, turntable round scope addition, the author's direction)
+   (2026-11-16, turntable round scope addition, the owner's direction)
 
    MASTER VOLUME. One setting (localStorage
    "arcade-settings-v1") governing every sound in ARCADE: all
@@ -92577,9 +92577,9 @@ window.__BN_VIEW__ = {
        beyond H and must still round-trip at M. */
     var cases = [
       { t: "A", level: "h" }, { t: "HELLO WORLD", level: "h" },
-      { t: "https://ronly8221.github.io/space-6.html?rc=AB12", level: "h" },
+      { t: "https://ronly8221.github.io/arcade/?rc=AB12", level: "h" },
       { t: "x".repeat(80), level: "h" }, { t: "y".repeat(119), level: "h" },
-      { t: "https://ronly8221.github.io/space-6.html?rc=AB12", level: "m" },
+      { t: "https://ronly8221.github.io/arcade/?rc=AB12", level: "m" },
       { t: "z".repeat(213), level: "m" }
     ];
     var res = [];
@@ -96950,7 +96950,50 @@ window.__BN_VIEW__ = {
     function engineStop() { try { if (engineOsc) { engineOsc.stop(); engineOsc.disconnect(); } } catch (e) {} engineOsc = null; engineGain = null; }
 
     /* ================= SIMULATION (fixed timestep) ================= */
-    var STEP = 1 / 60;
+    /* BN-514: fixed step 120 Hz + accumulator with a 0.1 s clamp
+       (LibreCorsa study, candidate 1). The frame loop banks real
+       elapsed time into acc, capped at ACC_MAX so a long stall can
+       never spiral; each frame then runs a whole number of identical
+       STEP updates, so the simulation no longer depends on whether
+       the device renders at 30, 60 or 120 fps. Rendering unchanged. */
+    var STEP = 1 / 120;
+    var ACC_MAX = 0.1;
+    var MAX_STEPS = Math.round(ACC_MAX / STEP); /* 12 */
+    /* BN-514: steering distribution. The player steering input is
+       latched once per rendered frame (sampleSteerInput). When the
+       latched value changes between frames, the change is spread
+       evenly over the steps that frame runs: step k of n applies
+       from + (to - from) * (k + 1) / n, so a steer change landing
+       mid-frame moves the kart the same total amount at any frame
+       rate instead of hitting every step of a slow frame at once. */
+    var steerFrom = 0, steerTo = 0, stepInFrame = 0, stepsInFrame = 1;
+    function sampleSteerInput(nowMs) {
+      var s = 0;
+      if (input.left || nowMs < rmt.leftUntil) s -= 1;
+      if (input.right || nowMs < rmt.rightUntil) s += 1;
+      if (input.dragX != null) s = Math.max(-1, Math.min(1, input.dragX));
+      if (rmt.steer != null && nowMs < rmt.steerUntil && Math.abs(rmt.steer) > 0.06) s = rmt.steer;
+      return s;
+    }
+    function steerForStep() {
+      if (stepsInFrame <= 1) return steerTo;
+      return steerFrom + (steerTo - steerFrom) * ((stepInFrame + 1) / stepsInFrame);
+    }
+    /* BN-514: run the fixed steps banked for one rendered frame.
+       steerOverride (test harness only) latches a scripted steer
+       value instead of sampling the live input. */
+    function runSteps(dtSec, steerOverride) {
+      steerFrom = steerTo;
+      steerTo = (typeof steerOverride === "number") ? steerOverride
+        : (input.auto ? steerFrom : sampleSteerInput(performance.now()));
+      acc = Math.min(acc + dtSec, ACC_MAX);
+      var n = Math.min(MAX_STEPS, Math.floor((acc + 1e-9) / STEP));
+      stepsInFrame = Math.max(1, n);
+      for (var k = 0; k < n; k++) { stepInFrame = k; update(STEP); }
+      stepInFrame = 0; stepsInFrame = 1;
+      acc -= n * STEP;
+      if (acc < 0 || (n >= MAX_STEPS && acc >= STEP)) acc = 0; /* clamp: drop time past 0.1 s */
+    }
     function steerTargetX(z) {
       /* BN-483: the racing-line target delegates to KartCoreV2
          (identical published formula) when loaded. */
@@ -96986,7 +97029,6 @@ window.__BN_VIEW__ = {
       var speedPct = speed / MAXS;
       /* remote held-state (deadline-refreshed, see remoteInput) */
       var nowMs = performance.now();
-      var rLeft = nowMs < rmt.leftUntil, rRight = nowMs < rmt.rightUntil;
       var driftIn = input.drift || nowMs < rmt.driftUntil;
       var brakeIn = input.brake || nowMs < rmt.brakeUntil;
       /* steering */
@@ -97004,10 +97046,9 @@ window.__BN_VIEW__ = {
         input.drift = Math.abs(seg.curve) > 3 && speedPct > 0.75;
         driftIn = input.drift;
       } else {
-        if (input.left || rLeft) steer -= 1;
-        if (input.right || rRight) steer += 1;
-        if (input.dragX != null) steer = Math.max(-1, Math.min(1, input.dragX));
-        if (rmt.steer != null && nowMs < rmt.steerUntil && Math.abs(rmt.steer) > 0.06) steer = rmt.steer;
+        /* BN-514: player steering comes from the per-frame latch,
+           distributed evenly over this frame's steps (steerForStep). */
+        steer = steerForStep();
       }
       steerVis += (steer - steerVis) * Math.min(1, dt * 10);
       var dx = dt * 2.1 * speedPct;
@@ -97769,10 +97810,9 @@ window.__BN_VIEW__ = {
       if (!view.classList.contains("open")) { stopLoop(); return; }
       if (!lastTs) lastTs = ts;
       var dtms = Math.min(250, ts - lastTs); lastTs = ts;
-      acc += dtms / 1000 * timeScale;
-      var guard = 0;
-      while (acc >= STEP && guard < 12) { update(STEP); acc -= STEP; guard++; }
-      if (guard >= 12) acc = 0;
+      /* BN-514: bank the (time-scaled) frame time into the clamped
+         accumulator and run whole 120 Hz steps only. */
+      runSteps(dtms / 1000 * timeScale);
       if (place !== lastPlace) { placePulse = 0.35; lastPlace = place; }
       if (placePulse > 0) placePulse -= dtms / 1000;
       /* BN-234: the results card takes over ~1.5 s after the
@@ -97948,6 +97988,13 @@ window.__BN_VIEW__ = {
         bn483: {
           snapshot: function () { return { pos: pos, prog: Math.round(playerProg()), place: place, item: itemHeld || "", speedPct: Math.round(speed / MAXS * 1000) / 1000, mode: mode }; }
         },
+        bn514: {
+          marker: "bn514-1",
+          stepHz: Math.round(1 / STEP),
+          accMax: ACC_MAX,
+          maxSteps: MAX_STEPS,
+          state: function () { return { pos: pos, x: playerX, speed: speed, raceTime: raceTime, mode: mode }; }
+        },
         __test: {
           start: function () { startRace(); },
           autopilot: function (on) { input.auto = !!on; },
@@ -97958,7 +98005,27 @@ window.__BN_VIEW__ = {
           startRoll: function () { startItemRoll(); },
           glide: function () { if (mode === "race") airT = 2.3; },
           remote: function (msg) { remoteInput(msg); },
-          setColor: function (id) { setKartColor(id); }
+          setColor: function (id) { setKartColor(id); },
+          /* BN-514 determinism harness: reset to a rolling start,
+             park the rivals past the finish (no collisions, no
+             rubber band), then drive scripted steering ([t0, t1,
+             steer] windows, seconds) through the real runSteps at a
+             synthetic frame rate. Returns the final sim state. */
+          simDeterminism: function (fps, seconds, script) {
+            resetRace();
+            mode = "race"; raceTime = 0; lapStart = 0; pos = 0; playerX = 0; speed = MAXS * 0.5;
+            input.left = input.right = input.brake = input.drift = input.auto = false; input.dragX = null;
+            rivals.forEach(function (r, i) { r.wob = i * 1.7; r.prog = LAPS * trackLen + 1000000; r.finished = true; });
+            acc = 0; steerFrom = 0; steerTo = 0; stepInFrame = 0; stepsInFrame = 1;
+            var frames = Math.round(seconds * fps), dtF = 1 / fps;
+            for (var f = 0; f < frames; f++) {
+              var t = f * dtF, sv = 0;
+              for (var q = 0; q < script.length; q++) if (t >= script[q][0] && t < script[q][1]) sv = script[q][2];
+              runSteps(dtF, sv);
+              if (mode !== "race") break;
+            }
+            return { pos: pos, x: playerX, speed: speed, raceTime: raceTime, mode: mode };
+          }
         }
       };
     }
@@ -101672,7 +101739,7 @@ window.__BN_VIEW__ = {
      「合体カオスボード」 — ARCADE's own titles invade a board game.
      Contracts: ~/workspace/arcade-chaos-board/DESIGN.md (v1) and
      DESIGN-V2.md (v2 addendum, this build). v2 changes the game in
-     three ways (the author's decisions, DESIGN-V2 appendices A/B):
+     three ways (the owner's decisions, DESIGN-V2 appendices A/B):
        1. The BASE GAME SWITCHES MID-MATCH: chess -> reversi ->
           checkers -> shogi -> chess ... on a fixed rotation, each
           phase lasting the chaos level's phase length, telegraphed
@@ -108898,7 +108965,7 @@ function createStocksEngine(opts) {
 /* ============================================================
    Module 80 — Install guide (BN-185, 2026-11-18)
 
-   Why: the author installed the GitHub Pages build to his iPad home
+   Why: the owner installed the GitHub Pages build to his iPad home
    screen and got a generic "G" icon named "GAME" (iOS ignores the
    manifest; seg-000 carried no apple-mobile-web-app-title and no
    apple-touch-icon — both fixed in seg-000 this round, and the
@@ -170707,6 +170774,156 @@ body.csheet-off .csheet-wand{display:none !important}
     open: openSheet,
     close: closeSheet,
     assistOn: function () { return assistOn; }
+  };
+})();
+/* ================= BN-515: the FINAL title logo in the app =================
+   Owner instruction 2026-12-02: the title logo that already lives on
+   the portal goes into the ARCADE app itself (lobby / title face).
+   Built from the current FINAL design (the pointer file
+   logo-trial-studio/svg/arcade-FINAL.svg at build time): a dark sign
+   plaque (#131418, LED dot row, cream letters) whose three moving
+   letters behave like the real things —
+     A (1st letter): the owner's real token coin (the canonical coin
+       faces, --coin-face-front / --coin-face-back) does a real flip:
+       it spins around its vertical axis, decelerates, and lands on a
+       randomly decided face (front or back).
+     R: a die sits centred in the letter's counter and tumbles —
+       faces cycle while it rotates — settling on a truly random
+       1-6 (canonical BN-506 die face).
+     E: a playing card flips over: it starts on its deck back (an
+       in-house lattice back) and turns to reveal the King of Spades
+       (canonical BN-505 face).
+   The other letters (C, A, D) are set in the plaque's cream display
+   type. Placement: the home lobby masthead only — the existing
+   GAME. / ARCADE text lockup stays in the DOM (visually hidden) for
+   accessibility and for anything that reads it. Play screens are
+   untouched (BN-498 one-screen rule). Tapping the logo replays all
+   three motions with fresh random outcomes. With
+   prefers-reduced-motion the logo settles instantly to its final
+   state. If the shared BN-505/BN-506 components are missing, the
+   card / die fall back to plain drawn marks so the logo still reads.
+   Public face: window.__bn515 { marker, state(), replay() }. */
+(function () {
+  "use strict";
+  var MARKER = "bn515-1";
+  var state = { coinFace: 0, dice: 1, card: "back", settled: false };
+
+  var css = "" +
+    ".masthead.bn515-on .logo-game,.masthead.bn515-on .logo-arcade{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}" +
+    ".bn515-logo{display:inline-block;max-width:100%;cursor:pointer;-webkit-tap-highlight-color:transparent}" +
+    ".bn515-plaque{display:inline-flex;flex-direction:column;gap:2px;background:#131418;border-radius:14px;padding:8px 16px 11px;box-shadow:0 6px 18px rgba(19,20,24,.35),inset 0 1px 0 rgba(237,232,220,.14)}" +
+    ".bn515-leds{display:flex;gap:7px;padding:1px 2px 3px}" +
+    ".bn515-leds i{width:4px;height:4px;border-radius:50%;background:#ede8dc;opacity:.9}" +
+    ".bn515-leds i.r{background:#ff3b30;opacity:1}" +
+    ".bn515-row{display:flex;align-items:center;gap:3px;font-family:var(--font-display);font-weight:800;font-size:40px;line-height:1;color:#ede8dc;letter-spacing:.03em}" +
+    ".bn515-cell{display:inline-flex;align-items:center;justify-content:center}" +
+    ".bn515-coinwrap{width:40px;height:40px;perspective:300px}" +
+    ".bn515-coin{position:relative;width:38px;height:38px;transform-style:preserve-3d}" +
+    ".bn515-cf{position:absolute;inset:0;border-radius:50%;background-size:contain;background-position:center;background-repeat:no-repeat;backface-visibility:hidden;-webkit-backface-visibility:hidden}" +
+    ".bn515-cf.front{background-image:var(--coin-face-front)}" +
+    ".bn515-cf.back{background-image:var(--coin-face-back);transform:rotateY(180deg)}" +
+    ".bn515-r{position:relative}" +
+    ".bn515-dice{position:absolute;left:56%;top:9%;width:19px;height:19px;margin-left:-9px;transform-origin:50% 50%;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}" +
+    ".bn515-dice svg{display:block;width:100%;height:100%}" +
+    ".bn515-cardwrap{width:31px;height:44px;perspective:340px;margin-left:2px}" +
+    ".bn515-card{position:relative;width:31px;height:44px;transform-style:preserve-3d;transform:rotateY(180deg)}" +
+    ".bn515-kf{position:absolute;inset:0;border-radius:4px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff}" +
+    ".bn515-kf.front{transform:rotateY(0deg)}" +
+    ".bn515-kf.back{transform:rotateY(180deg)}" +
+    ".bn515-kf svg{display:block;width:100%;height:100%}" +
+    "@media (max-width:480px){.bn515-row{font-size:34px}.bn515-coinwrap{width:34px;height:34px}.bn515-coin{width:32px;height:32px}.bn515-dice{width:16px;height:16px;margin-left:-8px}.bn515-cardwrap{width:27px;height:38px}.bn515-card{width:27px;height:38px}}";
+  var st = document.createElement("style");
+  st.id = "bn515Css"; st.textContent = css;
+  document.head.appendChild(st);
+
+  function dieSVG(v) {
+    if (window.__bn506 && window.__bn506.face) return window.__bn506.face(v, "bg");
+    var lay = { 1: [[24, 24]], 2: [[13, 13], [35, 35]], 3: [[13, 13], [24, 24], [35, 35]], 4: [[13, 13], [35, 13], [13, 35], [35, 35]], 5: [[13, 13], [35, 13], [24, 24], [13, 35], [35, 35]], 6: [[13, 13], [13, 24], [13, 35], [35, 13], [35, 24], [35, 35]] };
+    var p = ""; (lay[v] || lay[1]).forEach(function (q) { p += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="5.6"/>'; });
+    return '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1.2" y="1.2" width="45.6" height="45.6" rx="9" fill="#ffffff" stroke="#b9bec8"/><g fill="#26262e">' + p + "</g></svg>";
+  }
+  function kingSVG() {
+    if (window.__bn505 && window.__bn505.face) return window.__bn505.face("K", 0);
+    return '<svg viewBox="0 0 54 76" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="0.8" y="0.8" width="52.4" height="74.4" rx="5" fill="#fff" stroke="#b9bec8"/><text x="6" y="13" font-size="11" font-weight="800" fill="#26262e">K</text><text x="27" y="52" font-size="30" text-anchor="middle" fill="#26262e">\u2660</text></svg>';
+  }
+  var BACK_SVG = '<svg viewBox="0 0 54 76" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><pattern id="bn515lat" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#27407c"/><path d="M0 0H7M0 3.5H7" stroke="#ede8dc" stroke-width="1.1"/></pattern></defs><rect x="0.8" y="0.8" width="52.4" height="74.4" rx="5" fill="#27407c" stroke="#b9bec8"/><rect x="4.4" y="4.4" width="45.2" height="67.2" rx="3" fill="url(#bn515lat)" stroke="#ede8dc" stroke-width="1"/></svg>';
+
+  var mast = document.querySelector(".masthead");
+  if (!mast) { window.__bn515 = { marker: MARKER, missing: true, state: function () { return state; }, replay: function () {} }; return; }
+  mast.classList.add("bn515-on");
+
+  var logo = document.createElement("span");
+  logo.className = "bn515-logo"; logo.id = "bn515Logo";
+  logo.setAttribute("role", "img"); logo.setAttribute("aria-label", "ARCADE");
+  var leds = ""; for (var i = 0; i < 7; i++) leds += '<i class="' + (i === 3 ? "r" : "") + '"></i>';
+  logo.innerHTML =
+    '<span class="bn515-plaque"><span class="bn515-leds" aria-hidden="true">' + leds + "</span>" +
+    '<span class="bn515-row" aria-hidden="true">' +
+    '<span class="bn515-cell bn515-coinwrap"><span class="bn515-coin" id="bn515Coin"><span class="bn515-cf front"></span><span class="bn515-cf back"></span></span></span>' +
+    '<span class="bn515-cell bn515-r">R<span class="bn515-dice" id="bn515Dice"></span></span>' +
+    '<span class="bn515-cell">C</span><span class="bn515-cell">A</span><span class="bn515-cell">D</span>' +
+    '<span class="bn515-cell bn515-cardwrap"><span class="bn515-card" id="bn515Card"><span class="bn515-kf front" id="bn515CardFront"></span><span class="bn515-kf back">' + BACK_SVG + "</span></span></span>" +
+    "</span></span>";
+  mast.insertBefore(logo, mast.firstChild);
+
+  var coinEl = logo.querySelector("#bn515Coin");
+  var diceEl = logo.querySelector("#bn515Dice");
+  var cardEl = logo.querySelector("#bn515Card");
+  logo.querySelector("#bn515CardFront").innerHTML = kingSVG();
+  var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var timers = [];
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+
+  function play() {
+    clearTimers();
+    state.settled = false; state.card = "back";
+    state.coinFace = Math.random() < 0.5 ? 0 : 1;
+    state.dice = 1 + Math.floor(Math.random() * 6);
+    /* coin: spin around the vertical axis, decelerate, land on the decided face */
+    coinEl.style.transition = "none"; coinEl.style.transform = "rotateY(0deg)";
+    /* card: back up first */
+    cardEl.style.transition = "none"; cardEl.style.transform = "rotateY(180deg)";
+    /* die: start from the current face */
+    diceEl.innerHTML = dieSVG(1 + Math.floor(Math.random() * 6));
+    if (reduced) {
+      coinEl.style.transform = "rotateY(" + (state.coinFace ? 180 : 0) + "deg)";
+      diceEl.style.transform = "rotate(0deg)"; diceEl.innerHTML = dieSVG(state.dice);
+      cardEl.style.transform = "rotateY(0deg)"; state.card = "front"; state.settled = true;
+      return;
+    }
+    void coinEl.offsetWidth;
+    coinEl.style.transition = "transform 1.7s cubic-bezier(.12,.55,.22,1)";
+    coinEl.style.transform = "rotateY(" + (1800 + (state.coinFace ? 180 : 0)) + "deg)";
+    /* die tumble: cycle faces while rotating, settle on the decided value */
+    var steps = 9, k = 0;
+    var iv = setInterval(function () {
+      k++;
+      if (k >= steps) {
+        clearInterval(iv);
+        diceEl.innerHTML = dieSVG(state.dice);
+        diceEl.style.transition = "transform .18s ease-out"; diceEl.style.transform = "rotate(0deg)";
+      } else {
+        diceEl.innerHTML = dieSVG(1 + Math.floor(Math.random() * 6));
+        diceEl.style.transition = "transform .09s linear";
+        diceEl.style.transform = "rotate(" + (Math.random() * 50 - 25) + "deg)";
+      }
+    }, 95); timers.push(iv);
+    /* card: hold the back a beat, then flip to the King of Spades */
+    later(function () {
+      cardEl.style.transition = "transform .85s cubic-bezier(.3,.7,.3,1)";
+      cardEl.style.transform = "rotateY(0deg)";
+      state.card = "front";
+    }, 550);
+    later(function () { state.settled = true; }, 1750);
+  }
+  logo.addEventListener("click", play);
+  play();
+
+  window.__bn515 = {
+    marker: MARKER,
+    state: function () { return { coinFace: state.coinFace, dice: state.dice, card: state.card, settled: state.settled }; },
+    replay: play
   };
 })();
 </script>
