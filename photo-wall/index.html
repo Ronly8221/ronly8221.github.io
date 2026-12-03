@@ -1368,7 +1368,9 @@
      always had. Swaps keep drawing from the same permutation (the field's
      pool), so a load works through fresh photos before any repeat.
      Step mode keeps the seeded deal and layout — recordings stay
-     reproducible. The finale keeps its seeded deal, as before. */
+     reproducible. (v7.30: the finale re-deals per load in live mode
+     too — see the finRng/finDealPool note below; its seeded deal
+     survives only in step mode.) */
   var wallRng = rnd, wallDealPool = wallPool;
   if(!STEP){
     wallDealPool = wallPool.slice();
@@ -1379,14 +1381,27 @@
     wallRng = function(){ rnd(); return Math.random(); };
   }
   var wallTiles = buildField(wallStage, WCOLS, WROWS, 0, wallRng, wallDealPool);
-  var finField = { tiles: buildField(document.getElementById("finStage"), WCOLS, WROWS, wallCursor, groveRnd(71313)),
+  /* v7.30 (user, 2026-12-03: 「ここと1番下の写真達配置も毎回ランダム
+     にして」): the finale field re-deals on every load too, on the
+     wall's own terms — in live mode it deals from the wall's fresh
+     permutation, continuing where the wall's deal stopped (so the
+     two fields never open on the same prints), its layout draws come
+     from Math.random, and its swap pool is that same permutation, so
+     the 2s crossfade swaps keep working through fresh photos before
+     any repeat. The photo SET is unchanged (the whole pool, dealt
+     into the same established slots at the same cover-fit sizing).
+     Step mode keeps the seeded deal off wallPool and the seeded
+     groveRnd(71313) layout — recordings stay reproducible. */
+  var finRng = groveRnd(71313), finDealPool = wallPool;
+  if(!STEP){ finDealPool = wallDealPool; finRng = function(){ return Math.random(); }; }
+  var finField = { tiles: buildField(document.getElementById("finStage"), WCOLS, WROWS, wallCursor, finRng, finDealPool),
                    cursor: 0, gen: 0, timer: null, seen: false };
   finField.cursor = wallCursor + finField.tiles.length;
   function fieldPreload(F, ahead){
     for(var q=0;q<ahead;q++){ var im=new Image(); im.src=xs(F.pool[(F.cursor+q) % F.pool.length]); }
   }
   var wallField = { tiles: wallTiles, pool: wallDealPool, cursor: wallCursor, gen: 0, timer: null };
-  finField.pool = wallPool;
+  finField.pool = finDealPool;
   fieldPreload(wallField, 12);
   fieldPreload(finField, 6);
   function fieldSwapTick(F){
@@ -1710,7 +1725,7 @@
       });
     }
     var angle = 0, vel = 0, dragging = false, lastInteract = 0;
-    var DRIFT = reduced ? 0 : 0.018;
+    var DRIFT = reduced ? 0 : 0.054; // v7.30: idle drift TRIPLED at the user's word (0.018 -> 0.054 deg/frame = 3.24 deg/s, ~4.8s per print; the tick integrates real elapsed time, so the faster rate stays continuous — no stepping)
     var running = true;
     function facing(pr){
       var a = (pr.midAngle + angle) % 360;
@@ -3104,16 +3119,22 @@
     diveCap.children[0].style.transform = "translateX("+(-26*(1-capP)).toFixed(1)+"px)";
     diveCap.children[1].style.transform = "translateX("+(26*(1-capP)).toFixed(1)+"px)";
     }
-    // river: near-even column speeds, and every column advances in
-    // ratchet steps (v7.2) — the city moves like machinery, not water
+    // river: near-even column speeds. v7.2 advanced the columns in
+    // 32 ratchet steps; v7.30 (user, 2026-12-03: 「ここだけまだ重いから
+    // 滑らかさにして」) makes the advance continuous — the ratchet
+    // froze each column for whole stretches of scroll, then lurched
+    // it ~30px at once (probe-city-smooth before: 31 distinct
+    // positions across the span, max jump 31.2px, max plateau 539px
+    // of scroll). Speeds, travel cap and geometry are unchanged;
+    // writes are change-only, like the film and sunset blocks.
     if(y > L.riverTop - vh*1.2 && y < L.riverTop + L.riverSpan + vh*0.4){
     var rp = L.riverSpan>0 ? clamp01((y - L.riverTop)/L.riverSpan) : 0;
     var re = smooth(rp);
     for(var i=0;i<cols.length;i++){
-      var rEff = Math.floor(re*32)/32;
       var travel = Math.max(0, colHeights[i] - vh) * speeds[i%speeds.length];
-      var yy = -rEff * Math.min(travel, (TRAVEL_VH/100)*vh*0.92);
-      cols[i].style.transform = "translate3d(0,"+yy.toFixed(1)+"px,0)";
+      var yy = -re * Math.min(travel, (TRAVEL_VH/100)*vh*0.92);
+      var rtr = "translate3d(0,"+yy.toFixed(1)+"px,0)";
+      if(cols[i]._tr !== rtr){ cols[i]._tr = rtr; cols[i].style.transform = rtr; }
     }
     }
     // essay: line-mask reveals
