@@ -1096,8 +1096,38 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
      is drawn from the entry's own verified numbers only — for the
      snowflake: the 104.5° bond angle and the 6 growth directions —
      so the picture can never claim more than the text does. */
-  function libDiagram(fig) {
+  /* Figure text is language-aware (user decision 2026-12-02,
+     「図のテキスト対応できるなら表示していいよ」): the strings a
+     figure draws (flow/cycle step labels, scale a/b/note) are taken
+     from the topic's i18n entry in the current UI language, falling
+     back per-field to the Japanese source strings in the fig spec
+     itself when a translation is missing (never blank, never
+     hidden). Fig-text i18n structure — a "fig" key on the topic's
+     i18n entry, sibling to the language keys, keyed by language,
+     mirroring the source fig's text fields:
+       t.x = { en: [title, body], ko: [title, body], ...,
+               fig: { en: { labels: [...] }        // flow / cycle
+                          | { a: "..", b: "..", note: ".." },  // scale
+                      ko: { ... }, ... } }
+     A labels array is used only when its length matches the source
+     fig.labels exactly; scale fields fall back individually.
+     Angle/hexring degree labels and the wave ± sign are numerals /
+     symbols — identical in every language, never translated. */
+  function libFigLocal(fig, tx) {
+    if (!fig) return fig;
+    var lang = curLang();
+    if (lang === "ja" || !tx || !tx.fig) return fig;
+    var ft = tx.fig[lang];
+    if (!ft) return fig;
+    var out = {}, k;
+    for (k in fig) out[k] = fig[k];
+    if (fig.labels && ft.labels && ft.labels.length === fig.labels.length) out.labels = ft.labels;
+    ["a", "b", "note"].forEach(function (key) { if (fig[key] != null && ft[key]) out[key] = ft[key]; });
+    return out;
+  }
+  function libDiagram(fig, tx) {
     if (!fig || !fig.type) return null;
+    fig = libFigLocal(fig, tx);
     var REDUCED = false;
     try { REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
     function lab(x, y, txt, cls) { return '<text x="' + x + '" y="' + y + '" class="' + (cls || "lib-fig-lab") + '">' + txt + "</text>"; }
@@ -1129,15 +1159,27 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
       s += "</svg>";
     } else if (fig.type === "cycle") {
       var clabs = (fig.labels && fig.labels.length === 4) ? fig.labels : null;
-      cx = 108; cy = clabs ? 78 : 62; var cr = clabs ? 38 : 40;
-      s = '<svg viewBox="0 0 216 ' + (clabs ? 156 : 124) + '" class="lib-fig-svg" role="img" aria-label="diagram">';
+      cy = clabs ? 78 : 62; var cr = clabs ? 38 : 40;
+      var cshift = 0, cw = 216;
+      if (clabs) {
+        // The side labels anchor at the ring's left/right edges, so a
+        // long label (e.g. an English translation) would spill past
+        // the viewBox: widen the viewBox and shift the drawing by
+        // the left overflow — the same treatment flow gives its
+        // labels. Short labels leave the geometry untouched.
+        var needL = Math.max(labW(clabs[3]) - 53, labW(clabs[0]) / 2 - 104, labW(clabs[2]) / 2 - 104, 0);
+        var needR = Math.max(labW(clabs[1]) - 53, labW(clabs[0]) / 2 - 104, labW(clabs[2]) / 2 - 104, 0);
+        cshift = Math.ceil(needL); cw = 216 + cshift + Math.ceil(needR);
+      }
+      cx = 108 + cshift;
+      s = '<svg viewBox="0 0 ' + cw + ' ' + (clabs ? 156 : 124) + '" class="lib-fig-svg" role="img" aria-label="diagram">';
       s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + cr + '" class="lib-fig-ring"/>';
       for (i = 0; i < 4; i++) { a = (-90 + i * 90) * Math.PI / 180; var nx = cx + cr * Math.cos(a), ny = cy + cr * Math.sin(a); s += '<circle cx="' + nx.toFixed(1) + '" cy="' + ny.toFixed(1) + '" r="' + (clabs ? 8.5 : 9) + '" class="lib-fig-o"/>'; if (!clabs) s += '<text x="' + nx.toFixed(1) + '" y="' + ny.toFixed(1) + '" class="lib-fig-num" style="font-size:9px">' + (i + 1) + "</text>"; var aa = a + 0.5; s += '<path d="M' + (cx + cr * Math.cos(a + 0.28)).toFixed(1) + " " + (cy + cr * Math.sin(a + 0.28)).toFixed(1) + " l" + (7 * Math.cos(aa + 1.2)).toFixed(1) + " " + (7 * Math.sin(aa + 1.2)).toFixed(1) + '" class="lib-fig-arrow"/>'; }
       if (clabs) {
-        s += '<text x="108" y="25" class="lib-fig-steplab">' + esc(clabs[0]) + "</text>";
-        s += '<text x="159" y="78" class="lib-fig-steplab" style="text-anchor:start;dominant-baseline:central">' + esc(clabs[1]) + "</text>";
-        s += '<text x="108" y="141" class="lib-fig-steplab">' + esc(clabs[2]) + "</text>";
-        s += '<text x="57" y="78" class="lib-fig-steplab" style="text-anchor:end;dominant-baseline:central">' + esc(clabs[3]) + "</text>";
+        s += '<text x="' + cx + '" y="25" class="lib-fig-steplab">' + esc(clabs[0]) + "</text>";
+        s += '<text x="' + (cx + 51) + '" y="78" class="lib-fig-steplab" style="text-anchor:start;dominant-baseline:central">' + esc(clabs[1]) + "</text>";
+        s += '<text x="' + cx + '" y="141" class="lib-fig-steplab">' + esc(clabs[2]) + "</text>";
+        s += '<text x="' + (cx - 51) + '" y="78" class="lib-fig-steplab" style="text-anchor:end;dominant-baseline:central">' + esc(clabs[3]) + "</text>";
       }
       s += "</svg>";
     } else if (fig.type === "flow") {
@@ -1174,12 +1216,19 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
       for (i = 0; i < 5; i++) { var tx = 26 + i * 41; s += '<circle cx="' + tx + '" cy="48" r="5.5" class="lib-fig-o"/><line x1="' + tx + '" y1="48" x2="' + tx + '" y2="' + (i % 2 ? 68 : 28) + '" class="lib-fig-bond"/>'; }
       s += "</svg>";
     } else if (fig.type === "scale") {
-      s = '<svg viewBox="0 0 216 124" class="lib-fig-svg" role="img" aria-label="diagram">';
+      // Widen the viewBox when a label (typically a translation) is
+      // wider than the classic 216 — the bars keep their geometry,
+      // the note re-centres. Japanese source strings never trigger it.
+      var sw = 216;
+      if (fig.a) sw = Math.max(sw, 22 + labW(String(fig.a)));
+      if (fig.b) sw = Math.max(sw, 22 + labW(String(fig.b)));
+      if (fig.note) sw = Math.max(sw, Math.ceil(labW(String(fig.note))) + 8);
+      s = '<svg viewBox="0 0 ' + sw + ' 124" class="lib-fig-svg" role="img" aria-label="diagram">';
       if (fig.a) s += labL(18, 20, String(fig.a));
       s += '<rect x="18" y="26" width="180" height="18" rx="4" class="lib-fig-bar1"/>';
       if (fig.b) s += labL(18, 62, String(fig.b));
       s += '<rect x="18" y="68" width="' + Math.round(180 * 0.62) + '" height="18" rx="4" class="lib-fig-bar2"/>';
-      if (fig.note) s += lab(108, 108, String(fig.note));
+      if (fig.note) s += lab(sw / 2, 108, String(fig.note));
       s += "</svg>";
     } else if (fig.type === "angle") {
       var ang2 = fig.deg || 90; s = '<svg viewBox="0 0 216 124" class="lib-fig-svg" role="img" aria-label="diagram">';
@@ -1210,7 +1259,7 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
       linkify(p, para);
       body.appendChild(p);
     });
-    if (t.fig) { var fg = libDiagram(t.fig); if (fg) body.appendChild(fg); }
+    if (t.fig) { var fg = libDiagram(t.fig, t.x); if (fg) body.appendChild(fg); }
     var links = el("libDetailLinks"), list = el("libDetailLinkList");
     list.textContent = "";
     var urls = t.u || [];
@@ -1314,7 +1363,7 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
   // article panel shows exactly what this screen shows — same
   // localised title/body (topicText) and the same diagram renderer.
   window.__libTopicText = function (t, body) { return topicText(t, body); };
-  window.__libDiagram = function (fig) { return libDiagram(fig); };
+  window.__libDiagram = function (fig, tx) { return libDiagram(fig, tx); };
   window.__libTopics = function () { return (data && data.topics) || []; };
   window.__libEnsure = function (cb) {
     var tries = 0;
@@ -3019,7 +3068,7 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
       bodyEl.appendChild(p);
     });
     if (t.fig && window.__libDiagram) {
-      try { var fg = window.__libDiagram(t.fig); if (fg) bodyEl.appendChild(fg); } catch (e) {}
+      try { var fg = window.__libDiagram(t.fig, t.x); if (fg) bodyEl.appendChild(fg); } catch (e) {}
     }
     elFArticle.scrollTop = 0;
     if (elFTitle) elFTitle.textContent = topicTitle(i);
