@@ -624,11 +624,18 @@
     background:rgba(18,16,11,.7); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);}
   .lightbox.open{display:flex;}
   .lightbox figure{margin:0; max-width:min(1060px,92vw); text-align:center;}
-  .lightbox img{max-width:100%; max-height:80svh; border-radius:18px; box-shadow:0 40px 120px rgba(0,0,0,.5);
+  .lightbox img{max-width:100%; max-height:calc(100svh - 212px); border-radius:18px; box-shadow:0 40px 120px rgba(0,0,0,.5);
     opacity:0; transform:scale(.94); transition:opacity .18s ease-out, transform .22s var(--spring);}
   .lightbox.show img{opacity:1; transform:scale(1);}
   .lightbox.closing img{opacity:0; transform:scale(.955); transition:opacity .14s ease-in, transform .14s ease-in;}
   .lightbox figcaption{margin-top:16px; color:#f3efe3; font-size:12px; letter-spacing:.22em; text-transform:uppercase;}
+  .lb-quote{margin:15px auto 0; max-width:600px; font-family:Georgia,serif; font-style:italic;
+    font-size:clamp(14.5px,2.6vw,17px); line-height:1.55; color:#f3efe3;
+    opacity:0; transition:opacity .25s ease .06s;}
+  .lightbox.show .lb-quote{opacity:1;}
+  .lightbox.closing .lb-quote{opacity:0; transition:opacity .12s ease-in;}
+  .lb-quote .qattr{display:block; margin-top:7px; font-style:normal; font-family:inherit;
+    font-size:10.5px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:rgba(243,239,227,.72);}
   .lb-btn{position:absolute; top:50%; transform:translateY(-50%); width:52px; height:52px; border-radius:50%;
     border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.12); color:#fff; font-size:20px; cursor:pointer;
     display:flex; align-items:center; justify-content:center;
@@ -834,6 +841,7 @@
   <figure>
     <img id="lbImg" alt="">
     <figcaption id="lbCap"></figcaption>
+    <div class="lb-quote" id="lbQuote"></div>
   </figure>
   <button class="lb-btn lb-close" id="lbClose" aria-label="Close">✕</button>
   <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous photo">←</button>
@@ -906,6 +914,239 @@
      from it, so a photo can only ever render in its own chapter. */
   var byChapter = {};
   photos.forEach(function(p){ (byChapter[p.chapter] = byChapter[p.chapter] || []).push(p); });
+  /* v7.24: EVERY photo carries its own verified famous quote, keyed by
+     file (authors & thinkers, film / novel / anime / game / stage lines,
+     lyrics, documented proverbs — attribution checked per entry; the
+     curation record lives in quotes-v724/quotes.json). The lightbox
+     reads this table, and the STILL chapter derives its lines from the
+     same table, so chapter view and lightbox can never disagree. */
+  var PHOTO_QUOTES = {
+    "assets/002_white-sand-dunes_IMG_2383.jpg": { q: "What makes the desert beautiful is that somewhere it hides a well.", a: "Antoine de Saint-Exupéry" },
+    "assets/004_messy-desk-room_IMG_4011.jpg": { q: "A place for everything, and everything in its place.", a: "English proverb" },
+    "assets/005_concert-stage-crowd_IMG_4619.jpg": { q: "Music is the universal language of mankind.", a: "Henry Wadsworth Longfellow" },
+    "assets/006_colorful-lights-pattern_IMG_6403.jpg": { q: "There are two ways of spreading light: to be the candle or the mirror that reflects it.", a: "Edith Wharton" },
+    "assets/007_starbucks-iced-coffee_IMG_2030.jpg": { q: "I have measured out my life with coffee spoons.", a: "T. S. Eliot" },
+    "assets/009_tea-packets-wall_IMG_2119.jpg": { q: "Where there's tea there's hope.", a: "Arthur Wing Pinero" },
+    "assets/010_green-tea-fields_IMG_2813.jpg": { q: "Green is the prime color of the world, and that from which its loveliness arises.", a: "Pedro Calderón de la Barca" },
+    "assets/011_four-leaf-clover-hand_IMG_3615.jpg": { q: "May your pockets be heavy and your heart be light; may good luck pursue you each morning and night.", a: "Irish blessing" },
+    "assets/012_guitar-closeup_IMG_3675.jpg": { q: "Music can change the world because it can change people.", a: "Bono" },
+    "assets/013_aerial-city-view_IMG_3792.jpg": { q: "The city is not a concrete jungle, it is a human zoo.", a: "Desmond Morris" },
+    "assets/015_riverbank-trees_IMG_3903.jpg": { q: "Eventually, all things merge into one, and a river runs through it.", a: "Norman Maclean" },
+    "assets/017_niagara-falls-from-rocks_IMG_3940.jpg": { q: "Every American bride is taken there, and the sight of the stupendous waterfall must be one of the earliest, if not the keenest, disappointments in American married life.", a: "Oscar Wilde" },
+    "assets/018_niagara-waterfall-rainbow_4A6B7A1C-E527-40FC-8548-285E195B9F50.jpg": { q: "Somewhere over the rainbow, skies are blue.", a: "Judy Garland — ‘Over the Rainbow’" },
+    "assets/020_campfire-sparks_IMG_4109.jpg": { q: "It is not light that we need, but fire; it is not the gentle shower, but thunder.", a: "Frederick Douglass" },
+    "assets/022_white-kitten_IMG_4218.jpg": { q: "What greater gift than the love of a cat?", a: "Charles Dickens" },
+    "assets/023_pool-canada-flag_IMG_4400.jpg": { q: "Just keep swimming.", a: "Dory — ‘Finding Nemo’" },
+    "assets/024_tree-canopy-sky_IMG_0086.jpg": { q: "The sky is the daily bread of the eyes.", a: "Ralph Waldo Emerson" },
+    "assets/025_book-and-apple_IMG_0142.jpg": { q: "Books are a uniquely portable magic.", a: "Stephen King" },
+    "assets/026_waterfall-rocks_IMG_1032.jpg": { q: "Water is the most perfect traveller, because when it travels it becomes the path itself.", a: "Mehmet Murat ildan" },
+    "assets/027_duck-on-rock-pond_IMG_1035.jpg": { q: "Be like a duck. Calm on the surface, but always paddling like the dickens underneath.", a: "Michael Caine" },
+    "assets/028_beach-foam-on-sand_IMG_2115.jpg": { q: "Time and tide wait for no man.", a: "English proverb" },
+    "assets/029_wave-foam-closeup_IMG_2333.jpg": { q: "The cure for anything is salt water — sweat, tears, or the sea.", a: "Isak Dinesen" },
+    "assets/031_tropical-beach-palms_IMG_2455.jpg": { q: "The ocean stirs the heart, inspires the imagination and brings eternal joy to the soul.", a: "Robert Wyland" },
+    "assets/032_sunset-pier-silhouette_IMG_6069.jpg": { q: "There's a sunrise and a sunset every single day, and they're absolutely free. Don't miss so many of them.", a: "Jo Walton" },
+    "assets/033_night-streetlamp-flare_IMG_2565.jpg": { q: "I often think that the night is more alive and more richly colored than the day.", a: "Vincent van Gogh" },
+    "assets/034_open-sign-shopwindow_IMG_7512.jpg": { q: "When one door closes, another opens.", a: "Alexander Graham Bell" },
+    "assets/035_rocky-shore-people_IMG_7710.jpg": { q: "We are tied to the ocean. When we go back to the sea, we are going back to whence we came.", a: "John F. Kennedy" },
+    "assets/036_rocky-coast-cloudy_IMG_7711.jpg": { q: "For whatever we lose (like a you or a me), it's always ourselves we find in the sea.", a: "e. e. cummings" },
+    "assets/037_waterfront-boardwalk_IMG_8073.jpg": { q: "Under the boardwalk, down by the sea.", a: "The Drifters — ‘Under the Boardwalk’" },
+    "assets/038_beach-signpost-people_IMG_9385.jpg": { q: "Not all those who wander are lost.", a: "J. R. R. Tolkien" },
+    "assets/039_aquarium-crowd-silhouette_IMG_9516.jpg": { q: "The sea, once it casts its spell, holds one in its net of wonder forever.", a: "Jacques Cousteau" },
+    "assets/040_city-buildings-mirror-sunset_IMG_0099.jpg": { q: "Cities, like dreams, are made of desires and fears.", a: "Italo Calvino" },
+    "assets/041_night-street-lowangle_IMG_0345.jpg": { q: "The night is darkest just before the dawn.", a: "Harvey Dent — ‘The Dark Knight’" },
+    "assets/042_jungle-path-person_IMG_0470.jpg": { q: "The jungle is dark but full of diamonds.", a: "Arthur Miller — ‘Death of a Salesman’" },
+    "assets/043_forest-person-backview_IMG_0472.jpg": { q: "I went to the woods because I wished to live deliberately.", a: "Henry David Thoreau" },
+    "assets/044_gray-animal-closeup-uncertain_IMG_0497.jpg": { q: "To see a World in a Grain of Sand, and a Heaven in a Wild Flower.", a: "William Blake" },
+    "assets/045_seascape-gradient-vertical_IMG_0549.jpg": { q: "The voice of the sea speaks to the soul.", a: "Kate Chopin" },
+    "assets/046_wet-road-windshield_IMG_0557.jpg": { q: "Life is a highway, I wanna ride it all night long.", a: "Tom Cochrane — ‘Life Is a Highway’" },
+    "assets/047_cumulonimbus-powerlines_IMG_0561.jpg": { q: "Clouds come floating into my life, no longer to carry rain or usher storm, but to add color to my sunset sky.", a: "Rabindranath Tagore" },
+    "assets/048_night-road-streetlights_IMG_0746.jpg": { q: "The Road goes ever on and on, down from the door where it began.", a: "J. R. R. Tolkien" },
+    "assets/049_night-fountain-plaza_IMG_0992.jpg": { q: "A thing of beauty is a joy forever.", a: "John Keats" },
+    "assets/050_mt-fuji-over-bay_IMG_1397.jpg": { q: "O snail, climb Mount Fuji, but slowly, slowly!", a: "Kobayashi Issa" },
+    "assets/051_summit-signpost-nokogiriyama_IMG_1757.jpg": { q: "Because it's there.", a: "George Mallory" },
+    "assets/052_dead-tree-forest_IMG_1765.jpg": { q: "Come forth into the light of things, let Nature be your teacher.", a: "William Wordsworth" },
+    "assets/054_whisky-barrels_IMG_2424.jpg": { q: "Too much of anything is bad, but too much good whiskey is barely enough.", a: "Mark Twain" },
+    "assets/055_blue-wall-lamp_IMG_2533.jpg": { q: "Color is the keyboard, the eyes are the harmony, the soul is the piano with many strings.", a: "Wassily Kandinsky" },
+    "assets/056_mt-fuji-lakeside_IMG_2747.jpg": { q: "He who climbs Mount Fuji once is a wise man; he who climbs it twice is a fool.", a: "Japanese proverb" },
+    "assets/058_tv-tower-reflecting-pool_IMG_3471.jpg": { q: "We don't see things as they are, we see them as we are.", a: "Anaïs Nin" },
+    "assets/059_aquarium-coral-reef_IMG_3777.jpg": { q: "No water, no life. No blue, no green.", a: "Sylvia Earle" },
+    "assets/060_rock-cave-shrine_IMG_3825.jpg": { q: "Within you, there is a stillness and a sanctuary to which you can retreat at any time and be yourself.", a: "Hermann Hesse" },
+    "assets/061_red-patterned-street-pillars_IMG_4307.jpg": { q: "Red is the ultimate cure for sadness.", a: "Bill Blass" },
+    "assets/062_orange-cloud-city-sunset_IMG_4481.jpg": { q: "When the sun has set, no candle can replace it.", a: "George R. R. Martin" },
+    "assets/063_park-lawn-river-bridge_IMG_4678.jpg": { q: "A river cuts through rock, not because of its power, but because of its persistence.", a: "Jim Watkins" },
+    "assets/064_climbing-glass-wall_9FAD810B-7858-4DAC-AB51-DC5BEAF6FF15.jpg": { q: "It is not the mountain we conquer, but ourselves.", a: "Edmund Hillary" },
+    "assets/065_coins-texture_IMG_5072.jpg": { q: "Money is a terrible master but an excellent servant.", a: "P. T. Barnum" },
+    "assets/066_sea-and-cable-mountains_IMG_5179.jpg": { q: "The mountains are calling and I must go.", a: "John Muir" },
+    "assets/067_two-silhouettes-sunset-bay_IMG_5210.jpg": { q: "Whatever our souls are made of, his and mine are the same.", a: "Emily Brontë" },
+    "assets/068_sunset-afterglow-water_IMG_5223.jpg": { q: "The sky broke like an egg into full sunset and the water caught fire.", a: "Pamela Hansford Johnson" },
+    "assets/069_red-skeleton-halloween_IMG_5419.jpg": { q: "Double, double toil and trouble; fire burn and cauldron bubble.", a: "The Witches — ‘Macbeth’" },
+    "assets/070_cabin-window-garden-view_IMG_5713.jpg": { q: "The ache for home lives in all of us.", a: "Maya Angelou" },
+    "assets/071_moss-wall-art_IMG_5731.jpg": { q: "Adopt the pace of nature: her secret is patience.", a: "Ralph Waldo Emerson" },
+    "assets/072_rainbow-green-slope_IMG_5804.jpg": { q: "Try to be a rainbow in someone's cloud.", a: "Maya Angelou" },
+    "assets/073_jellyfish_IMG_6288.jpg": { q: "Float like a butterfly, sting like a bee.", a: "Muhammad Ali" },
+    "assets/074_pink-coral-closeup_IMG_6300.jpg": { q: "Colors are the smiles of nature.", a: "Leigh Hunt" },
+    "assets/075_suspension-bridge-forest_IMG_6411.jpg": { q: "Between every two pines is a doorway to a new world.", a: "John Muir" },
+    "assets/076_turquoise-mountain-lake_IMG_7419.jpg": { q: "A lake is the landscape's most beautiful and expressive feature. It is Earth's eye.", a: "Henry David Thoreau" },
+    "assets/077_milky-way-night-sky_IMG_7712.jpg": { q: "For my part I know nothing with any certainty, but the sight of the stars makes me dream.", a: "Vincent van Gogh" },
+    "assets/078_hollywood-sign_IMG_8325.jpg": { q: "All right, Mr. DeMille, I'm ready for my close-up.", a: "Norma Desmond — ‘Sunset Boulevard’" },
+    "assets/079_topiary-sculpture_IMG_8484.jpg": { q: "Gardens are not made by singing ‘Oh, how beautiful!’ and sitting in the shade.", a: "Rudyard Kipling" },
+    "assets/080_red-cross-artwork-shop_IMG_8544.jpg": { q: "The art of medicine consists of amusing the patient while nature cures the disease.", a: "Voltaire" },
+    "assets/081_earth-dome-night_IMG_8674.jpg": { q: "That's one small step for man, one giant leap for mankind.", a: "Neil Armstrong" },
+    "assets/082_caesars-palace-sign_IMG_8715.jpg": { q: "Buy the ticket, take the ride.", a: "Hunter S. Thompson" },
+    "assets/083_friends-tv-set-room_IMG_8769.jpg": { q: "I'll be there for you.", a: "The Rembrandts — ‘I'll Be There for You’" },
+    "assets/084_fremont-street-las-vegas_IMG_8790.jpg": { q: "Las Vegas is the only place I know where money really talks — it says, ‘Goodbye.’", a: "Frank Sinatra" },
+    "assets/085_viva-las-vegas-graffiti_IMG_8810.jpg": { q: "Bright light city gonna set my soul, gonna set my soul on fire.", a: "Elvis Presley — ‘Viva Las Vegas’" },
+    "assets/086_winner-chicken-dinner-neon_IMG_8833.jpg": { q: "Winner, winner, chicken dinner!", a: "PlayerUnknown's Battlegrounds" },
+    "assets/087_cat-on-bathroom-sink_IMG_9746.jpg": { q: "There are no ordinary cats.", a: "Colette" },
+    "assets/088_graffiti-bar-interior_IMG_0030.jpg": { q: "Work is the curse of the drinking classes.", a: "Oscar Wilde" },
+    "assets/089_lake-reflection-dusk_IMG_0117.jpg": { q: "As water reflects the face, so one's life reflects the heart.", a: "Proverbs 27:19" },
+    "assets/090_hornby-street-courthouse-vancouver_IMG_1125.jpg": { q: "Justice is truth in action.", a: "Benjamin Disraeli" },
+    "assets/091_goose-night-silhouette_IMG_1304.jpg": { q: "The world offers itself to your imagination, calls to you like the wild geese, harsh and exciting.", a: "Mary Oliver" },
+    "assets/092_concert-red-lights-crowd_IMG_1927.jpg": { q: "Music is the strongest form of magic.", a: "Marilyn Manson" },
+    "assets/093_white-cat-on-lap_IMG_3012.jpg": { q: "A cat has absolute emotional honesty: human beings, for one reason or another, may hide their feelings, but a cat does not.", a: "Ernest Hemingway" },
+    "assets/094_bc-parliament-victoria_IMG_3201.jpg": { q: "Democracy is the worst form of government, except for all the others that have been tried.", a: "Winston Churchill" },
+    "assets/095_coneflowers-closeup_IMG_3301.jpg": { q: "Where flowers bloom, so does hope.", a: "Lady Bird Johnson" },
+    "assets/096_burrard-bridge-walkway-dusk_IMG_3891.jpg": { q: "Even the darkest night will end and the sun will rise.", a: "Victor Hugo" },
+    "assets/097_birds-flock-over-skyline_IMG_3960.jpg": { q: "Birds of a feather flock together.", a: "English proverb" },
+    "assets/099_bay-mountains-from-ferry_IMG_4230.jpg": { q: "A ship in harbor is safe, but that is not what ships are built for.", a: "John A. Shedd" },
+    "assets/100_snow-covered-trees_IMG_4563.jpg": { q: "The first fall of snow is not only an event, it is a magical event.", a: "J. B. Priestley" },
+    "assets/101_oculus-interior-nyc_IMG_4568.jpg": { q: "Architecture should speak of its time and place, but yearn for timelessness.", a: "Frank Gehry" },
+    "assets/102_manhattan-bridge-dumbo_IMG_4661.jpg": { q: "One belongs to New York instantly, one belongs to it as much in five minutes as in five years.", a: "Thomas Wolfe" },
+    "assets/103_brooklyn-bridge-skyline_IMG_4683.jpg": { q: "The city seen from the Queensboro Bridge is always the city seen for the first time, in its first wild promise of all the mystery and the beauty in the world.", a: "F. Scott Fitzgerald" },
+    "assets/104_snowy-park-or-sticker-wall_IMG_5337.jpg": { q: "Graffiti is one of the few tools you have if you have almost nothing.", a: "Banksy" },
+    "assets/105_skyline-towers-or-sticker-wall_IMG_5395.jpg": { q: "Cities have the capability of providing something for everybody, only because, and only when, they are created by everybody.", a: "Jane Jacobs" },
+    "assets/106_brick-building-bare-tree_IMG_5485.jpg": { q: "In the middle of winter I at last discovered that there was in me an invincible summer.", a: "Albert Camus" },
+    "assets/107_turtle-on-grass_IMG_6059.jpg": { q: "Slow and steady wins the race.", a: "Aesop — ‘The Tortoise and the Hare’" },
+    "assets/108_deer-in-field_IMG_6235.jpg": { q: "When it's over, I want to say: all my life I was a bride married to amazement.", a: "Mary Oliver" },
+    "assets/109_horse-at-fence_IMG_6307.jpg": { q: "A horse is the projection of people's dreams about themselves — strong, powerful, beautiful.", a: "Pam Brown" },
+    "assets/110_tokyo-street-wires_IMG_6457.jpg": { q: "Wherever you live, it becomes your capital.", a: "Japanese proverb" },
+    "assets/112_hard-rock-surfboard-sign_IMG_6963.jpg": { q: "It's better to burn out than to fade away.", a: "Neil Young — ‘Hey Hey, My My (Into the Black)’" },
+    "assets/113_colorful-signs-on-ground_IMG_7018.jpg": { q: "Sign, sign, everywhere a sign.", a: "Five Man Electrical Band — ‘Signs’" },
+    "assets/115_aerial-downtown-view_IMG_7442.jpg": { q: "When you look at a city, it's like reading the hopes, aspirations and pride of everyone who built it.", a: "Hugh Newell Jacobsen" },
+    "assets/116_city-skyline-aerial-sunset_FullSizeRender.jpg": { q: "It is almost impossible to watch a sunset and not dream.", a: "Bernard Williams" },
+    "assets/117_bw-aerial-road-parking_FullSizeRender.jpg": { q: "Black and white are the colors of photography. To me they symbolize the alternatives of hope and despair to which mankind is forever subjected.", a: "Robert Frank" },
+    "assets/118_autumn-leaves-pink-tree-NEW_IMG_7497.jpg": { q: "Autumn is a second spring when every leaf is a flower.", a: "Albert Camus" },
+    "assets/IMG_8059.jpg": { q: "Advertising is the greatest art form of the twentieth century.", a: "Marshall McLuhan" },
+    "assets/IMG_8057.jpg": { q: "The sun does not forget a village just because it is small.", a: "African proverb" },
+    "assets/IMG_8058.jpg": { q: "Words fly; writing stays.", a: "Latin proverb" },
+    "assets/2A1AAB73-231C-4D36-A139-74F630F410CE.jpg": { q: "How beautiful the leaves grow old. How full of light and color are their last days.", a: "John Burroughs" },
+    "assets/BB44A64D-85CF-4FFB-B090-FC2032DD2AA6.jpg": { q: "Paris is always a good idea.", a: "Sabrina — ‘Sabrina’" },
+    "assets/IMG_0023.jpg": { q: "The city is the locus of the collective memory.", a: "Aldo Rossi" },
+    "assets/IMG_0027.jpg": { q: "Electricity is really just organized lightning.", a: "George Carlin" },
+    "assets/IMG_0100.jpg": { q: "I have always imagined that Paradise will be a kind of library.", a: "Jorge Luis Borges" },
+    "assets/IMG_0101.jpg": { q: "It is not only fine feathers that make fine birds.", a: "Aesop — ‘The Jay and the Peacocks’" },
+    "assets/IMG_0554.jpg": { q: "The sea is a continual miracle.", a: "Walt Whitman" },
+    "assets/IMG_0559.jpg": { q: "It is good to have an end to journey toward; but it is the journey that matters, in the end.", a: "Ursula K. Le Guin" },
+    "assets/IMG_0564.jpg": { q: "Rest is not idleness.", a: "John Lubbock" },
+    "assets/IMG_0627.jpg": { q: "All children, except one, grow up.", a: "J. M. Barrie — ‘Peter Pan’" },
+    "assets/IMG_0636.jpg": { q: "A smooth sea never made a skilled sailor.", a: "English proverb" },
+    "assets/IMG_0661.jpg": { q: "The sunflower is mine, in a way.", a: "Vincent van Gogh" },
+    "assets/IMG_0787.jpg": { q: "Education is the most powerful weapon which you can use to change the world.", a: "Nelson Mandela" },
+    "assets/IMG_0796.jpg": { q: "The market is a place set apart for men to deceive each other.", a: "Anacharsis" },
+    "assets/IMG_0945.jpg": { q: "Sunset is the opening music of the night.", a: "Mehmet Murat ildan" },
+    "assets/IMG_1123.jpg": { q: "Architecture is the masterly, correct and magnificent play of masses brought together in light.", a: "Le Corbusier" },
+    "assets/IMG_1633.jpg": { q: "A cat is a lion in a jungle of small bushes.", a: "Indian proverb" },
+    "assets/IMG_1660.jpg": { q: "Words are, of course, the most powerful drug used by mankind.", a: "Rudyard Kipling" },
+    "assets/IMG_1737.jpg": { q: "Mother is the name for God in the lips and hearts of little children.", a: "William Makepeace Thackeray" },
+    "assets/IMG_1741.jpg": { q: "It's a dangerous business, Frodo, going out your door. You step onto the road, and if you don't keep your feet, there's no knowing where you might be swept off to.", a: "Bilbo Baggins — ‘The Lord of the Rings: The Fellowship of the Ring’" },
+    "assets/IMG_1764.jpg": { q: "The clearest way into the Universe is through a forest wilderness.", a: "John Muir" },
+    "assets/IMG_1872.jpg": { q: "It is a happy talent to know how to play.", a: "Ralph Waldo Emerson" },
+    "assets/IMG_2009.jpg": { q: "I scream, you scream, we all scream for ice cream!", a: "Howard Johnson — ‘I Scream, You Scream, We All Scream for Ice Cream’" },
+    "assets/IMG_2031.jpg": { q: "Monsters are real, and ghosts are real too. They live inside us, and sometimes, they win.", a: "Stephen King" },
+    "assets/IMG_2039.jpg": { q: "With my sunglasses on, I'm Jack Nicholson. Without them, I'm fat and 60.", a: "Jack Nicholson" },
+    "assets/IMG_2117.jpg": { q: "Coffee should be black as hell, strong as death and sweet as love.", a: "Turkish proverb" },
+    "assets/IMG_2232.jpg": { q: "Nature is not a place to visit. It is home.", a: "Gary Snyder" },
+    "assets/IMG_2285.jpg": { q: "Leave it as it is. The ages have been at work on it, and man can only mar it.", a: "Theodore Roosevelt" },
+    "assets/IMG_2296.jpg": { q: "What's up, Doc?", a: "Bugs Bunny — ‘Looney Tunes’" },
+    "assets/IMG_2337.jpg": { q: "You can't stop the waves, but you can learn to surf.", a: "Jon Kabat-Zinn" },
+    "assets/IMG_2634.jpg": { q: "Alone we can do so little; together we can do so much.", a: "Helen Keller" },
+    "assets/IMG_2681.jpg": { q: "Railway termini are our gates to the glorious and the unknown.", a: "E. M. Forster" },
+    "assets/IMG_2682.jpg": { q: "The woods are lovely, dark and deep, but I have promises to keep, and miles to go before I sleep.", a: "Robert Frost" },
+    "assets/IMG_2814.jpg": { q: "The city is a state of mind, a body of customs and traditions.", a: "Robert E. Park" },
+    "assets/IMG_2871.jpg": { q: "We forget that the water cycle and the life cycle are one.", a: "Jacques Cousteau" },
+    "assets/IMG_2962.jpg": { q: "I am fond of pigs. Dogs look up to us. Cats look down on us. Pigs treat us as equals.", a: "Winston Churchill" },
+    "assets/IMG_3066.jpg": { q: "Christmas is not a time nor a season, but a state of mind.", a: "Calvin Coolidge" },
+    "assets/IMG_3073.jpg": { q: "We are all in the gutter, but some of us are looking at the stars.", a: "Oscar Wilde" },
+    "assets/IMG_3137.jpg": { q: "Don't believe what your eyes are telling you. All they show is limitation.", a: "Richard Bach" },
+    "assets/IMG_3206.jpg": { q: "I saw the angel in the marble and carved until I set him free.", a: "Michelangelo" },
+    "assets/IMG_3225.jpg": { q: "Time you enjoy wasting is not wasted time.", a: "Marthe Troly-Curtin — ‘Phrynette Married’" },
+    "assets/IMG_3267.jpg": { q: "Pride makes us artificial and humility makes us real.", a: "Thomas Merton" },
+    "assets/IMG_3391.jpg": { q: "If I can put one touch of rosy sunset into the life of any man or woman, I shall feel that I have worked with God.", a: "G. K. Chesterton" },
+    "assets/IMG_3409.jpg": { q: "Fall seven times, stand up eight.", a: "Japanese proverb" },
+    "assets/IMG_3439.jpg": { q: "Stand at the crossroads and look; ask for the ancient paths.", a: "Jeremiah 6:16" },
+    "assets/IMG_3452.jpg": { q: "Ain't no thing like me, except me.", a: "Rocket — ‘Guardians of the Galaxy’" },
+    "assets/IMG_3476.jpg": { q: "They're coming to get you, Barbara.", a: "Johnny — ‘Night of the Living Dead’" },
+    "assets/IMG_3679.jpg": { q: "Monkey see, monkey do.", a: "Proverb" },
+    "assets/IMG_3715__2A47BB9E.jpg": { q: "The bamboo that bends is stronger than the oak that resists.", a: "Japanese proverb" },
+    "assets/IMG_3715__736C8F52.jpg": { q: "Life is like riding a bicycle. To keep your balance, you must keep moving.", a: "Albert Einstein" },
+    "assets/IMG_3716.jpg": { q: "A picture is a poem without words.", a: "Horace" },
+    "assets/IMG_3775.jpg": { q: "A skunk is better company than a person who prides himself on being ‘frank’.", a: "Robert A. Heinlein" },
+    "assets/IMG_3815.jpg": { q: "The sea is everything. It covers seven-tenths of the terrestrial globe.", a: "Jules Verne" },
+    "assets/IMG_3824.jpg": { q: "Every leaf speaks bliss to me, fluttering from the autumn tree.", a: "Emily Brontë" },
+    "assets/IMG_3876.jpg": { q: "The sea! The sea! The open sea! The blue, the fresh, the ever free!", a: "Bryan Waller Procter" },
+    "assets/IMG_3897.jpg": { q: "I would rather sit on a pumpkin and have it all to myself, than be crowded on a velvet cushion.", a: "Henry David Thoreau" },
+    "assets/IMG_3904.jpg": { q: "The most beautiful experience we can have is the mysterious.", a: "Albert Einstein" },
+    "assets/IMG_3912.jpg": { q: "I took the one less traveled by, and that has made all the difference.", a: "Robert Frost" },
+    "assets/IMG_3987.jpg": { q: "Walking is man's best medicine.", a: "Hippocrates" },
+    "assets/IMG_4013.jpg": { q: "Beware; for I am fearless, and therefore powerful.", a: "The Creature — ‘Frankenstein’" },
+    "assets/IMG_4073.jpg": { q: "Happiness is a warm puppy.", a: "Charles M. Schulz — ‘Peanuts’" },
+    "assets/IMG_4179.jpg": { q: "Water is the driving force of all nature.", a: "Leonardo da Vinci" },
+    "assets/IMG_4219.jpg": { q: "A black cat crossing your path signifies that the animal is going somewhere.", a: "Groucho Marx" },
+    "assets/IMG_4269.jpg": { q: "Forget it, Jake. It's Chinatown.", a: "Walsh — ‘Chinatown’" },
+    "assets/IMG_4455.jpg": { q: "The earth laughs in flowers.", a: "Ralph Waldo Emerson" },
+    "assets/IMG_4691.jpg": { q: "The arch never sleeps.", a: "Arabic proverb" },
+    "assets/IMG_5027.jpg": { q: "If it looks like a duck, swims like a duck, and quacks like a duck, then it probably is a duck.", a: "Walter Winchell" },
+    "assets/IMG_5081.jpg": { q: "Night swimming deserves a quiet night.", a: "R.E.M. — ‘Nightswimming’" },
+    "assets/IMG_5269.jpg": { q: "Keep your face to the sun and you will never see the shadows.", a: "Helen Keller" },
+    "assets/IMG_5316.jpg": { q: "Color does not add a pleasant quality to design — it reinforces it.", a: "Pierre Bonnard" },
+    "assets/IMG_5348.jpg": { q: "Art is what you can get away with.", a: "Andy Warhol" },
+    "assets/IMG_5366.jpg": { q: "There is no elevator to success — you have to take the stairs.", a: "Zig Ziglar" },
+    "assets/IMG_5384.jpg": { q: "Mine! Mine! Mine!", a: "The Seagulls — ‘Finding Nemo’" },
+    "assets/IMG_5389.jpg": { q: "Love conquers all.", a: "Virgil" },
+    "assets/IMG_5395.jpg": { q: "One good thing about music, when it hits you, you feel no pain.", a: "Bob Marley" },
+    "assets/IMG_5400.jpg": { q: "A city is a large community where people are lonesome together.", a: "Herbert Prochnow" },
+    "assets/IMG_5422.jpg": { q: "Alas, poor Yorick! I knew him, Horatio.", a: "Hamlet — ‘Hamlet’" },
+    "assets/IMG_5486.jpg": { q: "Speak softly, but carry a big can of paint.", a: "Banksy" },
+    "assets/IMG_5534.jpg": { q: "It is not down in any map; true places never are.", a: "Herman Melville" },
+    "assets/IMG_5750.jpg": { q: "Heaven is under our feet as well as over our heads.", a: "Henry David Thoreau" },
+    "assets/IMG_5758.jpg": { q: "There is a crack in everything. That's how the light gets in.", a: "Leonard Cohen" },
+    "assets/IMG_5780.jpg": { q: "Government of the people, by the people, for the people.", a: "Abraham Lincoln" },
+    "assets/IMG_5795.jpg": { q: "A custom loathsome to the eye, hateful to the nose, harmful to the brain, dangerous to the lungs.", a: "King James I — ‘A Counterblaste to Tobacco’" },
+    "assets/IMG_6178.jpg": { q: "No snowflake ever falls in the wrong place.", a: "Zen proverb" },
+    "assets/IMG_6307.jpg": { q: "Art does not reproduce the visible; rather, it makes visible.", a: "Paul Klee" },
+    "assets/IMG_6312.jpg": { q: "The sea is a desert of waves, a wilderness of water.", a: "Langston Hughes" },
+    "assets/IMG_6349.jpg": { q: "Still waters run deep.", a: "English proverb" },
+    "assets/IMG_6365.jpg": { q: "Venice is like eating an entire box of chocolate liqueurs in one go.", a: "Truman Capote" },
+    "assets/IMG_6760.jpg": { q: "I'm the king of the world!", a: "Jack Dawson — ‘Titanic’" },
+    "assets/IMG_6778.jpg": { q: "The creation of a thousand forests is in one acorn.", a: "Ralph Waldo Emerson" },
+    "assets/IMG_6863.jpg": { q: "Time flies over us, but leaves its shadow behind.", a: "Nathaniel Hawthorne" },
+    "assets/IMG_6991.jpg": { q: "As long as I live, I'll hear waterfalls and birds and winds sing.", a: "John Muir" },
+    "assets/IMG_7080.jpg": { q: "The illegality of cannabis is outrageous.", a: "Carl Sagan (writing as Mr. X)" },
+    "assets/IMG_7130.jpg": { q: "Autumn carries more gold in its pocket than all the other seasons.", a: "Jim Bishop" },
+    "assets/IMG_7186.jpg": { q: "‘Hope’ is the thing with feathers that perches in the soul, and sings the tune without the words, and never stops at all.", a: "Emily Dickinson" },
+    "assets/IMG_7323.jpg": { q: "The road to success is always under construction.", a: "Lily Tomlin" },
+    "assets/IMG_7446.jpg": { q: "God made the country, and man made the town.", a: "William Cowper" },
+    "assets/IMG_7462.jpg": { q: "In the pines, in the pines, where the sun never shines.", a: "Traditional — ‘In the Pines’" },
+    "assets/IMG_7986.jpg": { q: "Twinkle, twinkle, little star, how I wonder what you are.", a: "Jane Taylor" },
+    "assets/IMG_8083.jpg": { q: "The fishermen know that the sea is dangerous and the storm terrible, but they have never found these dangers sufficient reason for remaining ashore.", a: "Vincent van Gogh" },
+    "assets/IMG_8510.jpg": { q: "The wheel in the sky keeps on turnin'.", a: "Journey — ‘Wheel in the Sky’" },
+    "assets/IMG_8548.jpg": { q: "A dog is the only thing on earth that loves you more than he loves himself.", a: "Josh Billings" },
+    "assets/IMG_8670.jpg": { q: "Shoot for the moon. Even if you miss, you'll land among the stars.", a: "Norman Vincent Peale" },
+    "assets/IMG_8753.jpg": { q: "We are the music makers, and we are the dreamers of the dreams.", a: "Willy Wonka — ‘Willy Wonka & the Chocolate Factory’" },
+    "assets/IMG_9224.jpg": { q: "The heavens declare the glory of God; the skies proclaim the work of his hands.", a: "Psalm 19:1" },
+    "assets/IMG_9228.jpg": { q: "The moon is a friend for the lonesome to talk with.", a: "Carl Sandburg" },
+    "assets/IMG_9327.jpg": { q: "Red sky at night, shepherd's delight.", a: "English proverb" },
+    "assets/IMG_9421.jpg": { q: "The leaves fall, the wind blows, and the farm country slowly changes from the summer cottons into its winter wools.", a: "Henry Beston" },
+    "assets/IMG_9457.jpg": { q: "Creativity takes courage.", a: "Henri Matisse" },
+    "assets/IMG_9507.jpg": { q: "A garden is a grand teacher. It teaches patience and careful watchfulness.", a: "Gertrude Jekyll" },
+    "assets/IMG_9588.jpg": { q: "Before you judge a man, walk a mile in his shoes.", a: "Proverb, after Mary T. Lathrap" },
+    "assets/IMG_9951.jpg": { q: "Nothing in the world can take the place of persistence.", a: "Calvin Coolidge" },
+    "assets/IMG_9974.jpg": { q: "Details are not details. They make the design.", a: "Charles Eames" },
+    "assets/od_photo-5291_singular_display_fullPicture.jpg": { q: "In seed time learn, in harvest teach, in winter enjoy.", a: "William Blake" },
+    "assets/photo-15827_singular_display_fullPicture.jpg": { q: "Walking is the best possible exercise.", a: "Thomas Jefferson" },
+    "assets/photo-643_singular_display_fullPicture.jpg": { q: "Attention is the beginning of devotion.", a: "Mary Oliver" },
+  };
+  function quoteFor(p){ return p ? (PHOTO_QUOTES[p.file] || null) : null; }
   function prettyTag(p){ return dispTag(p).replace(/-/g, " "); }
   var divePhoto = gRank(byChapter.sea)[0] || ranked[0];
   var featured = gRank(byChapter.fullsize)[0] || ranked[1] || divePhoto;
@@ -1036,31 +1277,11 @@
   var stillPool = (byChapter.still || []).slice();
   var stillStack = document.getElementById("stillStack"), stillCap = document.getElementById("stillCap");
   var stillLineEl = document.getElementById("stillLine");
-  /* v7.14: each STILL frame carries its own verified famous quote (same order as stillPool) */
-  var STILL_QUOTES = [
-    { q: "What makes the desert beautiful is that somewhere it hides a well.", a: "Antoine de Saint-Exupéry" },
-    { q: "In all things of nature there is something of the marvelous.", a: "Aristotle" },
-    { q: "The sea, once it casts its spell, holds one in its net of wonder forever.", a: "Jacques Cousteau" },
-    { q: "The voice of the sea speaks to the soul.", a: "Kate Chopin" },
-    { q: "Because it&rsquo;s there.", a: "George Mallory" },
-    { q: "Within you, there is a stillness and a sanctuary to which you can retreat at any time and be yourself.", a: "Hermann Hesse" },
-    { q: "Adopt the pace of nature: her secret is patience.", a: "Ralph Waldo Emerson" },
-    { q: "In visual perception a color is almost never seen as it really is — as it physically is. This fact makes color the most relative medium in art.", a: "Josef Albers" },
-    { q: "Where flowers bloom, so does hope.", a: "Lady Bird Johnson" },
-    { q: "The city seen from the Queensboro Bridge is always the city seen for the first time, in its first wild promise of all the mystery and the beauty in the world.", a: "F. Scott Fitzgerald" },
-    { q: "In the middle of winter I at last discovered that there was in me an invincible summer.", a: "Albert Camus" },
-    { q: "Black and white are the colors of photography. To me they symbolize the alternatives of hope and despair to which mankind is forever subjected.", a: "Robert Frank" },
-    { q: "Architecture is the masterly, correct and magnificent play of masses brought together in light.", a: "Le Corbusier" },
-    { q: "Words are, of course, the most powerful drug used by mankind.", a: "Rudyard Kipling" },
-    { q: "The clearest way into the Universe is through a forest wilderness.", a: "John Muir" },
-    { q: "Life is uncertain. Eat dessert first.", a: "" },
-    { q: "Every leaf speaks bliss to me, fluttering from the autumn tree.", a: "Emily Brontë" },
-    { q: "I took the one less traveled by, and that has made all the difference.", a: "Robert Frost" },
-    { q: "There is a crack in everything. That&rsquo;s how the light gets in.", a: "Leonard Cohen" },
-    { q: "Art does not reproduce the visible; rather, it makes visible.", a: "Paul Klee" },
-    { q: "&lsquo;Hope&rsquo; is the thing with feathers that perches in the soul, and sings the tune without the words, and never stops at all.", a: "Emily Dickinson" },
-    { q: "Attention is the beginning of devotion.", a: "Mary Oliver" }
-  ];
+  /* v7.24: STILL lines re-curated under the full candidate scope
+     (authors, film / novel / anime / stage lines, lyrics, proverbs)
+     and derived from PHOTO_QUOTES, so the chapter view and the
+     lightbox always show the same line for the same frame. */
+  var STILL_QUOTES = stillPool.map(function(p){ return PHOTO_QUOTES[p.file] || { q: "", a: "" }; });
   var stillImgs = [], stillIdx = -1, stillKey = "";
   stillPool.forEach(function(p){
     var im = el("img", "still-img"); im.src = sm(p); im.alt = dispTag(p); im.loading = "lazy"; im.decoding = "async";
@@ -2034,11 +2255,14 @@
   /* ---------- lightbox ---------- */
   var lb = document.getElementById("lightbox"), lbImg = document.getElementById("lbImg"), lbCap = document.getElementById("lbCap");
   var lbIdx = 0;
+  var lbQuote = document.getElementById("lbQuote");
+  function renderLBQuote(p){ var sq = quoteFor(p); if(lbQuote) lbQuote.innerHTML = sq ? (sq.q + (sq.a ? '<span class="qattr">— ' + sq.a + '</span>' : '')) : ''; }
   function showLB(){
     var p = photos[lbIdx]; if(!p) return;
     lb.classList.remove("show");
     lbImg.src = p.file; lbImg.alt = dispTag(p);
     lbCap.textContent = prettyTag(p);
+    renderLBQuote(p);
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ lb.classList.add("show"); }); });
   }
   var lbCloseTimer = null;
@@ -2775,6 +2999,7 @@
     var lbIdxS = photos.indexOf(lbPhoto);
     lbImg.src = lbPhoto.file;
     lbCap.textContent = prettyTag(lbPhoto);
+    renderLBQuote(lbPhoto);
 
     var typeTargets = [];
     [[ ".wall-title h1", 2.55, 0.070 ], [ ".dive-label h2", 7.4, 0.070 ],
