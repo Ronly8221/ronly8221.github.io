@@ -908,8 +908,13 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 })();
 </script>
 <script src="assets/library-data.js"></script>
-<!-- Translations load lazily: the library engine fetches
-     assets/library-i18n.js (all 10 languages) on first use. -->
+<!-- Translations for all 10 languages, split into three parts for
+     transport size; together they are window.__LIBRARY_I18N__,
+     index-aligned with the topics (generated from the canonical
+     library-i18n.js). The library engine merges them on load. -->
+<script src="assets/library-i18n-1.js"></script>
+<script src="assets/library-i18n-2.js"></script>
+<script src="assets/library-i18n-3.js"></script>
 <script>
 /* ================= ARCADE module 23 — library engine (verbatim) ================= */
 
