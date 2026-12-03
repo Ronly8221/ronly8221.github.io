@@ -1291,7 +1291,11 @@
      moving behind it. Swaps run only while the wall is on screen
      (ioWall below); reduced motion gets one static arrangement. */
   var wallStage = document.getElementById("wallStage");
-  var WCOLS = window.innerWidth < 760 ? 3 : 4, WROWS = window.innerWidth < 760 ? 4 : 3;
+  /* v7.29 (user-caught, 2026-12-03: 「もっと空欄ないように配置して」):
+     the phone field deals 5 rows, not 4 — with the cover-fit sizing in
+     buildField the cells are smaller than the prints that fill them, so
+     the dotted ground stops showing through in bands. */
+  var WCOLS = window.innerWidth < 760 ? 3 : 4, WROWS = window.innerWidth < 760 ? 5 : 3;
   var wallPool = shuffled.slice(), wallCursor = WCOLS*WROWS;
   /* v7.13: one field system serves both decorative photo fields — the
      WALL's and the finale's (the user: the bottom wears the same
@@ -1310,9 +1314,21 @@
     for(var i=0;i<cols*rows;i++){
       var p = deal[(offset+i) % deal.length]; if(!p) break;
       var col = i%cols, row = Math.floor(i/cols);
-      var pw = zw*(0.68 + rng()*0.30);
       var ratio = p.h/Math.max(1,p.w);
+      /* v7.29 sizing — cover-fit, not fit-inside: the old rule sized a
+         print at 68–98% of its cell WIDTH only, so a landscape print in a
+         tall cell filled barely half the cell height and the field read
+         as prints floating in dotted voids (user screenshot, 2026-12-03).
+         Now one rng draw drives both fills, anti-correlated (a wide draw
+         is a short fill and vice versa — same per-tile call count as
+         before, so the seeded sequence is untouched): the print fills
+         its cell in at least one dimension and spills into the next cell
+         in the other, capped at 1.5 cell-widths across and 1.6
+         cell-heights down so the overlap stays collage, not pile-up. */
+      var fill = 0.94 + rng()*0.30;
+      var pw = Math.max(zw*fill, Math.min((zh*(2.18 - fill) - 27)/ratio, zw*1.5));
       var ph = pw*ratio + 27;
+      if(ph > zh*1.6){ pw = (zh*1.6 - 27)/ratio; ph = pw*ratio + 27; }
       var lx = col*zw + Math.max(2, (zw-pw)*rng());
       var ty = row*zh + Math.max(2, (zh-ph)*rng());
       ty = Math.min(ty, H - ph - 6); lx = Math.min(lx, W - pw - 6);
