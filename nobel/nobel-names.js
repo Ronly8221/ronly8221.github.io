@@ -37,12 +37,12 @@ window.__NOBEL_NAMES__ = {
    "sur": "바네르지"
   },
   "Abiy Ahmed Ali": {
-   "full": "아비 아머드",
-   "sur": "아머드"
+   "full": "아비 아메드",
+   "sur": "아메드"
   },
   "Ada E. Yonath": {
-   "full": "아다 요나스",
-   "sur": "요나스"
+   "full": "아다 요나트",
+   "sur": "요나트"
   },
   "Adam G. Riess": {
    "full": "애덤 G. 리스",
@@ -130,7 +130,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Albert Szent-Györgyi": {
    "full": "센트죄르지 얼베르트",
-   "sur": "얼베르트"
+   "sur": "센트죄르지"
   },
   "Albrecht Kossel": {
    "full": "알브레히트 코셀",
@@ -142,7 +142,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Aleksandr Solzhenitsyn": {
    "full": "알렉산드르 솔제니친",
-   "sur": "알렉산드르 솔제니친"
+   "sur": "솔제니친"
   },
   "Aleksey Yekimov": {
    "full": "알렉세이 이바노비치 예키모프",
@@ -421,8 +421,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "리스트"
   },
   "Bernard L. Feringa": {
-   "full": "벤 페링하",
-   "sur": "페링하"
+   "full": "벤 페링가",
+   "sur": "페링가"
   },
   "Bernardo Houssay": {
    "full": "베르나르도 우사이",
@@ -618,7 +618,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Christopher A. Pissarides": {
    "full": "크리스토퍼 피사리데스",
-   "sur": "크리스토퍼 피사리데스"
+   "sur": "피사리데스"
   },
   "Christopher A. Sims": {
    "full": "크리스토퍼 심스",
@@ -762,14 +762,14 @@ window.__NOBEL_NAMES__ = {
   },
   "Denis Mukwege": {
    "full": "드니 무퀘게",
-   "sur": "드니 무퀘게"
+   "sur": "무퀘게"
   },
   "Dennis Gabor": {
    "full": "데니스 가보르",
    "sur": "가보르"
   },
   "Derek Barton": {
-   "full": "디릭 바턴",
+   "full": "데릭 바턴",
    "sur": "바턴"
   },
   "Derek Walcott": {
@@ -941,8 +941,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "블랙번"
   },
   "Ellen Johnson Sirleaf": {
-   "full": "엘런 존슨설리프",
-   "sur": "존슨"
+   "full": "엘런 존슨 설리프",
+   "sur": "설리프"
   },
   "Emil Fischer": {
    "full": "헤르만 에밀 피셔",
@@ -950,7 +950,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Emil von Behring": {
    "full": "에밀 아돌프 폰 베링",
-   "sur": "에밀 아돌프 폰 베링"
+   "sur": "베링"
   },
   "Emilio Segrè": {
    "full": "에밀리오 지노 세그레",
@@ -1070,7 +1070,7 @@ window.__NOBEL_NAMES__ = {
   },
   "F.W. de Klerk": {
    "full": "프레데리크 빌렘 데 클레르크",
-   "sur": "클레르크"
+   "sur": "데 클레르크"
   },
   "Felix Bloch": {
    "full": "펠릭스 블로흐",
@@ -1090,11 +1090,11 @@ window.__NOBEL_NAMES__ = {
   },
   "Ferenc Krausz": {
    "full": "크러우스 페렌츠",
-   "sur": "페렌츠"
+   "sur": "크러우스"
   },
   "Ferid Murad": {
-   "full": "페리드 머래드",
-   "sur": "머래드"
+   "full": "페리드 무라드",
+   "sur": "무라드"
   },
   "Finn E. Kydland": {
    "full": "핀 키들랜드",
@@ -1129,8 +1129,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "윌첵"
   },
   "Frans Eemil Sillanpää": {
-   "full": "프란스 에밀 실란페",
-   "sur": "실란페"
+   "full": "프란스 에밀 실란패",
+   "sur": "실란패"
   },
   "François Englert": {
    "full": "프랑수아 앙글레르",
@@ -1222,7 +1222,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Gabriel García Márquez": {
    "full": "가브리엘 가르시아 마르케스",
-   "sur": "가르시아"
+   "sur": "가르시아 마르케스"
   },
   "Gabriel Lippmann": {
    "full": "가브리엘 리프만",
@@ -1394,7 +1394,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Giorgos Seferis": {
    "full": "요르기오스 세페리스",
-   "sur": "요르기오스 세페리스"
+   "sur": "세페리스"
   },
   "Giosuè Carducci": {
    "full": "조수에 카르두치",
@@ -1474,7 +1474,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Halldór Laxness": {
    "full": "할도르 락스네스",
-   "sur": "할도르 락스네스"
+   "sur": "락스네스"
   },
   "Hamilton O. Smith": {
    "full": "해밀턴 O. 스미스",
@@ -1501,7 +1501,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "데멜트"
   },
   "Hans Krebs": {
-   "full": "핸스 애돌프 크레브스",
+   "full": "한스 아돌프 크레브스",
    "sur": "크레브스"
   },
   "Hans Spemann": {
@@ -1694,7 +1694,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Imre Kertész": {
    "full": "케르테스 임레",
-   "sur": "임레"
+   "sur": "케르테스"
   },
   "Institute of International Law": {
    "full": "국제법 학회",
@@ -1913,8 +1913,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "티롤"
   },
   "Jean-Marie Gustave Le Clézio": {
-   "full": "Jean-Marie Gustave Le Clézio",
-   "sur": "Jean-Marie Gustave Le Clézio"
+   "full": "장마리 귀스타브 르 클레지오",
+   "sur": "르 클레지오"
   },
   "Jean-Marie Lehn": {
    "full": "장마리 렌",
@@ -2126,7 +2126,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Joseph H. Taylor Jr.": {
    "full": "조지프 후턴 테일러 주니어",
-   "sur": "주니어"
+   "sur": "테일러"
   },
   "Joseph L. Goldstein": {
    "full": "조지프 L. 골드스타인",
@@ -2134,7 +2134,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Joseph Rotblat": {
    "full": "조지프 로트블랫",
-   "sur": "조지프 로트블랫"
+   "sur": "로트블랫"
   },
   "Joshua D. Angrist": {
    "full": "조슈아 앵그리스트",
@@ -2150,7 +2150,7 @@ window.__NOBEL_NAMES__ = {
   },
   "José Ramos-Horta": {
    "full": "호세 라모스-오르타",
-   "sur": "라모스"
+   "sur": "라모스-오르타"
   },
   "José Saramago": {
    "full": "주제 사라마구",
@@ -2182,7 +2182,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Julius Wagner-Jauregg": {
    "full": "율리우스 바그너 야우레크",
-   "sur": "야우레크"
+   "sur": "바그너 야우레크"
   },
   "K. Alex Müller": {
    "full": "카를 알렉산더 뮐러",
@@ -2198,7 +2198,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Kailash Satyarthi": {
    "full": "카일라슈 사티아르티",
-   "sur": "카일라슈 사티아르티"
+   "sur": "사티아르티"
   },
   "Karl Deisseroth": {
    "full": "칼 다이서로스",
@@ -2250,11 +2250,11 @@ window.__NOBEL_NAMES__ = {
   },
   "Kenso Soai": {
    "full": "소아이 겐소",
-   "sur": "겐소"
+   "sur": "소아이"
   },
   "Kenzaburo Oe": {
    "full": "오에 겐자부로",
-   "sur": "겐자부로"
+   "sur": "오에"
   },
   "Kim Dae-jung": {
    "full": "김대중",
@@ -2374,7 +2374,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Leymah Gbowee": {
    "full": "레이마 그보위",
-   "sur": "레이마 그보위"
+   "sur": "그보위"
   },
   "Linda B. Buck": {
    "full": "린다 B. 벅",
@@ -2446,11 +2446,11 @@ window.__NOBEL_NAMES__ = {
   },
   "Luis Leloir": {
    "full": "루이스 페데리코 를루아르",
-   "sur": "루이스 페데리코 를루아르"
+   "sur": "를루아르"
   },
   "László Krasznahorkai": {
    "full": "크러스너호르커이 라슬로",
-   "sur": "라슬로"
+   "sur": "크러스너호르커이"
   },
   "Léon Bourgeois": {
    "full": "레옹 부르주아",
@@ -2465,8 +2465,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "휘팅엄"
   },
   "Mairead Corrigan": {
-   "full": "메어리드 맥과이어",
-   "sur": "맥과이어"
+   "full": "메어리드 코리건",
+   "sur": "코리건"
   },
   "Makoto Kobayashi": {
    "full": "고바야시 마코토",
@@ -2530,7 +2530,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Martin Luther King Jr.": {
    "full": "마틴 루터 킹 2세",
-   "sur": "2세"
+   "sur": "킹"
   },
   "Martin Rodbell": {
    "full": "마틴 로드벨",
@@ -2678,7 +2678,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Mohamed ElBaradei": {
    "full": "무함마드 엘바라데이",
-   "sur": "무함마드 엘바라데이"
+   "sur": "엘바라데이"
   },
   "Morten Meldal": {
    "full": "모르텐 P. 멜달",
@@ -2706,7 +2706,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Nadia Murad": {
    "full": "나디아 무라드",
-   "sur": "나디아 무라드"
+   "sur": "무라드"
   },
   "Nadine Gordimer": {
    "full": "네이딘 고디머",
@@ -2802,7 +2802,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Odysseus Elytis": {
    "full": "오디세아스 엘리티스",
-   "sur": "오디세아스 엘리티스"
+   "sur": "엘리티스"
   },
   "Office of the United Nations High Commissioner for Refugees": {
    "full": "유엔난민기구",
@@ -3113,16 +3113,16 @@ window.__NOBEL_NAMES__ = {
    "sur": "번치"
   },
   "Ralph M. Steinman": {
-   "full": "랠프 슈타인만",
-   "sur": "슈타인만"
+   "full": "랠프 스타인먼",
+   "sur": "스타인먼"
   },
   "Randal Cremer": {
    "full": "윌리엄 랜들 크리머",
    "sur": "크리머"
   },
   "Randy W. Schekman": {
-   "full": "랜디 쉐크맨",
-   "sur": "쉐크맨"
+   "full": "랜디 셰크먼",
+   "sur": "셰크먼"
   },
   "Raymond Davis Jr.": {
    "full": "레이먼드 데이비스",
@@ -3262,7 +3262,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Robert E. Lucas Jr.": {
    "full": "로버트 루카스 주니어",
-   "sur": "주니어"
+   "sur": "루카스"
   },
   "Robert F. Curl Jr.": {
    "full": "로버트 컬",
@@ -3450,7 +3450,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Satoshi Ōmura": {
    "full": "오무라 사토시",
-   "sur": "사토시"
+   "sur": "오무라"
   },
   "Saul Bellow": {
    "full": "솔 벨로",
@@ -3534,7 +3534,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Sin-Itiro Tomonaga": {
    "full": "도모나가 신이치로",
-   "sur": "신이치로"
+   "sur": "도모나가"
   },
   "Sinclair Lewis": {
    "full": "싱클레어 루이스",
@@ -3557,8 +3557,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "카츠"
   },
   "Sir Chandrasekhara Venkata Raman": {
-   "full": "C.V.라만",
-   "sur": "C.V.라만"
+   "full": "찬드라세카라 벵카타 라만",
+   "sur": "라만"
   },
   "Sir Charles Sherrington": {
    "full": "찰스 스콧 셰링턴",
@@ -3678,7 +3678,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Susumu Kitagawa": {
    "full": "기타가와 스스무",
-   "sur": "스스무"
+   "sur": "기타가와"
   },
   "Susumu Tonegawa": {
    "full": "도네가와 스스무",
@@ -3818,7 +3818,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Toshihide Maskawa": {
    "full": "마스카와 도시히데",
-   "sur": "도시히데"
+   "sur": "마스카와"
   },
   "Trygve Haavelmo": {
    "full": "트뤼그베 호벨모",
@@ -3850,7 +3850,7 @@ window.__NOBEL_NAMES__ = {
   },
   "V. S. Naipaul": {
    "full": "V. S. 나이폴",
-   "sur": "V. S. 나이폴"
+   "sur": "나이폴"
   },
   "Val Fitch": {
    "full": "밸 로그즈던 피치",
@@ -3886,7 +3886,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Vincent du Vigneaud": {
    "full": "빈센트 뒤비뇨",
-   "sur": "빈센트 뒤비뇨"
+   "sur": "뒤비뇨"
   },
   "Viscount Cecil of Chelwood": {
    "full": "로버트 세실",
@@ -3925,8 +3925,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "네른스트"
   },
   "Wangari Maathai": {
-   "full": "왕가리 마타아",
-   "sur": "마타아"
+   "full": "왕가리 마타이",
+   "sur": "마타이"
   },
   "Wassily Leontief": {
    "full": "바실리 레온티예프",
@@ -4018,7 +4018,7 @@ window.__NOBEL_NAMES__ = {
   },
   "William G. Kaelin Jr": {
    "full": "윌리엄 케일린 주니어",
-   "sur": "주니어"
+   "sur": "케일린"
   },
   "William Golding": {
    "full": "윌리엄 골딩",
@@ -4062,7 +4062,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Wole Soyinka": {
    "full": "월레 소잉카",
-   "sur": "월레 소잉카"
+   "sur": "소잉카"
   },
   "Wolfgang Ketterle": {
    "full": "볼프강 케털리",
@@ -4143,8 +4143,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "克卢格"
   },
   "Abdulrazak Gurnah": {
-   "full": "阿卜杜勒拉薩克·古納",
-   "sur": "古納"
+   "full": "阿卜杜勒拉萨克·古纳",
+   "sur": "古纳"
   },
   "Abdus Salam": {
    "full": "阿卜杜勒·萨拉姆",
@@ -4155,7 +4155,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "班纳吉"
   },
   "Abiy Ahmed Ali": {
-   "full": "阿比·艾哈邁德·阿里",
+   "full": "阿比·艾哈迈德·阿里",
    "sur": "阿里"
   },
   "Ada E. Yonath": {
@@ -4183,12 +4183,12 @@ window.__NOBEL_NAMES__ = {
    "sur": "佩雷斯"
   },
   "Ahmed Zewail": {
-   "full": "亞米德·齊威爾",
-   "sur": "齊威爾"
+   "full": "亚米德·齐威尔",
+   "sur": "齐威尔"
   },
   "Akira Suzuki": {
    "full": "铃木章",
-   "sur": "铃"
+   "sur": "铃木"
   },
   "Akira Yoshino": {
    "full": "吉野彰",
@@ -4207,7 +4207,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "黑格"
   },
   "Alan Hodgkin": {
-   "full": "艾倫·勞埃德·霍奇金",
+   "full": "艾伦·劳埃德·霍奇金",
    "sur": "霍奇金"
   },
   "Alan MacDiarmid": {
@@ -4223,8 +4223,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "加缪"
   },
   "Albert Claude": {
-   "full": "阿爾伯特·克勞德",
-   "sur": "克勞德"
+   "full": "阿尔伯特·克劳德",
+   "sur": "克劳德"
   },
   "Albert Einstein": {
    "full": "阿尔伯特·爱因斯坦",
@@ -4247,8 +4247,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "施韦泽"
   },
   "Albert Szent-Györgyi": {
-   "full": "阿爾伯特·納扎波爾蒂·聖捷爾吉",
-   "sur": "聖捷爾吉"
+   "full": "阿尔伯特·纳扎波尔蒂·圣捷尔吉",
+   "sur": "圣捷尔吉"
   },
   "Albrecht Kossel": {
    "full": "阿尔布雷希特·科塞尔",
@@ -4260,7 +4260,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Aleksandr Solzhenitsyn": {
    "full": "亚历山大·索尔仁尼琴",
-   "sur": "亚历山大·索尔仁尼琴"
+   "sur": "索尔仁尼琴"
   },
   "Aleksey Yekimov": {
    "full": "阿列克谢·叶基莫夫",
@@ -4291,8 +4291,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "弗里德"
   },
   "Alfred G. Gilman": {
-   "full": "艾爾佛列·古曼·吉爾曼",
-   "sur": "吉爾曼"
+   "full": "艾尔佛列·古曼·吉尔曼",
+   "sur": "吉尔曼"
   },
   "Alfred Kastler": {
    "full": "阿尔弗雷德·卡斯特勒",
@@ -4307,12 +4307,12 @@ window.__NOBEL_NAMES__ = {
    "sur": "芒罗"
   },
   "Allan M. Cormack": {
-   "full": "阿蘭·麥克萊德·科馬克",
-   "sur": "科馬克"
+   "full": "阿兰·麦克莱德·科马克",
+   "sur": "科马克"
   },
   "Allvar Gullstrand": {
-   "full": "阿爾瓦·古爾斯特蘭德",
-   "sur": "古爾斯特蘭德"
+   "full": "阿尔瓦·古尔斯特兰德",
+   "sur": "古尔斯特兰德"
   },
   "Alphonse Laveran": {
    "full": "夏尔·路易·阿方斯·拉韦朗",
@@ -4335,8 +4335,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "美国教友会"
   },
   "Amnesty International": {
-   "full": "國際特赦組織",
-   "sur": "國際特赦組織"
+   "full": "国际特赦组织",
+   "sur": "国际特赦组织"
   },
   "Anatole France": {
    "full": "阿纳托尔·法朗士",
@@ -4347,15 +4347,15 @@ window.__NOBEL_NAMES__ = {
    "sur": "海姆"
   },
   "Andrea Ghez": {
-   "full": "安德烈婭·吉茲",
-   "sur": "吉茲"
+   "full": "安德烈娅·盖兹",
+   "sur": "盖兹"
   },
   "Andrei Sakharov": {
    "full": "安德烈·德米特里耶维奇·萨哈罗夫",
    "sur": "萨哈罗夫"
   },
   "Andrew Huxley": {
-   "full": "安德魯·赫胥黎",
+   "full": "安德鲁·赫胥黎",
    "sur": "赫胥黎"
   },
   "Andrew V. Schally": {
@@ -4371,8 +4371,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "考南德"
   },
   "André Gide": {
-   "full": "安德烈·紀德",
-   "sur": "紀德"
+   "full": "安德烈·纪德",
+   "sur": "纪德"
   },
   "André Lwoff": {
    "full": "安德列·利沃夫",
@@ -4387,16 +4387,16 @@ window.__NOBEL_NAMES__ = {
    "sur": "卡森"
   },
   "Anne L’Huillier": {
-   "full": "安妮·呂利耶",
-   "sur": "呂利耶"
+   "full": "安妮·吕利耶",
+   "sur": "吕利耶"
   },
   "Annie Ernaux": {
    "full": "安妮·埃尔诺",
    "sur": "埃尔诺"
   },
   "Anthony J. Leggett": {
-   "full": "安東尼·萊格特",
-   "sur": "萊格特"
+   "full": "安东尼·莱格特",
+   "sur": "莱格特"
   },
   "Anton Zeilinger": {
    "full": "安东·蔡林格",
@@ -4407,16 +4407,16 @@ window.__NOBEL_NAMES__ = {
    "sur": "休伊什"
   },
   "Anwar al-Sadat": {
-   "full": "穆罕默德·安瓦爾·薩達特",
-   "sur": "薩達特"
+   "full": "穆罕默德·安瓦尔·萨达特",
+   "sur": "萨达特"
   },
   "Archer J.P. Martin": {
    "full": "阿彻·约翰·波特·马丁",
    "sur": "马丁"
   },
   "Archibald V. Hill": {
-   "full": "阿奇博爾德·希爾",
-   "sur": "希爾"
+   "full": "阿奇博尔德·希尔",
+   "sur": "希尔"
   },
   "Ardem Patapoutian": {
    "full": "阿登·帕塔普蒂安",
@@ -4475,16 +4475,16 @@ window.__NOBEL_NAMES__ = {
    "sur": "卡尔森"
   },
   "August Krogh": {
-   "full": "奧古斯特·克羅",
-   "sur": "克羅"
+   "full": "奥古斯特·克罗",
+   "sur": "克罗"
   },
   "Auguste Beernaert": {
    "full": "奥古斯特·贝尔纳特",
    "sur": "贝尔纳特"
   },
   "Aung San Suu Kyi": {
-   "full": "翁山蘇姬",
-   "sur": "翁山蘇姬"
+   "full": "翁山苏姬",
+   "sur": "翁山苏姬"
   },
   "Avram Hershko": {
    "full": "阿夫拉姆·赫什科",
@@ -4547,8 +4547,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "奥赛"
   },
   "Bert Sakmann": {
-   "full": "伯特·薩克曼",
-   "sur": "薩克曼"
+   "full": "伯特·萨克曼",
+   "sur": "萨克曼"
   },
   "Bertha von Suttner": {
    "full": "贝尔塔·冯·苏特纳",
@@ -4567,7 +4567,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "罗素"
   },
   "Betty Williams": {
-   "full": "貝蒂·威廉斯",
+   "full": "贝蒂·威廉斯",
    "sur": "威廉斯"
   },
   "Bjørnstjerne Bjørnson": {
@@ -4579,8 +4579,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "迪伦"
   },
   "Boris Pasternak": {
-   "full": "鮑里斯·帕斯捷爾納克",
-   "sur": "帕斯捷爾納克"
+   "full": "鲍里斯·帕斯捷尔纳克",
+   "sur": "帕斯捷尔纳克"
   },
   "Brian D. Josephson": {
    "full": "布赖恩·约瑟夫森",
@@ -4619,7 +4619,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "塞拉"
   },
   "Carl Bosch": {
-   "full": "卡爾·博施",
+   "full": "卡尔·博施",
    "sur": "博施"
   },
   "Carl Cori": {
@@ -4639,8 +4639,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "威曼"
   },
   "Carl von Ossietzky": {
-   "full": "卡爾·馮·奧西茨基",
-   "sur": "奧西茨基"
+   "full": "卡尔·冯·奥西茨基",
+   "sur": "奥西茨基"
   },
   "Carlo Rubbia": {
    "full": "卡洛·鲁比亚",
@@ -4651,8 +4651,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "贝洛"
   },
   "Carlos Saavedra Lamas": {
-   "full": "卡洛斯·薩維德拉·拉馬斯",
-   "sur": "拉馬斯"
+   "full": "卡洛斯·萨维德拉·拉马斯",
+   "sur": "拉马斯"
   },
   "Carol W. Greider": {
    "full": "卡罗尔·格雷德",
@@ -4671,7 +4671,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "公民自由中心"
   },
   "Charles B. Huggins": {
-   "full": "查爾斯·布蘭頓·哈金斯",
+   "full": "查尔斯·布兰顿·哈金斯",
    "sur": "哈金斯"
   },
   "Charles Edouard Guillaume": {
@@ -4680,7 +4680,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Charles G. Dawes": {
    "full": "查尔斯·盖茨·道斯",
-   "sur": "盖茨"
+   "sur": "道斯"
   },
   "Charles Glover Barkla": {
    "full": "查尔斯·格洛弗·巴克拉",
@@ -4695,7 +4695,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "佩德森"
   },
   "Charles K. Kao": {
-   "full": "高錕",
+   "full": "高锟",
    "sur": "高"
   },
   "Charles M. Rice": {
@@ -4711,8 +4711,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "里歇"
   },
   "Chen Ning Yang": {
-   "full": "楊振寧",
-   "sur": "楊"
+   "full": "杨振宁",
+   "sur": "杨"
   },
   "Christiaan Eijkman": {
    "full": "克里斯蒂安·艾克曼",
@@ -4736,7 +4736,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Christopher A. Pissarides": {
    "full": "克里斯托弗·皮萨里德斯",
-   "sur": "克里斯托弗·皮萨里德斯"
+   "sur": "皮萨里德斯"
   },
   "Christopher A. Sims": {
    "full": "克里斯托弗·西姆斯",
@@ -4819,7 +4819,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "麦克法登"
   },
   "Daniel Nathans": {
-   "full": "丹尼爾·那森斯",
+   "full": "丹尼尔·那森斯",
    "sur": "那森斯"
   },
   "Dario Fo": {
@@ -4831,20 +4831,20 @@ window.__NOBEL_NAMES__ = {
    "sur": "阿杰姆奥卢"
   },
   "David Baker": {
-   "full": "大衛·貝克 (生化學家)",
-   "sur": "貝克 (生化學家)"
+   "full": "大卫·贝克",
+   "sur": "贝克"
   },
   "David Baltimore": {
    "full": "戴维·巴尔的摩",
    "sur": "巴尔的摩"
   },
   "David Card": {
-   "full": "戴維·卡德",
+   "full": "戴维·卡德",
    "sur": "卡德"
   },
   "David H. Hubel": {
-   "full": "大衛·休伯爾",
-   "sur": "休伯爾"
+   "full": "大卫·休伯尔",
+   "sur": "休伯尔"
   },
   "David J. Gross": {
    "full": "戴维·格罗斯",
@@ -4880,7 +4880,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Denis Mukwege": {
    "full": "德尼·慕克维格",
-   "sur": "德尼·慕克维格"
+   "sur": "慕克维格"
   },
   "Dennis Gabor": {
    "full": "丹尼斯·加博尔",
@@ -4911,8 +4911,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "穆拉托夫"
   },
   "Doctors Without Borders": {
-   "full": "無國界醫生",
-   "sur": "無國界醫生"
+   "full": "无国界医生",
+   "sur": "无国界医生"
   },
   "Donald A. Glaser": {
    "full": "唐纳德·格拉泽",
@@ -4963,11 +4963,11 @@ window.__NOBEL_NAMES__ = {
    "sur": "珀塞尔"
   },
   "Earl W. Sutherland, Jr.": {
-   "full": "厄爾·威爾伯·薩瑟蘭",
-   "sur": "薩瑟蘭"
+   "full": "厄尔·威尔伯·萨瑟兰",
+   "sur": "萨瑟兰"
   },
   "Edgar Adrian": {
-   "full": "埃德加·阿德里安，第一代阿德里安男爵",
+   "full": "埃德加·阿德里安",
    "sur": "阿德里安"
   },
   "Edmond H. Fischer": {
@@ -4987,11 +4987,11 @@ window.__NOBEL_NAMES__ = {
    "sur": "莫泽"
   },
   "Edward A. Doisy": {
-   "full": "愛德華·阿德爾伯特·多伊西",
+   "full": "爱德华·阿德尔伯特·多伊西",
    "sur": "多伊西"
   },
   "Edward B. Lewis": {
-   "full": "愛德華·路易斯",
+   "full": "爱德华·路易斯",
    "sur": "路易斯"
   },
   "Edward C. Kendall": {
@@ -5020,23 +5020,23 @@ window.__NOBEL_NAMES__ = {
   },
   "Egas Moniz": {
    "full": "安东尼奥·埃加斯·莫尼斯",
-   "sur": "埃加斯"
+   "sur": "莫尼斯"
   },
   "Ei-ichi Negishi": {
    "full": "根岸英一",
    "sur": "根岸"
   },
   "Eisaku Satō": {
-   "full": "佐藤榮作",
+   "full": "佐藤荣作",
    "sur": "佐藤"
   },
   "Elfriede Jelinek": {
-   "full": "艾尔弗雷德·耶利内克",
+   "full": "埃尔弗里德·耶利内克",
    "sur": "耶利内克"
   },
   "Elias Canetti": {
-   "full": "埃利亞斯·卡內蒂",
-   "sur": "卡內蒂"
+   "full": "埃利亚斯·卡内蒂",
+   "sur": "卡内蒂"
   },
   "Elias James Corey": {
    "full": "艾里亚斯·詹姆斯·科里",
@@ -5047,8 +5047,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "维瑟尔"
   },
   "Elihu Root": {
-   "full": "罗脱",
-   "sur": "罗"
+   "full": "伊莱休·鲁特",
+   "sur": "鲁特"
   },
   "Elinor Ostrom": {
    "full": "埃莉诺·奥斯特罗姆",
@@ -5060,7 +5060,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Ellen Johnson Sirleaf": {
    "full": "埃伦·约翰逊-瑟利夫",
-   "sur": "约翰逊"
+   "sur": "瑟利夫"
   },
   "Emil Fischer": {
    "full": "赫尔曼·埃米尔·费歇尔",
@@ -5068,7 +5068,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Emil von Behring": {
    "full": "埃米尔·阿道夫·冯·贝林",
-   "sur": "埃米尔·阿道夫·冯·贝林"
+   "sur": "贝林"
   },
   "Emilio Segrè": {
    "full": "埃米利奥·塞格雷",
@@ -5079,8 +5079,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "巴尔奇"
   },
   "Emmanuelle Charpentier": {
-   "full": "伊曼紐•夏彭提耶",
-   "sur": "伊"
+   "full": "伊曼纽·夏彭提耶",
+   "sur": "夏彭提耶"
   },
   "Enrico Fermi": {
    "full": "恩里科·费米",
@@ -5143,15 +5143,15 @@ window.__NOBEL_NAMES__ = {
    "sur": "鲁斯卡"
   },
   "Erwin Neher": {
-   "full": "厄溫·內爾",
-   "sur": "內爾"
+   "full": "厄温·内尔",
+   "sur": "内尔"
   },
   "Erwin Schrödinger": {
    "full": "埃尔温·薛定谔",
    "sur": "薛定谔"
   },
   "Esther Duflo": {
-   "full": "艾絲特·杜芙若",
+   "full": "艾丝特·杜芙若",
    "sur": "杜芙若"
   },
   "Eugene F. Fama": {
@@ -5171,8 +5171,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "蒙塔莱"
   },
   "European Union": {
-   "full": "歐洲聯盟",
-   "sur": "歐洲聯盟"
+   "full": "欧洲联盟",
+   "sur": "欧洲联盟"
   },
   "Eyvind Johnson": {
    "full": "雍松",
@@ -5187,8 +5187,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "罗兰"
   },
   "F.W. de Klerk": {
-   "full": "弗雷德里克·威廉·戴克拉克",
-   "sur": "戴克拉克"
+   "full": "弗雷德里克·威廉·德克勒克",
+   "sur": "德克勒克"
   },
   "Felix Bloch": {
    "full": "费利克斯·布洛赫",
@@ -5211,8 +5211,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "克劳斯"
   },
   "Ferid Murad": {
-   "full": "費瑞·慕拉德",
-   "sur": "慕拉德"
+   "full": "斐里德·穆拉德",
+   "sur": "穆拉德"
   },
   "Finn E. Kydland": {
    "full": "芬恩·基德兰德",
@@ -5235,7 +5235,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "阿斯顿"
   },
   "Franco Modigliani": {
-   "full": "弗蘭科·莫迪利安尼",
+   "full": "弗兰科·莫迪利安尼",
    "sur": "莫迪利安尼"
   },
   "Frank B. Kellogg": {
@@ -5247,8 +5247,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "韦尔切克"
   },
   "Frans Eemil Sillanpää": {
-   "full": "弗蘭斯·埃米爾·西蘭帕",
-   "sur": "西蘭帕"
+   "full": "弗兰斯·埃米尔·西兰帕",
+   "sur": "西兰帕"
   },
   "François Englert": {
    "full": "弗朗索瓦·恩格勒",
@@ -5267,8 +5267,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "巴尔-西诺西"
   },
   "Fred Ramsdell": {
-   "full": "佛瑞德·拉姆斯德爾",
-   "sur": "拉姆斯德爾"
+   "full": "弗雷德·拉姆斯德尔",
+   "sur": "拉姆斯德尔"
   },
   "Frederick C. Robbins": {
    "full": "弗雷德里克·查普曼·罗宾斯",
@@ -5303,7 +5303,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "贝吉乌斯"
   },
   "Friedrich von Hayek": {
-   "full": "弗里德里希·奧古斯特·馮·哈耶克",
+   "full": "弗里德里希·奥古斯特·冯·哈耶克",
    "sur": "哈耶克"
   },
   "Friends Service Council": {
@@ -5340,15 +5340,15 @@ window.__NOBEL_NAMES__ = {
   },
   "Gabriel García Márquez": {
    "full": "加夫列尔·加西亚·马尔克斯",
-   "sur": "加西亚"
+   "sur": "马尔克斯"
   },
   "Gabriel Lippmann": {
    "full": "加布里埃尔·李普曼",
    "sur": "李普曼"
   },
   "Gabriela Mistral": {
-   "full": "加夫列拉·米斯特拉爾",
-   "sur": "米斯特拉爾"
+   "full": "加夫列拉·米斯特拉尔",
+   "sur": "米斯特拉尔"
   },
   "Gao Xingjian": {
    "full": "高行健",
@@ -5407,7 +5407,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "斯内尔"
   },
   "George E. Palade": {
-   "full": "喬治·埃米爾·帕拉德",
+   "full": "乔治·埃米尔·帕拉德",
    "sur": "帕拉德"
   },
   "George E. Smith": {
@@ -5419,15 +5419,15 @@ window.__NOBEL_NAMES__ = {
    "sur": "斯穆特"
   },
   "George H. Hitchings": {
-   "full": "喬治·H·希欽斯",
-   "sur": "希欽斯"
+   "full": "乔治·H·希钦斯",
+   "sur": "希钦斯"
   },
   "George H. Whipple": {
-   "full": "喬治·惠普爾",
-   "sur": "惠普爾"
+   "full": "乔治·惠普尔",
+   "sur": "惠普尔"
   },
   "George J. Stigler": {
-   "full": "喬治·斯蒂格勒",
+   "full": "乔治·斯蒂格勒",
    "sur": "斯蒂格勒"
   },
   "George P. Smith": {
@@ -5443,8 +5443,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "波特"
   },
   "George R. Minot": {
-   "full": "喬治·邁諾特",
-   "sur": "邁諾特"
+   "full": "乔治·迈诺特",
+   "sur": "迈诺特"
   },
   "George Wald": {
    "full": "乔治·沃尔德",
@@ -5467,12 +5467,12 @@ window.__NOBEL_NAMES__ = {
    "sur": "皮尔"
   },
   "Gerald M. Edelman": {
-   "full": "傑拉爾德·埃德爾曼",
-   "sur": "埃德爾曼"
+   "full": "杰拉尔德·埃德尔曼",
+   "sur": "埃德尔曼"
   },
   "Gerard Debreu": {
-   "full": "傑拉德·德布魯",
-   "sur": "德布魯"
+   "full": "杰拉德·德布鲁",
+   "sur": "德布鲁"
   },
   "Gerardus 't Hooft": {
    "full": "杰拉德·特·胡夫特",
@@ -5483,8 +5483,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "宾宁"
   },
   "Gerhard Domagk": {
-   "full": "格哈德·多馬克",
-   "sur": "多馬克"
+   "full": "格哈德·多马克",
+   "sur": "多马克"
   },
   "Gerhard Ertl": {
    "full": "格哈德·埃特尔",
@@ -5499,7 +5499,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "霍普特曼"
   },
   "Gertrude B. Elion": {
-   "full": "格特魯德·B·埃利恩",
+   "full": "格特鲁德·B·埃利恩",
    "sur": "埃利恩"
   },
   "Gerty Cori": {
@@ -5507,12 +5507,12 @@ window.__NOBEL_NAMES__ = {
    "sur": "科里"
   },
   "Giorgio Parisi": {
-   "full": "喬吉歐·巴雷西",
-   "sur": "巴雷西"
+   "full": "乔治·帕里西",
+   "sur": "帕里西"
   },
   "Giorgos Seferis": {
-   "full": "喬治·塞菲里斯",
-   "sur": "喬治·塞菲里斯"
+   "full": "乔治·塞菲里斯",
+   "sur": "塞菲里斯"
   },
   "Giosuè Carducci": {
    "full": "焦苏埃·卡尔杜奇",
@@ -5523,7 +5523,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "纳塔"
   },
   "Glenn T. Seaborg": {
-   "full": "格倫·西奧多·西博格",
+   "full": "格伦·西奥多·西博格",
    "sur": "西博格"
   },
   "Godfrey N. Hounsfield": {
@@ -5535,8 +5535,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "孟加拉乡村银行"
   },
   "Grazia Deledda": {
-   "full": "格拉齊亞·黛萊達",
-   "sur": "黛萊達"
+   "full": "格拉齐亚·黛莱达",
+   "sur": "黛莱达"
   },
   "Gregg L. Semenza": {
    "full": "格雷格·塞门扎",
@@ -5563,16 +5563,16 @@ window.__NOBEL_NAMES__ = {
    "sur": "赫兹"
   },
   "Gustav Stresemann": {
-   "full": "古斯塔夫·施特雷澤曼",
-   "sur": "施特雷澤曼"
+   "full": "古斯塔夫·施特雷泽曼",
+   "sur": "施特雷泽曼"
   },
   "Gérard Mourou": {
    "full": "热拉尔·穆鲁",
    "sur": "穆鲁"
   },
   "Günter Blobel": {
-   "full": "古特·布洛伯爾",
-   "sur": "布洛伯爾"
+   "full": "古特·布洛伯尔",
+   "sur": "布洛伯尔"
   },
   "Günter Grass": {
    "full": "君特·格拉斯",
@@ -5583,8 +5583,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "波利策"
   },
   "H. Gobind Khorana": {
-   "full": "哈爾·葛賓·科拉納",
-   "sur": "科拉納"
+   "full": "哈尔·戈宾德·科拉纳",
+   "sur": "科拉纳"
   },
   "H. Robert Horvitz": {
    "full": "H·罗伯特·霍维茨",
@@ -5592,10 +5592,10 @@ window.__NOBEL_NAMES__ = {
   },
   "Halldór Laxness": {
    "full": "哈尔多尔·拉克斯内斯",
-   "sur": "哈尔多尔·拉克斯内斯"
+   "sur": "拉克斯内斯"
   },
   "Hamilton O. Smith": {
-   "full": "漢彌爾頓·史密斯",
+   "full": "汉密尔顿·史密斯",
    "sur": "史密斯"
   },
   "Han Kang": {
@@ -5623,7 +5623,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "克雷布斯"
   },
   "Hans Spemann": {
-   "full": "漢斯·施佩曼",
+   "full": "汉斯·施佩曼",
    "sur": "施佩曼"
   },
   "Hans von Euler-Chelpin": {
@@ -5635,11 +5635,11 @@ window.__NOBEL_NAMES__ = {
    "sur": "豪森"
   },
   "Harold C. Urey": {
-   "full": "哈羅德·克萊頓·尤里",
+   "full": "哈罗德·克莱顿·尤里",
    "sur": "尤里"
   },
   "Harold E. Varmus": {
-   "full": "哈羅德·瓦慕斯",
+   "full": "哈罗德·瓦慕斯",
    "sur": "瓦慕斯"
   },
   "Harold Pinter": {
@@ -5647,8 +5647,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "品特"
   },
   "Harry M. Markowitz": {
-   "full": "哈利·馬可維茲",
-   "sur": "馬可維茲"
+   "full": "哈利·马科维茨",
+   "sur": "马科维茨"
   },
   "Harry Martinson": {
    "full": "哈里·马丁松",
@@ -5663,8 +5663,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "阿尔特"
   },
   "Heike Kamerlingh Onnes": {
-   "full": "海克·卡末林·昂內斯",
-   "sur": "昂內斯"
+   "full": "海克·卡末林·昂内斯",
+   "sur": "昂内斯"
   },
   "Heinrich Böll": {
    "full": "海因里希·伯尔",
@@ -5703,8 +5703,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "莫瓦桑"
   },
   "Henrik Dam": {
-   "full": "亨里克·達姆",
-   "sur": "達姆"
+   "full": "亨里克·达姆",
+   "sur": "达姆"
   },
   "Henrik Pontoppidan": {
    "full": "亨利克·蓬托皮丹",
@@ -5727,7 +5727,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "肯德尔"
   },
   "Henryk Sienkiewicz": {
-   "full": "亨利克·亞當·亞歷山大·皮烏斯·显克微支",
+   "full": "亨利克·亚当·亚历山大·皮乌斯·显克微支",
    "sur": "显克微支"
   },
   "Herbert A. Hauptman": {
@@ -5747,7 +5747,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "加塞"
   },
   "Herbert Simon": {
-   "full": "赫伯特·亞歷山大·西蒙",
+   "full": "赫伯特·亚历山大·西蒙",
    "sur": "西蒙"
   },
   "Hermann Hesse": {
@@ -5772,7 +5772,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Hideki Yukawa": {
    "full": "汤川秀树",
-   "sur": "汤"
+   "sur": "汤川"
   },
   "Hiroshi Amano": {
    "full": "天野浩",
@@ -5812,23 +5812,23 @@ window.__NOBEL_NAMES__ = {
   },
   "Imre Kertész": {
    "full": "凯尔泰斯·伊姆雷",
-   "sur": "伊姆雷"
+   "sur": "凯尔泰斯"
   },
   "Institute of International Law": {
-   "full": "國際法研究院",
-   "sur": "國際法研究院"
+   "full": "国际法研究院",
+   "sur": "国际法研究院"
   },
   "Intergovernmental Panel on Climate Change": {
-   "full": "政府間氣候變化專門委員會",
-   "sur": "政府間氣候變化專門委員會"
+   "full": "政府间气候变化专门委员会",
+   "sur": "政府间气候变化专门委员会"
   },
   "International Atomic Energy Agency": {
    "full": "国际原子能机构",
    "sur": "国际原子能机构"
   },
   "International Campaign to Abolish Nuclear Weapons": {
-   "full": "國際廢除核武器運動",
-   "sur": "國際廢除核武器運動"
+   "full": "国际废除核武器运动",
+   "sur": "国际废除核武器运动"
   },
   "International Campaign to Ban Landmines": {
    "full": "国际反地雷组织",
@@ -5839,16 +5839,16 @@ window.__NOBEL_NAMES__ = {
    "sur": "红十字国际委员会"
   },
   "International Labour Organization": {
-   "full": "國際勞工組織",
-   "sur": "國際勞工組織"
+   "full": "国际劳工组织",
+   "sur": "国际劳工组织"
   },
   "International Physicians for the Prevention of Nuclear War": {
    "full": "国际防止核战争医生组织",
    "sur": "国际防止核战争医生组织"
   },
   "Irving Langmuir": {
-   "full": "歐文·蘭米爾",
-   "sur": "蘭米爾"
+   "full": "欧文·朗缪尔",
+   "sur": "朗缪尔"
   },
   "Irwin Rose": {
    "full": "欧文·罗斯",
@@ -5859,7 +5859,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "约里奥-居里"
   },
   "Isaac Bashevis Singer": {
-   "full": "艾薩克·巴甚維斯·辛格",
+   "full": "艾萨克·巴什维斯·辛格",
    "sur": "辛格"
   },
   "Isamu Akasaki": {
@@ -5891,7 +5891,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "贝德诺尔茨"
   },
   "J. Hans D. Jensen": {
-   "full": "約翰內斯·延森",
+   "full": "约翰内斯·延森",
    "sur": "延森"
   },
   "J. M. Coetzee": {
@@ -5919,8 +5919,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "贝纳文特"
   },
   "Jack Kilby": {
-   "full": "傑克·基爾比",
-   "sur": "基爾比"
+   "full": "杰克·基尔比",
+   "sur": "基尔比"
   },
   "Jack Steinberger": {
    "full": "杰克·施泰因贝格尔",
@@ -5939,16 +5939,16 @@ window.__NOBEL_NAMES__ = {
    "sur": "杜博歇"
   },
   "Jacques Monod": {
-   "full": "賈克·莫諾",
-   "sur": "莫諾"
+   "full": "雅克·莫诺",
+   "sur": "莫诺"
   },
   "James A. Mirrlees": {
    "full": "詹姆斯·莫理斯",
    "sur": "莫理斯"
   },
   "James A. Robinson": {
-   "full": "詹姆士·魯濱遜",
-   "sur": "魯濱遜"
+   "full": "詹姆斯·鲁滨逊",
+   "sur": "鲁滨逊"
   },
   "James B. Sumner": {
    "full": "詹姆斯·B·萨姆纳",
@@ -5995,8 +5995,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "雷恩沃特"
   },
   "James Tobin": {
-   "full": "詹姆士·托賓",
-   "sur": "托賓"
+   "full": "詹姆斯·托宾",
+   "sur": "托宾"
   },
   "James Watson": {
    "full": "詹姆斯·杜威·沃森",
@@ -6007,8 +6007,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "廷贝亨"
   },
   "Jane Addams": {
-   "full": "珍·亞當斯",
-   "sur": "亞當斯"
+   "full": "珍·亚当斯",
+   "sur": "亚当斯"
   },
   "Jaroslav Heyrovsky": {
    "full": "雅罗斯拉夫·海罗夫斯基",
@@ -6031,8 +6031,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "梯若尔"
   },
   "Jean-Marie Gustave Le Clézio": {
-   "full": "Jean-Marie Gustave Le Clézio",
-   "sur": "Jean-Marie Gustave Le Clézio"
+   "full": "让-马里·古斯塔夫·勒克莱齐奥",
+   "sur": "勒克莱齐奥"
   },
   "Jean-Marie Lehn": {
    "full": "让-马里·莱恩",
@@ -6091,7 +6091,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "范德瓦耳斯"
   },
   "Johannes Fibiger": {
-   "full": "約翰尼斯·菲比格",
+   "full": "约翰尼斯·菲比格",
    "sur": "菲比格"
   },
   "Johannes Stark": {
@@ -6115,8 +6115,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "巴丁"
   },
   "John C. Harsanyi": {
-   "full": "約翰·夏仙義",
-   "sur": "夏仙義"
+   "full": "约翰·海萨尼",
+   "sur": "海萨尼"
   },
   "John C. Kendrew": {
    "full": "约翰·肯德鲁",
@@ -6171,11 +6171,11 @@ window.__NOBEL_NAMES__ = {
    "sur": "诺思罗普"
   },
   "John H. Van Vleck": {
-   "full": "約翰·凡扶累克",
+   "full": "约翰·凡扶累克",
    "sur": "凡扶累克"
   },
   "John Hume": {
-   "full": "約翰·休姆",
+   "full": "约翰·休姆",
    "sur": "休姆"
   },
   "John J. Hopfield": {
@@ -6191,19 +6191,19 @@ window.__NOBEL_NAMES__ = {
    "sur": "霍尔"
   },
   "John M. Martinis": {
-   "full": "約翰·M·馬蒂尼斯",
-   "sur": "馬蒂尼斯"
+   "full": "约翰·M·马蒂尼斯",
+   "sur": "马蒂尼斯"
   },
   "John Macleod": {
-   "full": "約翰·麥克勞德",
-   "sur": "麥克勞德"
+   "full": "约翰·麦克劳德",
+   "sur": "麦克劳德"
   },
   "John O'Keefe": {
    "full": "约翰·奥基夫",
    "sur": "奥基夫"
   },
   "John Pople": {
-   "full": "約翰·波普",
+   "full": "约翰·波普",
    "sur": "波普"
   },
   "John R. Hicks": {
@@ -6211,16 +6211,16 @@ window.__NOBEL_NAMES__ = {
    "sur": "希克斯"
   },
   "John R. Mott": {
-   "full": "約翰·穆德",
+   "full": "约翰·穆德",
    "sur": "穆德"
   },
   "John R. Vane": {
-   "full": "約翰·范恩",
+   "full": "约翰·范恩",
    "sur": "范恩"
   },
   "John Steinbeck": {
-   "full": "約翰·史坦貝克",
-   "sur": "史坦貝克"
+   "full": "约翰·史坦贝克",
+   "sur": "史坦贝克"
   },
   "Jon Fosse": {
    "full": "约恩·福瑟",
@@ -6239,23 +6239,23 @@ window.__NOBEL_NAMES__ = {
    "sur": "斯蒂格利茨"
   },
   "Joseph Erlanger": {
-   "full": "約瑟夫·厄爾蘭格",
-   "sur": "厄爾蘭格"
+   "full": "约瑟夫·厄尔兰格",
+   "sur": "厄尔兰格"
   },
   "Joseph H. Taylor Jr.": {
    "full": "约瑟夫·泰勒",
    "sur": "泰勒"
   },
   "Joseph L. Goldstein": {
-   "full": "約瑟夫·里歐納德·戈爾茨坦",
-   "sur": "戈爾茨坦"
+   "full": "约瑟夫·里欧纳德·戈尔茨坦",
+   "sur": "戈尔茨坦"
   },
   "Joseph Rotblat": {
    "full": "约瑟夫·罗特布拉特",
-   "sur": "约瑟夫·罗特布拉特"
+   "sur": "罗特布拉特"
   },
   "Joshua D. Angrist": {
-   "full": "約書亞·安格里斯特",
+   "full": "约书亚·安格里斯特",
    "sur": "安格里斯特"
   },
   "Joshua Lederberg": {
@@ -6287,8 +6287,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "奥夫曼"
   },
   "Jules Bordet": {
-   "full": "朱爾·博爾代",
-   "sur": "博爾代"
+   "full": "朱尔·博尔代",
+   "sur": "博尔代"
   },
   "Julian Schwinger": {
    "full": "朱利安·施温格",
@@ -6299,8 +6299,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "阿克塞尔罗德"
   },
   "Julius Wagner-Jauregg": {
-   "full": "朱利葉斯·瓦格納-堯雷格",
-   "sur": "瓦格納-堯雷格"
+   "full": "朱利叶斯·瓦格纳-尧雷格",
+   "sur": "瓦格纳-尧雷格"
   },
   "K. Alex Müller": {
    "full": "卡尔·米勒",
@@ -6315,8 +6315,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "西格巴恩"
   },
   "Kailash Satyarthi": {
-   "full": "凱拉西·薩塔亞提",
-   "sur": "凱拉西·薩塔亞提"
+   "full": "凯拉西·萨塔亚提",
+   "sur": "萨塔亚提"
   },
   "Karl Deisseroth": {
    "full": "卡尔·代塞尔罗思",
@@ -6343,24 +6343,24 @@ window.__NOBEL_NAMES__ = {
    "sur": "穆利斯"
   },
   "Katalin Karikó": {
-   "full": "卡里科·卡塔琳",
-   "sur": "卡塔琳"
+   "full": "卡塔琳·卡里科",
+   "sur": "卡里科"
   },
   "Kazuo Ishiguro": {
    "full": "石黑一雄",
    "sur": "石黑"
   },
   "Keffer Hartline": {
-   "full": "霍爾登·凱弗·哈特蘭",
-   "sur": "哈特蘭"
+   "full": "霍尔登·凯弗·哈特兰",
+   "sur": "哈特兰"
   },
   "Kenichi Fukui": {
    "full": "福井谦一",
    "sur": "福井"
   },
   "Kenneth G. Wilson": {
-   "full": "肯尼斯·威爾森",
-   "sur": "威爾森"
+   "full": "肯尼斯·威尔森",
+   "sur": "威尔森"
   },
   "Kenneth J. Arrow": {
    "full": "肯尼斯·约瑟夫·阿罗",
@@ -6368,7 +6368,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Kenso Soai": {
    "full": "硖合宪三",
-   "sur": "硖"
+   "sur": "硖合"
   },
   "Kenzaburo Oe": {
    "full": "大江健三郎",
@@ -6439,11 +6439,11 @@ window.__NOBEL_NAMES__ = {
    "sur": "布拉格"
   },
   "Lawrence R. Klein": {
-   "full": "勞倫斯·克萊因",
-   "sur": "克萊因"
+   "full": "劳伦斯·克莱因",
+   "sur": "克莱因"
   },
   "Le Duc Tho": {
-   "full": "黎德壽",
+   "full": "黎德寿",
    "sur": "黎"
   },
   "League of Red Cross Societies": {
@@ -6451,8 +6451,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "红十字会与红新月会国际联合会"
   },
   "Lech Wałęsa": {
-   "full": "萊赫·瓦文薩",
-   "sur": "瓦文薩"
+   "full": "莱赫·瓦文萨",
+   "sur": "瓦文萨"
   },
   "Leland Hartwell": {
    "full": "利兰·哈特韦尔",
@@ -6463,8 +6463,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "江崎"
   },
   "Leon M. Lederman": {
-   "full": "利昂·萊德曼",
-   "sur": "萊德曼"
+   "full": "利昂·莱德曼",
+   "sur": "莱德曼"
   },
   "Leon N. Cooper": {
    "full": "利昂·库珀",
@@ -6492,15 +6492,15 @@ window.__NOBEL_NAMES__ = {
   },
   "Leymah Gbowee": {
    "full": "莱伊曼·古博薇",
-   "sur": "莱伊曼·古博薇"
+   "sur": "古博薇"
   },
   "Linda B. Buck": {
    "full": "琳达·巴克",
    "sur": "巴克"
   },
   "Linus Pauling": {
-   "full": "萊納斯·鮑林",
-   "sur": "鮑林"
+   "full": "莱纳斯·鲍林",
+   "sur": "鲍林"
   },
   "Liu Xiaobo": {
    "full": "刘晓波",
@@ -6515,8 +6515,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "奥尔"
   },
   "Lord Rayleigh": {
-   "full": "約翰·斯特拉特，第三代瑞利男爵",
-   "sur": "斯特拉特，第三代瑞利男爵"
+   "full": "约翰·斯特拉特，第三代瑞利男爵",
+   "sur": "斯特拉特"
   },
   "Lord Todd": {
    "full": "亚历山大·R·托德，托德男爵",
@@ -6551,7 +6551,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "蒙塔尼耶"
   },
   "Ludwig Quidde": {
-   "full": "路德維希·奎德",
+   "full": "路德维希·奎德",
    "sur": "奎德"
   },
   "Luigi Pirandello": {
@@ -6564,11 +6564,11 @@ window.__NOBEL_NAMES__ = {
   },
   "Luis Leloir": {
    "full": "卢伊斯·弗德里科·莱洛伊尔",
-   "sur": "卢伊斯·弗德里科·莱洛伊尔"
+   "sur": "莱洛伊尔"
   },
   "László Krasznahorkai": {
-   "full": "克拉斯诺霍尔卡伊·拉斯洛",
-   "sur": "拉斯洛"
+   "full": "拉斯洛·克拉斯诺霍尔卡伊",
+   "sur": "克拉斯诺霍尔卡伊"
   },
   "Léon Bourgeois": {
    "full": "莱昂·布儒瓦",
@@ -6603,8 +6603,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "西格巴恩"
   },
   "Maria Corina Machado": {
-   "full": "瑪麗亞·科里納·馬查多",
-   "sur": "馬查多"
+   "full": "玛丽亚·科里纳·马查多",
+   "sur": "马查多"
   },
   "Maria Goeppert Mayer": {
    "full": "玛丽亚·格佩特-梅耶",
@@ -6631,8 +6631,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "略萨"
   },
   "Marshall W. Nirenberg": {
-   "full": "馬歇爾·沃倫·尼倫伯格",
-   "sur": "尼倫伯格"
+   "full": "马歇尔·沃伦·尼伦伯格",
+   "sur": "尼伦伯格"
   },
   "Martin Chalfie": {
    "full": "马丁·查尔菲",
@@ -6651,8 +6651,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "金"
   },
   "Martin Rodbell": {
-   "full": "馬丁·羅德貝爾",
-   "sur": "羅德貝爾"
+   "full": "马丁·罗德贝尔",
+   "sur": "罗德贝尔"
   },
   "Martin Ryle": {
    "full": "马丁·赖尔",
@@ -6691,15 +6691,15 @@ window.__NOBEL_NAMES__ = {
    "sur": "玻恩"
   },
   "Max Delbrück": {
-   "full": "馬克斯·德爾布呂克",
-   "sur": "德爾布呂克"
+   "full": "马克斯·德尔布吕克",
+   "sur": "德尔布吕克"
   },
   "Max F. Perutz": {
    "full": "马克斯·佩鲁茨",
    "sur": "佩鲁茨"
   },
   "Max Planck": {
-   "full": "馬克斯·普朗克",
+   "full": "马克斯·普朗克",
    "sur": "普朗克"
   },
   "Max Theiler": {
@@ -6739,7 +6739,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "霍顿"
   },
   "Michael Kremer": {
-   "full": "麥可·克雷默",
+   "full": "麦可·克雷默",
    "sur": "克雷默"
   },
   "Michael Levitt": {
@@ -6751,7 +6751,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "罗斯巴什"
   },
   "Michael S. Brown": {
-   "full": "麥可·斯圖亞特·布朗",
+   "full": "麦可·斯图亚特·布朗",
    "sur": "布朗"
   },
   "Michael Smith": {
@@ -6771,8 +6771,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "德沃雷"
   },
   "Michel Mayor": {
-   "full": "米歇爾·麥耶",
-   "sur": "麥耶"
+   "full": "米歇尔·麦耶",
+   "sur": "麦耶"
   },
   "Miguel Angel Asturias": {
    "full": "米格尔·安赫尔·阿斯图里亚斯",
@@ -6783,11 +6783,11 @@ window.__NOBEL_NAMES__ = {
    "sur": "戈尔巴乔夫"
   },
   "Mikhail Sholokhov": {
-   "full": "米哈伊爾·亞歷山大羅維奇·肖洛霍夫",
+   "full": "米哈伊尔·亚历山大罗维奇·肖洛霍夫",
    "sur": "肖洛霍夫"
   },
   "Milton Friedman": {
-   "full": "米爾頓·佛利民",
+   "full": "米尔顿·佛利民",
    "sur": "佛利民"
   },
   "Mo Yan": {
@@ -6796,15 +6796,15 @@ window.__NOBEL_NAMES__ = {
   },
   "Mohamed ElBaradei": {
    "full": "穆罕默德·巴拉迪",
-   "sur": "穆罕默德·巴拉迪"
+   "sur": "巴拉迪"
   },
   "Morten Meldal": {
-   "full": "莫滕·梅爾達爾",
-   "sur": "梅爾達爾"
+   "full": "莫滕·梅尔达尔",
+   "sur": "梅尔达尔"
   },
   "Mother Teresa": {
-   "full": "加爾各答德肋撒修女",
-   "sur": "加爾各答德肋撒修女"
+   "full": "加尔各答德肋撒修女",
+   "sur": "加尔各答德肋撒修女"
   },
   "Moungi Bawendi": {
    "full": "蒙吉·巴文迪",
@@ -6824,15 +6824,15 @@ window.__NOBEL_NAMES__ = {
   },
   "Nadia Murad": {
    "full": "纳迪娅·穆拉德",
-   "sur": "纳迪娅·穆拉德"
+   "sur": "穆拉德"
   },
   "Nadine Gordimer": {
    "full": "内丁·戈迪默",
    "sur": "戈迪默"
   },
   "Naguib Mahfouz": {
-   "full": "納吉布·馬哈福茲",
-   "sur": "馬哈福茲"
+   "full": "纳吉布·马哈福兹",
+   "sur": "马哈福兹"
   },
   "Nansen International Office for Refugees": {
    "full": "南森国际难民办公室",
@@ -6847,8 +6847,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "瑟德布卢姆"
   },
   "National Dialogue Quartet": {
-   "full": "突尼西亞全國對話四方集團",
-   "sur": "突尼西亞全國對話四方集團"
+   "full": "突尼西亚全国对话四方集团",
+   "sur": "突尼西亚全国对话四方集团"
   },
   "Navi Pillay": {
    "full": "纳维·皮莱",
@@ -6887,8 +6887,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "芬森"
   },
   "Nihon Hidankyo": {
-   "full": "日本原水爆被害者團體協議會",
-   "sur": "日本原水爆被害者團體協議會"
+   "full": "日本原水爆被害者团体协议会",
+   "sur": "日本原水爆被害者团体协议会"
   },
   "Nikolaas Tinbergen": {
    "full": "尼古拉斯·廷贝亨",
@@ -6920,7 +6920,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Odysseus Elytis": {
    "full": "奥季塞乌斯·埃利蒂斯",
-   "sur": "奥季塞乌斯·埃利蒂斯"
+   "sur": "埃利蒂斯"
   },
   "Office of the United Nations High Commissioner for Refugees": {
    "full": "联合国难民署",
@@ -6943,12 +6943,12 @@ window.__NOBEL_NAMES__ = {
    "sur": "史密西斯"
   },
   "Omar M. Yaghi": {
-   "full": "奧馬爾·亞基",
-   "sur": "亞基"
+   "full": "奥马尔·亚基",
+   "sur": "亚基"
   },
   "Organisation for the Prohibition of Chemical Weapons": {
-   "full": "禁止化學武器組織",
-   "sur": "禁止化學武器組織"
+   "full": "禁止化学武器组织",
+   "sur": "禁止化学武器组织"
   },
   "Orhan Pamuk": {
    "full": "奥尔汗·帕穆克",
@@ -6975,8 +6975,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "勒维"
   },
   "Otto Meyerhof": {
-   "full": "奧托·邁爾霍夫",
-   "sur": "邁爾霍夫"
+   "full": "奥托·迈尔霍夫",
+   "sur": "迈尔霍夫"
   },
   "Otto Stern": {
    "full": "奥托·施特恩",
@@ -7003,8 +7003,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "聂鲁达"
   },
   "Patrick M.S. Blackett": {
-   "full": "帕特里克·布萊克特",
-   "sur": "布萊克特"
+   "full": "帕特里克·布莱克特",
+   "sur": "布莱克特"
   },
   "Patrick Modiano": {
    "full": "帕特里克·莫迪亚诺",
@@ -7015,15 +7015,15 @@ window.__NOBEL_NAMES__ = {
    "sur": "怀特"
   },
   "Paul A. Samuelson": {
-   "full": "保羅·安東尼·薩繆爾森",
-   "sur": "薩繆爾森"
+   "full": "保罗·安东尼·萨缪尔森",
+   "sur": "萨缪尔森"
   },
   "Paul A.M. Dirac": {
-   "full": "保羅·狄拉克",
+   "full": "保罗·狄拉克",
    "sur": "狄拉克"
   },
   "Paul Berg": {
-   "full": "保羅·伯格",
+   "full": "保罗·伯格",
    "sur": "伯格"
   },
   "Paul C. Lauterbur": {
@@ -7063,8 +7063,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "卡勒"
   },
   "Paul Krugman": {
-   "full": "保羅·克魯格曼",
-   "sur": "克魯格曼"
+   "full": "保罗·克鲁格曼",
+   "sur": "克鲁格曼"
   },
   "Paul M. Romer": {
    "full": "保罗·罗默",
@@ -7075,7 +7075,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "莫德里奇"
   },
   "Paul Müller": {
-   "full": "保羅·赫爾曼·穆勒",
+   "full": "保罗·赫尔曼·穆勒",
    "sur": "穆勒"
   },
   "Paul R. Milgrom": {
@@ -7147,8 +7147,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "米切尔"
   },
   "Peyton Rous": {
-   "full": "裴頓·勞斯",
-   "sur": "勞斯"
+   "full": "裴顿·劳斯",
+   "sur": "劳斯"
   },
   "Philip Dybvig": {
    "full": "菲利普·迪布维格",
@@ -7219,7 +7219,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "弗里施"
   },
   "Ragnar Granit": {
-   "full": "拉格納·格拉尼特",
+   "full": "拉格纳·格拉尼特",
    "sur": "格拉尼特"
   },
   "Rainer Weiss": {
@@ -7247,7 +7247,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "戴维斯"
   },
   "Reinhard Genzel": {
-   "full": "萊因哈德·根舍",
+   "full": "莱因哈德·根舍",
    "sur": "根舍"
   },
   "Reinhard Selten": {
@@ -7275,7 +7275,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "斯莫利"
   },
   "Richard E. Taylor": {
-   "full": "理查·爱德华·泰勒",
+   "full": "理查德·爱德华·泰勒",
    "sur": "泰勒"
   },
   "Richard F. Heck": {
@@ -7291,8 +7291,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "亨德森"
   },
   "Richard J. Roberts": {
-   "full": "理察·羅伯茨",
-   "sur": "羅伯茨"
+   "full": "理查德·罗伯茨",
+   "sur": "罗伯茨"
   },
   "Richard Kuhn": {
    "full": "里夏德·库恩",
@@ -7303,8 +7303,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "辛格"
   },
   "Richard P. Feynman": {
-   "full": "理查德·菲利普斯·費曼",
-   "sur": "費曼"
+   "full": "理查德·菲利普斯·费曼",
+   "sur": "费曼"
   },
   "Richard R. Ernst": {
    "full": "理查德·恩斯特",
@@ -7319,8 +7319,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "罗布森"
   },
   "Richard Stone": {
-   "full": "理查德·史東",
-   "sur": "史東"
+   "full": "理查德·史东",
+   "sur": "史东"
   },
   "Richard Willstätter": {
    "full": "里夏德·维尔施泰特",
@@ -7347,8 +7347,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "密立根"
   },
   "Robert B. Laughlin": {
-   "full": "羅伯特·勞夫林",
-   "sur": "勞夫林"
+   "full": "罗伯特·劳夫林",
+   "sur": "劳夫林"
   },
   "Robert B. Wilson": {
    "full": "罗伯特·B·威尔逊",
@@ -7359,7 +7359,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "伍德沃德"
   },
   "Robert Bárány": {
-   "full": "羅伯特·巴拉尼",
+   "full": "罗伯特·巴拉尼",
    "sur": "巴拉尼"
   },
   "Robert C. Merton": {
@@ -7375,8 +7375,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "塞西尔"
   },
   "Robert E. Hall": {
-   "full": "羅伯特·霍爾",
-   "sur": "霍爾"
+   "full": "罗伯特·霍尔",
+   "sur": "霍尔"
   },
   "Robert E. Lucas Jr.": {
    "full": "小罗伯特·卢卡斯",
@@ -7391,7 +7391,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "恩格尔"
   },
   "Robert F. Furchgott": {
-   "full": "羅伯·佛契哥特",
+   "full": "罗伯·佛契哥特",
    "sur": "佛契哥特"
   },
   "Robert G. Edwards": {
@@ -7431,8 +7431,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "索洛"
   },
   "Robert Mundell": {
-   "full": "羅伯特·蒙代爾",
-   "sur": "蒙代爾"
+   "full": "罗伯特·蒙代尔",
+   "sur": "蒙代尔"
   },
   "Robert S. Mulliken": {
    "full": "罗伯特·S·马利肯",
@@ -7447,7 +7447,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "福格尔"
   },
   "Robert W. Holley": {
-   "full": "羅伯特·W·霍利",
+   "full": "罗伯特·W·霍利",
    "sur": "霍利"
   },
   "Robert Woodrow Wilson": {
@@ -7459,7 +7459,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "麦金农"
   },
   "Rodney R. Porter": {
-   "full": "羅德尼·羅伯特·波特",
+   "full": "罗德尼·罗伯特·波特",
    "sur": "波特"
   },
   "Roger B. Myerson": {
@@ -7475,11 +7475,11 @@ window.__NOBEL_NAMES__ = {
    "sur": "吉耶曼"
   },
   "Roger Martin du Gard": {
-   "full": "羅傑·馬丁·杜·加爾",
-   "sur": "加爾"
+   "full": "罗杰·马丁·杜·加尔",
+   "sur": "加尔"
   },
   "Roger Penrose": {
-   "full": "羅傑·潘洛斯",
+   "full": "罗杰·潘洛斯",
    "sur": "潘洛斯"
   },
   "Roger W. Sperry": {
@@ -7491,8 +7491,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "钱"
   },
   "Rolf M. Zinkernagel": {
-   "full": "羅夫·辛克納吉",
-   "sur": "辛克納吉"
+   "full": "罗夫·辛克纳吉",
+   "sur": "辛克纳吉"
   },
   "Romain Rolland": {
    "full": "罗曼·罗兰",
@@ -7520,7 +7520,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Rudolf Eucken": {
    "full": "倭铿",
-   "sur": "倭"
+   "sur": "倭铿"
   },
   "Rudolf Mössbauer": {
    "full": "鲁道夫·穆斯堡尔",
@@ -7531,7 +7531,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "马库斯"
   },
   "Rudyard Kipling": {
-   "full": "魯德亞德·吉卜林",
+   "full": "鲁德亚德·吉卜林",
    "sur": "吉卜林"
   },
   "Russell A. Hulse": {
@@ -7547,8 +7547,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "佩斯"
   },
   "Salvador E. Luria": {
-   "full": "薩爾瓦多·盧瑞亞",
-   "sur": "盧瑞亞"
+   "full": "萨尔瓦多·卢瑞亚",
+   "sur": "卢瑞亚"
   },
   "Salvatore Quasimodo": {
    "full": "萨瓦多尔·夸西莫多",
@@ -7564,7 +7564,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Santiago Ramón y Cajal": {
    "full": "圣地亚哥·拉蒙-卡哈尔",
-   "sur": "拉蒙"
+   "sur": "拉蒙-卡哈尔"
   },
   "Satoshi Ōmura": {
    "full": "大村智",
@@ -7615,7 +7615,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "坂口"
   },
   "Shinya Yamanaka": {
-   "full": "山中伸彌",
+   "full": "山中伸弥",
    "sur": "山中"
   },
   "Shirin Ebadi": {
@@ -7676,7 +7676,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Sir Chandrasekhara Venkata Raman": {
    "full": "钱德拉塞卡拉·拉曼",
-   "sur": "钱德拉塞卡拉·拉曼"
+   "sur": "拉曼"
   },
   "Sir Charles Sherrington": {
    "full": "查尔斯·斯科特·谢灵顿",
@@ -7707,12 +7707,12 @@ window.__NOBEL_NAMES__ = {
    "sur": "戴尔"
   },
   "Sir Howard Florey": {
-   "full": "霍華德·弗洛里，弗洛里男爵",
+   "full": "霍华德·弗洛里，弗洛里男爵",
    "sur": "弗洛里"
   },
   "Sir J. Fraser Stoddart": {
-   "full": "弗雷澤·斯托達特",
-   "sur": "斯托達特"
+   "full": "弗雷泽·斯托达特",
+   "sur": "斯托达特"
   },
   "Sir James W. Black": {
    "full": "詹姆士·W·布拉克",
@@ -7751,8 +7751,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "曼斯菲尔德"
   },
   "Sir Robert Robinson": {
-   "full": "羅伯特·魯賓遜",
-   "sur": "魯賓遜"
+   "full": "罗伯特·鲁宾逊",
+   "sur": "鲁宾逊"
   },
   "Sir William Ramsay": {
    "full": "威廉·拉姆齐",
@@ -7763,8 +7763,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "摩尔"
   },
   "Stanley B. Prusiner": {
-   "full": "史坦利·布魯希納",
-   "sur": "布魯希納"
+   "full": "史坦利·布鲁希纳",
+   "sur": "布鲁希纳"
   },
   "Stanley Cohen": {
    "full": "斯坦利·科恩",
@@ -7783,23 +7783,23 @@ window.__NOBEL_NAMES__ = {
    "sur": "温伯格"
   },
   "Subrahmanyan Chandrasekhar": {
-   "full": "蘇布拉馬尼揚·錢德拉塞卡",
-   "sur": "錢德拉塞卡"
+   "full": "苏布拉马尼扬·钱德拉塞卡",
+   "sur": "钱德拉塞卡"
   },
   "Sully Prudhomme": {
    "full": "苏利·普吕多姆",
    "sur": "普吕多姆"
   },
   "Sune K. Bergström": {
-   "full": "蘇恩·伯格斯特龍",
-   "sur": "伯格斯特龍"
+   "full": "苏恩·伯格斯特龙",
+   "sur": "伯格斯特龙"
   },
   "Susumu Kitagawa": {
-   "full": "北川進",
+   "full": "北川进",
    "sur": "北川"
   },
   "Susumu Tonegawa": {
-   "full": "利根川進",
+   "full": "利根川进",
    "sur": "利根川"
   },
   "Svante Arrhenius": {
@@ -7811,16 +7811,16 @@ window.__NOBEL_NAMES__ = {
    "sur": "帕博"
   },
   "Svetlana Alexievich": {
-   "full": "斯維拉娜·亞歷塞維奇",
-   "sur": "亞歷塞維奇"
+   "full": "斯维拉娜·亚历塞维奇",
+   "sur": "亚历塞维奇"
   },
   "Sydney Brenner": {
    "full": "西德尼·布伦纳",
    "sur": "布伦纳"
   },
   "Syukuro Manabe": {
-   "full": "真鍋淑郎",
-   "sur": "真鍋"
+   "full": "真锅淑郎",
+   "sur": "真锅"
   },
   "T.S. Eliot": {
    "full": "T·S·艾略特",
@@ -7843,16 +7843,16 @@ window.__NOBEL_NAMES__ = {
    "sur": "卡曼"
   },
   "The 14th Dalai Lama": {
-   "full": "第十四世達賴喇嘛",
-   "sur": "第十四世達賴喇嘛"
+   "full": "第十四世达赖喇嘛",
+   "sur": "第十四世达赖喇嘛"
   },
   "The Svedberg": {
    "full": "特奥多尔·斯韦德贝里",
    "sur": "斯韦德贝里"
   },
   "Theodor Kocher": {
-   "full": "埃米爾·特奧多爾·科赫爾",
-   "sur": "科赫爾"
+   "full": "埃米尔·特奥多尔·科赫尔",
+   "sur": "科赫尔"
   },
   "Theodor Mommsen": {
    "full": "特奥多尔·蒙森",
@@ -7895,8 +7895,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "韦勒"
   },
   "Thomas J. Sargent": {
-   "full": "托瑪斯·薩金特",
-   "sur": "薩金特"
+   "full": "托马斯·萨金特",
+   "sur": "萨金特"
   },
   "Thomas Mann": {
    "full": "托马斯·曼",
@@ -7939,8 +7939,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "益川"
   },
   "Trygve Haavelmo": {
-   "full": "特里夫·哈維默",
-   "sur": "哈維默"
+   "full": "特里夫·哈维默",
+   "sur": "哈维默"
   },
   "Tsung-Dao Lee": {
    "full": "李政道",
@@ -7963,12 +7963,12 @@ window.__NOBEL_NAMES__ = {
    "sur": "联合国儿童基金会"
   },
   "United Nations Peacekeeping Forces": {
-   "full": "聯合國維持和平部隊",
-   "sur": "聯合國維持和平部隊"
+   "full": "联合国维持和平部队",
+   "sur": "联合国维持和平部队"
   },
   "V. S. Naipaul": {
-   "full": "V·S·奈波爾",
-   "sur": "V·S·奈波爾"
+   "full": "V·S·奈波尔",
+   "sur": "V·S·奈波尔"
   },
   "Val Fitch": {
    "full": "瓦尔·菲奇",
@@ -7987,8 +7987,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "史密斯"
   },
   "Vicente Aleixandre": {
-   "full": "阿莱克桑德雷·梅洛",
-   "sur": "梅洛"
+   "full": "维森特·阿莱克桑德雷",
+   "sur": "阿莱克桑德雷"
   },
   "Victor Ambros": {
    "full": "维克托·安布罗斯",
@@ -8004,7 +8004,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Vincent du Vigneaud": {
    "full": "文森特·迪维尼奥",
-   "sur": "文森特·迪维尼奥"
+   "sur": "迪维尼奥"
   },
   "Viscount Cecil of Chelwood": {
    "full": "罗伯特·塞西尔，第一代切尔伍德的塞西尔子爵",
@@ -8019,8 +8019,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "普雷洛格"
   },
   "Walter Gilbert": {
-   "full": "沃特·吉爾伯特",
-   "sur": "吉爾伯特"
+   "full": "沃特·吉尔伯特",
+   "sur": "吉尔伯特"
   },
   "Walter H. Brattain": {
    "full": "沃尔特·豪泽·布拉顿",
@@ -8039,7 +8039,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "博特"
   },
   "Walther Nernst": {
-   "full": "瓦爾特·能斯特",
+   "full": "瓦尔特·能斯特",
    "sur": "能斯特"
   },
   "Wangari Maathai": {
@@ -8055,8 +8055,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "斯坦利"
   },
   "Werner Arber": {
-   "full": "沃納·亞伯",
-   "sur": "亞伯"
+   "full": "沃纳·亚伯",
+   "sur": "亚伯"
   },
   "Werner Forssmann": {
    "full": "沃纳·福斯曼",
@@ -8131,8 +8131,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "夏普"
   },
   "William Faulkner": {
-   "full": "威廉·福克納",
-   "sur": "福克納"
+   "full": "威廉·福克纳",
+   "sur": "福克纳"
   },
   "William G. Kaelin Jr": {
    "full": "威廉·凯林",
@@ -8180,10 +8180,10 @@ window.__NOBEL_NAMES__ = {
   },
   "Wole Soyinka": {
    "full": "沃莱·索因卡",
-   "sur": "沃莱·索因卡"
+   "sur": "索因卡"
   },
   "Wolfgang Ketterle": {
-   "full": "沃爾夫岡·克特勒",
+   "full": "沃尔夫冈·克特勒",
    "sur": "克特勒"
   },
   "Wolfgang Paul": {
@@ -8199,8 +8199,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "威尔逊"
   },
   "World Food Programme": {
-   "full": "世界糧食計劃署",
-   "sur": "世界糧食計劃署"
+   "full": "世界粮食计划署",
+   "sur": "世界粮食计划署"
   },
   "Władysław Reymont": {
    "full": "瓦迪斯瓦夫·雷蒙特",
@@ -8227,7 +8227,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "大隅"
   },
   "Yuan T. Lee": {
-   "full": "李遠哲",
+   "full": "李远哲",
    "sur": "李"
   },
   "Yves Chauvin": {
@@ -8265,20 +8265,20 @@ window.__NOBEL_NAMES__ = {
    "sur": "古納"
   },
   "Abdus Salam": {
-   "full": "阿卜杜勒·萨拉姆",
-   "sur": "萨拉姆"
+   "full": "阿卜杜勒·薩拉姆",
+   "sur": "薩拉姆"
   },
   "Abhijit Banerjee": {
-   "full": "阿比吉特·班纳吉",
-   "sur": "班纳吉"
+   "full": "阿比吉特·班納吉",
+   "sur": "班納吉"
   },
   "Abiy Ahmed Ali": {
    "full": "阿比·艾哈邁德·阿里",
    "sur": "阿里"
   },
   "Ada E. Yonath": {
-   "full": "阿达·约纳特",
-   "sur": "约纳特"
+   "full": "阿達·約納特",
+   "sur": "約納特"
   },
   "Adam G. Riess": {
    "full": "亞當·黎斯",
@@ -8289,8 +8289,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "布特南特"
   },
   "Adolf Windaus": {
-   "full": "阿道夫·温道斯",
-   "sur": "温道斯"
+   "full": "阿道夫·溫道斯",
+   "sur": "溫道斯"
   },
   "Adolf von Baeyer": {
    "full": "阿道夫·馮·拜爾",
@@ -8298,7 +8298,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Adolfo Pérez Esquivel": {
    "full": "阿道弗·佩雷斯·埃斯基維爾",
-   "sur": "埃斯基維爾"
+   "sur": "佩雷斯·埃斯基維爾"
   },
   "Ahmed Zewail": {
    "full": "亞米德·齊威爾",
@@ -8313,8 +8313,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "吉野"
   },
   "Al Gore": {
-   "full": "阿尔·戈尔",
-   "sur": "戈尔"
+   "full": "阿爾·戈爾",
+   "sur": "戈爾"
   },
   "Alain Aspect": {
    "full": "阿蘭·阿斯佩",
@@ -8357,8 +8357,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "戈巴"
   },
   "Albert Lutuli": {
-   "full": "艾伯特·卢图利",
-   "sur": "卢图利"
+   "full": "艾伯特·盧圖利",
+   "sur": "盧圖利"
   },
   "Albert Schweitzer": {
    "full": "艾伯特·史懷哲",
@@ -8366,27 +8366,27 @@ window.__NOBEL_NAMES__ = {
   },
   "Albert Szent-Györgyi": {
    "full": "聖捷爾吉·阿爾伯特",
-   "sur": "阿爾伯特"
+   "sur": "聖捷爾吉"
   },
   "Albrecht Kossel": {
-   "full": "阿尔布雷希特·科塞尔",
-   "sur": "科塞尔"
+   "full": "阿爾布雷希特·科塞爾",
+   "sur": "科塞爾"
   },
   "Aleksandr M. Prokhorov": {
-   "full": "亚历山大·普罗霍罗夫",
-   "sur": "普罗霍罗夫"
+   "full": "亞歷山大·普羅霍羅夫",
+   "sur": "普羅霍羅夫"
   },
   "Aleksandr Solzhenitsyn": {
-   "full": "亚历山大·索尔仁尼琴",
-   "sur": "亚历山大·索尔仁尼琴"
+   "full": "亞歷山大·索爾仁尼琴",
+   "sur": "索爾仁尼琴"
   },
   "Aleksey Yekimov": {
-   "full": "阿列克谢·叶基莫夫",
-   "sur": "叶基莫夫"
+   "full": "阿列克謝·葉基莫夫",
+   "sur": "葉基莫夫"
   },
   "Ales Bialiatski": {
-   "full": "阿列斯·比亚利亚茨基",
-   "sur": "比亚利亚茨基"
+   "full": "阿列斯·比亞利亞茨基",
+   "sur": "比亞利亞茨基"
   },
   "Alexei Abrikosov": {
    "full": "阿列克謝·阿布里科索夫",
@@ -8398,14 +8398,14 @@ window.__NOBEL_NAMES__ = {
   },
   "Alfonso García Robles": {
    "full": "阿方索·加西亞·羅夫萊斯",
-   "sur": "加西亞"
+   "sur": "加西亞·羅夫萊斯"
   },
   "Alfred D. Hershey": {
    "full": "阿弗雷德·赫希",
    "sur": "赫希"
   },
   "Alfred Fried": {
-   "full": "阿尔弗雷德·赫尔曼·弗里德",
+   "full": "阿爾弗雷德·赫爾曼·弗里德",
    "sur": "弗里德"
   },
   "Alfred G. Gilman": {
@@ -8441,23 +8441,23 @@ window.__NOBEL_NAMES__ = {
    "sur": "米達爾"
   },
   "Alvin E. Roth": {
-   "full": "阿尔文·罗思",
-   "sur": "罗思"
+   "full": "阿爾文·羅思",
+   "sur": "羅思"
   },
   "Amartya Sen": {
    "full": "阿馬蒂亞·庫馬爾·森",
    "sur": "森"
   },
   "American Friends Service Committee": {
-   "full": "美国教友会",
-   "sur": "美国教友会"
+   "full": "美國教友會",
+   "sur": "美國教友會"
   },
   "Amnesty International": {
    "full": "國際特赦組織",
    "sur": "國際特赦組織"
   },
   "Anatole France": {
-   "full": "阿纳托尔·法朗士",
+   "full": "阿納托爾·法朗士",
    "sur": "法朗士"
   },
   "Andre Geim": {
@@ -8469,8 +8469,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "吉茲"
   },
   "Andrei Sakharov": {
-   "full": "安德烈·德米特里耶维奇·萨哈罗夫",
-   "sur": "萨哈罗夫"
+   "full": "安德烈·德米特里耶維奇·薩哈羅夫",
+   "sur": "薩哈羅夫"
   },
   "Andrew Huxley": {
    "full": "安德魯·赫胥黎",
@@ -8517,7 +8517,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "萊格特"
   },
   "Anton Zeilinger": {
-   "full": "安东·蔡林格",
+   "full": "安東·蔡林格",
    "sur": "蔡林格"
   },
   "Antony Hewish": {
@@ -8529,8 +8529,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "薩達特"
   },
   "Archer J.P. Martin": {
-   "full": "阿彻·约翰·波特·马丁",
-   "sur": "马丁"
+   "full": "阿徹·約翰·波特·馬丁",
+   "sur": "馬丁"
   },
   "Archibald V. Hill": {
    "full": "阿奇博爾德·希爾",
@@ -8541,8 +8541,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "帕塔普蒂安"
   },
   "Arieh Warshel": {
-   "full": "阿里耶·瓦舍尔",
-   "sur": "瓦舍尔"
+   "full": "阿里耶·瓦舍爾",
+   "sur": "瓦舍爾"
   },
   "Aristide Briand": {
    "full": "阿里斯蒂德·白里安",
@@ -8609,8 +8609,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "赫什科"
   },
   "Aziz Sancar": {
-   "full": "阿齐兹·桑贾尔",
-   "sur": "桑贾尔"
+   "full": "阿齊茲·桑賈爾",
+   "sur": "桑賈爾"
   },
   "Barack H. Obama": {
    "full": "巴拉克·奧巴馬",
@@ -8657,8 +8657,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "利斯特"
   },
   "Bernard L. Feringa": {
-   "full": "伯纳德·费林加",
-   "sur": "费林加"
+   "full": "伯納德·費林加",
+   "sur": "費林加"
   },
   "Bernardo Houssay": {
    "full": "貝爾納多·奧賽",
@@ -8669,32 +8669,32 @@ window.__NOBEL_NAMES__ = {
    "sur": "薩克曼"
   },
   "Bertha von Suttner": {
-   "full": "贝尔塔·冯·苏特纳",
-   "sur": "苏特纳"
+   "full": "貝爾塔·馮·蘇特納",
+   "sur": "蘇特納"
   },
   "Bertil Ohlin": {
-   "full": "贝蒂尔·奥林",
-   "sur": "奥林"
+   "full": "貝蒂爾·奧林",
+   "sur": "奧林"
   },
   "Bertram N. Brockhouse": {
    "full": "伯特倫·布羅克豪斯",
    "sur": "布羅克豪斯"
   },
   "Bertrand Russell": {
-   "full": "伯特兰·罗素",
-   "sur": "罗素"
+   "full": "伯特蘭·羅素",
+   "sur": "羅素"
   },
   "Betty Williams": {
    "full": "貝蒂·威廉斯",
    "sur": "威廉斯"
   },
   "Bjørnstjerne Bjørnson": {
-   "full": "比约恩斯彻纳·比昂松",
+   "full": "比約恩斯徹納·比昂松",
    "sur": "比昂松"
   },
   "Bob Dylan": {
-   "full": "鲍勃·迪伦",
-   "sur": "迪伦"
+   "full": "鮑勃·迪倫",
+   "sur": "迪倫"
   },
   "Boris Pasternak": {
    "full": "鮑里斯·帕斯捷爾納克",
@@ -8705,8 +8705,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "約瑟夫森"
   },
   "Brian Kobilka": {
-   "full": "布莱恩·科比尔卡",
-   "sur": "科比尔卡"
+   "full": "布萊恩·科比爾卡",
+   "sur": "科比爾卡"
   },
   "Brian P. Schmidt": {
    "full": "布萊恩·施密特",
@@ -8741,7 +8741,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "博施"
   },
   "Carl Cori": {
-   "full": "卡尔·斐迪南·科里",
+   "full": "卡爾·斐迪南·科里",
    "sur": "科里"
   },
   "Carl D. Anderson": {
@@ -8766,19 +8766,19 @@ window.__NOBEL_NAMES__ = {
   },
   "Carlos Filipe Ximenes Belo": {
    "full": "卡洛斯·菲利普·西門內斯·貝洛",
-   "sur": "貝洛"
+   "sur": "西門內斯·貝洛"
   },
   "Carlos Saavedra Lamas": {
    "full": "卡洛斯·薩維德拉·拉馬斯",
-   "sur": "薩維德拉"
+   "sur": "薩維德拉·拉馬斯"
   },
   "Carol W. Greider": {
-   "full": "卡罗尔·格雷德",
+   "full": "卡羅爾·格雷德",
    "sur": "格雷德"
   },
   "Carolyn Bertozzi": {
-   "full": "卡罗琳·贝尔托齐",
-   "sur": "贝尔托齐"
+   "full": "卡羅琳·貝爾托齊",
+   "sur": "貝爾托齊"
   },
   "Cecil Powell": {
    "full": "塞西爾·鮑威爾",
@@ -8798,7 +8798,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Charles G. Dawes": {
    "full": "查爾斯·蓋茨·道斯",
-   "sur": "蓋茨"
+   "sur": "道斯"
   },
   "Charles Glover Barkla": {
    "full": "查爾斯·格洛弗·巴克拉",
@@ -8817,8 +8817,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "高"
   },
   "Charles M. Rice": {
-   "full": "查尔斯·M·赖斯",
-   "sur": "赖斯"
+   "full": "查爾斯·M·賴斯",
+   "sur": "賴斯"
   },
   "Charles Nicolle": {
    "full": "夏爾·尼科勒",
@@ -8849,12 +8849,12 @@ window.__NOBEL_NAMES__ = {
    "sur": "迪夫"
   },
   "Christiane Nüsslein-Volhard": {
-   "full": "克里斯蒂安娜·尼斯莱因-福尔哈德",
-   "sur": "尼斯莱因-福尔哈德"
+   "full": "克里斯蒂安娜·尼斯萊因-福爾哈德",
+   "sur": "尼斯萊因-福爾哈德"
   },
   "Christopher A. Pissarides": {
    "full": "克里斯多福·皮薩里德斯",
-   "sur": "克里斯多福·皮薩里德斯"
+   "sur": "皮薩里德斯"
   },
   "Christopher A. Sims": {
    "full": "克里斯多福·西姆斯",
@@ -8941,7 +8941,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "那森斯"
   },
   "Dario Fo": {
-   "full": "达里奥·福",
+   "full": "達里奧·福",
    "sur": "福"
   },
   "Daron Acemoglu": {
@@ -8965,20 +8965,20 @@ window.__NOBEL_NAMES__ = {
    "sur": "休伯爾"
   },
   "David J. Gross": {
-   "full": "戴维·格罗斯",
-   "sur": "格罗斯"
+   "full": "戴維·格羅斯",
+   "sur": "格羅斯"
   },
   "David J. Thouless": {
-   "full": "戴维·J·索利斯",
+   "full": "戴維·J·索利斯",
    "sur": "索利斯"
   },
   "David J. Wineland": {
-   "full": "大卫·维因兰德",
-   "sur": "维因兰德"
+   "full": "大衛·維因蘭德",
+   "sur": "維因蘭德"
   },
   "David Julius": {
-   "full": "戴维·朱利叶斯",
-   "sur": "朱利叶斯"
+   "full": "戴維·朱利葉斯",
+   "sur": "朱利葉斯"
   },
   "David M. Lee": {
    "full": "戴維·李",
@@ -8989,40 +8989,40 @@ window.__NOBEL_NAMES__ = {
    "sur": "特林布爾"
   },
   "David W.C. MacMillan": {
-   "full": "戴维·麦克米伦",
-   "sur": "麦克米伦"
+   "full": "戴維·麥克米倫",
+   "sur": "麥克米倫"
   },
   "Demis Hassabis": {
    "full": "德米斯·哈薩比斯",
    "sur": "哈薩比斯"
   },
   "Denis Mukwege": {
-   "full": "德尼·慕克维格",
-   "sur": "德尼·慕克维格"
+   "full": "德尼·慕克維格",
+   "sur": "慕克維格"
   },
   "Dennis Gabor": {
    "full": "丹尼斯·蓋博",
    "sur": "蓋博"
   },
   "Derek Barton": {
-   "full": "德里克·巴顿",
-   "sur": "巴顿"
+   "full": "德里克·巴頓",
+   "sur": "巴頓"
   },
   "Derek Walcott": {
    "full": "德里克·沃爾科特",
    "sur": "沃爾科特"
   },
   "Desmond Tutu": {
-   "full": "德斯蒙德·图图",
-   "sur": "图图"
+   "full": "德斯蒙德·圖圖",
+   "sur": "圖圖"
   },
   "Dickinson W. Richards": {
    "full": "迪金森·伍德拉夫·理查茲",
    "sur": "理查茲"
   },
   "Didier Queloz": {
-   "full": "迪迪埃·奎洛兹",
-   "sur": "奎洛兹"
+   "full": "迪迪埃·奎洛茲",
+   "sur": "奎洛茲"
   },
   "Dmitry Muratov": {
    "full": "德米特里·穆拉托夫",
@@ -9033,23 +9033,23 @@ window.__NOBEL_NAMES__ = {
    "sur": "無國界醫生"
   },
   "Donald A. Glaser": {
-   "full": "唐纳德·格拉泽",
-   "sur": "格拉泽"
+   "full": "唐納德·格拉澤",
+   "sur": "格拉澤"
   },
   "Donald J. Cram": {
-   "full": "唐纳德·克拉姆",
+   "full": "唐納德·克拉姆",
    "sur": "克拉姆"
   },
   "Donna Strickland": {
-   "full": "唐娜·斯特里克兰",
-   "sur": "斯特里克兰"
+   "full": "唐娜·斯特里克蘭",
+   "sur": "斯特里克蘭"
   },
   "Doris Lessing": {
-   "full": "多丽丝·莱辛",
-   "sur": "莱辛"
+   "full": "多麗絲·萊辛",
+   "sur": "萊辛"
   },
   "Dorothy Crowfoot Hodgkin": {
-   "full": "多萝西·克劳福特·霍奇金",
+   "full": "多蘿西·克勞福特·霍奇金",
    "sur": "霍奇金"
   },
   "Douglas D. Osheroff": {
@@ -9058,14 +9058,14 @@ window.__NOBEL_NAMES__ = {
   },
   "Douglas Diamond": {
    "full": "道格拉斯·戴蒙德",
-   "sur": "戴蒙"
+   "sur": "戴蒙德"
   },
   "Douglass C. North": {
    "full": "道格拉斯·諾斯",
    "sur": "諾斯"
   },
   "Drew Weissman": {
-   "full": "德鲁·魏斯曼",
+   "full": "德魯·魏斯曼",
    "sur": "魏斯曼"
   },
   "Dudley R. Herschbach": {
@@ -9085,8 +9085,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "薩瑟蘭"
   },
   "Edgar Adrian": {
-   "full": "埃德加·阿德里安，第一代阿德里安男爵",
-   "sur": "阿德里安，第一代阿德里安男爵"
+   "full": "埃德加·阿德里安",
+   "sur": "阿德里安"
   },
   "Edmond H. Fischer": {
    "full": "埃德蒙·費希爾",
@@ -9101,8 +9101,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "布赫納"
   },
   "Edvard I. Moser": {
-   "full": "爱德华·莫泽",
-   "sur": "莫泽"
+   "full": "愛德華·莫澤",
+   "sur": "莫澤"
   },
   "Edward A. Doisy": {
    "full": "愛德華·阿德爾伯特·多伊西",
@@ -9133,12 +9133,12 @@ window.__NOBEL_NAMES__ = {
    "sur": "克雷布斯"
   },
   "Edwin M. McMillan": {
-   "full": "埃德温·麦克米伦",
-   "sur": "麦克米伦"
+   "full": "埃德溫·麥克米倫",
+   "sur": "麥克米倫"
   },
   "Egas Moniz": {
    "full": "安東尼奧·埃加斯·莫尼斯",
-   "sur": "埃加斯"
+   "sur": "莫尼斯"
   },
   "Ei-ichi Negishi": {
    "full": "根岸英一",
@@ -9149,72 +9149,72 @@ window.__NOBEL_NAMES__ = {
    "sur": "佐藤"
   },
   "Elfriede Jelinek": {
-   "full": "艾尔弗雷德·耶利内克",
-   "sur": "耶利内克"
+   "full": "艾爾弗里德·耶利內克",
+   "sur": "耶利內克"
   },
   "Elias Canetti": {
    "full": "埃利亞斯·卡內蒂",
    "sur": "卡內蒂"
   },
   "Elias James Corey": {
-   "full": "艾里亚斯·詹姆斯·科里",
+   "full": "艾里亞斯·詹姆斯·科里",
    "sur": "科里"
   },
   "Elie Wiesel": {
-   "full": "埃利·维瑟尔",
-   "sur": "维瑟尔"
+   "full": "埃利·維瑟爾",
+   "sur": "維瑟爾"
   },
   "Elihu Root": {
-   "full": "羅脫",
-   "sur": "羅"
+   "full": "伊萊休·魯特",
+   "sur": "魯特"
   },
   "Elinor Ostrom": {
    "full": "埃莉諾·奧斯特羅姆",
    "sur": "奧斯特羅姆"
   },
   "Elizabeth H. Blackburn": {
-   "full": "伊丽莎白·布莱克本",
-   "sur": "布莱克本"
+   "full": "伊麗莎白·布萊克本",
+   "sur": "布萊克本"
   },
   "Ellen Johnson Sirleaf": {
-   "full": "埃伦·约翰逊-瑟利夫",
-   "sur": "约翰逊-瑟利夫"
+   "full": "埃倫·約翰遜-瑟利夫",
+   "sur": "約翰遜-瑟利夫"
   },
   "Emil Fischer": {
    "full": "赫爾曼·埃米爾·費歇爾",
    "sur": "費歇爾"
   },
   "Emil von Behring": {
-   "full": "埃米尔·阿道夫·冯·贝林",
-   "sur": "埃米尔·阿道夫·冯·贝林"
+   "full": "埃米爾·阿道夫·馮·貝林",
+   "sur": "貝林"
   },
   "Emilio Segrè": {
    "full": "埃米利奧·塞格雷",
    "sur": "塞格雷"
   },
   "Emily Greene Balch": {
-   "full": "爱米莉·巴尔奇",
-   "sur": "巴尔奇"
+   "full": "愛米莉·巴爾奇",
+   "sur": "巴爾奇"
   },
   "Emmanuelle Charpentier": {
    "full": "伊曼紐•夏彭提耶",
-   "sur": "伊"
+   "sur": "夏彭提耶"
   },
   "Enrico Fermi": {
    "full": "恩里科·費米",
    "sur": "費米"
   },
   "Eric Betzig": {
-   "full": "艾力克·贝齐格",
-   "sur": "贝齐格"
+   "full": "艾力克·貝齊格",
+   "sur": "貝齊格"
   },
   "Eric Cornell": {
    "full": "埃里克·康奈爾",
    "sur": "康奈爾"
   },
   "Eric F. Wieschaus": {
-   "full": "埃里克·威绍斯",
-   "sur": "威绍斯"
+   "full": "埃里克·威紹斯",
+   "sur": "威紹斯"
   },
   "Eric Kandel": {
    "full": "埃里克·坎德爾",
@@ -9229,7 +9229,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "卡爾費爾特"
   },
   "Ernest Hemingway": {
-   "full": "欧内斯特·海明威",
+   "full": "歐內斯特·海明威",
    "sur": "海明威"
   },
   "Ernest Lawrence": {
@@ -9245,8 +9245,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "沃爾頓"
   },
   "Ernesto Teodoro Moneta": {
-   "full": "埃内斯托·泰奥多罗·莫内塔",
-   "sur": "莫内塔"
+   "full": "埃內斯托·泰奧多羅·莫內塔",
+   "sur": "莫內塔"
   },
   "Ernst B. Chain": {
    "full": "恩斯特·伯利斯·柴恩",
@@ -9257,8 +9257,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "菲捨爾"
   },
   "Ernst Ruska": {
-   "full": "恩斯特·鲁斯卡",
-   "sur": "鲁斯卡"
+   "full": "恩斯特·魯斯卡",
+   "sur": "魯斯卡"
   },
   "Erwin Neher": {
    "full": "厄溫·內爾",
@@ -9285,20 +9285,20 @@ window.__NOBEL_NAMES__ = {
    "sur": "維格納"
   },
   "Eugenio Montale": {
-   "full": "埃乌杰尼奥·蒙塔莱",
-   "sur": "蒙塔莱"
+   "full": "埃烏傑尼奧·蒙塔萊",
+   "sur": "蒙塔萊"
   },
   "European Union": {
    "full": "歐洲聯盟",
    "sur": "歐洲聯盟"
   },
   "Eyvind Johnson": {
-   "full": "雍松",
-   "sur": "雍"
+   "full": "艾文德·雍松",
+   "sur": "雍松"
   },
   "F. Duncan M. Haldane": {
-   "full": "邓肯·霍尔丹",
-   "sur": "霍尔丹"
+   "full": "鄧肯·霍爾丹",
+   "sur": "霍爾丹"
   },
   "F. Sherwood Rowland": {
    "full": "弗蘭克·舍伍德·羅蘭",
@@ -9313,20 +9313,20 @@ window.__NOBEL_NAMES__ = {
    "sur": "布洛赫"
   },
   "Feodor Lynen": {
-   "full": "费奥多尔·吕嫩",
-   "sur": "吕嫩"
+   "full": "費奧多爾·呂嫩",
+   "sur": "呂嫩"
   },
   "Ferdinand Braun": {
-   "full": "卡尔·费迪南德·布劳恩",
-   "sur": "布劳恩"
+   "full": "卡爾·費迪南德·布勞恩",
+   "sur": "布勞恩"
   },
   "Ferdinand Buisson": {
    "full": "費迪南·比松",
    "sur": "比松"
   },
   "Ferenc Krausz": {
-   "full": "费伦茨·克劳斯",
-   "sur": "克劳斯"
+   "full": "費倫茨·克勞斯",
+   "sur": "克勞斯"
   },
   "Ferid Murad": {
    "full": "費瑞·慕拉德",
@@ -9345,12 +9345,12 @@ window.__NOBEL_NAMES__ = {
    "sur": "克立克"
   },
   "Francis Halzen": {
-   "full": "弗朗西斯·哈尔岑",
-   "sur": "哈尔岑"
+   "full": "弗朗西斯·哈爾岑",
+   "sur": "哈爾岑"
   },
   "Francis W. Aston": {
-   "full": "弗朗西斯·阿斯顿",
-   "sur": "阿斯顿"
+   "full": "弗朗西斯·阿斯頓",
+   "sur": "阿斯頓"
   },
   "Franco Modigliani": {
    "full": "弗蘭科·莫迪利安尼",
@@ -9377,8 +9377,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "賈克柏"
   },
   "François Mauriac": {
-   "full": "弗朗索瓦·莫里亚克",
-   "sur": "莫里亚克"
+   "full": "弗朗索瓦·莫里亞克",
+   "sur": "莫里亞克"
   },
   "Françoise Barré-Sinoussi": {
    "full": "法蘭索娃絲·巴爾-西諾西",
@@ -9413,20 +9413,20 @@ window.__NOBEL_NAMES__ = {
    "sur": "巴耶爾"
   },
   "Fridtjof Nansen": {
-   "full": "弗里乔夫·南森",
+   "full": "弗里喬夫·南森",
    "sur": "南森"
   },
   "Friedrich Bergius": {
-   "full": "弗里德里希·贝吉乌斯",
-   "sur": "贝吉乌斯"
+   "full": "弗里德里希·貝吉烏斯",
+   "sur": "貝吉烏斯"
   },
   "Friedrich von Hayek": {
    "full": "弗瑞德呂希·海耶克",
    "sur": "海耶克"
   },
   "Friends Service Council": {
-   "full": "英国教友会",
-   "sur": "英国教友会"
+   "full": "英國教友會",
+   "sur": "英國教友會"
   },
   "Frits Zernike": {
    "full": "弗里茨·澤爾尼克",
@@ -9437,28 +9437,28 @@ window.__NOBEL_NAMES__ = {
    "sur": "哈伯"
   },
   "Fritz Lipmann": {
-   "full": "弗里茨·阿尔贝特·李普曼",
+   "full": "弗里茨·阿爾貝特·李普曼",
    "sur": "李普曼"
   },
   "Fritz Pregl": {
-   "full": "弗里茨·普雷格尔",
-   "sur": "普雷格尔"
+   "full": "弗里茨·普雷格爾",
+   "sur": "普雷格爾"
   },
   "Frédéric Joliot": {
    "full": "弗雷德里克·約里奧-居里",
    "sur": "約里奧-居里"
   },
   "Frédéric Mistral": {
-   "full": "弗雷德里克·米斯特拉尔",
-   "sur": "米斯特拉尔"
+   "full": "弗雷德里克·米斯特拉爾",
+   "sur": "米斯特拉爾"
   },
   "Frédéric Passy": {
    "full": "弗雷德里克·帕西",
    "sur": "帕西"
   },
   "Gabriel García Márquez": {
-   "full": "加夫列尔·加西亚·马尔克斯",
-   "sur": "马尔克斯"
+   "full": "加夫列爾·加西亞·馬爾克斯",
+   "sur": "馬爾克斯"
   },
   "Gabriel Lippmann": {
    "full": "加布里埃爾·李普曼",
@@ -9489,12 +9489,12 @@ window.__NOBEL_NAMES__ = {
    "sur": "威爾金森"
   },
   "Georg Nagel": {
-   "full": "格奥尔格·纳格尔",
-   "sur": "纳格尔"
+   "full": "格奧爾格·納格爾",
+   "sur": "納格爾"
   },
   "Georg Wittig": {
-   "full": "格奥尔格·维蒂希",
-   "sur": "维蒂希"
+   "full": "格奧爾格·維蒂希",
+   "sur": "維蒂希"
   },
   "Georg von Békésy": {
    "full": "蓋歐爾格·馮·貝凱希",
@@ -9513,8 +9513,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "比德爾"
   },
   "George Bernard Shaw": {
-   "full": "萧伯纳",
-   "sur": "萧"
+   "full": "蕭伯納",
+   "sur": "蕭"
   },
   "George C. Marshall": {
    "full": "喬治·卡特萊特·馬歇爾",
@@ -9529,7 +9529,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "帕拉德"
   },
   "George E. Smith": {
-   "full": "乔治·史密斯",
+   "full": "喬治·史密斯",
    "sur": "史密斯"
   },
   "George F. Smoot": {
@@ -9549,7 +9549,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "斯蒂格勒"
   },
   "George P. Smith": {
-   "full": "乔治·P·史密斯",
+   "full": "喬治·P·史密斯",
    "sur": "史密斯"
   },
   "George Paget Thomson": {
@@ -9569,20 +9569,20 @@ window.__NOBEL_NAMES__ = {
    "sur": "沃爾德"
   },
   "George de Hevesy": {
-   "full": "乔治·德海韦西",
-   "sur": "德海韦西"
+   "full": "喬治·德海韋西",
+   "sur": "德海韋西"
   },
   "Georges Charpak": {
    "full": "喬治·夏帕克",
    "sur": "夏帕克"
   },
   "Georges J.F. Köhler": {
-   "full": "乔治·克勒",
+   "full": "喬治·克勒",
    "sur": "克勒"
   },
   "Georges Pire": {
-   "full": "乔治·皮尔",
-   "sur": "皮尔"
+   "full": "喬治·皮爾",
+   "sur": "皮爾"
   },
   "Gerald M. Edelman": {
    "full": "傑拉爾德·埃德爾曼",
@@ -9597,8 +9597,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "胡夫特"
   },
   "Gerd Binnig": {
-   "full": "格尔德·宾宁",
-   "sur": "宾宁"
+   "full": "格爾德·賓寧",
+   "sur": "賓寧"
   },
   "Gerhard Domagk": {
    "full": "格哈德·多馬克",
@@ -9609,8 +9609,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "埃特爾"
   },
   "Gerhard Herzberg": {
-   "full": "格哈德·赫茨贝格",
-   "sur": "赫茨贝格"
+   "full": "格哈德·赫茨貝格",
+   "sur": "赫茨貝格"
   },
   "Gerhart Hauptmann": {
    "full": "格哈特·霍普特曼",
@@ -9630,11 +9630,11 @@ window.__NOBEL_NAMES__ = {
   },
   "Giorgos Seferis": {
    "full": "喬治·塞菲里斯",
-   "sur": "喬治·塞菲里斯"
+   "sur": "塞菲里斯"
   },
   "Giosuè Carducci": {
-   "full": "焦苏埃·卡尔杜奇",
-   "sur": "卡尔杜奇"
+   "full": "焦蘇埃·卡爾杜奇",
+   "sur": "卡爾杜奇"
   },
   "Giulio Natta": {
    "full": "居里奧·納塔",
@@ -9657,12 +9657,12 @@ window.__NOBEL_NAMES__ = {
    "sur": "黛萊達"
   },
   "Gregg L. Semenza": {
-   "full": "格雷格·塞门扎",
-   "sur": "塞门扎"
+   "full": "格雷格·塞門扎",
+   "sur": "塞門扎"
   },
   "Guglielmo Marconi": {
-   "full": "古列尔莫·马可尼",
-   "sur": "马可尼"
+   "full": "古列爾莫·馬可尼",
+   "sur": "馬可尼"
   },
   "Guido W. Imbens": {
    "full": "吉多·因本斯",
@@ -9685,8 +9685,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "施特雷澤曼"
   },
   "Gérard Mourou": {
-   "full": "热拉尔·穆鲁",
-   "sur": "穆鲁"
+   "full": "熱拉爾·穆魯",
+   "sur": "穆魯"
   },
   "Günter Blobel": {
    "full": "古特·布洛伯爾",
@@ -9709,32 +9709,32 @@ window.__NOBEL_NAMES__ = {
    "sur": "霍維茨"
   },
   "Halldór Laxness": {
-   "full": "哈尔多尔·拉克斯内斯",
-   "sur": "哈尔多尔·拉克斯内斯"
+   "full": "哈爾多爾·拉克斯內斯",
+   "sur": "拉克斯內斯"
   },
   "Hamilton O. Smith": {
    "full": "漢彌爾頓·史密斯",
    "sur": "史密斯"
   },
   "Han Kang": {
-   "full": "韩江",
-   "sur": "韩"
+   "full": "韓江",
+   "sur": "韓"
   },
   "Hannes Alfvén": {
-   "full": "汉尼斯·阿尔文",
-   "sur": "阿尔文"
+   "full": "漢尼斯·阿爾文",
+   "sur": "阿爾文"
   },
   "Hans Bethe": {
    "full": "漢斯·貝特",
    "sur": "貝特"
   },
   "Hans Fischer": {
-   "full": "汉斯·费歇尔",
-   "sur": "费歇尔"
+   "full": "漢斯·費歇爾",
+   "sur": "費歇爾"
   },
   "Hans G. Dehmelt": {
-   "full": "汉斯·德默尔特",
-   "sur": "德默尔特"
+   "full": "漢斯·德默爾特",
+   "sur": "德默爾特"
   },
   "Hans Krebs": {
    "full": "漢斯·阿道夫·克雷布斯",
@@ -9745,11 +9745,11 @@ window.__NOBEL_NAMES__ = {
    "sur": "施佩曼"
   },
   "Hans von Euler-Chelpin": {
-   "full": "汉斯·冯·奥伊勒-切尔平",
-   "sur": "奥伊勒-切尔平"
+   "full": "漢斯·馮·奧伊勒-切爾平",
+   "sur": "奧伊勒-切爾平"
   },
   "Harald zur Hausen": {
-   "full": "哈拉尔德·楚尔·豪森",
+   "full": "哈拉爾德·楚爾·豪森",
    "sur": "豪森"
   },
   "Harold C. Urey": {
@@ -9785,8 +9785,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "昂內斯"
   },
   "Heinrich Böll": {
-   "full": "海因里希·伯尔",
-   "sur": "伯尔"
+   "full": "海因里希·伯爾",
+   "sur": "伯爾"
   },
   "Heinrich Rohrer": {
    "full": "海因里希·羅雷爾",
@@ -9805,8 +9805,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "卡根"
   },
   "Henri Becquerel": {
-   "full": "亨利·贝可勒尔",
-   "sur": "贝可勒尔"
+   "full": "亨利·貝可勒爾",
+   "sur": "貝可勒爾"
   },
   "Henri Bergson": {
    "full": "亨利·柏格森",
@@ -9845,8 +9845,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "肯德爾"
   },
   "Henryk Sienkiewicz": {
-   "full": "亨利克·亞當·亞歷山大·皮烏斯·显克微支",
-   "sur": "显克微支"
+   "full": "亨利克·亞當·亞歷山大·皮烏斯·顯克微支",
+   "sur": "顯克微支"
   },
   "Herbert A. Hauptman": {
    "full": "赫伯特·豪普特曼",
@@ -9869,15 +9869,15 @@ window.__NOBEL_NAMES__ = {
    "sur": "西蒙"
   },
   "Hermann Hesse": {
-   "full": "赫尔曼·黑塞",
+   "full": "赫爾曼·黑塞",
    "sur": "黑塞"
   },
   "Hermann J. Muller": {
-   "full": "赫尔曼·约瑟夫·马勒",
-   "sur": "马勒"
+   "full": "赫爾曼·約瑟夫·馬勒",
+   "sur": "馬勒"
   },
   "Hermann Staudinger": {
-   "full": "赫尔曼·施陶丁格",
+   "full": "赫爾曼·施陶丁格",
    "sur": "施陶丁格"
   },
   "Herta Müller": {
@@ -9897,8 +9897,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "天野"
   },
   "Hjalmar Branting": {
-   "full": "卡尔·亚尔马·布兰廷",
-   "sur": "布兰廷"
+   "full": "卡爾·亞爾馬·布蘭廷",
+   "sur": "布蘭廷"
   },
   "Horst L. Störmer": {
    "full": "霍斯特·施特默",
@@ -9929,8 +9929,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "弗蘭克"
   },
   "Imre Kertész": {
-   "full": "凯尔泰斯·伊姆雷",
-   "sur": "伊姆雷"
+   "full": "凱爾泰斯·伊姆雷",
+   "sur": "凱爾泰斯"
   },
   "Institute of International Law": {
    "full": "國際法研究院",
@@ -9941,8 +9941,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "政府間氣候變化專門委員會"
   },
   "International Atomic Energy Agency": {
-   "full": "国际原子能机构",
-   "sur": "国际原子能机构"
+   "full": "國際原子能機構",
+   "sur": "國際原子能機構"
   },
   "International Campaign to Abolish Nuclear Weapons": {
    "full": "國際廢除核武器運動",
@@ -9953,8 +9953,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "國際反地雷組織"
   },
   "International Committee of the Red Cross": {
-   "full": "红十字国际委员会",
-   "sur": "红十字国际委员会"
+   "full": "紅十字國際委員會",
+   "sur": "紅十字國際委員會"
   },
   "International Labour Organization": {
    "full": "國際勞工組織",
@@ -9989,11 +9989,11 @@ window.__NOBEL_NAMES__ = {
    "sur": "拉比"
   },
   "Ivan Bunin": {
-   "full": "伊凡·阿列克谢耶维奇·蒲宁",
-   "sur": "蒲宁"
+   "full": "伊凡·阿列克謝耶維奇·蒲寧",
+   "sur": "蒲寧"
   },
   "Ivan Pavlov": {
-   "full": "伊万·彼得罗维奇·巴甫洛夫",
+   "full": "伊萬·彼得羅維奇·巴甫洛夫",
    "sur": "巴甫洛夫"
   },
   "Ivar Giaever": {
@@ -10005,23 +10005,23 @@ window.__NOBEL_NAMES__ = {
    "sur": "安德里奇"
   },
   "J. Georg Bednorz": {
-   "full": "约翰内斯·贝德诺尔茨",
-   "sur": "贝德诺尔茨"
+   "full": "約翰內斯·貝德諾爾茨",
+   "sur": "貝德諾爾茨"
   },
   "J. Hans D. Jensen": {
    "full": "約翰內斯·延森",
    "sur": "延森"
   },
   "J. M. Coetzee": {
-   "full": "约翰·马克斯维尔·库切",
-   "sur": "库切"
+   "full": "約翰·馬克斯維爾·庫切",
+   "sur": "庫切"
   },
   "J. Michael Bishop": {
-   "full": "迈克尔·毕晓普",
-   "sur": "毕晓普"
+   "full": "邁克爾·畢曉普",
+   "sur": "畢曉普"
   },
   "J. Michael Kosterlitz": {
-   "full": "约翰·M·科斯特利茨",
+   "full": "約翰·M·科斯特利茨",
    "sur": "科斯特利茨"
   },
   "J. Robin Warren": {
@@ -10033,8 +10033,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "湯木生"
   },
   "Jacinto Benavente": {
-   "full": "哈辛托·贝纳文特",
-   "sur": "贝纳文特"
+   "full": "哈辛托·貝納文特",
+   "sur": "貝納文特"
   },
   "Jack Kilby": {
    "full": "傑克·基爾比",
@@ -10061,8 +10061,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "莫諾"
   },
   "James A. Mirrlees": {
-   "full": "詹姆斯·莫里斯",
-   "sur": "莫里斯"
+   "full": "詹姆斯·米爾利斯",
+   "sur": "米爾利斯"
   },
   "James A. Robinson": {
    "full": "詹姆斯·A·羅賓森",
@@ -10073,8 +10073,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "薩姆納"
   },
   "James Chadwick": {
-   "full": "詹姆斯·查兌克",
-   "sur": "查兌克"
+   "full": "詹姆斯·查德威克",
+   "sur": "查德威克"
   },
   "James Cronin": {
    "full": "詹姆斯·克羅寧",
@@ -10089,8 +10089,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "羅斯曼"
   },
   "James Franck": {
-   "full": "詹姆斯·弗兰克",
-   "sur": "弗兰克"
+   "full": "詹姆斯·弗蘭克",
+   "sur": "弗蘭克"
   },
   "James J. Heckman": {
    "full": "詹姆斯·赫克曼",
@@ -10145,12 +10145,12 @@ window.__NOBEL_NAMES__ = {
    "sur": "多塞"
   },
   "Jean Tirole": {
-   "full": "让·梯若尔",
-   "sur": "梯若尔"
+   "full": "讓·梯若爾",
+   "sur": "梯若爾"
   },
   "Jean-Marie Gustave Le Clézio": {
-   "full": "Jean-Marie Gustave Le Clézio",
-   "sur": "Jean-Marie Gustave Le Clézio"
+   "full": "讓-馬里·古斯塔夫·勒克萊齊奧",
+   "sur": "勒克萊齊奧"
   },
   "Jean-Marie Lehn": {
    "full": "尚-馬里·萊恩",
@@ -10161,16 +10161,16 @@ window.__NOBEL_NAMES__ = {
    "sur": "沙特"
   },
   "Jean-Pierre Sauvage": {
-   "full": "让-皮埃尔·索瓦日",
+   "full": "讓-皮埃爾·索瓦日",
    "sur": "索瓦日"
   },
   "Jeffrey C. Hall": {
-   "full": "杰弗里·霍尔",
-   "sur": "霍尔"
+   "full": "傑弗里·霍爾",
+   "sur": "霍爾"
   },
   "Jennifer A. Doudna": {
-   "full": "詹妮弗·杜德纳",
-   "sur": "杜德纳"
+   "full": "詹妮弗·杜德納",
+   "sur": "杜德納"
   },
   "Jens C. Skou": {
    "full": "延斯·克里斯蒂安·斯科",
@@ -10189,24 +10189,24 @@ window.__NOBEL_NAMES__ = {
    "sur": "卡特"
   },
   "Joachim Frank": {
-   "full": "约阿希姆·弗兰克",
-   "sur": "弗兰克"
+   "full": "約阿希姆·弗蘭克",
+   "sur": "弗蘭克"
   },
   "Jody Williams": {
-   "full": "乔迪·威廉斯",
+   "full": "喬迪·威廉斯",
    "sur": "威廉斯"
   },
   "Joel Mokyr": {
-   "full": "乔尔·莫基尔",
-   "sur": "莫基尔"
+   "full": "喬爾·莫基爾",
+   "sur": "莫基爾"
   },
   "Johann Deisenhofer": {
-   "full": "约翰·戴森霍费尔",
-   "sur": "戴森霍费尔"
+   "full": "約翰·戴森霍費爾",
+   "sur": "戴森霍費爾"
   },
   "Johannes Diderik van der Waals": {
-   "full": "約翰尼斯·迪德里克·凡得瓦",
-   "sur": "凡得瓦"
+   "full": "約翰尼斯·迪德里克·凡得瓦爾",
+   "sur": "凡得瓦爾"
   },
   "Johannes Fibiger": {
    "full": "約翰尼斯·菲比格",
@@ -10229,7 +10229,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "古迪納夫"
   },
   "John Bardeen": {
-   "full": "约翰·巴丁",
+   "full": "約翰·巴丁",
    "sur": "巴丁"
   },
   "John C. Harsanyi": {
@@ -10253,15 +10253,15 @@ window.__NOBEL_NAMES__ = {
    "sur": "克拉克"
   },
   "John Clauser": {
-   "full": "约翰·克劳泽",
-   "sur": "克劳泽"
+   "full": "約翰·克勞澤",
+   "sur": "克勞澤"
   },
   "John Cockcroft": {
-   "full": "约翰·考克饶夫",
-   "sur": "考克饶夫"
+   "full": "約翰·考克饒夫",
+   "sur": "考克饒夫"
   },
   "John Cornforth": {
-   "full": "约翰·康福思",
+   "full": "約翰·康福思",
    "sur": "康福思"
   },
   "John E. Sulston": {
@@ -10281,8 +10281,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "納許"
   },
   "John Galsworthy": {
-   "full": "约翰·高尔斯华绥",
-   "sur": "高尔斯华绥"
+   "full": "約翰·高爾斯華綏",
+   "sur": "高爾斯華綏"
   },
   "John H. Northrop": {
    "full": "約翰·霍華德·諾思羅普",
@@ -10317,8 +10317,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "麥克勞德"
   },
   "John O'Keefe": {
-   "full": "约翰·奥基夫",
-   "sur": "奥基夫"
+   "full": "約翰·奧基夫",
+   "sur": "奧基夫"
   },
   "John Pople": {
    "full": "約翰·波普",
@@ -10341,19 +10341,19 @@ window.__NOBEL_NAMES__ = {
    "sur": "史坦貝克"
   },
   "Jon Fosse": {
-   "full": "喬恩·弗斯",
-   "sur": "弗斯"
+   "full": "約恩·福瑟",
+   "sur": "福瑟"
   },
   "Joseph Brodsky": {
-   "full": "约瑟夫·布罗茨基",
-   "sur": "布罗茨基"
+   "full": "約瑟夫·布羅茨基",
+   "sur": "布羅茨基"
   },
   "Joseph E. Murray": {
    "full": "約瑟夫·默里",
    "sur": "默里"
   },
   "Joseph E. Stiglitz": {
-   "full": "约瑟夫·斯蒂格利茨",
+   "full": "約瑟夫·斯蒂格利茨",
    "sur": "斯蒂格利茨"
   },
   "Joseph Erlanger": {
@@ -10369,8 +10369,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "戈爾茨坦"
   },
   "Joseph Rotblat": {
-   "full": "约瑟夫·罗特布拉特",
-   "sur": "约瑟夫·罗特布拉特"
+   "full": "約瑟夫·羅特布拉特",
+   "sur": "羅特布拉特"
   },
   "Joshua D. Angrist": {
    "full": "約書亞·安格里斯特",
@@ -10385,15 +10385,15 @@ window.__NOBEL_NAMES__ = {
    "sur": "埃切加賴"
   },
   "José Ramos-Horta": {
-   "full": "若泽·拉莫斯·奥尔塔",
-   "sur": "拉莫斯"
+   "full": "若澤·拉莫斯·奧爾塔",
+   "sur": "拉莫斯·奧爾塔"
   },
   "José Saramago": {
-   "full": "若泽·萨拉马戈",
-   "sur": "萨拉马戈"
+   "full": "若澤·薩拉馬戈",
+   "sur": "薩拉馬戈"
   },
   "Juan Manuel Santos": {
-   "full": "胡安·曼努埃尔·桑托斯",
+   "full": "胡安·曼努埃爾·桑托斯",
    "sur": "桑托斯"
   },
   "Juan Ramón Jiménez": {
@@ -10434,11 +10434,11 @@ window.__NOBEL_NAMES__ = {
   },
   "Kailash Satyarthi": {
    "full": "凱拉西·薩塔亞提",
-   "sur": "凱拉西·薩塔亞提"
+   "sur": "薩塔亞提"
   },
   "Karl Deisseroth": {
-   "full": "卡尔·代塞尔罗思",
-   "sur": "代塞尔罗思"
+   "full": "卡爾·代塞爾羅思",
+   "sur": "代塞爾羅思"
   },
   "Karl Gjellerup": {
    "full": "卡爾·阿道夫·蓋勒魯普",
@@ -10449,8 +10449,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "蘭德施泰納"
   },
   "Karl Ziegler": {
-   "full": "卡尔·齐格勒",
-   "sur": "齐格勒"
+   "full": "卡爾·齊格勒",
+   "sur": "齊格勒"
   },
   "Karl von Frisch": {
    "full": "卡爾·馮·弗里希",
@@ -10485,8 +10485,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "阿羅"
   },
   "Kenso Soai": {
-   "full": "硖合宪三",
-   "sur": "硖"
+   "full": "硤合憲三",
+   "sur": "硤"
   },
   "Kenzaburo Oe": {
    "full": "大江健三郎",
@@ -10505,16 +10505,16 @@ window.__NOBEL_NAMES__ = {
    "sur": "阿諾爾德松"
   },
   "Klaus Hasselmann": {
-   "full": "克劳斯·哈斯曼",
-   "sur": "哈斯曼"
+   "full": "克勞斯·哈塞爾曼",
+   "sur": "哈塞爾曼"
   },
   "Klaus von Klitzing": {
-   "full": "克劳斯·冯·克利青",
+   "full": "克勞斯·馮·克利青",
    "sur": "克利青"
   },
   "Knut Hamsun": {
-   "full": "克努特·漢森",
-   "sur": "漢森"
+   "full": "克努特·漢姆生",
+   "sur": "漢姆生"
   },
   "Kofi Annan": {
    "full": "科菲·安南",
@@ -10529,16 +10529,16 @@ window.__NOBEL_NAMES__ = {
    "sur": "布洛赫"
   },
   "Konrad Lorenz": {
-   "full": "康拉德·洛伦兹",
-   "sur": "洛伦兹"
+   "full": "康拉德·洛倫茲",
+   "sur": "洛倫茲"
   },
   "Konstantin Novoselov": {
    "full": "康斯坦丁·諾沃肖洛夫",
    "sur": "諾沃肖洛夫"
   },
   "Kurt Alder": {
-   "full": "库尔特·阿尔德",
-   "sur": "阿尔德"
+   "full": "庫爾特·阿爾德",
+   "sur": "阿爾德"
   },
   "Kurt Wüthrich": {
    "full": "庫爾特·維特里希",
@@ -10549,8 +10549,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "昂薩格"
   },
   "Lars Peter Hansen": {
-   "full": "拉尔斯·彼得·汉森",
-   "sur": "汉森"
+   "full": "拉爾斯·彼得·漢森",
+   "sur": "漢森"
   },
   "Lawrence Bragg": {
    "full": "威廉·勞倫斯·布拉格",
@@ -10565,12 +10565,12 @@ window.__NOBEL_NAMES__ = {
    "sur": "黎"
   },
   "League of Red Cross Societies": {
-   "full": "红十字会与红新月会国际联合会",
-   "sur": "红十字会与红新月会国际联合会"
+   "full": "紅十字會與紅新月會國際聯合會",
+   "sur": "紅十字會與紅新月會國際聯合會"
   },
   "Lech Wałęsa": {
-   "full": "莱赫·瓦文萨",
-   "sur": "瓦文萨"
+   "full": "萊赫·瓦文薩",
+   "sur": "瓦文薩"
   },
   "Leland Hartwell": {
    "full": "利蘭·哈特韋爾",
@@ -10585,8 +10585,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "萊德曼"
   },
   "Leon N. Cooper": {
-   "full": "利昂·库珀",
-   "sur": "库珀"
+   "full": "利昂·庫珀",
+   "sur": "庫珀"
   },
   "Leonid Hurwicz": {
    "full": "里奧尼德·赫維克茲",
@@ -10601,8 +10601,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "魯日奇卡"
   },
   "Lester Bowles Pearson": {
-   "full": "莱斯特·皮尔逊",
-   "sur": "皮尔逊"
+   "full": "萊斯特·皮爾遜",
+   "sur": "皮爾遜"
   },
   "Lev Landau": {
    "full": "列夫·蘭道",
@@ -10610,7 +10610,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Leymah Gbowee": {
    "full": "萊伊曼·古博薇",
-   "sur": "萊伊曼·古博薇"
+   "sur": "古博薇"
   },
   "Linda B. Buck": {
    "full": "琳達·巴克",
@@ -10629,24 +10629,24 @@ window.__NOBEL_NAMES__ = {
    "sur": "沙普利"
   },
   "Lord Boyd Orr": {
-   "full": "约翰·博伊德·奥尔",
-   "sur": "奥尔"
+   "full": "約翰·博伊德·奧爾",
+   "sur": "奧爾"
   },
   "Lord Rayleigh": {
    "full": "約翰·斯特拉特，第三代瑞利男爵",
-   "sur": "斯特拉特，第三代瑞利男爵"
+   "sur": "斯特拉特"
   },
   "Lord Todd": {
    "full": "亞歷山大·R·托德，托德男爵",
-   "sur": "托德，托德男爵"
+   "sur": "托德"
   },
   "Louis Brus": {
    "full": "路易斯·布魯斯",
    "sur": "布魯斯"
   },
   "Louis J. Ignarro": {
-   "full": "路易斯·伊格纳罗",
-   "sur": "伊格纳罗"
+   "full": "路易斯·伊格納羅",
+   "sur": "伊格納羅"
   },
   "Louis Néel": {
    "full": "路易·奈耳",
@@ -10657,12 +10657,12 @@ window.__NOBEL_NAMES__ = {
    "sur": "雷諾"
   },
   "Louis de Broglie": {
-   "full": "路易·德布罗意",
-   "sur": "德布罗意"
+   "full": "路易·德布羅意",
+   "sur": "德布羅意"
   },
   "Louise Glück": {
-   "full": "路易丝·格丽克",
-   "sur": "格丽克"
+   "full": "路易絲·格麗克",
+   "sur": "格麗克"
   },
   "Luc Montagnier": {
    "full": "呂克·蒙塔尼耶",
@@ -10673,8 +10673,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "奎德"
   },
   "Luigi Pirandello": {
-   "full": "路伊吉·皮兰德娄",
-   "sur": "皮兰德娄"
+   "full": "路伊吉·皮蘭德婁",
+   "sur": "皮蘭德婁"
   },
   "Luis Alvarez": {
    "full": "路易斯·阿爾瓦雷茨",
@@ -10682,19 +10682,19 @@ window.__NOBEL_NAMES__ = {
   },
   "Luis Leloir": {
    "full": "盧伊斯·弗德里科·萊洛伊爾",
-   "sur": "盧伊斯·弗德里科·萊洛伊爾"
+   "sur": "萊洛伊爾"
   },
   "László Krasznahorkai": {
-   "full": "克拉斯诺霍尔卡伊·拉斯洛",
-   "sur": "拉斯洛"
+   "full": "克拉斯諾霍爾卡伊·拉斯洛",
+   "sur": "克拉斯諾霍爾卡伊"
   },
   "Léon Bourgeois": {
    "full": "萊昂·布儒瓦",
    "sur": "布儒瓦"
   },
   "Léon Jouhaux": {
-   "full": "莱昂·儒奥",
-   "sur": "儒奥"
+   "full": "萊昂·儒奧",
+   "sur": "儒奧"
   },
   "M. Stanley Whittingham": {
    "full": "史丹利·惠廷安",
@@ -10709,8 +10709,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "小林"
   },
   "Malala Yousafzai": {
-   "full": "玛拉拉·优素福扎伊",
-   "sur": "优素福扎伊"
+   "full": "瑪拉拉·優素福扎伊",
+   "sur": "優素福扎伊"
   },
   "Manfred Eigen": {
    "full": "曼弗雷德·艾根",
@@ -10725,11 +10725,11 @@ window.__NOBEL_NAMES__ = {
    "sur": "馬查多"
   },
   "Maria Goeppert Mayer": {
-   "full": "玛丽亚·格佩特-梅耶",
+   "full": "瑪麗亞·格佩特-梅耶",
    "sur": "格佩特-梅耶"
   },
   "Maria Ressa": {
-   "full": "玛丽亚·雷沙",
+   "full": "瑪麗亞·雷沙",
    "sur": "雷沙"
   },
   "Marie Curie": {
@@ -10737,16 +10737,16 @@ window.__NOBEL_NAMES__ = {
    "sur": "居禮"
   },
   "Mario J. Molina": {
-   "full": "马里奥·莫利纳",
-   "sur": "莫利纳"
+   "full": "馬里奧·莫利納",
+   "sur": "莫利納"
   },
   "Mario R. Capecchi": {
    "full": "馬里奧·卡佩奇",
    "sur": "卡佩奇"
   },
   "Mario Vargas Llosa": {
-   "full": "马里奥·巴尔加斯·略萨",
-   "sur": "略萨"
+   "full": "馬里奧·巴爾加斯·略薩",
+   "sur": "略薩"
   },
   "Marshall W. Nirenberg": {
    "full": "馬歇爾·沃倫·尼倫伯格",
@@ -10781,12 +10781,12 @@ window.__NOBEL_NAMES__ = {
    "sur": "韋爾特曼"
   },
   "Martti Ahtisaari": {
-   "full": "马尔蒂·阿赫蒂萨里",
-   "sur": "阿赫蒂萨里"
+   "full": "馬爾蒂·阿赫蒂薩里",
+   "sur": "阿赫蒂薩里"
   },
   "Mary E. Brunkow": {
-   "full": "玛丽·E·布伦科",
-   "sur": "布伦科"
+   "full": "瑪麗·E·布倫科",
+   "sur": "布倫科"
   },
   "Masatoshi Koshiba": {
    "full": "小柴昌俊",
@@ -10805,7 +10805,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "威爾金斯"
   },
   "Max Born": {
-   "full": "马克斯·玻恩",
+   "full": "馬克斯·玻恩",
    "sur": "玻恩"
   },
   "Max Delbrück": {
@@ -10813,28 +10813,28 @@ window.__NOBEL_NAMES__ = {
    "sur": "德爾布呂克"
   },
   "Max F. Perutz": {
-   "full": "马克斯·佩鲁茨",
-   "sur": "佩鲁茨"
+   "full": "馬克斯·佩魯茨",
+   "sur": "佩魯茨"
   },
   "Max Planck": {
    "full": "馬克斯·普朗克",
    "sur": "普朗克"
   },
   "Max Theiler": {
-   "full": "马克斯·泰累尔",
-   "sur": "泰累尔"
+   "full": "馬克斯·泰累爾",
+   "sur": "泰累爾"
   },
   "Max von Laue": {
    "full": "馬克斯·馮·勞厄",
    "sur": "勞厄"
   },
   "May-Britt Moser": {
-   "full": "迈-布里特·莫泽",
-   "sur": "莫泽"
+   "full": "邁-布里特·莫澤",
+   "sur": "莫澤"
   },
   "Melvin Calvin": {
-   "full": "梅尔文·卡尔文",
-   "sur": "卡尔文"
+   "full": "梅爾文·卡爾文",
+   "sur": "卡爾文"
   },
   "Melvin Schwartz": {
    "full": "梅爾文·施瓦茨",
@@ -10853,20 +10853,20 @@ window.__NOBEL_NAMES__ = {
    "sur": "米勒"
   },
   "Michael Houghton": {
-   "full": "迈克尔·霍顿",
-   "sur": "霍顿"
+   "full": "邁克爾·霍頓",
+   "sur": "霍頓"
   },
   "Michael Kremer": {
    "full": "麥可·克雷默",
    "sur": "克雷默"
   },
   "Michael Levitt": {
-   "full": "迈克尔·莱维特",
-   "sur": "莱维特"
+   "full": "邁克爾·萊維特",
+   "sur": "萊維特"
   },
   "Michael Rosbash": {
-   "full": "迈克尔·罗斯巴什",
-   "sur": "罗斯巴什"
+   "full": "邁克爾·羅斯巴什",
+   "sur": "羅斯巴什"
   },
   "Michael S. Brown": {
    "full": "麥可·斯圖亞特·布朗",
@@ -10877,15 +10877,15 @@ window.__NOBEL_NAMES__ = {
    "sur": "史密斯"
   },
   "Michael W. Young": {
-   "full": "迈克尔·扬",
-   "sur": "扬"
+   "full": "邁克爾·揚",
+   "sur": "揚"
   },
   "Michael Woodford": {
    "full": "邁克爾·伍德福特",
    "sur": "伍德福特"
   },
   "Michel H. Devoret": {
-   "full": "米歇尔·H·德沃雷",
+   "full": "米歇爾·H·德沃雷",
    "sur": "德沃雷"
   },
   "Michel Mayor": {
@@ -10893,8 +10893,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "麥耶"
   },
   "Miguel Angel Asturias": {
-   "full": "米格尔·安赫尔·阿斯图里亚斯",
-   "sur": "阿斯图里亚斯"
+   "full": "米格爾·安赫爾·阿斯圖里亞斯",
+   "sur": "阿斯圖里亞斯"
   },
   "Mikhail Gorbachev": {
    "full": "米哈伊爾·戈爾巴喬夫",
@@ -10914,7 +10914,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Mohamed ElBaradei": {
    "full": "穆罕默德·巴拉迪",
-   "sur": "穆罕默德·巴拉迪"
+   "sur": "巴拉迪"
   },
   "Morten Meldal": {
    "full": "莫滕·梅爾達爾",
@@ -10941,11 +10941,11 @@ window.__NOBEL_NAMES__ = {
    "sur": "休斯"
   },
   "Nadia Murad": {
-   "full": "纳迪娅·穆拉德",
-   "sur": "纳迪娅·穆拉德"
+   "full": "納迪婭·穆拉德",
+   "sur": "穆拉德"
   },
   "Nadine Gordimer": {
-   "full": "内丁·戈迪默",
+   "full": "內丁·戈迪默",
    "sur": "戈迪默"
   },
   "Naguib Mahfouz": {
@@ -10953,11 +10953,11 @@ window.__NOBEL_NAMES__ = {
    "sur": "馬哈福茲"
   },
   "Nansen International Office for Refugees": {
-   "full": "南森国际难民办公室",
-   "sur": "南森国际难民办公室"
+   "full": "南森國際難民辦公室",
+   "sur": "南森國際難民辦公室"
   },
   "Narges Mohammadi": {
-   "full": "纳尔吉斯·穆罕默迪",
+   "full": "納爾吉斯·穆罕默迪",
    "sur": "穆罕默迪"
   },
   "Nathan Söderblom": {
@@ -10973,8 +10973,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "皮萊"
   },
   "Nelly Sachs": {
-   "full": "内莉·萨克斯",
-   "sur": "萨克斯"
+   "full": "內莉·薩克斯",
+   "sur": "薩克斯"
   },
   "Nelson Mandela": {
    "full": "納爾遜·曼德拉",
@@ -10993,8 +10993,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "巴索夫"
   },
   "Niels Bohr": {
-   "full": "尼尔斯·玻尔",
-   "sur": "玻尔"
+   "full": "尼爾斯·玻爾",
+   "sur": "玻爾"
   },
   "Niels K. Jerne": {
    "full": "尼爾斯·傑尼",
@@ -11013,8 +11013,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "廷貝亨"
   },
   "Nikolay Semenov": {
-   "full": "尼古拉·谢苗诺夫",
-   "sur": "谢苗诺夫"
+   "full": "尼古拉·謝苗諾夫",
+   "sur": "謝苗諾夫"
   },
   "Norman Borlaug": {
    "full": "諾曼·布勞格",
@@ -11038,7 +11038,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Odysseus Elytis": {
    "full": "奧季塞烏斯·伊利狄斯",
-   "sur": "奧季塞烏斯·伊利狄斯"
+   "sur": "伊利狄斯"
   },
   "Office of the United Nations High Commissioner for Refugees": {
    "full": "聯合國難民署",
@@ -11053,7 +11053,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "威廉姆森"
   },
   "Oliver Hart": {
-   "full": "奥利弗·哈特",
+   "full": "奧利弗·哈特",
    "sur": "哈特"
   },
   "Oliver Smithies": {
@@ -11069,7 +11069,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "禁止化學武器組織"
   },
   "Orhan Pamuk": {
-   "full": "奥尔汗·帕穆克",
+   "full": "奧爾汗·帕穆克",
    "sur": "帕穆克"
   },
   "Osamu Shimomura": {
@@ -11077,12 +11077,12 @@ window.__NOBEL_NAMES__ = {
    "sur": "下村"
   },
   "Oscar Arias Sánchez": {
-   "full": "奥斯卡·阿里亚斯·桑切斯",
+   "full": "奧斯卡·阿里亞斯·桑切斯",
    "sur": "桑切斯"
   },
   "Otto Diels": {
-   "full": "奥托·迪尔斯",
-   "sur": "迪尔斯"
+   "full": "奧托·迪爾斯",
+   "sur": "迪爾斯"
   },
   "Otto Hahn": {
    "full": "奧托·哈恩",
@@ -11097,11 +11097,11 @@ window.__NOBEL_NAMES__ = {
    "sur": "邁爾霍夫"
   },
   "Otto Stern": {
-   "full": "奥托·施特恩",
+   "full": "奧托·施特恩",
    "sur": "施特恩"
   },
   "Otto Wallach": {
-   "full": "奥托·瓦拉赫",
+   "full": "奧托·瓦拉赫",
    "sur": "瓦拉赫"
   },
   "Otto Warburg": {
@@ -11117,8 +11117,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "理查森"
   },
   "Pablo Neruda": {
-   "full": "巴勃罗·聂鲁达",
-   "sur": "聂鲁达"
+   "full": "巴勃羅·聶魯達",
+   "sur": "聶魯達"
   },
   "Patrick M.S. Blackett": {
    "full": "派屈克·布萊克特",
@@ -11149,12 +11149,12 @@ window.__NOBEL_NAMES__ = {
    "sur": "勞特伯"
   },
   "Paul D. Boyer": {
-   "full": "保罗·博耶",
+   "full": "保羅·博耶",
    "sur": "博耶"
   },
   "Paul Ehrlich": {
-   "full": "保罗·埃尔利希",
-   "sur": "埃尔利希"
+   "full": "保羅·埃爾利希",
+   "sur": "埃爾利希"
   },
   "Paul Greengard": {
    "full": "保羅·格林加德",
@@ -11165,19 +11165,19 @@ window.__NOBEL_NAMES__ = {
    "sur": "德康斯坦"
   },
   "Paul Heyse": {
-   "full": "保罗·海泽",
-   "sur": "海泽"
+   "full": "保羅·海澤",
+   "sur": "海澤"
   },
   "Paul J. Crutzen": {
-   "full": "保罗·约泽夫·克鲁岑",
-   "sur": "克鲁岑"
+   "full": "保羅·約澤夫·克魯岑",
+   "sur": "克魯岑"
   },
   "Paul J. Flory": {
    "full": "保罗·弗洛里",
    "sur": "弗洛里"
   },
   "Paul Karrer": {
-   "full": "保罗·卡勒",
+   "full": "保羅·卡勒",
    "sur": "卡勒"
   },
   "Paul Krugman": {
@@ -11185,11 +11185,11 @@ window.__NOBEL_NAMES__ = {
    "sur": "克魯曼"
   },
   "Paul M. Romer": {
-   "full": "保罗·罗默",
-   "sur": "罗默"
+   "full": "保羅·羅默",
+   "sur": "羅默"
   },
   "Paul Modrich": {
-   "full": "保罗·莫德里奇",
+   "full": "保羅·莫德里奇",
    "sur": "莫德里奇"
   },
   "Paul Müller": {
@@ -11205,24 +11205,24 @@ window.__NOBEL_NAMES__ = {
    "sur": "薩巴捷"
   },
   "Pavel A. Cherenkov": {
-   "full": "帕维尔·阿列克谢耶维奇·切连科夫",
-   "sur": "切连科夫"
+   "full": "帕維爾·阿列克謝耶維奇·切連科夫",
+   "sur": "切連科夫"
   },
   "Pearl Buck": {
-   "full": "赛珍珠",
-   "sur": "赛"
+   "full": "賽珍珠",
+   "sur": "賽"
   },
   "Percy W. Bridgman": {
    "full": "珀西·布里奇曼",
    "sur": "布里奇曼"
   },
   "Permanent International Peace Bureau": {
-   "full": "国际和平局",
-   "sur": "国际和平局"
+   "full": "國際和平局",
+   "sur": "國際和平局"
   },
   "Peter A. Diamond": {
    "full": "彼得·戴蒙德",
-   "sur": "戴蒙"
+   "sur": "戴蒙德"
   },
   "Peter Agre": {
    "full": "彼得·阿格雷",
@@ -11237,8 +11237,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "德拜"
   },
   "Peter Grünberg": {
-   "full": "彼得·格林贝格",
-   "sur": "格林贝格"
+   "full": "彼得·格林貝格",
+   "sur": "格林貝格"
   },
   "Peter Handke": {
    "full": "彼得·漢德克",
@@ -11269,12 +11269,12 @@ window.__NOBEL_NAMES__ = {
    "sur": "勞斯"
   },
   "Philip Dybvig": {
-   "full": "菲利普·迪布维格",
-   "sur": "迪布维格"
+   "full": "菲利普·迪布維格",
+   "sur": "迪布維格"
   },
   "Philip Noel-Baker": {
-   "full": "菲利普·诺埃尔-贝克",
-   "sur": "诺埃尔-贝克"
+   "full": "菲利普·諾埃爾-貝克",
+   "sur": "諾埃爾-貝克"
   },
   "Philip S. Hench": {
    "full": "菲利普·肖瓦特·亨奇",
@@ -11285,8 +11285,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "安德森"
   },
   "Philipp Lenard": {
-   "full": "菲利普·莱纳德",
-   "sur": "莱纳德"
+   "full": "菲利普·萊納德",
+   "sur": "萊納德"
   },
   "Philippe Aghion": {
    "full": "菲利普·阿吉翁",
@@ -11357,12 +11357,12 @@ window.__NOBEL_NAMES__ = {
    "sur": "克里默"
   },
   "Randy W. Schekman": {
-   "full": "兰迪·谢克曼",
-   "sur": "谢克曼"
+   "full": "蘭迪·謝克曼",
+   "sur": "謝克曼"
   },
   "Raymond Davis Jr.": {
-   "full": "雷蒙德·戴维斯",
-   "sur": "戴维斯"
+   "full": "雷蒙德·戴維斯",
+   "sur": "戴維斯"
   },
   "Reinhard Genzel": {
    "full": "萊因哈德·根策爾",
@@ -11377,7 +11377,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "杜爾貝科"
   },
   "René Cassin": {
-   "full": "勒内·卡森",
+   "full": "勒內·卡森",
    "sur": "卡森"
   },
   "Riccardo Giacconi": {
@@ -11417,7 +11417,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "庫恩"
   },
   "Richard L.M. Synge": {
-   "full": "理查德·劳伦斯·米林顿·辛格",
+   "full": "理查德·勞倫斯·米林頓·辛格",
    "sur": "辛格"
   },
   "Richard P. Feynman": {
@@ -11433,8 +11433,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "施羅克"
   },
   "Richard Robson": {
-   "full": "理查德·罗布森",
-   "sur": "罗布森"
+   "full": "理查德·羅布森",
+   "sur": "羅布森"
   },
   "Richard Stone": {
    "full": "理察·史東",
@@ -11481,16 +11481,16 @@ window.__NOBEL_NAMES__ = {
    "sur": "巴拉尼"
   },
   "Robert C. Merton": {
-   "full": "罗伯特·C·默顿",
-   "sur": "默顿"
+   "full": "羅伯特·C·默頓",
+   "sur": "默頓"
   },
   "Robert C. Richardson": {
    "full": "羅伯特·科爾曼·理查森",
    "sur": "理查森"
   },
   "Robert Cecil": {
-   "full": "罗伯特·塞西尔，第一代切尔伍德的塞西尔子爵",
-   "sur": "塞西尔，第一代切尔伍德的塞西尔子爵"
+   "full": "羅伯特·塞西爾，第一代切爾伍德的塞西爾子爵",
+   "sur": "塞西爾"
   },
   "Robert E. Hall": {
    "full": "羅伯特·霍爾",
@@ -11525,23 +11525,23 @@ window.__NOBEL_NAMES__ = {
    "sur": "霍夫施塔特"
   },
   "Robert Huber": {
-   "full": "罗伯特·胡贝尔",
-   "sur": "胡贝尔"
+   "full": "羅伯特·胡貝爾",
+   "sur": "胡貝爾"
   },
   "Robert J. Aumann": {
    "full": "羅伯特·約翰·奧曼",
    "sur": "奧曼"
   },
   "Robert J. Lefkowitz": {
-   "full": "罗伯特·莱夫科维茨",
-   "sur": "莱夫科维茨"
+   "full": "羅伯特·萊夫科維茨",
+   "sur": "萊夫科維茨"
   },
   "Robert J. Shiller": {
    "full": "羅勃·詹姆士·席勒",
    "sur": "席勒"
   },
   "Robert Koch": {
-   "full": "罗伯特·科赫",
+   "full": "羅伯特·科赫",
    "sur": "科赫"
   },
   "Robert M. Solow": {
@@ -11594,7 +11594,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Roger Martin du Gard": {
    "full": "羅傑·馬丁·杜·加爾",
-   "sur": "加爾"
+   "sur": "馬丁·杜·加爾"
   },
   "Roger Penrose": {
    "full": "羅傑·潘洛斯",
@@ -11633,16 +11633,16 @@ window.__NOBEL_NAMES__ = {
    "sur": "雅洛"
   },
   "Roy J. Glauber": {
-   "full": "罗伊·格劳伯",
-   "sur": "格劳伯"
+   "full": "羅伊·格勞伯",
+   "sur": "格勞伯"
   },
   "Rudolf Eucken": {
-   "full": "倭铿",
-   "sur": "倭"
+   "full": "倭鏗",
+   "sur": "倭鏗"
   },
   "Rudolf Mössbauer": {
-   "full": "鲁道夫·穆斯堡尔",
-   "sur": "穆斯堡尔"
+   "full": "魯道夫·穆斯堡爾",
+   "sur": "穆斯堡爾"
   },
   "Rudolph A. Marcus": {
    "full": "魯道夫·馬庫斯",
@@ -11669,12 +11669,12 @@ window.__NOBEL_NAMES__ = {
    "sur": "盧瑞亞"
   },
   "Salvatore Quasimodo": {
-   "full": "萨瓦多尔·夸西莫多",
+   "full": "薩瓦多爾·夸西莫多",
    "sur": "夸西莫多"
   },
   "Samuel Beckett": {
-   "full": "萨缪尔·贝克特",
-   "sur": "贝克特"
+   "full": "薩繆爾·貝克特",
+   "sur": "貝克特"
   },
   "Samuel C.C. Ting": {
    "full": "丁肇中",
@@ -11682,7 +11682,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Santiago Ramón y Cajal": {
    "full": "聖地亞哥·拉蒙-卡哈爾",
-   "sur": "拉蒙"
+   "sur": "拉蒙-卡哈爾"
   },
   "Satoshi Ōmura": {
    "full": "大村智",
@@ -11693,7 +11693,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "貝婁"
   },
   "Saul Perlmutter": {
-   "full": "索羅·珀爾穆特",
+   "full": "索爾·珀爾穆特",
    "sur": "珀爾穆特"
   },
   "Seamus Heaney": {
@@ -11701,7 +11701,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "希尼"
   },
   "Selma Lagerlöf": {
-   "full": "塞尔玛·拉格洛夫",
+   "full": "塞爾瑪·拉格洛夫",
    "sur": "拉格洛夫"
   },
   "Selman A. Waksman": {
@@ -11717,8 +11717,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "奧喬亞"
   },
   "Seán MacBride": {
-   "full": "肖恩·麦克布赖德",
-   "sur": "麦克布赖德"
+   "full": "肖恩·麥克布賴德",
+   "sur": "麥克布賴德"
   },
   "Sheldon Glashow": {
    "full": "謝爾登·格拉肖",
@@ -11749,12 +11749,12 @@ window.__NOBEL_NAMES__ = {
    "sur": "中村"
   },
   "Sidney Altman": {
-   "full": "西德尼·奥尔特曼",
-   "sur": "奥尔特曼"
+   "full": "西德尼·奧爾特曼",
+   "sur": "奧爾特曼"
   },
   "Sigrid Undset": {
-   "full": "西格丽德·温塞特",
-   "sur": "温塞特"
+   "full": "西格麗德·溫塞特",
+   "sur": "溫塞特"
   },
   "Simon Johnson": {
    "full": "賽門·強生",
@@ -11777,8 +11777,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "路易斯"
   },
   "Sir Alexander Fleming": {
-   "full": "亚历山大·弗莱明",
-   "sur": "弗莱明"
+   "full": "亞歷山大·弗萊明",
+   "sur": "弗萊明"
   },
   "Sir Arthur Lewis": {
    "full": "威廉·阿瑟·劉易斯",
@@ -11793,16 +11793,16 @@ window.__NOBEL_NAMES__ = {
    "sur": "卡茨"
   },
   "Sir Chandrasekhara Venkata Raman": {
-   "full": "钱德拉塞卡拉·拉曼",
-   "sur": "钱德拉塞卡拉·拉曼"
+   "full": "錢德拉塞卡拉·拉曼",
+   "sur": "拉曼"
   },
   "Sir Charles Sherrington": {
    "full": "查爾斯·斯科特·謝靈頓",
    "sur": "謝靈頓"
   },
   "Sir Cyril Hinshelwood": {
-   "full": "西里尔·欣谢尔伍德",
-   "sur": "欣谢尔伍德"
+   "full": "西里爾·欣謝爾伍德",
+   "sur": "欣謝爾伍德"
   },
   "Sir Frank Macfarlane Burnet": {
    "full": "弗蘭克·麥克法蘭·伯內特",
@@ -11813,8 +11813,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "霍普金斯"
   },
   "Sir Gregory P. Winter": {
-   "full": "格雷格·温特",
-   "sur": "温特"
+   "full": "格雷格·溫特",
+   "sur": "溫特"
   },
   "Sir Harold Kroto": {
    "full": "哈羅德·克羅托",
@@ -11837,7 +11837,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "布拉克"
   },
   "Sir John B. Gurdon": {
-   "full": "约翰·格登",
+   "full": "約翰·格登",
    "sur": "格登"
   },
   "Sir John Eccles": {
@@ -11905,8 +11905,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "錢德拉塞卡"
   },
   "Sully Prudhomme": {
-   "full": "苏利·普吕多姆",
-   "sur": "普吕多姆"
+   "full": "蘇利·普呂多姆",
+   "sur": "普呂多姆"
   },
   "Sune K. Bergström": {
    "full": "蘇恩·伯格斯特龍",
@@ -11921,8 +11921,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "利根川"
   },
   "Svante Arrhenius": {
-   "full": "斯凡特·奥古斯特·阿伦尼乌斯",
-   "sur": "阿伦尼乌斯"
+   "full": "斯凡特·奧古斯特·阿倫尼烏斯",
+   "sur": "阿倫尼烏斯"
   },
   "Svante Pääbo": {
    "full": "斯萬特·帕博",
@@ -11973,7 +11973,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "科赫爾"
   },
   "Theodor Mommsen": {
-   "full": "特奥多尔·蒙森",
+   "full": "特奧多爾·蒙森",
    "sur": "蒙森"
   },
   "Theodor W. Hänsch": {
@@ -12001,7 +12001,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "謝林"
   },
   "Thomas C. Südhof": {
-   "full": "托马斯·聚德霍夫",
+   "full": "托馬斯·聚德霍夫",
    "sur": "聚德霍夫"
   },
   "Thomas H. Morgan": {
@@ -12017,11 +12017,11 @@ window.__NOBEL_NAMES__ = {
    "sur": "薩金特"
   },
   "Thomas Mann": {
-   "full": "托马斯·曼",
+   "full": "托馬斯·曼",
    "sur": "曼"
   },
   "Thomas R. Cech": {
-   "full": "托马斯·切赫",
+   "full": "托馬斯·切赫",
    "sur": "切赫"
   },
   "Tim Hunt": {
@@ -12037,12 +12037,12 @@ window.__NOBEL_NAMES__ = {
    "sur": "阿賽爾"
   },
   "Tomas Lindahl": {
-   "full": "托马斯·林达尔",
-   "sur": "林达尔"
+   "full": "托馬斯·林達爾",
+   "sur": "林達爾"
   },
   "Tomas Tranströmer": {
-   "full": "托马斯·特兰斯特勒默",
-   "sur": "特兰斯特勒默"
+   "full": "托馬斯·特蘭斯特勒默",
+   "sur": "特蘭斯特勒默"
   },
   "Toni Morrison": {
    "full": "托妮·莫里森",
@@ -12086,15 +12086,15 @@ window.__NOBEL_NAMES__ = {
   },
   "V. S. Naipaul": {
    "full": "V·S·奈波爾",
-   "sur": "V·S·奈波爾"
+   "sur": "奈波爾"
   },
   "Val Fitch": {
    "full": "瓦爾·菲奇",
    "sur": "菲奇"
   },
   "Venkatraman Ramakrishnan": {
-   "full": "文卡特拉曼·拉马克里希南",
-   "sur": "拉马克里希南"
+   "full": "文卡特拉曼·拉馬克里希南",
+   "sur": "拉馬克里希南"
   },
   "Verner von Heidenstam": {
    "full": "維爾納·馮·海登斯坦",
@@ -12105,15 +12105,15 @@ window.__NOBEL_NAMES__ = {
    "sur": "史密斯"
   },
   "Vicente Aleixandre": {
-   "full": "阿萊克桑德雷·梅洛",
-   "sur": "梅洛"
+   "full": "維森特·阿萊克桑德雷",
+   "sur": "阿萊克桑德雷"
   },
   "Victor Ambros": {
    "full": "維克多·安布羅斯",
    "sur": "安布羅斯"
   },
   "Victor F. Hess": {
-   "full": "维克托·赫斯",
+   "full": "維克托·赫斯",
    "sur": "赫斯"
   },
   "Victor Grignard": {
@@ -12122,18 +12122,18 @@ window.__NOBEL_NAMES__ = {
   },
   "Vincent du Vigneaud": {
    "full": "文森特·迪維尼奧",
-   "sur": "文森特·迪維尼奧"
+   "sur": "迪維尼奧"
   },
   "Viscount Cecil of Chelwood": {
-   "full": "罗伯特·塞西尔，第一代切尔伍德的塞西尔子爵",
-   "sur": "塞西尔，第一代切尔伍德的塞西尔子爵"
+   "full": "羅伯特·塞西爾，第一代切爾伍德的塞西爾子爵",
+   "sur": "塞西爾"
   },
   "Vitaly L. Ginzburg": {
    "full": "維塔利·拉扎列維奇·金茲堡",
    "sur": "金茲堡"
   },
   "Vladimir Prelog": {
-   "full": "弗拉迪米尔·普雷洛格",
+   "full": "弗拉迪米爾·普雷洛格",
    "sur": "普雷洛格"
   },
   "Walter Gilbert": {
@@ -12149,11 +12149,11 @@ window.__NOBEL_NAMES__ = {
    "sur": "赫斯"
   },
   "Walter Kohn": {
-   "full": "沃尔特·科恩",
+   "full": "沃爾特·科恩",
    "sur": "科恩"
   },
   "Walther Bothe": {
-   "full": "瓦尔特·博特",
+   "full": "瓦爾特·博特",
    "sur": "博特"
   },
   "Walther Nernst": {
@@ -12161,8 +12161,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "能斯特"
   },
   "Wangari Maathai": {
-   "full": "旺加里·马塔伊",
-   "sur": "马塔伊"
+   "full": "旺加里·馬塔伊",
+   "sur": "馬塔伊"
   },
   "Wassily Leontief": {
    "full": "瓦西里·列昂季耶夫",
@@ -12177,7 +12177,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "亞伯"
   },
   "Werner Forssmann": {
-   "full": "沃纳·福斯曼",
+   "full": "沃納·福斯曼",
    "sur": "福斯曼"
   },
   "Werner Heisenberg": {
@@ -12185,12 +12185,12 @@ window.__NOBEL_NAMES__ = {
    "sur": "海森堡"
   },
   "Wilhelm Conrad Röntgen": {
-   "full": "威廉·康拉德·伦琴",
-   "sur": "伦琴"
+   "full": "威廉·康拉德·倫琴",
+   "sur": "倫琴"
   },
   "Wilhelm Ostwald": {
-   "full": "威廉·奥斯特瓦尔德",
-   "sur": "奥斯特瓦尔德"
+   "full": "威廉·奧斯特瓦爾德",
+   "sur": "奧斯特瓦爾德"
   },
   "Wilhelm Wien": {
    "full": "威廉·維恩",
@@ -12201,8 +12201,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "利比"
   },
   "Willard S. Boyle": {
-   "full": "威拉德·博伊尔",
-   "sur": "博伊尔"
+   "full": "威拉德·博伊爾",
+   "sur": "博伊爾"
   },
   "Willem Einthoven": {
    "full": "威廉·埃因托芬",
@@ -12221,12 +12221,12 @@ window.__NOBEL_NAMES__ = {
    "sur": "布拉格"
   },
   "William Butler Yeats": {
-   "full": "威廉·巴特勒·叶芝",
-   "sur": "叶芝"
+   "full": "威廉·巴特勒·葉芝",
+   "sur": "葉芝"
   },
   "William C. Campbell": {
-   "full": "威廉·塞西尔·坎贝尔",
-   "sur": "坎贝尔"
+   "full": "威廉·塞西爾·坎貝爾",
+   "sur": "坎貝爾"
   },
   "William D. Nordhaus": {
    "full": "威廉·諾德豪斯",
@@ -12253,12 +12253,12 @@ window.__NOBEL_NAMES__ = {
    "sur": "福克納"
   },
   "William G. Kaelin Jr": {
-   "full": "威廉·凯林",
-   "sur": "凯林"
+   "full": "威廉·凱林",
+   "sur": "凱林"
   },
   "William Golding": {
-   "full": "威廉·戈尔丁",
-   "sur": "戈尔丁"
+   "full": "威廉·戈爾丁",
+   "sur": "戈爾丁"
   },
   "William H. Stein": {
    "full": "威廉·霍華德·斯坦",
@@ -12285,28 +12285,28 @@ window.__NOBEL_NAMES__ = {
    "sur": "蘭姆"
   },
   "Willy Brandt": {
-   "full": "维利·勃兰特",
-   "sur": "勃兰特"
+   "full": "維利·勃蘭特",
+   "sur": "勃蘭特"
   },
   "Winston Churchill": {
-   "full": "温斯顿·丘吉尔",
-   "sur": "丘吉尔"
+   "full": "溫斯頓·丘吉爾",
+   "sur": "丘吉爾"
   },
   "Wisława Szymborska": {
    "full": "維斯瓦娃·辛波絲卡",
    "sur": "辛波絲卡"
   },
   "Wole Soyinka": {
-   "full": "沃莱·索因卡",
-   "sur": "沃莱·索因卡"
+   "full": "沃萊·索因卡",
+   "sur": "索因卡"
   },
   "Wolfgang Ketterle": {
    "full": "沃爾夫岡·克特勒",
    "sur": "克特勒"
   },
   "Wolfgang Paul": {
-   "full": "沃尔夫冈·保罗",
-   "sur": "保罗"
+   "full": "沃爾夫岡·保羅",
+   "sur": "保羅"
   },
   "Wolfgang Pauli": {
    "full": "沃爾夫岡·泡利",
@@ -12333,8 +12333,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "川端"
   },
   "Yitzhak Rabin": {
-   "full": "伊扎克·拉宾",
-   "sur": "拉宾"
+   "full": "伊扎克·拉賓",
+   "sur": "拉賓"
   },
   "Yoichiro Nambu": {
    "full": "南部陽一郎",
@@ -12416,7 +12416,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Adolfo Pérez Esquivel": {
    "full": "Adolfo Pérez Esquivel",
-   "sur": "Pérez"
+   "sur": "Pérez Esquivel"
   },
   "Ahmed Zewail": {
    "full": "Ahmed H. Zewail",
@@ -12460,7 +12460,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Albert Claude": {
    "full": "Albert Claude",
-   "sur": "Clau"
+   "sur": "Claude"
   },
   "Albert Einstein": {
    "full": "Albert Einstein",
@@ -12484,7 +12484,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Albert Szent-Györgyi": {
    "full": "Albert Szent-Györgyi",
-   "sur": "Györgyi"
+   "sur": "Szent-Györgyi"
   },
   "Albrecht Kossel": {
    "full": "Albrecht Kossel",
@@ -12496,7 +12496,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Aleksandr Solzhenitsyn": {
    "full": "Aleksandr Solzhenitsyn",
-   "sur": "Aleksandr Solzhenitsyn"
+   "sur": "Solzhenitsyn"
   },
   "Aleksey Yekimov": {
    "full": "Alekséi Yekímov",
@@ -12516,7 +12516,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Alfonso García Robles": {
    "full": "Alfonso García Robles",
-   "sur": "García"
+   "sur": "García Robles"
   },
   "Alfred D. Hershey": {
    "full": "Alfred Day Hershey",
@@ -12884,11 +12884,11 @@ window.__NOBEL_NAMES__ = {
   },
   "Carlos Filipe Ximenes Belo": {
    "full": "Carlos Felipe Ximenes Belo",
-   "sur": "Ximenes"
+   "sur": "Ximenes Belo"
   },
   "Carlos Saavedra Lamas": {
    "full": "Carlos Saavedra Lamas",
-   "sur": "Saavedra"
+   "sur": "Saavedra Lamas"
   },
   "Carol W. Greider": {
    "full": "Carol Greider",
@@ -12972,7 +12972,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Christopher A. Pissarides": {
    "full": "Christóforos Pissarídis",
-   "sur": "Christóforos Pissarídis"
+   "sur": "Pissarídis"
   },
   "Christopher A. Sims": {
    "full": "Christopher A. Sims",
@@ -13116,7 +13116,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Denis Mukwege": {
    "full": "Denis Mukwege",
-   "sur": "Denis Mukwege"
+   "sur": "Mukwege"
   },
   "Dennis Gabor": {
    "full": "Dennis Gabor",
@@ -13256,14 +13256,14 @@ window.__NOBEL_NAMES__ = {
   },
   "Egas Moniz": {
    "full": "António Egas Moniz",
-   "sur": "Egas"
+   "sur": "Moniz"
   },
   "Ei-ichi Negishi": {
    "full": "Eiichi Negishi",
    "sur": "Negishi"
   },
   "Eisaku Satō": {
-   "full": "Satō Eisaku",
+   "full": "Eisaku Satō",
    "sur": "Satō"
   },
   "Elfriede Jelinek": {
@@ -13287,8 +13287,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "Root"
   },
   "Elinor Ostrom": {
-   "full": "Elinor Armstrom",
-   "sur": "Armstrom"
+   "full": "Elinor Ostrom",
+   "sur": "Ostrom"
   },
   "Elizabeth H. Blackburn": {
    "full": "Elizabeth Blackburn",
@@ -13296,7 +13296,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Ellen Johnson Sirleaf": {
    "full": "Ellen Johnson-Sirleaf",
-   "sur": "Johnson"
+   "sur": "Johnson-Sirleaf"
   },
   "Emil Fischer": {
    "full": "Hermann Emil Fischer",
@@ -13304,7 +13304,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Emil von Behring": {
    "full": "Emil Adolf von Behring",
-   "sur": "Emil Adolf von Behring"
+   "sur": "Behring"
   },
   "Emilio Segrè": {
    "full": "Emilio Gino Segrè",
@@ -13500,7 +13500,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Françoise Barré-Sinoussi": {
    "full": "Françoise Barré-Sinoussi",
-   "sur": "Barré"
+   "sur": "Barré-Sinoussi"
   },
   "Fred Ramsdell": {
    "full": "Fred Ramsdell",
@@ -13712,7 +13712,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Gerardus 't Hooft": {
    "full": "Gerard 't Hooft",
-   "sur": "Hooft"
+   "sur": "'t Hooft"
   },
   "Gerd Binnig": {
    "full": "Gerd Binnig",
@@ -13748,7 +13748,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Giorgos Seferis": {
    "full": "Giórgos Seféris",
-   "sur": "Giórgos Seféris"
+   "sur": "Seféris"
   },
   "Giosuè Carducci": {
    "full": "Giosuè Carducci",
@@ -13828,7 +13828,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Halldór Laxness": {
    "full": "Halldór Laxness",
-   "sur": "Halldór Laxness"
+   "sur": "Laxness"
   },
   "Hamilton O. Smith": {
    "full": "Hamilton O. Smith",
@@ -13868,7 +13868,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Harald zur Hausen": {
    "full": "Harald zur Hausen",
-   "sur": "Hausen"
+   "sur": "zur Hausen"
   },
   "Harold C. Urey": {
    "full": "Harold Clayton Urey",
@@ -14031,8 +14031,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "Theorell"
   },
   "Igor Y. Tamm": {
-   "full": "Ígor Tam",
-   "sur": "Tam"
+   "full": "Ígor Tamm",
+   "sur": "Tamm"
   },
   "Ilya Mechnikov": {
    "full": "Iliá Méchnikov",
@@ -14063,8 +14063,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "Organismo Internacional de Energía Atómica"
   },
   "International Campaign to Abolish Nuclear Weapons": {
-   "full": "International Campaign to Abolish Nuclear Weapons",
-   "sur": "International Campaign to Abolish Nuclear Weapons"
+   "full": "Campaña Internacional para Abolir las Armas Nucleares",
+   "sur": "Campaña Internacional para Abolir las Armas Nucleares"
   },
   "International Campaign to Ban Landmines": {
    "full": "Campaña Internacional para la Prohibición de las Minas Antipersona",
@@ -14268,7 +14268,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Jean-Marie Gustave Le Clézio": {
    "full": "Jean-Marie Gustave Le Clézio",
-   "sur": "Jean-Marie Gustave Le Clézio"
+   "sur": "Le Clézio"
   },
   "Jean-Marie Lehn": {
    "full": "Jean-Marie Lehn",
@@ -14403,12 +14403,12 @@ window.__NOBEL_NAMES__ = {
    "sur": "Galsworthy"
   },
   "John H. Northrop": {
-   "full": "John Howart Northrop",
+   "full": "John Howard Northrop",
    "sur": "Northrop"
   },
   "John H. Van Vleck": {
    "full": "John Hasbrouck van Vleck",
-   "sur": "Vleck"
+   "sur": "van Vleck"
   },
   "John Hume": {
    "full": "John Hume",
@@ -14480,15 +14480,15 @@ window.__NOBEL_NAMES__ = {
   },
   "Joseph H. Taylor Jr.": {
    "full": "Joseph Hooton Taylor Jr.",
-   "sur": "Jr."
+   "sur": "Taylor"
   },
   "Joseph L. Goldstein": {
    "full": "Joseph Leonard Goldstein",
    "sur": "Goldstein"
   },
   "Joseph Rotblat": {
-   "full": "Józef Rotblat",
-   "sur": "Józef Rotblat"
+   "full": "Joseph Rotblat",
+   "sur": "Rotblat"
   },
   "Joshua D. Angrist": {
    "full": "Joshua Angrist",
@@ -14504,7 +14504,7 @@ window.__NOBEL_NAMES__ = {
   },
   "José Ramos-Horta": {
    "full": "José Ramos-Horta",
-   "sur": "Ramos"
+   "sur": "Ramos-Horta"
   },
   "José Saramago": {
    "full": "José Saramago",
@@ -14552,7 +14552,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Kailash Satyarthi": {
    "full": "Kailash Satyarthi",
-   "sur": "Kailash Satyarthi"
+   "sur": "Satyarthi"
   },
   "Karl Deisseroth": {
    "full": "Karl Deisseroth",
@@ -14728,7 +14728,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Leymah Gbowee": {
    "full": "Leymah Gbowee",
-   "sur": "Leymah Gbowee"
+   "sur": "Gbowee"
   },
   "Linda B. Buck": {
    "full": "Linda Buck",
@@ -14800,7 +14800,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Luis Leloir": {
    "full": "Luis Federico Leloir",
-   "sur": "Luis Federico Leloir"
+   "sur": "Leloir"
   },
   "László Krasznahorkai": {
    "full": "László Krasznahorkai",
@@ -14815,7 +14815,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "Jouhaux"
   },
   "M. Stanley Whittingham": {
-   "full": "M Stanley Whittingham",
+   "full": "M. Stanley Whittingham",
    "sur": "Whittingham"
   },
   "Mairead Corrigan": {
@@ -14864,7 +14864,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Mario Vargas Llosa": {
    "full": "Mario Vargas Llosa",
-   "sur": "Llosa"
+   "sur": "Vargas Llosa"
   },
   "Marshall W. Nirenberg": {
    "full": "Marshall Warren Nirenberg",
@@ -14944,7 +14944,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Max von Laue": {
    "full": "Max von Laue",
-   "sur": "Laue"
+   "sur": "von Laue"
   },
   "May-Britt Moser": {
    "full": "May-Britt Moser",
@@ -15028,11 +15028,11 @@ window.__NOBEL_NAMES__ = {
   },
   "Mo Yan": {
    "full": "Mo Yan",
-   "sur": "Yan"
+   "sur": "Mo"
   },
   "Mohamed ElBaradei": {
    "full": "Mohamed el-Baradei",
-   "sur": "Mohamed el-Baradei"
+   "sur": "el-Baradei"
   },
   "Morten Meldal": {
    "full": "Morten Peter Meldal",
@@ -15060,7 +15060,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Nadia Murad": {
    "full": "Nadia Murad",
-   "sur": "Nadia Murad"
+   "sur": "Murad"
   },
   "Nadine Gordimer": {
    "full": "Nadine Gordimer",
@@ -15156,7 +15156,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Odysseus Elytis": {
    "full": "Odysséas Elýtis",
-   "sur": "Odysséas Elýtis"
+   "sur": "Elýtis"
   },
   "Office of the United Nations High Commissioner for Refugees": {
    "full": "Oficina del Alto Comisionado de las Naciones Unidas para los Refugiados",
@@ -15196,7 +15196,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Oscar Arias Sánchez": {
    "full": "Óscar Rafael de Jesús Arias Sánchez",
-   "sur": "Arias"
+   "sur": "Arias Sánchez"
   },
   "Otto Diels": {
    "full": "Otto Paul Hermann Diels",
@@ -15279,12 +15279,12 @@ window.__NOBEL_NAMES__ = {
    "sur": "Greengard"
   },
   "Paul Henri d'Estournelles de Constant": {
-   "full": "Paul d'Estournelles",
-   "sur": "d'Estournelles"
+   "full": "Paul d'Estournelles de Constant",
+   "sur": "d'Estournelles de Constant"
   },
   "Paul Heyse": {
    "full": "Paul von Heyse",
-   "sur": "Heyse"
+   "sur": "von Heyse"
   },
   "Paul J. Crutzen": {
    "full": "Paul J. Crutzen",
@@ -15392,7 +15392,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Philip Noel-Baker": {
    "full": "Philip J. Noel-Baker",
-   "sur": "Noel"
+   "sur": "Noel-Baker"
   },
   "Philip S. Hench": {
    "full": "Philip Showalter Hench",
@@ -15424,7 +15424,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Pierre-Gilles de Gennes": {
    "full": "Pierre-Gilles de Gennes",
-   "sur": "Gennes"
+   "sur": "de Gennes"
   },
   "Pieter Zeeman": {
    "full": "Pieter Zeeman",
@@ -15567,8 +15567,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "Zsigmondy"
   },
   "Rigoberta Menchú Tum": {
-   "full": "Rigoberta Menchú",
-   "sur": "Menchú"
+   "full": "Rigoberta Menchú Tum",
+   "sur": "Menchú Tum"
   },
   "Rita Levi-Montalcini": {
    "full": "Rita Levi-Montalcini",
@@ -15800,7 +15800,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Santiago Ramón y Cajal": {
    "full": "Santiago Ramón y Cajal",
-   "sur": "Ramón"
+   "sur": "Ramón y Cajal"
   },
   "Satoshi Ōmura": {
    "full": "Satoshi Ōmura",
@@ -15912,7 +15912,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Sir Chandrasekhara Venkata Raman": {
    "full": "Chandrasekhara Raman",
-   "sur": "Chandrasekhara Raman"
+   "sur": "Raman"
   },
   "Sir Charles Sherrington": {
    "full": "Charles Scott Sherrington",
@@ -15943,8 +15943,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "Dale"
   },
   "Sir Howard Florey": {
-   "full": "Howard Walter Flore",
-   "sur": "Flore"
+   "full": "Howard Walter Florey",
+   "sur": "Florey"
   },
   "Sir J. Fraser Stoddart": {
    "full": "Fraser Stoddart",
@@ -16204,7 +16204,7 @@ window.__NOBEL_NAMES__ = {
   },
   "V. S. Naipaul": {
    "full": "V. S. Naipaul",
-   "sur": "V. S. Naipaul"
+   "sur": "Naipaul"
   },
   "Val Fitch": {
    "full": "Val Logsdon Fitch",
@@ -16240,7 +16240,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Vincent du Vigneaud": {
    "full": "Vincent du Vigneaud",
-   "sur": "Vincent du Vigneaud"
+   "sur": "du Vigneaud"
   },
   "Viscount Cecil of Chelwood": {
    "full": "Robert Cecil",
@@ -16416,7 +16416,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Wole Soyinka": {
    "full": "Wole Soyinka",
-   "sur": "Wole Soyinka"
+   "sur": "Soyinka"
   },
   "Wolfgang Ketterle": {
    "full": "Wolfgang Ketterle",
@@ -16459,8 +16459,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "Nambu"
   },
   "Yoshinori Ohsumi": {
-   "full": "Ōsumi Yoshinori",
-   "sur": "Yoshinori"
+   "full": "Yoshinori Ōsumi",
+   "sur": "Ōsumi"
   },
   "Yuan T. Lee": {
    "full": "Yuan T. Lee",
@@ -16530,11 +16530,11 @@ window.__NOBEL_NAMES__ = {
   },
   "Adolf von Baeyer": {
    "full": "Adolf von Baeyer",
-   "sur": "Baeyer"
+   "sur": "von Baeyer"
   },
   "Adolfo Pérez Esquivel": {
    "full": "Adolfo Pérez Esquivel",
-   "sur": "Pérez"
+   "sur": "Pérez Esquivel"
   },
   "Ahmed Zewail": {
    "full": "Ahmed Zewail",
@@ -16578,7 +16578,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Albert Claude": {
    "full": "Albert Claude",
-   "sur": "Clau"
+   "sur": "Claude"
   },
   "Albert Einstein": {
    "full": "Albert Einstein",
@@ -16602,7 +16602,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Albert Szent-Györgyi": {
    "full": "Albert Szent-Györgyi",
-   "sur": "Györgyi"
+   "sur": "Szent-Györgyi"
   },
   "Albrecht Kossel": {
    "full": "Albrecht Kossel",
@@ -16614,7 +16614,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Aleksandr Solzhenitsyn": {
    "full": "Alexandre Soljenitsyne",
-   "sur": "Alexandre Soljenitsyne"
+   "sur": "Soljenitsyne"
   },
   "Aleksey Yekimov": {
    "full": "Alexeï Iekimov",
@@ -16634,7 +16634,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Alfonso García Robles": {
    "full": "Alfonso García Robles",
-   "sur": "García"
+   "sur": "García Robles"
   },
   "Alfred D. Hershey": {
    "full": "Alfred Hershey",
@@ -16762,7 +16762,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Anwar al-Sadat": {
    "full": "Anouar el-Sadate",
-   "sur": "Sadat"
+   "sur": "el-Sadate"
   },
   "Archer J.P. Martin": {
    "full": "Archer John Porter Martin",
@@ -16906,7 +16906,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Bertha von Suttner": {
    "full": "Bertha von Suttner",
-   "sur": "Suttner"
+   "sur": "von Suttner"
   },
   "Bertil Ohlin": {
    "full": "Bertil Ohlin",
@@ -16994,7 +16994,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Carl von Ossietzky": {
    "full": "Carl von Ossietzky",
-   "sur": "Ossietzky"
+   "sur": "von Ossietzky"
   },
   "Carlo Rubbia": {
    "full": "Carlo Rubbia",
@@ -17002,11 +17002,11 @@ window.__NOBEL_NAMES__ = {
   },
   "Carlos Filipe Ximenes Belo": {
    "full": "Carlos Filipe Ximenes Belo",
-   "sur": "Ximenes"
+   "sur": "Ximenes Belo"
   },
   "Carlos Saavedra Lamas": {
    "full": "Carlos Saavedra Lamas",
-   "sur": "Saavedra"
+   "sur": "Saavedra Lamas"
   },
   "Carol W. Greider": {
    "full": "Carol Greider",
@@ -17086,11 +17086,11 @@ window.__NOBEL_NAMES__ = {
   },
   "Christiane Nüsslein-Volhard": {
    "full": "Christiane Nüsslein-Volhard",
-   "sur": "Nüsslein"
+   "sur": "Nüsslein-Volhard"
   },
   "Christopher A. Pissarides": {
    "full": "Christopher Pissarides",
-   "sur": "Christopher Pissarides"
+   "sur": "Pissarides"
   },
   "Christopher A. Sims": {
    "full": "Christopher A. Sims",
@@ -17234,7 +17234,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Denis Mukwege": {
    "full": "Denis Mukwege",
-   "sur": "Denis Mukwege"
+   "sur": "Mukwege"
   },
   "Dennis Gabor": {
    "full": "Dennis Gabor",
@@ -17374,7 +17374,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Egas Moniz": {
    "full": "Egas Moniz",
-   "sur": "Egas"
+   "sur": "Moniz"
   },
   "Ei-ichi Negishi": {
    "full": "Ei-ichi Negishi",
@@ -17414,7 +17414,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Ellen Johnson Sirleaf": {
    "full": "Ellen Johnson Sirleaf",
-   "sur": "Johnson"
+   "sur": "Johnson Sirleaf"
   },
   "Emil Fischer": {
    "full": "Emil Fischer",
@@ -17422,7 +17422,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Emil von Behring": {
    "full": "Emil Adolf von Behring",
-   "sur": "Emil Adolf von Behring"
+   "sur": "von Behring"
   },
   "Emilio Segrè": {
    "full": "Emilio Segrè",
@@ -17509,7 +17509,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "Duflo"
   },
   "Eugene F. Fama": {
-   "full": "Eugène Fama",
+   "full": "Eugene Fama",
    "sur": "Fama"
   },
   "Eugene O'Neill": {
@@ -17618,7 +17618,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Françoise Barré-Sinoussi": {
    "full": "Françoise Barré-Sinoussi",
-   "sur": "Barré"
+   "sur": "Barré-Sinoussi"
   },
   "Fred Ramsdell": {
    "full": "Fred Ramsdell",
@@ -17694,7 +17694,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Gabriel García Márquez": {
    "full": "Gabriel García Márquez",
-   "sur": "García"
+   "sur": "García Márquez"
   },
   "Gabriel Lippmann": {
    "full": "Gabriel Lippmann",
@@ -17706,7 +17706,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Gao Xingjian": {
    "full": "Gao Xingjian",
-   "sur": "Xingjian"
+   "sur": "Gao"
   },
   "Gary Becker": {
    "full": "Gary S. Becker",
@@ -17806,7 +17806,7 @@ window.__NOBEL_NAMES__ = {
   },
   "George de Hevesy": {
    "full": "George de Hevesy",
-   "sur": "Hevesy"
+   "sur": "de Hevesy"
   },
   "Georges Charpak": {
    "full": "Georges Charpak",
@@ -17830,7 +17830,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Gerardus 't Hooft": {
    "full": "Gerard 't Hooft",
-   "sur": "Hooft"
+   "sur": "'t Hooft"
   },
   "Gerd Binnig": {
    "full": "Gerd Binnig",
@@ -17866,7 +17866,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Giorgos Seferis": {
    "full": "Georges Séféris",
-   "sur": "Georges Séféris"
+   "sur": "Séféris"
   },
   "Giosuè Carducci": {
    "full": "Giosuè Carducci",
@@ -17946,7 +17946,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Halldór Laxness": {
    "full": "Halldór Laxness",
-   "sur": "Halldór Laxness"
+   "sur": "Laxness"
   },
   "Hamilton O. Smith": {
    "full": "Hamilton Smith",
@@ -17986,7 +17986,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Harald zur Hausen": {
    "full": "Harald zur Hausen",
-   "sur": "Hausen"
+   "sur": "zur Hausen"
   },
   "Harold C. Urey": {
    "full": "Harold Clayton Urey",
@@ -18385,8 +18385,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "Tirole"
   },
   "Jean-Marie Gustave Le Clézio": {
-   "full": "Une lettre de J. M. G. Le Clézio",
-   "sur": "Une lettre de J. M. G. Le Clézio"
+   "full": "Jean-Marie Gustave Le Clézio",
+   "sur": "Le Clézio"
   },
   "Jean-Marie Lehn": {
    "full": "Jean-Marie Lehn",
@@ -18526,7 +18526,7 @@ window.__NOBEL_NAMES__ = {
   },
   "John H. Van Vleck": {
    "full": "John Hasbrouck van Vleck",
-   "sur": "Vleck"
+   "sur": "van Vleck"
   },
   "John Hume": {
    "full": "John Hume",
@@ -18606,7 +18606,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Joseph Rotblat": {
    "full": "Józef Rotblat",
-   "sur": "Józef Rotblat"
+   "sur": "Rotblat"
   },
   "Joshua D. Angrist": {
    "full": "Joshua Angrist",
@@ -18622,7 +18622,7 @@ window.__NOBEL_NAMES__ = {
   },
   "José Ramos-Horta": {
    "full": "José Ramos-Horta",
-   "sur": "Ramos"
+   "sur": "Ramos-Horta"
   },
   "José Saramago": {
    "full": "José Saramago",
@@ -18670,7 +18670,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Kailash Satyarthi": {
    "full": "Kailash Satyarthi",
-   "sur": "Kailash Satyarthi"
+   "sur": "Satyarthi"
   },
   "Karl Deisseroth": {
    "full": "Karl Deisseroth",
@@ -18845,8 +18845,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "Landau"
   },
   "Leymah Gbowee": {
-   "full": "Leymah Roberta Goblee",
-   "sur": "Leymah Roberta Goblee"
+   "full": "Leymah Gbowee",
+   "sur": "Gbowee"
   },
   "Linda B. Buck": {
    "full": "Linda B. Buck",
@@ -18918,7 +18918,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Luis Leloir": {
    "full": "Luis Federico Leloir",
-   "sur": "Luis Federico Leloir"
+   "sur": "Leloir"
   },
   "László Krasznahorkai": {
    "full": "László Krasznahorkai",
@@ -18982,7 +18982,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Mario Vargas Llosa": {
    "full": "Mario Vargas Llosa",
-   "sur": "Llosa"
+   "sur": "Vargas Llosa"
   },
   "Marshall W. Nirenberg": {
    "full": "Marshall Warren Nirenberg",
@@ -19062,7 +19062,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Max von Laue": {
    "full": "Max von Laue",
-   "sur": "Laue"
+   "sur": "von Laue"
   },
   "May-Britt Moser": {
    "full": "May-Britt Moser",
@@ -19146,11 +19146,11 @@ window.__NOBEL_NAMES__ = {
   },
   "Mo Yan": {
    "full": "Mo Yan",
-   "sur": "Yan"
+   "sur": "Mo"
   },
   "Mohamed ElBaradei": {
    "full": "Mohamed El Baradei",
-   "sur": "Mohamed El Baradei"
+   "sur": "El Baradei"
   },
   "Morten Meldal": {
    "full": "Morten Meldal",
@@ -19178,7 +19178,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Nadia Murad": {
    "full": "Nadia Murad",
-   "sur": "Nadia Murad"
+   "sur": "Murad"
   },
   "Nadine Gordimer": {
    "full": "Nadine Gordimer",
@@ -19274,7 +19274,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Odysseus Elytis": {
    "full": "Odysséas Elýtis",
-   "sur": "Odysséas Elýtis"
+   "sur": "Elýtis"
   },
   "Office of the United Nations High Commissioner for Refugees": {
    "full": "Haut Commissariat des Nations unies pour les réfugiés",
@@ -19398,11 +19398,11 @@ window.__NOBEL_NAMES__ = {
   },
   "Paul Henri d'Estournelles de Constant": {
    "full": "Paul Henri Balluet d'Estournelles de Constant",
-   "sur": "Balluet"
+   "sur": "d'Estournelles de Constant"
   },
   "Paul Heyse": {
    "full": "Paul Johann Ludwig von Heyse",
-   "sur": "Heyse"
+   "sur": "von Heyse"
   },
   "Paul J. Crutzen": {
    "full": "Paul Josef Crutzen",
@@ -19510,7 +19510,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Philip Noel-Baker": {
    "full": "Philip J. Noel-Baker",
-   "sur": "Noel"
+   "sur": "Noel-Baker"
   },
   "Philip S. Hench": {
    "full": "Philip Showalter Hench",
@@ -19542,7 +19542,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Pierre-Gilles de Gennes": {
    "full": "Pierre-Gilles de Gennes",
-   "sur": "Gennes"
+   "sur": "de Gennes"
   },
   "Pieter Zeeman": {
    "full": "Pieter Zeeman",
@@ -19918,7 +19918,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Santiago Ramón y Cajal": {
    "full": "Santiago Ramón y Cajal",
-   "sur": "Ramón"
+   "sur": "Ramón y Cajal"
   },
   "Satoshi Ōmura": {
    "full": "Satoshi Ōmura",
@@ -20013,7 +20013,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "Lewis"
   },
   "Sir Alexander Fleming": {
-   "full": "Alexandre Fleming",
+   "full": "Alexander Fleming",
    "sur": "Fleming"
   },
   "Sir Arthur Lewis": {
@@ -20030,7 +20030,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Sir Chandrasekhara Venkata Raman": {
    "full": "Chandrashekhara Venkata Râman",
-   "sur": "Chandrashekhara Venkata Râman"
+   "sur": "Râman"
   },
   "Sir Charles Sherrington": {
    "full": "Charles Scott Sherrington",
@@ -20049,7 +20049,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "Hopkins"
   },
   "Sir Gregory P. Winter": {
-   "full": "Greg Winter",
+   "full": "Gregory Winter",
    "sur": "Winter"
   },
   "Sir Harold Kroto": {
@@ -20322,7 +20322,7 @@ window.__NOBEL_NAMES__ = {
   },
   "V. S. Naipaul": {
    "full": "V. S. Naipaul",
-   "sur": "V. S. Naipaul"
+   "sur": "Naipaul"
   },
   "Val Fitch": {
    "full": "Val Logsdon Fitch",
@@ -20358,7 +20358,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Vincent du Vigneaud": {
    "full": "Vincent du Vigneaud",
-   "sur": "Vincent du Vigneaud"
+   "sur": "du Vigneaud"
   },
   "Viscount Cecil of Chelwood": {
    "full": "Robert Cecil",
@@ -20534,7 +20534,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Wole Soyinka": {
    "full": "Wole Soyinka",
-   "sur": "Wole Soyinka"
+   "sur": "Soyinka"
   },
   "Wolfgang Ketterle": {
    "full": "Wolfgang Ketterle",
@@ -20648,11 +20648,11 @@ window.__NOBEL_NAMES__ = {
   },
   "Adolf von Baeyer": {
    "full": "Adolf von Baeyer",
-   "sur": "Baeyer"
+   "sur": "von Baeyer"
   },
   "Adolfo Pérez Esquivel": {
    "full": "Adolfo Pérez Esquivel",
-   "sur": "Pérez"
+   "sur": "Pérez Esquivel"
   },
   "Ahmed Zewail": {
    "full": "Ahmed Zewail",
@@ -20696,7 +20696,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Albert Claude": {
    "full": "Albert Claude",
-   "sur": "Clau"
+   "sur": "Claude"
   },
   "Albert Einstein": {
    "full": "Albert Einstein",
@@ -20720,7 +20720,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Albert Szent-Györgyi": {
    "full": "Albert Szent-Györgyi",
-   "sur": "Györgyi"
+   "sur": "Szent-Györgyi"
   },
   "Albrecht Kossel": {
    "full": "Albrecht Kossel",
@@ -20732,7 +20732,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Aleksandr Solzhenitsyn": {
    "full": "Alexander Issajewitsch Solschenizyn",
-   "sur": "Alexander Issajewitsch Solschenizyn"
+   "sur": "Solschenizyn"
   },
   "Aleksey Yekimov": {
    "full": "Alexei Iwanowitsch Jekimow",
@@ -20752,7 +20752,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Alfonso García Robles": {
    "full": "Alfonso García Robles",
-   "sur": "García"
+   "sur": "García Robles"
   },
   "Alfred D. Hershey": {
    "full": "Alfred Day Hershey",
@@ -21024,7 +21024,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Bertha von Suttner": {
    "full": "Bertha von Suttner",
-   "sur": "Suttner"
+   "sur": "von Suttner"
   },
   "Bertil Ohlin": {
    "full": "Bertil Ohlin",
@@ -21112,7 +21112,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Carl von Ossietzky": {
    "full": "Carl von Ossietzky",
-   "sur": "Ossietzky"
+   "sur": "von Ossietzky"
   },
   "Carlo Rubbia": {
    "full": "Carlo Rubbia",
@@ -21120,11 +21120,11 @@ window.__NOBEL_NAMES__ = {
   },
   "Carlos Filipe Ximenes Belo": {
    "full": "Carlos Filipe Ximenes Belo",
-   "sur": "Ximenes"
+   "sur": "Belo"
   },
   "Carlos Saavedra Lamas": {
    "full": "Carlos Saavedra Lamas",
-   "sur": "Saavedra"
+   "sur": "Saavedra Lamas"
   },
   "Carol W. Greider": {
    "full": "Carol W. Greider",
@@ -21152,7 +21152,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Charles G. Dawes": {
    "full": "Charles Gates Dawes",
-   "sur": "Gates"
+   "sur": "Dawes"
   },
   "Charles Glover Barkla": {
    "full": "Charles Glover Barkla",
@@ -21204,11 +21204,11 @@ window.__NOBEL_NAMES__ = {
   },
   "Christiane Nüsslein-Volhard": {
    "full": "Christiane Nüsslein-Volhard",
-   "sur": "Nüsslein"
+   "sur": "Nüsslein-Volhard"
   },
   "Christopher A. Pissarides": {
    "full": "Christopher Pissarides",
-   "sur": "Christopher Pissarides"
+   "sur": "Pissarides"
   },
   "Christopher A. Sims": {
    "full": "Christopher Sims",
@@ -21352,7 +21352,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Denis Mukwege": {
    "full": "Denis Mukwege",
-   "sur": "Denis Mukwege"
+   "sur": "Mukwege"
   },
   "Dennis Gabor": {
    "full": "Dennis Gábor",
@@ -21439,7 +21439,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "Sutherland"
   },
   "Edgar Adrian": {
-   "full": "Edgar Adrian, 1. Baron Adrian",
+   "full": "Edgar Adrian",
    "sur": "Adrian"
   },
   "Edmond H. Fischer": {
@@ -21492,7 +21492,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Egas Moniz": {
    "full": "António Egas Moniz",
-   "sur": "Egas"
+   "sur": "Moniz"
   },
   "Ei-ichi Negishi": {
    "full": "Ei-ichi Negishi",
@@ -21532,7 +21532,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Ellen Johnson Sirleaf": {
    "full": "Ellen Johnson Sirleaf",
-   "sur": "Johnson"
+   "sur": "Sirleaf"
   },
   "Emil Fischer": {
    "full": "Emil Fischer",
@@ -21540,7 +21540,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Emil von Behring": {
    "full": "Emil von Behring",
-   "sur": "Emil von Behring"
+   "sur": "von Behring"
   },
   "Emilio Segrè": {
    "full": "Emilio Segrè",
@@ -21736,7 +21736,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Françoise Barré-Sinoussi": {
    "full": "Françoise Barré-Sinoussi",
-   "sur": "Barré"
+   "sur": "Barré-Sinoussi"
   },
   "Fred Ramsdell": {
    "full": "Fred Ramsdell",
@@ -21775,8 +21775,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "Bergius"
   },
   "Friedrich von Hayek": {
-   "full": "Friedrich August Hayek",
-   "sur": "Hayek"
+   "full": "Friedrich August von Hayek",
+   "sur": "von Hayek"
   },
   "Friends Service Council": {
    "full": "Quaker Peace and Social Witness",
@@ -21812,7 +21812,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Gabriel García Márquez": {
    "full": "Gabriel García Márquez",
-   "sur": "García"
+   "sur": "García Márquez"
   },
   "Gabriel Lippmann": {
    "full": "Gabriel Lippmann",
@@ -21924,7 +21924,7 @@ window.__NOBEL_NAMES__ = {
   },
   "George de Hevesy": {
    "full": "George de Hevesy",
-   "sur": "Hevesy"
+   "sur": "de Hevesy"
   },
   "Georges Charpak": {
    "full": "Georges Charpak",
@@ -21948,7 +21948,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Gerardus 't Hooft": {
    "full": "Gerard 't Hooft",
-   "sur": "Hooft"
+   "sur": "'t Hooft"
   },
   "Gerd Binnig": {
    "full": "Gerd Binnig",
@@ -21984,7 +21984,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Giorgos Seferis": {
    "full": "Giorgos Seferis",
-   "sur": "Giorgos Seferis"
+   "sur": "Seferis"
   },
   "Giosuè Carducci": {
    "full": "Giosuè Carducci",
@@ -22064,7 +22064,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Halldór Laxness": {
    "full": "Halldór Laxness",
-   "sur": "Halldór Laxness"
+   "sur": "Laxness"
   },
   "Hamilton O. Smith": {
    "full": "Hamilton Othanel Smith",
@@ -22104,7 +22104,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Harald zur Hausen": {
    "full": "Harald zur Hausen",
-   "sur": "Hausen"
+   "sur": "zur Hausen"
   },
   "Harold C. Urey": {
    "full": "Harold C. Urey",
@@ -22243,8 +22243,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "Shirakawa"
   },
   "Hideki Yukawa": {
-   "full": "Yukawa Hideki",
-   "sur": "Hideki"
+   "full": "Hideki Yukawa",
+   "sur": "Yukawa"
   },
   "Hiroshi Amano": {
    "full": "Hiroshi Amano",
@@ -22504,7 +22504,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Jean-Marie Gustave Le Clézio": {
    "full": "Jean-Marie Gustave Le Clézio",
-   "sur": "Jean-Marie Gustave Le Clézio"
+   "sur": "Le Clézio"
   },
   "Jean-Marie Lehn": {
    "full": "Jean-Marie Lehn",
@@ -22644,7 +22644,7 @@ window.__NOBEL_NAMES__ = {
   },
   "John H. Van Vleck": {
    "full": "John Hasbrouck van Vleck",
-   "sur": "Vleck"
+   "sur": "van Vleck"
   },
   "John Hume": {
    "full": "John Hume",
@@ -22724,7 +22724,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Joseph Rotblat": {
    "full": "Józef Rotblat",
-   "sur": "Józef Rotblat"
+   "sur": "Rotblat"
   },
   "Joshua D. Angrist": {
    "full": "Joshua Angrist",
@@ -22740,7 +22740,7 @@ window.__NOBEL_NAMES__ = {
   },
   "José Ramos-Horta": {
    "full": "José Ramos-Horta",
-   "sur": "Ramos"
+   "sur": "Ramos-Horta"
   },
   "José Saramago": {
    "full": "José Saramago",
@@ -22788,7 +22788,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Kailash Satyarthi": {
    "full": "Kailash Satyarthi",
-   "sur": "Kailash Satyarthi"
+   "sur": "Satyarthi"
   },
   "Karl Deisseroth": {
    "full": "Karl Deisseroth",
@@ -22827,8 +22827,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "Hartline"
   },
   "Kenichi Fukui": {
-   "full": "Fukui Ken’ichi",
-   "sur": "Ken’ichi"
+   "full": "Kenichi Fukui",
+   "sur": "Fukui"
   },
   "Kenneth G. Wilson": {
    "full": "Kenneth Wilson",
@@ -22964,7 +22964,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Leymah Gbowee": {
    "full": "Leymah Gbowee",
-   "sur": "Leymah Gbowee"
+   "sur": "Gbowee"
   },
   "Linda B. Buck": {
    "full": "Linda B. Buck",
@@ -23036,7 +23036,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Luis Leloir": {
    "full": "Luis Federico Leloir",
-   "sur": "Luis Federico Leloir"
+   "sur": "Leloir"
   },
   "László Krasznahorkai": {
    "full": "László Krasznahorkai",
@@ -23056,7 +23056,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Mairead Corrigan": {
    "full": "Mairead Corrigan-Maguire",
-   "sur": "Maguire"
+   "sur": "Corrigan-Maguire"
   },
   "Makoto Kobayashi": {
    "full": "Makoto Kobayashi",
@@ -23180,7 +23180,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Max von Laue": {
    "full": "Max von Laue",
-   "sur": "Laue"
+   "sur": "von Laue"
   },
   "May-Britt Moser": {
    "full": "May-Britt Moser",
@@ -23264,11 +23264,11 @@ window.__NOBEL_NAMES__ = {
   },
   "Mo Yan": {
    "full": "Mo Yan",
-   "sur": "Yan"
+   "sur": "Mo"
   },
   "Mohamed ElBaradei": {
    "full": "Mohammed el-Baradei",
-   "sur": "Mohammed el-Baradei"
+   "sur": "el-Baradei"
   },
   "Morten Meldal": {
    "full": "Morten P. Meldal",
@@ -23296,7 +23296,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Nadia Murad": {
    "full": "Nadia Murad",
-   "sur": "Nadia Murad"
+   "sur": "Murad"
   },
   "Nadine Gordimer": {
    "full": "Nadine Gordimer",
@@ -23392,7 +23392,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Odysseus Elytis": {
    "full": "Odysseas Elytis",
-   "sur": "Odysseas Elytis"
+   "sur": "Elytis"
   },
   "Office of the United Nations High Commissioner for Refugees": {
    "full": "Hoher Flüchtlingskommissar der Vereinten Nationen",
@@ -23516,7 +23516,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Paul Henri d'Estournelles de Constant": {
    "full": "Paul Henri d’Estournelles de Constant",
-   "sur": "Constant"
+   "sur": "d’Estournelles de Constant"
   },
   "Paul Heyse": {
    "full": "Paul Heyse",
@@ -23628,7 +23628,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Philip Noel-Baker": {
    "full": "Philip Noel-Baker",
-   "sur": "Noel"
+   "sur": "Noel-Baker"
   },
   "Philip S. Hench": {
    "full": "Philip Showalter Hench",
@@ -23660,7 +23660,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Pierre-Gilles de Gennes": {
    "full": "Pierre-Gilles de Gennes",
-   "sur": "Gennes"
+   "sur": "de Gennes"
   },
   "Pieter Zeeman": {
    "full": "Pieter Zeeman",
@@ -24036,7 +24036,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Santiago Ramón y Cajal": {
    "full": "Santiago Ramón y Cajal",
-   "sur": "Ramón"
+   "sur": "Ramón y Cajal"
   },
   "Satoshi Ōmura": {
    "full": "Satoshi Ōmura",
@@ -24148,7 +24148,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Sir Chandrasekhara Venkata Raman": {
    "full": "C. V. Raman",
-   "sur": "C. V. Raman"
+   "sur": "Raman"
   },
   "Sir Charles Sherrington": {
    "full": "Charles Scott Sherrington",
@@ -24271,8 +24271,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "Kitagawa"
   },
   "Susumu Tonegawa": {
-   "full": "Tonegawa Susumu",
-   "sur": "Susumu"
+   "full": "Susumu Tonegawa",
+   "sur": "Tonegawa"
   },
   "Svante Arrhenius": {
    "full": "Svante Arrhenius",
@@ -24440,7 +24440,7 @@ window.__NOBEL_NAMES__ = {
   },
   "V. S. Naipaul": {
    "full": "V. S. Naipaul",
-   "sur": "V. S. Naipaul"
+   "sur": "Naipaul"
   },
   "Val Fitch": {
    "full": "Val Fitch",
@@ -24476,7 +24476,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Vincent du Vigneaud": {
    "full": "Vincent du Vigneaud",
-   "sur": "Vincent du Vigneaud"
+   "sur": "du Vigneaud"
   },
   "Viscount Cecil of Chelwood": {
    "full": "Robert Cecil, 1. Viscount Cecil of Chelwood",
@@ -24652,7 +24652,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Wole Soyinka": {
    "full": "Wole Soyinka",
-   "sur": "Wole Soyinka"
+   "sur": "Soyinka"
   },
   "Wolfgang Ketterle": {
    "full": "Wolfgang Ketterle",
@@ -24683,8 +24683,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "Arafat"
   },
   "Yasunari Kawabata": {
-   "full": "Kawabata Yasunari",
-   "sur": "Yasunari"
+   "full": "Yasunari Kawabata",
+   "sur": "Kawabata"
   },
   "Yitzhak Rabin": {
    "full": "Jitzchak Rabin",
@@ -24770,7 +24770,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Adolfo Pérez Esquivel": {
    "full": "Adolfo Pérez Esquivel",
-   "sur": "Pérez"
+   "sur": "Pérez Esquivel"
   },
   "Ahmed Zewail": {
    "full": "Ahmed Zewail",
@@ -24814,7 +24814,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Albert Claude": {
    "full": "Albert Claude",
-   "sur": "Clau"
+   "sur": "Claude"
   },
   "Albert Einstein": {
    "full": "Albert Einstein",
@@ -24838,7 +24838,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Albert Szent-Györgyi": {
    "full": "Albert Szent-Györgyi",
-   "sur": "Györgyi"
+   "sur": "Szent-Györgyi"
   },
   "Albrecht Kossel": {
    "full": "Albrecht Kossel",
@@ -24849,8 +24849,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "Prokhorov"
   },
   "Aleksandr Solzhenitsyn": {
-   "full": "Alexander Soljenítsin",
-   "sur": "Alexander Soljenítsin"
+   "full": "Aleksandr Soljenítsin",
+   "sur": "Soljenítsin"
   },
   "Aleksey Yekimov": {
    "full": "Alexei Ekimov",
@@ -24870,7 +24870,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Alfonso García Robles": {
    "full": "Alfonso García Robles",
-   "sur": "García"
+   "sur": "García Robles"
   },
   "Alfred D. Hershey": {
    "full": "Alfred Hershey",
@@ -25238,11 +25238,11 @@ window.__NOBEL_NAMES__ = {
   },
   "Carlos Filipe Ximenes Belo": {
    "full": "Carlos Filipe Ximenes Belo",
-   "sur": "Ximenes"
+   "sur": "Ximenes Belo"
   },
   "Carlos Saavedra Lamas": {
    "full": "Carlos Saavedra Lamas",
-   "sur": "Saavedra"
+   "sur": "Saavedra Lamas"
   },
   "Carol W. Greider": {
    "full": "Carol Greider",
@@ -25270,7 +25270,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Charles G. Dawes": {
    "full": "Charles Gates Dawes",
-   "sur": "Gates"
+   "sur": "Dawes"
   },
   "Charles Glover Barkla": {
    "full": "Charles Glover Barkla",
@@ -25326,7 +25326,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Christopher A. Pissarides": {
    "full": "Christopher Pissarides",
-   "sur": "Christopher Pissarides"
+   "sur": "Pissarides"
   },
   "Christopher A. Sims": {
    "full": "Christopher Sims",
@@ -25470,7 +25470,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Denis Mukwege": {
    "full": "Denis Mukwege",
-   "sur": "Denis Mukwege"
+   "sur": "Mukwege"
   },
   "Dennis Gabor": {
    "full": "Dennis Gabor",
@@ -25610,7 +25610,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Egas Moniz": {
    "full": "António Egas Moniz",
-   "sur": "Egas"
+   "sur": "Moniz"
   },
   "Ei-ichi Negishi": {
    "full": "Ei-ichi Negishi",
@@ -25650,7 +25650,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Ellen Johnson Sirleaf": {
    "full": "Ellen Johnson Sirleaf",
-   "sur": "Johnson"
+   "sur": "Johnson Sirleaf"
   },
   "Emil Fischer": {
    "full": "Hermann Emil Fischer",
@@ -25658,7 +25658,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Emil von Behring": {
    "full": "Emil Adolf von Behring",
-   "sur": "Emil Adolf von Behring"
+   "sur": "Behring"
   },
   "Emilio Segrè": {
    "full": "Emilio Gino Segrè",
@@ -25854,7 +25854,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Françoise Barré-Sinoussi": {
    "full": "Françoise Barré-Sinoussi",
-   "sur": "Barré"
+   "sur": "Barré-Sinoussi"
   },
   "Fred Ramsdell": {
    "full": "Fred Ramsdell",
@@ -25930,7 +25930,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Gabriel García Márquez": {
    "full": "Gabriel García Márquez",
-   "sur": "García"
+   "sur": "García Márquez"
   },
   "Gabriel Lippmann": {
    "full": "Gabriel Lippmann",
@@ -26066,7 +26066,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Gerardus 't Hooft": {
    "full": "Gerardus 't Hooft",
-   "sur": "Hooft"
+   "sur": "'t Hooft"
   },
   "Gerd Binnig": {
    "full": "Gerd Binnig",
@@ -26102,7 +26102,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Giorgos Seferis": {
    "full": "Giórgos Seféris",
-   "sur": "Giórgos Seféris"
+   "sur": "Seféris"
   },
   "Giosuè Carducci": {
    "full": "Giosuè Carducci",
@@ -26113,7 +26113,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "Natta"
   },
   "Glenn T. Seaborg": {
-   "full": "Glenno Theodoro Seaborgo",
+   "full": "Glenn Theodore Seaborg",
    "sur": "Seaborg"
   },
   "Godfrey N. Hounsfield": {
@@ -26173,7 +26173,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "Politzer"
   },
   "H. Gobind Khorana": {
-   "full": "Har Khorana",
+   "full": "Har Gobind Khorana",
    "sur": "Khorana"
   },
   "H. Robert Horvitz": {
@@ -26182,7 +26182,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Halldór Laxness": {
    "full": "Halldór Laxness",
-   "sur": "Halldór Laxness"
+   "sur": "Laxness"
   },
   "Hamilton O. Smith": {
    "full": "Hamilton Smith",
@@ -26222,7 +26222,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Harald zur Hausen": {
    "full": "Harald zur Hausen",
-   "sur": "Hausen"
+   "sur": "zur Hausen"
   },
   "Harold C. Urey": {
    "full": "Harold Clayton Urey",
@@ -26522,7 +26522,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Jacobus H. van 't Hoff": {
    "full": "Jacobus Henricus van't Hoff",
-   "sur": "Hoff"
+   "sur": "van 't Hoff"
   },
   "Jacques Dubochet": {
    "full": "Jacques Dubochet",
@@ -26622,7 +26622,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Jean-Marie Gustave Le Clézio": {
    "full": "Jean-Marie Gustave Le Clézio",
-   "sur": "Jean-Marie Gustave Le Clézio"
+   "sur": "Le Clézio"
   },
   "Jean-Marie Lehn": {
    "full": "Jean-Marie Lehn",
@@ -26762,7 +26762,7 @@ window.__NOBEL_NAMES__ = {
   },
   "John H. Van Vleck": {
    "full": "John Hasbrouck Van Vleck",
-   "sur": "Vleck"
+   "sur": "Van Vleck"
   },
   "John Hume": {
    "full": "John Hume",
@@ -26842,7 +26842,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Joseph Rotblat": {
    "full": "Józef Rotblat",
-   "sur": "Józef Rotblat"
+   "sur": "Rotblat"
   },
   "Joshua D. Angrist": {
    "full": "Joshua Angrist",
@@ -26858,7 +26858,7 @@ window.__NOBEL_NAMES__ = {
   },
   "José Ramos-Horta": {
    "full": "José Ramos-Horta",
-   "sur": "Ramos"
+   "sur": "Ramos-Horta"
   },
   "José Saramago": {
    "full": "José Saramago",
@@ -26889,8 +26889,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "Axelrod"
   },
   "Julius Wagner-Jauregg": {
-   "full": "Julius Wagner von Jauregg",
-   "sur": "Jauregg"
+   "full": "Julius Wagner-Jauregg",
+   "sur": "Wagner-Jauregg"
   },
   "K. Alex Müller": {
    "full": "K. Alex Müller",
@@ -26906,7 +26906,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Kailash Satyarthi": {
    "full": "Kailash Satyarthi",
-   "sur": "Kailash Satyarthi"
+   "sur": "Satyarthi"
   },
   "Karl Deisseroth": {
    "full": "Karl Deisseroth",
@@ -27082,7 +27082,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Leymah Gbowee": {
    "full": "Leymah Gbowee",
-   "sur": "Leymah Gbowee"
+   "sur": "Gbowee"
   },
   "Linda B. Buck": {
    "full": "Linda Buck",
@@ -27154,7 +27154,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Luis Leloir": {
    "full": "Luis Federico Leloir",
-   "sur": "Luis Federico Leloir"
+   "sur": "Leloir"
   },
   "László Krasznahorkai": {
    "full": "László Krasznahorkai",
@@ -27218,7 +27218,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Mario Vargas Llosa": {
    "full": "Mario Vargas Llosa",
-   "sur": "Llosa"
+   "sur": "Vargas Llosa"
   },
   "Marshall W. Nirenberg": {
    "full": "Marshall Nirenberg",
@@ -27298,7 +27298,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Max von Laue": {
    "full": "Max von Laue",
-   "sur": "Laue"
+   "sur": "von Laue"
   },
   "May-Britt Moser": {
    "full": "May-Britt Moser",
@@ -27382,11 +27382,11 @@ window.__NOBEL_NAMES__ = {
   },
   "Mo Yan": {
    "full": "Mo Yan",
-   "sur": "Yan"
+   "sur": "Mo"
   },
   "Mohamed ElBaradei": {
    "full": "Mohamed ElBaradei",
-   "sur": "Mohamed ElBaradei"
+   "sur": "ElBaradei"
   },
   "Morten Meldal": {
    "full": "Morten Meldal",
@@ -27394,7 +27394,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Mother Teresa": {
    "full": "Madre Teresa de Calcutá",
-   "sur": "Madre Teresa de Calcutá"
+   "sur": "Teresa de Calcutá"
   },
   "Moungi Bawendi": {
    "full": "Moungi Bawendi",
@@ -27414,7 +27414,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Nadia Murad": {
    "full": "Nadia Murad",
-   "sur": "Nadia Murad"
+   "sur": "Murad"
   },
   "Nadine Gordimer": {
    "full": "Nadine Gordimer",
@@ -27510,7 +27510,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Odysseus Elytis": {
    "full": "Odysséas Elýtis",
-   "sur": "Odysséas Elýtis"
+   "sur": "Elýtis"
   },
   "Office of the United Nations High Commissioner for Refugees": {
    "full": "Alto Comissariado das Nações Unidas para os Refugiados",
@@ -27634,7 +27634,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Paul Henri d'Estournelles de Constant": {
    "full": "Estournelles de Constant",
-   "sur": "Constant"
+   "sur": "Estournelles de Constant"
   },
   "Paul Heyse": {
    "full": "Paul Johann Ludwig von Heyse",
@@ -27746,7 +27746,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Philip Noel-Baker": {
    "full": "Philip Noel-Baker",
-   "sur": "Noel"
+   "sur": "Noel-Baker"
   },
   "Philip S. Hench": {
    "full": "Philip Showalter Hench",
@@ -27778,7 +27778,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Pierre-Gilles de Gennes": {
    "full": "Pierre-Gilles de Gennes",
-   "sur": "Gennes"
+   "sur": "de Gennes"
   },
   "Pieter Zeeman": {
    "full": "Pieter Zeeman",
@@ -28154,7 +28154,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Santiago Ramón y Cajal": {
    "full": "Santiago Ramón y Cajal",
-   "sur": "Ramón"
+   "sur": "Ramón y Cajal"
   },
   "Satoshi Ōmura": {
    "full": "Satoshi Ōmura",
@@ -28266,7 +28266,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Sir Chandrasekhara Venkata Raman": {
    "full": "Chandrasekhara Venkata Raman",
-   "sur": "Chandrasekhara Venkata Raman"
+   "sur": "Raman"
   },
   "Sir Charles Sherrington": {
    "full": "Charles Scott Sherrington",
@@ -28558,7 +28558,7 @@ window.__NOBEL_NAMES__ = {
   },
   "V. S. Naipaul": {
    "full": "Vidiadhar Naipaul",
-   "sur": "Vidiadhar Naipaul"
+   "sur": "Naipaul"
   },
   "Val Fitch": {
    "full": "Val Logsdon Fitch",
@@ -28594,7 +28594,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Vincent du Vigneaud": {
    "full": "Vincent du Vigneaud",
-   "sur": "Vincent du Vigneaud"
+   "sur": "du Vigneaud"
   },
   "Viscount Cecil of Chelwood": {
    "full": "Robert Cecil",
@@ -28770,7 +28770,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Wole Soyinka": {
    "full": "Wole Soyinka",
-   "sur": "Wole Soyinka"
+   "sur": "Soyinka"
   },
   "Wolfgang Ketterle": {
    "full": "Wolfgang Ketterle",
@@ -28813,8 +28813,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "Nambu"
   },
   "Yoshinori Ohsumi": {
-   "full": "Ōsumi Yoshinori",
-   "sur": "Yoshinori"
+   "full": "Yoshinori Ōsumi",
+   "sur": "Ōsumi"
   },
   "Yuan T. Lee": {
    "full": "Yuan Lee",
@@ -28884,11 +28884,11 @@ window.__NOBEL_NAMES__ = {
   },
   "Adolf von Baeyer": {
    "full": "Adolf von Baeyer",
-   "sur": "Baeyer"
+   "sur": "von Baeyer"
   },
   "Adolfo Pérez Esquivel": {
    "full": "Adolfo Pérez Esquivel",
-   "sur": "Pérez"
+   "sur": "Pérez Esquivel"
   },
   "Ahmed Zewail": {
    "full": "Ahmed Zewail",
@@ -28932,7 +28932,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Albert Claude": {
    "full": "Albert Claude",
-   "sur": "Clau"
+   "sur": "Claude"
   },
   "Albert Einstein": {
    "full": "Albert Einstein",
@@ -28956,7 +28956,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Albert Szent-Györgyi": {
    "full": "Albert Szent-Györgyi",
-   "sur": "Györgyi"
+   "sur": "Szent-Györgyi"
   },
   "Albrecht Kossel": {
    "full": "Albrecht Kossel",
@@ -28968,7 +28968,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Aleksandr Solzhenitsyn": {
    "full": "Aleksandr Isaevič Solženicyn",
-   "sur": "Aleksandr Isaevič Solženicyn"
+   "sur": "Solženicyn"
   },
   "Aleksey Yekimov": {
    "full": "Aleksej Ekimov",
@@ -28988,7 +28988,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Alfonso García Robles": {
    "full": "Alfonso García Robles",
-   "sur": "García"
+   "sur": "García Robles"
   },
   "Alfred D. Hershey": {
    "full": "Alfred Hershey",
@@ -29199,8 +29199,8 @@ window.__NOBEL_NAMES__ = {
    "sur": "Hershko"
   },
   "Aziz Sancar": {
-   "full": "Aziz Sançar",
-   "sur": "Sançar"
+   "full": "Aziz Sancar",
+   "sur": "Sancar"
   },
   "Barack H. Obama": {
    "full": "Barack Obama",
@@ -29260,7 +29260,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Bertha von Suttner": {
    "full": "Bertha von Suttner",
-   "sur": "Suttner"
+   "sur": "von Suttner"
   },
   "Bertil Ohlin": {
    "full": "Bertil Ohlin",
@@ -29348,7 +29348,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Carl von Ossietzky": {
    "full": "Carl von Ossietzky",
-   "sur": "Ossietzky"
+   "sur": "von Ossietzky"
   },
   "Carlo Rubbia": {
    "full": "Carlo Rubbia",
@@ -29356,11 +29356,11 @@ window.__NOBEL_NAMES__ = {
   },
   "Carlos Filipe Ximenes Belo": {
    "full": "Carlos Filipe Ximenes Belo",
-   "sur": "Ximenes"
+   "sur": "Belo"
   },
   "Carlos Saavedra Lamas": {
    "full": "Carlos Saavedra Lamas",
-   "sur": "Saavedra"
+   "sur": "Saavedra Lamas"
   },
   "Carol W. Greider": {
    "full": "Carol W. Greider",
@@ -29444,7 +29444,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Christopher A. Pissarides": {
    "full": "Christopher Pissarides",
-   "sur": "Christopher Pissarides"
+   "sur": "Pissarides"
   },
   "Christopher A. Sims": {
    "full": "Christopher Sims",
@@ -29588,7 +29588,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Denis Mukwege": {
    "full": "Denis Mukwege",
-   "sur": "Denis Mukwege"
+   "sur": "Mukwege"
   },
   "Dennis Gabor": {
    "full": "Dennis Gabor",
@@ -29728,7 +29728,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Egas Moniz": {
    "full": "Antonio Egas Moniz",
-   "sur": "Egas"
+   "sur": "Moniz"
   },
   "Ei-ichi Negishi": {
    "full": "Ei-ichi Negishi",
@@ -29768,7 +29768,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Ellen Johnson Sirleaf": {
    "full": "Ellen Johnson Sirleaf",
-   "sur": "Johnson"
+   "sur": "Sirleaf"
   },
   "Emil Fischer": {
    "full": "Hermann Emil Fischer",
@@ -29776,7 +29776,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Emil von Behring": {
    "full": "Emil Adolf von Behring",
-   "sur": "Emil Adolf von Behring"
+   "sur": "von Behring"
   },
   "Emilio Segrè": {
    "full": "Emilio Segrè",
@@ -29972,7 +29972,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Françoise Barré-Sinoussi": {
    "full": "Françoise Barré-Sinoussi",
-   "sur": "Barré"
+   "sur": "Barré-Sinoussi"
   },
   "Fred Ramsdell": {
    "full": "Fred Ramsdell",
@@ -30012,7 +30012,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Friedrich von Hayek": {
    "full": "Friedrich von Hayek",
-   "sur": "Hayek"
+   "sur": "von Hayek"
   },
   "Friends Service Council": {
    "full": "Quaker Peace and Social Witness",
@@ -30048,7 +30048,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Gabriel García Márquez": {
    "full": "Gabriel García Márquez",
-   "sur": "García"
+   "sur": "García Márquez"
   },
   "Gabriel Lippmann": {
    "full": "Gabriel Lippmann",
@@ -30060,7 +30060,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Gao Xingjian": {
    "full": "Gao Xingjian",
-   "sur": "Xingjian"
+   "sur": "Gao"
   },
   "Gary Becker": {
    "full": "Gary S. Becker",
@@ -30160,7 +30160,7 @@ window.__NOBEL_NAMES__ = {
   },
   "George de Hevesy": {
    "full": "George Charles de Hevesy",
-   "sur": "Hevesy"
+   "sur": "de Hevesy"
   },
   "Georges Charpak": {
    "full": "Georges Charpak",
@@ -30184,7 +30184,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Gerardus 't Hooft": {
    "full": "Gerardus 't Hooft",
-   "sur": "Hooft"
+   "sur": "'t Hooft"
   },
   "Gerd Binnig": {
    "full": "Gerd Binnig",
@@ -30220,7 +30220,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Giorgos Seferis": {
    "full": "Giorgos Seferis",
-   "sur": "Giorgos Seferis"
+   "sur": "Seferis"
   },
   "Giosuè Carducci": {
    "full": "Giosuè Carducci",
@@ -30300,7 +30300,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Halldór Laxness": {
    "full": "Halldór Laxness",
-   "sur": "Halldór Laxness"
+   "sur": "Laxness"
   },
   "Hamilton O. Smith": {
    "full": "Hamilton Smith",
@@ -30340,7 +30340,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Harald zur Hausen": {
    "full": "Harald zur Hausen",
-   "sur": "Hausen"
+   "sur": "zur Hausen"
   },
   "Harold C. Urey": {
    "full": "Harold Urey",
@@ -30740,7 +30740,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Jean-Marie Gustave Le Clézio": {
    "full": "Jean-Marie Gustave Le Clézio",
-   "sur": "Jean-Marie Gustave Le Clézio"
+   "sur": "Le Clézio"
   },
   "Jean-Marie Lehn": {
    "full": "Jean-Marie Lehn",
@@ -30880,7 +30880,7 @@ window.__NOBEL_NAMES__ = {
   },
   "John H. Van Vleck": {
    "full": "John Hasbrouck van Vleck",
-   "sur": "Vleck"
+   "sur": "van Vleck"
   },
   "John Hume": {
    "full": "John Hume",
@@ -30960,7 +30960,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Joseph Rotblat": {
    "full": "Józef Rotblat",
-   "sur": "Józef Rotblat"
+   "sur": "Rotblat"
   },
   "Joshua D. Angrist": {
    "full": "Joshua Angrist",
@@ -30976,7 +30976,7 @@ window.__NOBEL_NAMES__ = {
   },
   "José Ramos-Horta": {
    "full": "José Ramos-Horta",
-   "sur": "Ramos"
+   "sur": "Ramos-Horta"
   },
   "José Saramago": {
    "full": "José Saramago",
@@ -31024,7 +31024,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Kailash Satyarthi": {
    "full": "Kailash Satyarthi",
-   "sur": "Kailash Satyarthi"
+   "sur": "Satyarthi"
   },
   "Karl Deisseroth": {
    "full": "Karl Deisseroth",
@@ -31200,7 +31200,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Leymah Gbowee": {
    "full": "Leymah Gbowee",
-   "sur": "Leymah Gbowee"
+   "sur": "Gbowee"
   },
   "Linda B. Buck": {
    "full": "Linda Buck",
@@ -31212,7 +31212,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Liu Xiaobo": {
    "full": "Liu Xiaobo",
-   "sur": "Xiaobo"
+   "sur": "Liu"
   },
   "Lloyd S. Shapley": {
    "full": "Lloyd Stowell Shapley",
@@ -31272,7 +31272,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Luis Leloir": {
    "full": "Luis Federico Leloir",
-   "sur": "Luis Federico Leloir"
+   "sur": "Leloir"
   },
   "László Krasznahorkai": {
    "full": "László Krasznahorkai",
@@ -31287,7 +31287,7 @@ window.__NOBEL_NAMES__ = {
    "sur": "Jouhaux"
   },
   "M. Stanley Whittingham": {
-   "full": "M Stanley Whittingham",
+   "full": "M. Stanley Whittingham",
    "sur": "Whittingham"
   },
   "Mairead Corrigan": {
@@ -31336,7 +31336,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Mario Vargas Llosa": {
    "full": "Mario Vargas Llosa",
-   "sur": "Llosa"
+   "sur": "Vargas Llosa"
   },
   "Marshall W. Nirenberg": {
    "full": "Marshall Warren Nirenberg",
@@ -31416,7 +31416,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Max von Laue": {
    "full": "Max von Laue",
-   "sur": "Laue"
+   "sur": "von Laue"
   },
   "May-Britt Moser": {
    "full": "May-Britt Moser",
@@ -31500,11 +31500,11 @@ window.__NOBEL_NAMES__ = {
   },
   "Mo Yan": {
    "full": "Mo Yan",
-   "sur": "Yan"
+   "sur": "Mo"
   },
   "Mohamed ElBaradei": {
    "full": "Muhammad al-Barade'i",
-   "sur": "Muhammad al-Barade'i"
+   "sur": "al-Barade'i"
   },
   "Morten Meldal": {
    "full": "Morten Meldal",
@@ -31512,7 +31512,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Mother Teresa": {
    "full": "Madre Teresa di Calcutta",
-   "sur": "Madre Teresa di Calcutta"
+   "sur": "Teresa di Calcutta"
   },
   "Moungi Bawendi": {
    "full": "Moungi Bawendi",
@@ -31532,7 +31532,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Nadia Murad": {
    "full": "Nadia Murad",
-   "sur": "Nadia Murad"
+   "sur": "Murad"
   },
   "Nadine Gordimer": {
    "full": "Nadine Gordimer",
@@ -31628,7 +31628,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Odysseus Elytis": {
    "full": "Odysseas Elytīs",
-   "sur": "Odysseas Elytīs"
+   "sur": "Elytīs"
   },
   "Office of the United Nations High Commissioner for Refugees": {
    "full": "Alto Commissariato delle Nazioni Unite per i Rifugiati",
@@ -31752,7 +31752,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Paul Henri d'Estournelles de Constant": {
    "full": "Paul-Henri-Benjamin d'Estournelles de Constant",
-   "sur": "Constant"
+   "sur": "d'Estournelles de Constant"
   },
   "Paul Heyse": {
    "full": "Paul Johann Ludwig Heyse",
@@ -31864,7 +31864,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Philip Noel-Baker": {
    "full": "Philip Noel-Baker",
-   "sur": "Noel"
+   "sur": "Noel-Baker"
   },
   "Philip S. Hench": {
    "full": "Philip Showalter Hench",
@@ -31896,7 +31896,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Pierre-Gilles de Gennes": {
    "full": "Pierre-Gilles de Gennes",
-   "sur": "Gennes"
+   "sur": "de Gennes"
   },
   "Pieter Zeeman": {
    "full": "Pieter Zeeman",
@@ -32040,7 +32040,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Rigoberta Menchú Tum": {
    "full": "Rigoberta Menchú Tum",
-   "sur": "Tum"
+   "sur": "Menchú Tum"
   },
   "Rita Levi-Montalcini": {
    "full": "Rita Levi-Montalcini",
@@ -32272,7 +32272,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Santiago Ramón y Cajal": {
    "full": "Santiago Ramón y Cajal",
-   "sur": "Ramón"
+   "sur": "Ramón y Cajal"
   },
   "Satoshi Ōmura": {
    "full": "Satoshi Ōmura",
@@ -32384,7 +32384,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Sir Chandrasekhara Venkata Raman": {
    "full": "Chandrasekhara Venkata Raman",
-   "sur": "Chandrasekhara Venkata Raman"
+   "sur": "Raman"
   },
   "Sir Charles Sherrington": {
    "full": "Charles Scott Sherrington",
@@ -32552,7 +32552,7 @@ window.__NOBEL_NAMES__ = {
   },
   "The 14th Dalai Lama": {
    "full": "Tenzin Gyatso",
-   "sur": "Tenzin Gyatso"
+   "sur": "Gyatso"
   },
   "The Svedberg": {
    "full": "Theodor Svedberg",
@@ -32676,7 +32676,7 @@ window.__NOBEL_NAMES__ = {
   },
   "V. S. Naipaul": {
    "full": "Vidiadhar Surajprasad Naipaul",
-   "sur": "Vidiadhar Surajprasad Naipaul"
+   "sur": "Naipaul"
   },
   "Val Fitch": {
    "full": "Val Fitch",
@@ -32712,7 +32712,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Vincent du Vigneaud": {
    "full": "Vincent du Vigneaud",
-   "sur": "Vincent du Vigneaud"
+   "sur": "du Vigneaud"
   },
   "Viscount Cecil of Chelwood": {
    "full": "Robert Cecil",
@@ -32888,7 +32888,7 @@ window.__NOBEL_NAMES__ = {
   },
   "Wole Soyinka": {
    "full": "Wole Soyinka",
-   "sur": "Wole Soyinka"
+   "sur": "Soyinka"
   },
   "Wolfgang Ketterle": {
    "full": "Wolfgang Ketterle",
