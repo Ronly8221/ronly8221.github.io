@@ -483,10 +483,16 @@
   /* the field now sits behind the finale's bare text lines too — a paper
      halo keeps them readable over any print (invisible on plain paper) */
   .finale .done,.finale .foot{text-shadow:0 1px 0 rgba(255,248,235,.55), 0 0 14px rgba(255,248,235,.5);}
-  .finale .big{font-size:clamp(58px,17vw,170px); line-height:.92; font-weight:800; letter-spacing:-.01em; color:var(--ink);}
+  .finale .big{font-size:clamp(58px,17vw,170px); line-height:.92; font-weight:800; letter-spacing:-.01em; color:var(--ink);
+    /* v7.26 (user-caught, 2026-12-02: finale prints under the title could
+       not be tapped): the big title and the done line are pure text over
+       the field — like the hero's .wall-title they must never swallow a
+       tap meant for a print beneath them. No controls live in either. */
+    pointer-events:none;}
   .finale .meta{margin-top:22px; font-size:12px; letter-spacing:.22em; color:var(--ink-soft); text-transform:uppercase;}
   .finale .done{margin-top:10px; font-family:Georgia,serif; font-style:italic; font-size:19px; color:var(--accent);
-    opacity:0; transform:translateY(8px); transition:opacity .8s var(--ease), transform .8s var(--ease);}
+    opacity:0; transform:translateY(8px); transition:opacity .8s var(--ease), transform .8s var(--ease);
+    pointer-events:none; /* v7.26: see .finale .big — text only, no controls */}
   .finale .done.show{opacity:1; transform:none;}
   .finale .foot{margin-top:30px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
     font-size:12px; letter-spacing:.18em; color:var(--ink-soft); text-transform:uppercase;}
