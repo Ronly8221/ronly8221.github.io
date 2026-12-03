@@ -808,9 +808,19 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   <a class="sign-name" href="../"><span class="sq" aria-hidden="true"></span>CHRISTOPHER STUDIO</a>
   <span class="sign-sub">STUDIO C — KNOWLEDGE LIBRARY BRAIN VIEW</span>
   <span class="sign-right">
-    <span class="lang-toggle" role="group" aria-label="Language / 言語">
-      <button class="lt is-on" id="langEn" type="button">EN</button>
-      <button class="lt" id="langJa" type="button">日本語</button>
+    <span class="lang-toggle">
+      <select id="langSel" class="lt" aria-label="Language / 言語" style="background:transparent;border:0;outline:0;color:inherit;font:inherit;cursor:pointer">
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+        <option value="zh">简体中文</option>
+        <option value="zht">繁體中文</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="pt">Português</option>
+        <option value="it">Italiano</option>
+      </select>
     </span>
     <a class="studio-btn" href="../" aria-label="Back to the Studio front door"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"/><path d="M2.5 21h19"/><circle cx="12.8" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg>Studio</a>
   </span>
@@ -825,23 +835,35 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 </main>
 
 <script>
-/* ---------- Studio language: EN by default, JA/EN toggle ----------
+/* ---------- Studio language: 10 languages (en/ja/ko/zh/zht/es/fr/de/pt/it) ----------
    The ARCADE modules read window.arcadeLang() and watch the
    <html lang> attribute, exactly as in the app. */
 (function () {
   var KEY = "studio-lang";
-  function get() { try { return localStorage.getItem(KEY) === "ja" ? "ja" : "en"; } catch (e) { return "en"; } }
+  var SUPPORTED = ["en", "ja", "ko", "zh", "zht", "es", "fr", "de", "pt", "it"];
+  var ATTR = { zht: "zh-TW", zh: "zh-CN" };
+  function get() {
+    try {
+      var s = localStorage.getItem(KEY);
+      if (s && SUPPORTED.indexOf(s) >= 0) return s;
+      var a = localStorage.getItem("arcade-lang");
+      if (a && SUPPORTED.indexOf(a) >= 0) return a;
+    } catch (e) {}
+    return "en";
+  }
   window.arcadeLang = function () { return get(); };
-  var GENRE_EN = {"仕組み・機械":"How things work & machines","数学":"Math","コンピュータ・デジタル":"Computers & digital","科学":"Science","自然と宇宙":"Nature & the universe","体と脳":"Body & brain","音楽":"Music","食・ドリンク":"Food & drink","ホスピタリティ":"Hospitality","スポーツ":"Sports","チェス・ゲーム":"Chess & games","歴史と文化":"History & culture","街と交通":"Cities & transport","お金と社会":"Money & society","マーケティング":"Marketing","言葉・言語":"Words & language","写真・映像":"Photo & video","その他":"Other"};
-  var pairs = Object.keys(GENRE_EN).map(function (ja) { return [ja, GENRE_EN[ja]]; });
-  /* In the app, genre names are translated by the app-wide i18n
-     observer; here a small observer swaps the same strings inside
-     the brain root whenever the view re-renders in English. */
+  var GENRE_JA = ["仕組み・機械", "数学", "コンピュータ・デジタル", "科学", "自然と宇宙", "体と脳", "音楽", "食・ドリンク", "ホスピタリティ", "スポーツ", "チェス・ゲーム", "歴史と文化", "街と交通", "お金と社会", "マーケティング", "言葉・言語", "写真・映像", "その他"];
+  var GENRE_I18N = {"仕組み・機械": {"en": "How things work & machines", "ko": "구조·기계", "zh": "机制·机械", "zht": "機制・機械", "es": "Mecanismos y máquinas", "fr": "Mécanismes et machines", "de": "Mechanismen und Maschinen", "pt": "Mecanismos e Máquinas", "it": "Meccanismi e macchine"}, "数学": {"en": "Math", "ko": "수학", "zh": "数学", "zht": "數學", "es": "Matemáticas", "fr": "Mathématiques", "de": "Mathematik", "pt": "Matemática", "it": "Matematica"}, "コンピュータ・デジタル": {"en": "Computers & digital", "ko": "컴퓨터·디지털", "zh": "计算机·数字", "zht": "電腦・數位", "es": "Informática y tecnología digital", "fr": "Informatique et numérique", "de": "Computer und Digitales", "pt": "Computadores e Digital", "it": "Computer e digitale"}, "科学": {"en": "Science", "ko": "과학", "zh": "科学", "zht": "科學", "es": "Ciencia", "fr": "Sciences", "de": "Wissenschaft", "pt": "Ciência", "it": "Scienza"}, "自然と宇宙": {"en": "Nature & the universe", "ko": "자연과 우주", "zh": "自然与宇宙", "zht": "自然與宇宙", "es": "Naturaleza y universo", "fr": "Nature et univers", "de": "Natur und Universum", "pt": "Natureza e Universo", "it": "Natura e universo"}, "体と脳": {"en": "Body & brain", "ko": "몸과 뇌", "zh": "身体与大脑", "zht": "身體與大腦", "es": "Cuerpo y cerebro", "fr": "Corps et cerveau", "de": "Körper und Gehirn", "pt": "Corpo e Cérebro", "it": "Corpo e cervello"}, "音楽": {"en": "Music", "ko": "음악", "zh": "音乐", "zht": "音樂", "es": "Música", "fr": "Musique", "de": "Musik", "pt": "Música", "it": "Musica"}, "食・ドリンク": {"en": "Food & drink", "ko": "음식·음료", "zh": "食物·饮品", "zht": "飲食・飲料", "es": "Comida y bebida", "fr": "Nourriture et boissons", "de": "Essen und Trinken", "pt": "Comida e Bebidas", "it": "Cibo e bevande"}, "ホスピタリティ": {"en": "Hospitality", "ko": "호스피탈리티", "zh": "酒店服务", "zht": "餐旅款待", "es": "Hospitalidad", "fr": "Hospitalité", "de": "Gastgewerbe", "pt": "Hospitalidade", "it": "Ospitalità"}, "スポーツ": {"en": "Sports", "ko": "스포츠", "zh": "体育", "zht": "運動", "es": "Deportes", "fr": "Sports", "de": "Sport", "pt": "Desporto", "it": "Sport"}, "チェス・ゲーム": {"en": "Chess & games", "ko": "체스·게임", "zh": "棋类·游戏", "zht": "西洋棋・遊戲", "es": "Ajedrez y juegos", "fr": "Échecs et jeux", "de": "Schach und Spiele", "pt": "Xadrez e Jogos", "it": "Scacchi e giochi"}, "歴史と文化": {"en": "History & culture", "ko": "역사와 문화", "zh": "历史与文化", "zht": "歷史與文化", "es": "Historia y cultura", "fr": "Histoire et culture", "de": "Geschichte und Kultur", "pt": "História e Cultura", "it": "Storia e cultura"}, "街と交通": {"en": "Cities & transport", "ko": "도시와 교통", "zh": "城市与交通", "zht": "城市與交通", "es": "Ciudad y transporte", "fr": "Villes et transports", "de": "Stadt und Verkehr", "pt": "Cidade e Transportes", "it": "Città e trasporti"}, "お金と社会": {"en": "Money & society", "ko": "돈과 사회", "zh": "金钱与社会", "zht": "金錢與社會", "es": "Dinero y sociedad", "fr": "Argent et société", "de": "Geld und Gesellschaft", "pt": "Dinheiro e Sociedade", "it": "Denaro e società"}, "マーケティング": {"en": "Marketing", "ko": "마케팅", "zh": "营销", "zht": "行銷", "es": "Marketing", "fr": "Marketing", "de": "Marketing", "pt": "Marketing", "it": "Marketing"}, "言葉・言語": {"en": "Words & language", "ko": "말·언어", "zh": "词语·语言", "zht": "詞彙・語言", "es": "Palabras y lenguaje", "fr": "Mots et langues", "de": "Worte und Sprache", "pt": "Palavras e Língua", "it": "Parole e lingue"}, "写真・映像": {"en": "Photo & video", "ko": "사진·영상", "zh": "摄影·影像", "zht": "照片・影像", "es": "Fotografía y vídeo", "fr": "Photo et vidéo", "de": "Foto und Video", "pt": "Fotografia e Vídeo", "it": "Foto e video"}, "その他": {"en": "Other", "ko": "기타", "zh": "其他", "zht": "其他", "es": "Otros", "fr": "Autres", "de": "Sonstiges", "pt": "Outros", "it": "Altro"}};
+  /* Genre names live in the library data as Japanese strings; a
+     small observer swaps them inside the brain root whenever the
+     view re-renders, for whichever UI language is active. */
   var swapping = false;
   function swapNames() {
-    if (get() !== "en" || swapping) return;
+    var l = get();
+    if (l === "ja" || swapping) return;
     var rootEl = document.getElementById("brainRoot");
     if (!rootEl) return;
+    var pairs = GENRE_JA.map(function (ja) { return [ja, GENRE_I18N[ja][l]]; });
     swapping = true;
     var walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT);
     var nodes = [];
@@ -853,25 +875,25 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     });
     swapping = false;
   }
+  var GNAME = { en: "Brain View", ja: "脳ビュー", ko: "브레인 뷰", zh: "大脑视图", zht: "大腦檢視", es: "Vista cerebral", fr: "Vue cérébrale", de: "Brain-Ansicht", pt: "Vista cerebral", it: "Vista cerebrale" };
   function apply() {
     var l = get();
-    document.documentElement.lang = l;
-    var e = document.getElementById("langEn"), j = document.getElementById("langJa");
-    if (e) e.classList.toggle("is-on", l === "en");
-    if (j) j.classList.toggle("is-on", l === "ja");
+    document.documentElement.lang = ATTR[l] || l;
+    var sel = document.getElementById("langSel");
+    if (sel) sel.value = l;
     var g = document.getElementById("bvGname");
-    if (g) g.textContent = l === "en" ? "Brain View" : "脳ビュー";
+    if (g) g.textContent = GNAME[l] || "Brain View";
     swapNames();
   }
   window.__studioSetLang = function (l) {
+    if (SUPPORTED.indexOf(l) < 0) l = "en";
     try { localStorage.setItem(KEY, l); } catch (e) {}
     apply();
     setTimeout(swapNames, 60); setTimeout(swapNames, 400);
   };
   document.addEventListener("DOMContentLoaded", function () {
-    var e = document.getElementById("langEn"), j = document.getElementById("langJa");
-    if (e) e.addEventListener("click", function () { window.__studioSetLang("en"); });
-    if (j) j.addEventListener("click", function () { window.__studioSetLang("ja"); });
+    var sel = document.getElementById("langSel");
+    if (sel) sel.addEventListener("change", function () { window.__studioSetLang(sel.value); });
     apply();
     var rootEl = document.getElementById("brainRoot");
     if (rootEl && "MutationObserver" in window) {
@@ -886,13 +908,8 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 })();
 </script>
 <script src="assets/library-data.js"></script>
-<script src="library-en.js"></script>
-<script>
-/* English library text in the app engine's own shape: module 23
-   merges window.__LIBRARY_I18N__ into the topics (en pairs only —
-   this page speaks English and Japanese). */
-window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { return p ? { en: p } : null; });
-</script>
+<!-- Translations load lazily: the library engine fetches
+     assets/library-i18n.js (all 10 languages) on first use. -->
 <script>
 /* ================= ARCADE module 23 — library engine (verbatim) ================= */
 
@@ -1468,7 +1485,7 @@ window.__LIBRARY_I18N__ = (window.__LIBRARY_EN__ || []).map(function (p) { retur
   "t_reel": {"ja":"リールあり","en":"Has reel","ko":"릴 있음","zh":"含卷轴","zht":"含捲軸","es":"Con carrete","fr":"Avec bobine","de":"Mit Rolle","pt":"Com carretel","it":"Con bobina"},
   "t_hot": {"ja":"よく開かれる","en":"Often opened","ko":"자주 열림","zh":"热门","zht":"熱門","es":"Más abiertos","fr":"Populaire","de":"Häufig geöffnet","pt":"Mais acessados","it":"Popolare"},
   "readerBack": {"ja":"戻る","en":"Back","ko":"뒤로","zh":"返回","zht":"返回","es":"Atrás","fr":"Retour","de":"Zurück","pt":"Voltar","it":"Indietro"},
-  "readFull": {"ja":"全文を表示","en":"Read in full"},
+  "readFull": {"ja":"全文を表示","en":"Read in full","ko":"전문 보기","zh":"显示全文","zht":"顯示全文","es":"Leer completo","fr":"Afficher le texte complet","de":"Vollständig anzeigen","pt":"Ler na íntegra","it":"Leggi tutto"},
   "panelRestore": {"ja":"詳細をひらく","en":"Open details","ko":"상세 열기","zh":"打开详情","zht":"開啟詳情","es":"Abrir detalles","fr":"Ouvrir les détails","de":"Details öffnen","pt":"Abrir detalhes","it":"Apri dettagli"},
   "retry": {"ja":"再試行","en":"Retry","ko":"다시 시도","zh":"重试","zht":"重試","es":"Reintentar","fr":"Réessayer","de":"Erneut versuchen","pt":"Tentar novamente","it":"Riprova"},
 };

@@ -210,9 +210,19 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
   <a class="sign-name" href="../"><span class="sq" aria-hidden="true"></span>CHRISTOPHER STUDIO</a>
   <span class="sign-sub">STUDIO D — THE NOBEL TABLE</span>
   <span class="sign-right">
-    <span class="lang-toggle" role="group" aria-label="Language / 言語">
-      <button class="lt is-on" id="langEn" type="button">EN</button>
-      <button class="lt" id="langJa" type="button">日本語</button>
+    <span class="lang-toggle">
+      <select id="langSel" class="lt" aria-label="Language / 言語" style="background:transparent;border:0;outline:0;color:inherit;font:inherit;cursor:pointer">
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+        <option value="zh">简体中文</option>
+        <option value="zht">繁體中文</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="pt">Português</option>
+        <option value="it">Italiano</option>
+      </select>
     </span>
     <a class="studio-btn" href="../" aria-label="Back to the Studio front door"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"/><path d="M2.5 21h19"/><circle cx="12.8" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg>Studio</a>
   </span>
@@ -238,50 +248,72 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
 </footer>
 
 <script>
-/* Studio language: EN by default, JA/EN toggle (shared with Studio C). */
+/* Studio language: 10 languages (en/ja/ko/zh/zht/es/fr/de/pt/it),
+   shared with Studio C via the "studio-lang" key. */
 (function () {
   var KEY = "studio-lang";
-  function get() { try { return localStorage.getItem(KEY) === "ja" ? "ja" : "en"; } catch (e) { return "en"; } }
+  var SUPPORTED = ["en", "ja", "ko", "zh", "zht", "es", "fr", "de", "pt", "it"];
+  var ATTR = { zht: "zh-TW", zh: "zh-CN" };
+  function get() {
+    try {
+      var s = localStorage.getItem(KEY);
+      if (s && SUPPORTED.indexOf(s) >= 0) return s;
+      var a = localStorage.getItem("arcade-lang");
+      if (a && SUPPORTED.indexOf(a) >= 0) return a;
+    } catch (e) {}
+    return "en";
+  }
   window.arcadeLang = function () { return get(); };
   function apply() {
     var l = get();
-    document.documentElement.lang = l;
-    var e = document.getElementById("langEn"), j = document.getElementById("langJa");
-    if (e) e.classList.toggle("is-on", l === "en");
-    if (j) j.classList.toggle("is-on", l === "ja");
+    document.documentElement.lang = ATTR[l] || l;
+    var sel = document.getElementById("langSel");
+    if (sel) sel.value = l;
   }
-  window.__studioSetLang = function (l) { try { localStorage.setItem(KEY, l); } catch (e) {} apply(); };
+  window.__studioSetLang = function (l) {
+    if (SUPPORTED.indexOf(l) < 0) l = "en";
+    try { localStorage.setItem(KEY, l); } catch (e) {}
+    apply();
+  };
   document.addEventListener("DOMContentLoaded", function () {
-    var e = document.getElementById("langEn"), j = document.getElementById("langJa");
-    if (e) e.addEventListener("click", function () { window.__studioSetLang("en"); });
-    if (j) j.addEventListener("click", function () { window.__studioSetLang("ja"); });
+    var sel = document.getElementById("langSel");
+    if (sel) sel.addEventListener("change", function () { window.__studioSetLang(sel.value); });
     apply();
   });
 })();
 </script>
 <script src="nobel-data.js"></script>
 <script src="nobel-names-ja.js"></script>
+<script src="nobel-names.js"></script>
 <script>
 (function () {
   "use strict";
-  var LANGS = ["en", "ja"];
+  var LANGS = ["en", "ja", "ko", "zh", "zht", "es", "fr", "de", "pt", "it"];
   var STR = {
-    thesis: { en: "Every Nobel Prize, in one table", ja: "すべてのノーベル賞を、1枚の表に" },
-    searchPh: { en: "Search by laureate name", ja: "受賞者名で検索" },
-    notAwarded: { en: "Not awarded", ja: "不授与" },
-    notAwardedBody: { en: "No prize was awarded in this category this year.", ja: "この年、この分野の賞は授与されませんでした。" },
-    motEn: { en: "Motivation (official, English)", ja: "受賞理由（公式・英語）" },
-    motTr: { en: "Motivation (translation)", ja: "受賞理由（翻訳）" },
-    sumHead: { en: "In short", ja: "ひとことで言うと" },
-    plainHead: { en: "In plain words", ja: "やさしい説明" },
-    close: { en: "Close", ja: "閉じる" },
-    year: { en: "Year", ja: "年" }
+    thesis: { en: "Every Nobel Prize, in one table", ja: "すべてのノーベル賞を、1枚の表に", ko: "모든 노벨상을 하나의 표로", zh: "所有诺贝尔奖，一张表呈现", zht: "把所有諾貝爾獎彙成一張表", es: "Todos los premios Nobel, en una sola tabla", fr: "Tous les prix Nobel, en un seul tableau", de: "Jeder Nobelpreis, in einer Tabelle", pt: "Todos os Prémios Nobel, numa só tabela", it: "Ogni Premio Nobel, in un'unica tabella" },
+    searchPh: { en: "Search by laureate name", ja: "受賞者名で検索", ko: "수상자 이름으로 검색", zh: "按获奖者姓名搜索", zht: "以得獎者姓名搜尋", es: "Buscar por nombre del galardonado", fr: "Rechercher par nom de lauréat", de: "Nach Preisträgername suchen", pt: "Pesquisar pelo nome do laureado", it: "Cerca per nome del premiato" },
+    notAwarded: { en: "Not awarded", ja: "不授与", ko: "수여되지 않음", zh: "未颁发", zht: "未頒發", es: "No otorgado", fr: "Non décerné", de: "Nicht verliehen", pt: "Não atribuído", it: "Non assegnato" },
+    notAwardedBody: { en: "No prize was awarded in this category this year.", ja: "この年、この分野の賞は授与されませんでした。", ko: "이 해에는 이 부문의 상이 수여되지 않았습니다.", zh: "这一年，该类别未颁发奖项。", zht: "這一年沒有頒發此類別的獎項。", es: "Este año no se otorgó ningún premio en esta categoría.", fr: "Aucun prix n'a été décerné dans cette catégorie cette année.", de: "In diesem Jahr wurde in dieser Kategorie kein Preis verliehen.", pt: "Neste ano, não foi atribuído nenhum prémio nesta categoria.", it: "In quest'anno, in questa categoria, il premio non è stato assegnato." },
+    motEn: { en: "Motivation (official, English)", ja: "受賞理由（公式・英語）", ko: "수상 이유(공식, 영어)", zh: "获奖理由（官方·英文）", zht: "得獎理由（官方・英文）", es: "Motivación (oficial, en inglés)", fr: "Motivation (officielle, en anglais)", de: "Begründung (offiziell, Englisch)", pt: "Motivação (oficial, em inglês)", it: "Motivazione (ufficiale, inglese)" },
+    motTr: { en: "Motivation (translation)", ja: "受賞理由（翻訳）", ko: "수상 이유(번역)", zh: "获奖理由（翻译）", zht: "得獎理由（翻譯）", es: "Motivación (traducción)", fr: "Motivation (traduction)", de: "Begründung (Übersetzung)", pt: "Motivação (tradução)", it: "Motivazione (traduzione)" },
+    sumHead: { en: "In short", ja: "ひとことで言うと", ko: "한마디로 말하면", zh: "简而言之", zht: "簡而言之", es: "En resumen", fr: "En bref", de: "Kurz gesagt", pt: "Em resumo", it: "In breve" },
+    plainHead: { en: "In plain words", ja: "やさしい説明", ko: "쉬운 설명", zh: "通俗说明", zht: "淺白說明", es: "En palabras sencillas", fr: "En mots simples", de: "In einfachen Worten", pt: "Em palavras simples", it: "In parole semplici" },
+    close: { en: "Close", ja: "閉じる", ko: "닫기", zh: "关闭", zht: "關閉", es: "Cerrar", fr: "Fermer", de: "Schließen", pt: "Fechar", it: "Chiudi" },
+    year: { en: "Year", ja: "年", ko: "연도", zh: "年", zht: "年份", es: "Año", fr: "Année", de: "Jahr", pt: "Ano", it: "Anno" }
   };
   var CATS = ["physics", "chemistry", "medicine", "literature", "peace", "economics"];
   var CATCOLOR = { physics: "#5b8def", chemistry: "#43c465", medicine: "#ef5d60", literature: "#e9b93c", peace: "#56c8f5", economics: "#a78bfa" };
   var CATSHORT = {
     en: { physics: "Physics", chemistry: "Chemistry", medicine: "Medicine", literature: "Literature", peace: "Peace", economics: "Economics" },
-    ja: { physics: "物理学", chemistry: "化学", medicine: "生理学・医学", literature: "文学", peace: "平和", economics: "経済学" }
+    ja: { physics: "物理学", chemistry: "化学", medicine: "生理学・医学", literature: "文学", peace: "平和", economics: "経済学" },
+    ko: { physics: "물리학", chemistry: "화학", medicine: "의학", literature: "문학", peace: "평화", economics: "경제학" },
+    zh: { physics: "物理学", chemistry: "化学", medicine: "医学", literature: "文学", peace: "和平", economics: "经济学" },
+    zht: { physics: "物理學", chemistry: "化學", medicine: "生理學・醫學", literature: "文學", peace: "和平", economics: "經濟學" },
+    es: { physics: "Física", chemistry: "Química", medicine: "Medicina", literature: "Literatura", peace: "Paz", economics: "Economía" },
+    fr: { physics: "Physique", chemistry: "Chimie", medicine: "Médecine", literature: "Littérature", peace: "Paix", economics: "Économie" },
+    de: { physics: "Physik", chemistry: "Chemie", medicine: "Medizin", literature: "Literatur", peace: "Frieden", economics: "Wirtschaft" },
+    pt: { physics: "Física", chemistry: "Química", medicine: "Medicina", literature: "Literatura", peace: "Paz", economics: "Economia" },
+    it: { physics: "Fisica", chemistry: "Chimica", medicine: "Medicina", literature: "Letteratura", peace: "Pace", economics: "Economia" }
   };
   function lang() { try { var l = window.arcadeLang && window.arcadeLang(); if (l && LANGS.indexOf(l) >= 0) return l; } catch (e) {} return "en"; }
   function L(k) { var a = STR[k]; return a ? (a[lang()] || a.en) : k; }
@@ -329,13 +361,34 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
     JA_NAMES["Syukuro Manabe"] = { full: "真鍋淑郎", sur: "真鍋" };
     JA_NAMES["Tasuku Honjo"] = { full: "本庶佑", sur: "本庶" };
   })();
+  /* Per-language name forms for the other eight languages live in
+     nobel-names.js (window.__NOBEL_NAMES__), built from Wikidata
+     labels through the same Nobel-API linkage as the JA file;
+     where a language has no established form, the entry falls back
+     to the canonical Latin-script name. */
+  var NAMES_I18N = window.__NOBEL_NAMES__ || {};
   function cellName(n) {
-    if (lang() === "ja" && JA_NAMES[n]) return JA_NAMES[n].sur;
+    var lg = lang();
+    if (lg === "ja" && JA_NAMES[n]) return JA_NAMES[n].sur;
+    var e = NAMES_I18N[lg] && NAMES_I18N[lg][n];
+    if (e && e.sur) return e.sur;
     return surname(n);
   }
   function detailName(n) {
-    if (lang() === "ja" && JA_NAMES[n]) return JA_NAMES[n].full;
+    var lg = lang();
+    if (lg === "ja" && JA_NAMES[n]) return JA_NAMES[n].full;
+    var e = NAMES_I18N[lg] && NAMES_I18N[lg][n];
+    if (e && e.full) return e.full;
     return n;
+  }
+  function nameMatches(n, q, ql) {
+    if (n.toLowerCase().indexOf(ql) >= 0) return true;
+    if (JA_NAMES[n] && (JA_NAMES[n].full.indexOf(q) >= 0 || JA_NAMES[n].sur.indexOf(q) >= 0)) return true;
+    for (var L in NAMES_I18N) {
+      var e = NAMES_I18N[L][n];
+      if (e && (e.full.toLowerCase().indexOf(ql) >= 0 || e.sur.toLowerCase().indexOf(ql) >= 0)) return true;
+    }
+    return false;
   }
 
   var root = document.getElementById("nbRoot");
@@ -369,8 +422,7 @@ footer .f-dot{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:
         if (state.q) {
           var q = state.q.toLowerCase(), hit = false;
           (r.l || []).forEach(function (n) {
-            if (n.toLowerCase().indexOf(q) >= 0) hit = true;
-            if (JA_NAMES[n] && (JA_NAMES[n].full.indexOf(state.q) >= 0 || JA_NAMES[n].sur.indexOf(state.q) >= 0)) hit = true;
+            if (nameMatches(n, state.q, q)) hit = true;
           });
           if (titleOf(r).toLowerCase().indexOf(q) >= 0) hit = true;
           if (!hit) dim = " dim";
