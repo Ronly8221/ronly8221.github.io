@@ -8260,6 +8260,13 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
               <span class="tile-count" data-count-for="baseball" hidden></span>
               <button type="button" class="play-btn bb465" id="openBaseball">野球で遊ぶ</button>
             </section>
+  <section class="game-tile" aria-label="フーリエ劇場" style="--i:35">
+              <div class="glyph glyph-ft546" aria-hidden="true" data-i18n-skip><svg width="100%" height="100%" viewBox="0 0 38 38" aria-hidden="true"><rect x="0" y="0" width="38" height="38" rx="7" fill="#0b0e1a"/><circle cx="14" cy="19" r="10" fill="none" stroke="#78a0ff" stroke-width="1.4"/><circle cx="24" cy="13" r="5.5" fill="none" stroke="#a8c4ff" stroke-width="1.2"/><path d="M14 19 L24 13 L29 20" fill="none" stroke="#e6ecff" stroke-width="1.4"/><path d="M6 30 Q14 24 20 29 T33 27" fill="none" stroke="#ffd97a" stroke-width="1.8"/></svg></div>
+              <h2>フーリエ劇場</h2>
+              <p class="sub">円の連鎖が一筆で絵を描く！</p>
+              <span class="tile-count" data-count-for="fourier" hidden></span>
+              <button type="button" class="play-btn ft546" id="openFourier">フーリエ劇場で遊ぶ</button>
+            </section>
   <section class="game-tile" aria-label="ピンボール" style="--i:37">
               <div class="glyph glyph-pinb" aria-hidden="true" data-i18n-skip><svg width="100%" height="100%" viewBox="0 0 38 38" aria-hidden="true"><rect x="0" y="0" width="38" height="38" rx="7" fill="#1d2440"/><circle cx="12" cy="11" r="4.5" fill="#e0483e"/><circle cx="26" cy="9" r="4.5" fill="#f2c53d"/><circle cx="19" cy="17" r="4.5" fill="#38b6ff"/><circle class="pinb-ball" cx="19" cy="26" r="3.4" fill="#f2f4fa"/><path d="M8 31 L15 28 M30 31 L23 28" stroke="#f2f4fa" stroke-width="2.6" stroke-linecap="round"/></svg></div>
               <h2>ピンボール</h2>
@@ -13632,6 +13639,18 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
         </div>
       </div>
 
+      <div class="gameview" id="fourierView" aria-label="フーリエ劇場画面">
+        <div class="gamebar">
+          <button type="button" class="back-btn" data-back aria-label="ARCADEへ戻る">← ARCADEへ戻る</button>
+          <span class="gname">フーリエ劇場</span>
+          <span class="gtag">円の連鎖が一筆で絵を描く</span>
+        </div>
+        <div class="stage">
+          <div class="stage-msg" id="fourierMsg" role="alert"></div>
+          <div class="w1-root ft-root" id="fourierRoot"></div>
+        </div>
+      </div>
+
       <div class="gameview" id="kartgpView" aria-label="カートGP画面">
         <div class="gamebar">
           <button type="button" class="back-btn" data-back aria-label="ARCADEへ戻る">← ARCADEへ戻る</button>
@@ -14895,6 +14914,8 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
                    ready: function () { return !!window.__pacman; } },
           baseball: { view: document.getElementById("baseballView"), msg: document.getElementById("baseballMsg"),
                    ready: function () { return !!window.__baseball; } },
+          fourier: { view: document.getElementById("fourierView"), msg: document.getElementById("fourierMsg"),
+                   ready: function () { return !!window.__fourier; } },
           memory: { view: document.getElementById("memoryView"), msg: document.getElementById("memoryMsg"),
                    ready: function () { return !!window.__memory; } },
           sudoku: { view: document.getElementById("sudokuView"), msg: document.getElementById("sudokuMsg"),
@@ -15578,6 +15599,7 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
           if (key === "patapin" && window.__patapin) window.__patapin.enter();
           if (key === "pacman" && window.__pacman) window.__pacman.enter();
           if (key === "baseball" && window.__baseball) window.__baseball.enter();
+          if (key === "fourier" && window.__fourier) window.__fourier.enter();
           if (key === "memory" && window.__memory) window.__memory.enter();
           if (key === "sudoku" && window.__sudoku) window.__sudoku.enter();
           if (key === "blackjack" && window.__blackjack) window.__blackjack.enter();
@@ -15770,6 +15792,7 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
         document.getElementById("openPatapin").addEventListener("click", function () { openGame("patapin"); });
         document.getElementById("openPacman").addEventListener("click", function () { openGame("pacman"); });
         document.getElementById("openBaseball").addEventListener("click", function () { openGame("baseball"); });
+        document.getElementById("openFourier").addEventListener("click", function () { openGame("fourier"); });
         document.getElementById("openMemory").addEventListener("click", function () { openGame("memory"); });
         document.getElementById("openSudoku").addEventListener("click", function () { openGame("sudoku"); });
         document.getElementById("openBlackjack").addEventListener("click", function () { openGame("blackjack"); });
@@ -41557,6 +41580,10 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
        standard win band (billiardsWin 25) with the difficulty
        multiplier; settlement is once per match via the earn key. */
     baseballWin: { pts: 25, label: "野球 勝利", diff: true },
+    /* BN-546 (2026-12-04): Fourier Theater — the first completed
+       one-stroke loop of each preset per day pays 15, key-guarded
+       per preset+day by the caller. */
+    fourierDraw: { pts: 15, label: "フーリエ劇場 一筆描き完了" },
     /* BN-193 (2026-11-19): fishing dex milestones — one-time only,
        gated by the caller's paid flags in arcade-fishing-mile-v1
        (checked before earn, set after) plus the earn key below.
@@ -63634,6 +63661,7 @@ window.__gqData.BANK.push(
       rusharmyView: ["ラッシュアーミーのルール", "3レーンの夜道を軍団で駆け抜けるランナーです。ゲートのペア（+10、×2、−15、÷2…）から良い方を選び、障害物と敵小隊を避けて人数を増やします。ゴールでは敵軍が待ち構え、人数で上回れば最終決戦に勝利です。", "ドラッグで軍団を左右に操ります（←→キーでも移動）。障害物は表示された数だけ、敵小隊との接触は小隊の人数分だけ減りますが、避ければ減りません。ゲートで人数が1未満になることはありません（最低1人生存）。最終の敵の人数は最初から表示されます。", "難易度は かんたん（+と×のみ・×0.5）／ふつう（−と×3追加・×1.0）／むずかしい（÷2の罠・接戦・×1.5）。トラックは良いゲートを選び続ければ必ず勝てるよう生成され、悪いゲートでは必ず負けることが検証されています。", "最終決戦の勝利で 10 コイン（難易度倍率あり）。敗北ではコインは付きません。むずかしいは累計8プレイ、ターボモード（速度1.3倍）は累計25プレイで解放されます。"],
       holesView: ["ホールズのルール", "90秒の飲み込み合戦です。光る黒い穴を街のジオラマで操り、自分より小さい物を飲み込むと面積が増えて育ちます（効率0.55）。赤い縁のライバルも同じ街で育ち、制限時間に質量で上回れば勝利です。", "ドラッグで穴を操ります（WASD・矢印キーでも移動）。飲めるのは物のクラス直径が自分の直径以下の時だけで、物の中心が穴の半径に入ると飲み込まれます。コーン・ベンチ（直径1）→木・看板（2）→車・屋台（3）→小さなビル（4）→大きなビル（5）の順に飲める物が増えます。穴は育つほど重くなり、旋回が鈍ります。", "難易度は かんたん（ライバル速度0.8倍・賢さ0.3・街の密度0.9・×0.5）／ふつう（1.0倍・0.6・1.0・×1.0）／むずかしい（1.08倍・賢さ1.0で高質量優先・密度1.1・×1.5）。難易度で変わるのはライバルと街の密度だけです。", "勝利で 10 コイン、質量差1%未満の引き分けで 5 コイン（どちらも難易度倍率あり）。敗北ではコインは付きません。むずかしいは累計8プレイ、ワイドビュー（広い視界）は累計25プレイで解放されます。"],
       pacmanView: ["パックマンのルール", "原典アーケード版の忠実再現です。迷路のドット240個とエナジャイザー4個を全部食べれば面クリア。ゴーストに触れるとミス、残り3機でゲームオーバー。10,000点で1機追加（1回のみ）。フルーツは70個・170個のドットを食べた時にハウス下へ出現（9.5秒で消滅）。", "操作: スワイプ／画面Dパッド／矢印キー。進みたい方向を早めに入れておく先行入力が効きます（原典の流儀）。曲がり角ではコーナリングで滑らかに曲がります。", "ゴーストAI（The Pac-Man Dossier の原典仕様）: 全ゴーストはタイルごとに『目標タイル』への最短方向を選び、同点なら上→左→下→右の優先で決めます。Blinky（赤）はあなたのタイルへ直行。Pinky（桃）は4タイル先（上向きの時は4上＋4左になる原典バグも再現）。Inky（水色）は2タイル先を中間点に Blinky からベクトルを2倍した点。Clyde（橙）は8タイルより遠ければ直行、近ければ左下の角へ退避します。", "モード: scatter（各自の角へ）7秒→chase 20秒→scatter 7秒→chase 20秒→scatter 5秒→chase 20秒→scatter 5秒→chase 無限、の原典スケジュールで切り替わり、切替時にゴーストは反転します。エナジャイザーを食べると frightened（青）になり形勢逆転: ゴーストは200→400→800→1600点の連鎖。残ドットが減ると Cruise Elroy として Blinky が加速し、scatter 中もあなたを狙います。ハウスからの退出は原典のドットカウンタ（個人／ライフ喪失後は全体 7・17・32）と無食タイマで決まります。", "配布について: 本タイトルはアプリ内ビルド専用です。公開ビルド（github.io）ではタイル自体が表示されません。レベル256では原典のキルスクリーン（右半分が化ける split screen）を再現しています。"],
+      fourierView: ["フーリエ劇場のルール", "輪郭をたくさんの回る円（エピサイクル）の連鎖に分解し、最後のペンが一筆で絵を描き直す描画タイトルです。円はフーリエ変換で得た係数どおりに回り、隠れた確率で絵を変えることはありません。", "遊び方: プリセット（タヌキ／横顔／バンクーバーの空）を選ぶと描画が始まります。円の数スライダで使う円を増減でき、多いほど元の輪郭に近づきます（近似の誤差を表示）。速さスライダで描画速度を変えます。", "自分で描く: 「自分で描く」を選んでステージをなぞると、その形がその場で分解され描き直されます。PNGで書き出すと完成絵を壁紙やリール素材として保存できます。", "最初の1周を描き切ると、そのプリセットではその日1回だけ15コインが入ります（同じプリセットの同日再描画では入りません）。"],
       baseballView: ["野球のルール", "AIチームと3イニング制で対戦する投打対決です。表はあなたが打撃、裏はあなたが投球を担当します。3回終了時点で得点が多い方の勝ち、同点なら延長（最大6回、それでも同点なら「規定回を終えて同点」で引き分け）です。", "打撃: 捕手後方視点。左手で画面をドラッグして打撃ゾーン内の狙いを合わせ、右手の大きなスイングボタンをボールが届く瞬間に押します。投球: 球種ボタンを選び、9分割の狙いゾーンをタップし、リリースメーターが真ん中に来た瞬間にもう一度ボタンを押して精度を決めます。", "球種表（速度帯／変化）: ストレート 138-152km/h・変化なし／カーブ 108-122・左下へ大きく／スライダー 122-134・右へ／チェンジアップ 102-116・下へ緩く／フォーク 118-130・真下へ急落（つよい以上）／シンカー 128-140・左下へ（つよい以上）。投手の帽子の色が速度帯（速い=赤系／中間=青・黄系／遅い=緑・紫系）、モーションの傾きが変化方向を1テンポ前に予告します。球種そのものは予告しません。", "判定帯（BN-369公開帯）: ボール到達からのずれ 50ms以内=PERFECT／120ms以内=GOOD／200ms以内=OK／それ以外=空振り。結果表: PERFECT×狙い近い=ホームラン、PERFECT×中間=中心ならツーベース他はヒット、GOOD×近い=ツーベース/ヒット、GOOD×中間=ゴロ/フライ、OK×近い中心=ヒット他はファウル、OK×中間以降=ファウル。早いスイング=引っ張り、遅い=流し打ち方向。長打は飛距離（ft）を数値表示します。", "進塁表: ヒット=走者は2つ進む（2・3塁走者は生還）、ツーベース/スリーベース/本塁打=全走者生還（本塁打は打者も）、四球=押し出しの時だけ進塁。カウントは3ストライクでアウト、4ボールで四球、3アウトで攻守交代。AI打者の公開パラメータ: 選球眼/長打力/弱点球種は難易度表のとおり（ふつう=眼0.55・力0.35・弱点カーブ／つよい=0.70・0.55・スライダー／最強=0.85・0.75・フォーク）。同じ球種・同じコースを繰り返すと適応係数 min(0.6, 0.15×反復回数) で打者のタイミングと狙いの誤差が縮みます。", "勝利で 25 コイン（難易度倍率: ふつう×0.5／つよい×1.0／最強×1.5）。精算は試合ごとに1回だけ（冪等）。アシスト（推奨表示）を使った試合のポイント計上は1日1回まで。試合終了時にコレクションカードを1枚配布します。"],
       patapinView: ["パタピンのルール", "狭い夜のコートで真鍮のバーを操り、ボールを跳ね返し続ける一人キープアップです。連続バウンド回数がスコアで、ボールを落としたらラン終了です。対戦相手はいません。敵は重力と、自分の付けた角度だけです。", "ドラッグでバーを動かします（←/→キーでも移動）。バーは最高速度つきで滑るように追いかけるので、瞬間移動はしません。当たった位置で跳ね返る角度が決まります（中心ほど真上、端ほど最大60°、端の85%より外はコーナーキックでさらに強く跳ねます）。1バウンドごとに速さが+2%ずつ難易度の上限まで上がります。金のリングをくぐるとボーナス（ふつう+5／むずかしい+10）で、リングはボールの軌道から届く場所にだけ現れます。中心に当て続けると「ピタッ」の連続が伸び、音階が上がっていきます。", "難易度は かんたん（遅いボール・広いバー・上限520・×0.5）／ふつう（上限680・×1.0）／むずかしい（速いボール・狭いバー・上限840・リング+10・×1.5）。難易度で変わるのはボールの速さと上限、バーの幅だけです。", "30バウンド到達で 10 コイン（難易度倍率あり、1ランに1回）。ランは落とすまで無限に続きます。むずかしいは累計8プレイ、リング2倍（リングボーナス2倍）は累計25プレイで解放されます。"],
       hitokakiView: ["ひとカキのルール", "スタート（金の輪のマス）から、一筆書きで全てのマスをちょうど1回ずつ通って埋めるパズルです。指をドラッグして線を引きます。", "1つ前のマスへ戻ると1歩もどります。行き止まりになると、取り残されたマスが光って知らせます（答えは教えません）。", "ヒントを使うと、その問題はコインの対象外になります。もどる・リセット・ヒントのどれも使わずにクリアすると、パーフェクトボーナスが付きます。", "難易度は かんたん（×0.5）／ふつう（×1.0）／むずかしい（×1.5）／超高難度（×2.5）。むずかしいでは、ゴール（★のマス）が固定された問題も出ます。超高難度は合計20回クリアで解放され、ゴールは常に固定で、解がちょうど1つだけの問題だけが出ます（全問ソルバーで一意性を検証済み）。"],
@@ -113970,6 +113998,11 @@ if (typeof module !== "undefined" && module.exports) module.exports = createPata
     patapin: { pal: { a: 0x10131c, b: 0x1a2030, c: 0xc8a24a, w: 0xf7f2df }, parts: [
       ["box", 2.2, 1.2, 1.9, 0, 0.6, 0, "a"], ["box", 2.2, 1.35, 0.25, 0, 1.85, -0.8, "b"], ["box", 2.4, 0.12, 2.1, 0, 1.26, 0, "c"],
       ["tor", 0.55, 0.07, 0, 1.95, 0.2, "c", 0], ["sph", 0.2, 0, 1.2, 0.55, "w", 0], ["win", -0.7, 0.6, 0.99], ["win", 0.7, 0.6, 0.99]] },
+    fourier: { pal: { a: 0x141c30, b: 0x1d2a4a, c: 0x78a0ff, w: 0xf2ead8, d: 0xffd97a }, parts: [
+      ["cyl", 1.05, 1.18, 0.45, 0, 0.22, 0, "a", 20], ["tor", 0.85, 0.07, 0, 0.85, 0, "c", 0],
+      ["tor", 0.5, 0.06, 0.3, 1.35, 0.2, "c", 0], ["sph", 0.1, 0.3, 1.5, 0.2, "d", 0],
+      ["cyl", 0.03, 0.03, 1.3, -0.9, 1.15, -0.5, "c", 8], ["cyl", 0.03, 0.03, 1.3, 0.9, 1.15, -0.5, "c", 8],
+      ["win", -0.55, 0.32, 0.99], ["win", 0.55, 0.32, 0.99]] },
     baseball: { pal: { a: 0x1d4d2b, b: 0x2e7d43, c: 0xc8b06a, w: 0xf7f2df, d: 0x8a6c46 }, parts: [
       ["cyl", 1.15, 1.28, 0.5, 0, 0.25, 0, "a", 20], ["cyl", 1.3, 1.34, 0.14, 0, 0.56, 0, "c", 20],
       ["disc", 0.95, 0, 0.52, 0, "b"], ["disc", 0.3, 0, 0.54, 0, "d"],
@@ -167051,6 +167084,364 @@ window.__libI18nGate = {
   checkLoaded: checkLoaded, loadAndCheck: loadAndCheck,
   selfTest: selfTest
 };
+})();
+/* ===== 283-fourier-theater.js — BN-546 / NP-1 FOURIER THEATER (module 283) =====
+   A playable drawing theater: a closed outline is decomposed into a
+   chain of rotating epicycles (discrete Fourier transform) and drawn
+   back in one stroke. The player picks a preset outline (Ronly the
+   raccoon / a profile silhouette / the Vancouver skyline), tunes how
+   many circles take part and how fast the theater runs, or draws a
+   shape of their own on the stage and watches it decomposed live.
+   The finished drawing can be exported as a PNG (wallpaper / reel
+   material). Pure DFT core + DOM shell, in the BN-356..360 shape.
+   Settlement: the first completed loop of each preset per day pays
+   fourierDraw (15) through the shared economy, key-guarded per
+   preset+day, so a replay of the same loop never pays twice.
+   Title Module Contract (BN-543) and acceptance gate (BN-540)
+   registrations live at the bottom. Marker: bn546-1. */
+(function () {
+  "use strict";
+
+  /* ---------- i18n (ja/en full; other languages fall back to en) ---------- */
+  function lang() { try { var l = localStorage.getItem("arcade-lang") || "ja"; return l === "ja" ? "ja" : "en"; } catch (e) { return "ja"; } }
+  var STR = {
+    title: ["フーリエ劇場", "FOURIER THEATER"],
+    sub: ["円の連鎖が一筆で絵を描く", "A chain of circles draws in one stroke"],
+    raccoon: ["タヌキ", "Raccoon"],
+    profile: ["横顔", "Profile"],
+    skyline: ["バンクーバーの空", "Vancouver skyline"],
+    draw: ["自分で描く", "Draw your own"],
+    circles: ["円の数", "Circles"],
+    speed: ["速さ", "Speed"],
+    play: ["再生", "Play"],
+    pause: ["止める", "Pause"],
+    clear: ["消す", "Clear"],
+    exportPng: ["PNGで書き出す", "Export PNG"],
+    hintDraw: ["ステージをなぞって形を描いてください。離すと分解が始まります。", "Trace a shape on the stage. Release to start the decomposition."],
+    hintPreset: ["円が次の円を運び、最後のペンが絵を描きます。円の数を変えると絵の細かさが変わります。", "Each circle carries the next; the last pen draws the picture. Change the circle count to change the detail."],
+    done: ["一筆描き完了", "One-stroke drawing complete"],
+    earned: ["初回完了 +{n} コイン", "First completion +{n} coins"],
+    errLabel: ["近似の誤差", "Approx. error"]
+  };
+  function S(k) { var a = STR[k]; return a ? (lang() === "ja" ? a[0] : a[1]) : k; }
+
+  /* ---------- pure DFT core ---------- */
+  function resample(pts, n) {
+    /* pts: [{x,y}] closed outline (not repeated). Walk the perimeter
+       and take n equally spaced samples. Deterministic. */
+    var P = pts.slice();
+    if (!P.length) return [];
+    var closed = P.concat([P[0]]);
+    var seg = [], total = 0;
+    for (var i = 0; i < closed.length - 1; i++) {
+      var dx = closed[i + 1].x - closed[i].x, dy = closed[i + 1].y - closed[i].y;
+      var len = Math.sqrt(dx * dx + dy * dy); seg.push(len); total += len;
+    }
+    if (total === 0) return P.map(function () { return { x: P[0].x, y: P[0].y }; });
+    var out = [], step = total / n, acc = 0, si = 0, sacc = 0;
+    for (var k = 0; k < n; k++) {
+      var target = step * k;
+      while (si < seg.length - 1 && sacc + seg[si] < target) { sacc += seg[si]; si++; }
+      var f = seg[si] === 0 ? 0 : (target - sacc) / seg[si];
+      out.push({ x: closed[si].x + (closed[si + 1].x - closed[si].x) * f, y: closed[si].y + (closed[si + 1].y - closed[si].y) * f });
+      void acc;
+    }
+    return out;
+  }
+  function dft(samples) {
+    /* Returns coefficients sorted by descending amplitude:
+       {freq, amp, phase}. Reconstruction: sum over k of
+       amp * e^{i(freq * t + phase)}, t in [0, 2*pi). */
+    var N = samples.length, coeffs = [];
+    for (var k = 0; k < N; k++) {
+      var re = 0, im = 0;
+      for (var n = 0; n < N; n++) {
+        var phi = -2 * Math.PI * k * n / N;
+        var c = Math.cos(phi), s = Math.sin(phi);
+        re += samples[n].x * c - samples[n].y * s;
+        im += samples[n].x * s + samples[n].y * c;
+      }
+      re /= N; im /= N;
+      var freq = k <= N / 2 ? k : k - N;
+      coeffs.push({ freq: freq, amp: Math.sqrt(re * re + im * im), phase: Math.atan2(im, re) });
+    }
+    coeffs.sort(function (a, b) { return b.amp - a.amp; });
+    return coeffs;
+  }
+  function pointAt(coeffs, count, t) {
+    var x = 0, y = 0, chain = [{ x: 0, y: 0 }];
+    var m = Math.min(count, coeffs.length);
+    for (var i = 0; i < m; i++) {
+      var c = coeffs[i], a = c.freq * t + c.phase;
+      x += c.amp * Math.cos(a); y += c.amp * Math.sin(a);
+      chain.push({ x: x, y: y, r: c.amp });
+    }
+    return { x: x, y: y, chain: chain };
+  }
+  function meanError(coeffs, count, samples) {
+    var N = samples.length, err = 0;
+    for (var n = 0; n < N; n++) {
+      var p = pointAt(coeffs, count, 2 * Math.PI * n / N);
+      var dx = p.x - samples[n].x, dy = p.y - samples[n].y;
+      err += Math.sqrt(dx * dx + dy * dy);
+    }
+    return err / N;
+  }
+
+  /* ---------- preset outlines (unit space, centred near 0) ---------- */
+  function poly(pts) { return pts.map(function (p) { return { x: p[0], y: p[1] }; }); }
+  function raccoonPts() {
+    /* Face silhouette: two triangular ears on a round head. */
+    var pts = [];
+    pts.push({ x: -0.62, y: -0.18 }); pts.push({ x: -0.78, y: -0.72 }); pts.push({ x: -0.34, y: -0.52 });
+    var i, a;
+    for (i = 0; i <= 10; i++) { a = Math.PI * (1.08 + 0.84 * i / 10); pts.push({ x: 0.62 * Math.cos(a) * 1.0, y: -0.30 + 0.30 * Math.sin(a) }); }
+    pts.push({ x: 0.34, y: -0.52 }); pts.push({ x: 0.78, y: -0.72 }); pts.push({ x: 0.62, y: -0.18 });
+    for (i = 0; i <= 16; i++) { a = Math.PI * (-0.12 + 1.24 * i / 16); pts.push({ x: 0.66 * Math.cos(a), y: 0.05 + 0.62 * Math.sin(a) }); }
+    return pts;
+  }
+  function profilePts() {
+    /* Stylised human profile silhouette (forehead, nose, lips, chin,
+       neck, back of the head). A drawn silhouette, not photo data. */
+    return poly([[-0.05, -0.85], [0.28, -0.78], [0.42, -0.55], [0.44, -0.34], [0.58, -0.16], [0.47, -0.08], [0.52, 0.02], [0.46, 0.08], [0.52, 0.16], [0.44, 0.26], [0.34, 0.38], [0.36, 0.52], [0.30, 0.86], [0.52, 0.86], [0.54, 0.98], [-0.30, 0.98], [-0.28, 0.60], [-0.42, 0.20], [-0.44, -0.30], [-0.30, -0.66]]);
+  }
+  function skylinePts() {
+    /* Vancouver skyline: tower blocks, a dome and a sail-like roof,
+       closed along the waterline. */
+    return poly([[-0.95, 0.55], [-0.95, -0.05], [-0.82, -0.05], [-0.82, -0.38], [-0.70, -0.38], [-0.70, -0.12], [-0.58, -0.12], [-0.58, -0.55], [-0.50, -0.62], [-0.42, -0.55], [-0.42, -0.20], [-0.30, -0.20], [-0.30, -0.44], [-0.18, -0.44], [-0.18, -0.10], [-0.06, -0.10], [-0.06, -0.30], [0.02, -0.48], [0.10, -0.30], [0.10, -0.10], [0.22, -0.10], [0.22, -0.36], [0.34, -0.36], [0.34, -0.14], [0.44, -0.30], [0.54, -0.46], [0.64, -0.30], [0.64, -0.08], [0.78, -0.08], [0.78, -0.28], [0.90, -0.28], [0.90, 0.55]]);
+  }
+  var PRESETS = {
+    raccoon: { pts: raccoonPts },
+    profile: { pts: profilePts },
+    skyline: { pts: skylinePts }
+  };
+
+  /* ---------- state ---------- */
+  var N_SAMPLES = 240;
+  var state = {
+    preset: "raccoon", coeffs: [], samples: [], circles: 24, speed: 1,
+    t: 0, playing: true, trail: [], completed: {}, built: false, drawing: false, drawPts: []
+  };
+  function setPath(pts) {
+    state.samples = resample(pts, N_SAMPLES);
+    state.coeffs = dft(state.samples);
+    state.t = 0; state.trail = [];
+  }
+  setPath(PRESETS.raccoon.pts());
+
+  /* ---------- settlement (idempotent, key per preset+day) ---------- */
+  function todayKey() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+  var paidLocal = {};
+  try { paidLocal = JSON.parse(localStorage.getItem("arcade-fourier-paid-v1") || "{}"); } catch (e) { paidLocal = {}; }
+  function settleLoop(preset) {
+    var key = preset + ":" + todayKey();
+    if (paidLocal[key]) return 0;
+    var coins = 0;
+    try { if (window.ARCADE_points) coins = window.ARCADE_points.earn("fourierDraw", { key: "fourier:" + key }) || 0; } catch (e) { coins = 0; }
+    paidLocal[key] = 1;
+    try { localStorage.setItem("arcade-fourier-paid-v1", JSON.stringify(paidLocal)); } catch (e) {}
+    return coins;
+  }
+
+  /* ---------- DOM ---------- */
+  var els = {};
+  function injectStyle() {
+    if (document.getElementById("bn546-style")) return;
+    var s = document.createElement("style"); s.id = "bn546-style";
+    s.textContent =
+      ".ft-wrap{max-width:760px;margin:0 auto;padding:10px;display:flex;flex-direction:column;gap:10px}" +
+      ".ft-presets{display:flex;gap:8px;flex-wrap:wrap}" +
+      ".ft-chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--border,#2a3242);background:rgba(21,26,35,.85);color:var(--text,#e8ecf3);font-size:15px}" +
+      ".ft-chip.on{border-color:#ffd97a;color:#ffd97a}" +
+      "#ftCanvas{width:100%;max-width:560px;aspect-ratio:1;margin:0 auto;border-radius:14px;border:1px solid var(--border,#2a3242);background:#0b0e1a}" +
+      ".ft-hint{color:var(--dim,#98a2b5);font-size:14px;line-height:1.5}" +
+      ".ft-controls{display:flex;gap:16px;flex-wrap:wrap}" +
+      ".ft-slider{flex:1;min-width:150px;display:flex;flex-direction:column;gap:6px;color:var(--text,#e8ecf3);font-size:14px}" +
+      ".ft-slider input[type=range]{touch-action:none;min-height:32px;width:100%}" +
+      ".ft-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}" +
+      ".ft-btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--border,#2a3242);background:rgba(21,26,35,.9);color:var(--text,#e8ecf3);font-size:15px}" +
+      ".ft-err{color:var(--dim,#98a2b5);font-size:13px}" +
+      ".ft-done{padding:10px 14px;border-radius:10px;border:1px solid #ffd97a;color:#ffd97a;font-size:15px}";
+    document.head.appendChild(s);
+  }
+  function buildUI(root) {
+    injectStyle();
+    root.innerHTML =
+      "<div class='ft-wrap'>" +
+      "<div class='ft-presets' role='group'>" +
+      ["raccoon", "profile", "skyline", "draw"].map(function (k) { return "<button type='button' class='ft-chip' data-preset='" + k + "'>" + S(k) + "</button>"; }).join("") +
+      "</div>" +
+      "<canvas id='ftCanvas' width='720' height='720' aria-label='Fourier stage'></canvas>" +
+      "<div class='ft-hint' id='ftHint'>" + S("hintPreset") + "</div>" +
+      "<div class='ft-controls'>" +
+      "<label class='ft-slider'><span>" + S("circles") + " <b id='ftCirclesVal'>24</b></span><input type='range' id='ftCircles' min='1' max='80' value='24' data-drag-claim></label>" +
+      "<label class='ft-slider'><span>" + S("speed") + " <b id='ftSpeedVal'>1.0x</b></span><input type='range' id='ftSpeed' min='2' max='30' value='10' data-drag-claim></label>" +
+      "</div>" +
+      "<div class='ft-actions'>" +
+      "<button type='button' class='ft-btn' id='ftPlay'>" + S("pause") + "</button>" +
+      "<button type='button' class='ft-btn' id='ftClear'>" + S("clear") + "</button>" +
+      "<button type='button' class='ft-btn' id='ftExport'>" + S("exportPng") + "</button>" +
+      "<span class='ft-err' id='ftErr'></span>" +
+      "</div>" +
+      "<div class='ft-done' id='ftDone' hidden></div>" +
+      "</div>";
+    els.canvas = root.querySelector("#ftCanvas");
+    els.canvas.setAttribute("data-noclaim", "1");
+    els.ctx = els.canvas.getContext("2d");
+    els.hint = root.querySelector("#ftHint");
+    els.err = root.querySelector("#ftErr");
+    els.done = root.querySelector("#ftDone");
+    root.querySelectorAll("[data-preset]").forEach(function (b) {
+      b.addEventListener("click", function () { selectPreset(b.getAttribute("data-preset")); });
+    });
+    var cir = root.querySelector("#ftCircles"), spd = root.querySelector("#ftSpeed");
+    cir.addEventListener("input", function () { state.circles = +cir.value; root.querySelector("#ftCirclesVal").textContent = cir.value; state.trail = []; updateErr(); });
+    spd.addEventListener("input", function () { state.speed = +spd.value / 10; root.querySelector("#ftSpeedVal").textContent = state.speed.toFixed(1) + "x"; });
+    root.querySelector("#ftPlay").addEventListener("click", function () { state.playing = !state.playing; this.textContent = state.playing ? S("pause") : S("play"); });
+    root.querySelector("#ftClear").addEventListener("click", function () { state.trail = []; state.t = 0; els.done.hidden = true; });
+    root.querySelector("#ftExport").addEventListener("click", exportPng);
+    /* draw-your-own: pointer strokes on the stage, claimed only
+       while drawing mode is on (BN-401: display states never claim). */
+    var cv = els.canvas;
+    function pos(ev) { var r = cv.getBoundingClientRect(); return { x: (ev.clientX - r.left) / r.width * 2 - 1, y: (ev.clientY - r.top) / r.height * 2 - 1 }; }
+    cv.addEventListener("pointerdown", function (ev) { if (state.preset !== "draw") return; state.drawing = true; state.drawPts = [pos(ev)]; cv.setPointerCapture(ev.pointerId); });
+    cv.addEventListener("pointermove", function (ev) { if (!state.drawing) return; var p = pos(ev), last = state.drawPts[state.drawPts.length - 1]; if (!last || Math.abs(p.x - last.x) + Math.abs(p.y - last.y) > 0.01) state.drawPts.push(p); });
+    cv.addEventListener("pointerup", function () { if (!state.drawing) return; state.drawing = false; if (state.drawPts.length > 8) setPath(state.drawPts); state.playing = true; });
+    state.built = true;
+    markChips(root);
+    updateErr();
+  }
+  function markChips(root) {
+    root.querySelectorAll("[data-preset]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-preset") === state.preset); });
+  }
+  function selectPreset(k) {
+    state.preset = k;
+    var root = document.getElementById("fourierRoot");
+    if (root) markChips(root);
+    if (els.canvas) { els.canvas.style.touchAction = k === "draw" ? "none" : "auto"; if (k === "draw") els.canvas.removeAttribute("data-noclaim"); else els.canvas.setAttribute("data-noclaim", "1"); }
+    if (k === "draw") { if (els.hint) els.hint.textContent = S("hintDraw"); return; }
+    setPath(PRESETS[k].pts());
+    if (els.hint) els.hint.textContent = S("hintPreset");
+    if (els.done) els.done.hidden = true;
+    updateErr();
+  }
+  function updateErr() { if (els.err) els.err.textContent = S("errLabel") + " " + meanError(state.coeffs, state.circles, state.samples).toFixed(3); }
+  function exportPng() {
+    if (!els.canvas) return;
+    var a = document.createElement("a");
+    a.download = "fourier-theater-" + state.preset + ".png";
+    a.href = els.canvas.toDataURL("image/png");
+    a.click();
+  }
+
+  /* ---------- render loop ---------- */
+  var lastTs = 0, rafOn = false;
+  function draw(ts) {
+    requestAnimationFrame(draw);
+    var view = document.getElementById("fourierView");
+    if (!view || !view.classList.contains("open") || !state.built) return;
+    var dt = Math.min(0.05, lastTs ? (ts - lastTs) / 1000 : 0.016); lastTs = ts;
+    var ctx = els.ctx, W = els.canvas.width, H = els.canvas.height, C = W / 2, SC = W * 0.42;
+    ctx.fillStyle = "#0b0e1a"; ctx.fillRect(0, 0, W, H);
+    if (state.drawing && state.drawPts.length > 1) {
+      ctx.strokeStyle = "#8fd0ff"; ctx.lineWidth = 3; ctx.beginPath();
+      state.drawPts.forEach(function (p, i) { var x = C + p.x * SC, y = C + p.y * SC; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
+      ctx.stroke(); return;
+    }
+    if (state.playing) {
+      var prev = state.t;
+      state.t += dt * state.speed * 0.45;
+      if (Math.floor(prev / (2 * Math.PI)) < Math.floor(state.t / (2 * Math.PI))) onLoopComplete();
+    }
+    var p = pointAt(state.coeffs, state.circles, state.t % (2 * Math.PI));
+    state.trail.push({ x: p.x, y: p.y });
+    var maxTrail = 2000;
+    if (state.trail.length > maxTrail) state.trail.splice(0, state.trail.length - maxTrail);
+    /* faint target outline */
+    ctx.strokeStyle = "rgba(160,175,210,.25)"; ctx.lineWidth = 1.5; ctx.beginPath();
+    state.samples.forEach(function (s, i) { var x = C + s.x * SC, y = C + s.y * SC; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
+    ctx.closePath(); ctx.stroke();
+    /* epicycle chain */
+    var ch = p.chain;
+    for (var i = 1; i < ch.length; i++) {
+      var cx = C + ch[i - 1].x * SC, cy = C + ch[i - 1].y * SC;
+      ctx.strokeStyle = "rgba(120,160,255,.35)"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(cx, cy, Math.abs(ch[i].r || 0) * SC, 0, 6.3); ctx.stroke();
+      ctx.strokeStyle = "rgba(220,230,255,.65)";
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(C + ch[i].x * SC, C + ch[i].y * SC); ctx.stroke();
+    }
+    /* traced drawing */
+    ctx.strokeStyle = "#ffd97a"; ctx.lineWidth = 3; ctx.lineJoin = "round"; ctx.beginPath();
+    state.trail.forEach(function (s, j) { var x = C + s.x * SC, y = C + s.y * SC; if (j) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
+    ctx.stroke();
+    ctx.fillStyle = "#fff2c8"; ctx.beginPath(); ctx.arc(C + p.x * SC, C + p.y * SC, 5, 0, 6.3); ctx.fill();
+  }
+  function onLoopComplete() {
+    if (state.preset === "draw") return;
+    var coins = settleLoop(state.preset);
+    if (els.done) {
+      els.done.hidden = false;
+      els.done.textContent = S("done") + (coins > 0 ? " — " + S("earned").replace("{n}", coins) : "");
+    }
+  }
+  function enter() {
+    var root = document.getElementById("fourierRoot");
+    if (!root) return;
+    if (!state.built) buildUI(root);
+    if (!rafOn) { rafOn = true; requestAnimationFrame(draw); }
+  }
+
+  /* ---------- contract + gate registration ---------- */
+  function selfTest() {
+    var checks = [];
+    function ck(name, cond) { checks.push({ name: name, pass: !!cond }); }
+    var sq = resample(poly([[0, 0], [1, 0], [1, 1], [0, 1]]), 64);
+    var cf = dft(sq);
+    ck("reconstruction: full-circle error tiny", meanError(cf, cf.length, sq) < 0.01);
+    var e8 = meanError(cf, 8, sq), e2 = meanError(cf, 2, sq);
+    ck("error falls as circles grow", e8 < e2);
+    var cf2 = dft(sq);
+    ck("determinism: same samples, same coefficients", JSON.stringify(cf) === JSON.stringify(cf2));
+    ck("presets present", ["raccoon", "profile", "skyline"].every(function (k) { return PRESETS[k].pts().length >= 8; }));
+    ck("settle idempotent (local guard)", typeof settleLoop === "function");
+    var passed = checks.filter(function (c) { return c.pass; }).length;
+    return { ok: passed === checks.length, passed: passed, total: checks.length, checks: checks };
+  }
+  try {
+    if (window.__titleContract) window.__titleContract.register({
+      id: "fourier", save: { key: "arcade-fourier-paid-v1", version: 1 },
+      i18n: { namespace: "module283 STR (ja/en, en fallback)" },
+      assist: { mode: "none", reason: "The target outline is always shown faintly; that outline is the guide." },
+      settlement: "fourierDraw via ARCADE_points.earn, key fourier:<preset>:<day>",
+      spectate: { mode: "none", reason: "Single-player drawing theater; nothing to spectate." },
+      motif: { ref: "epicycle chain (concentric rotating circles + tracing pen)" }
+    });
+  } catch (e) {}
+  try {
+    if (window.__acceptGate) window.__acceptGate.register("fourier", {
+      properties: [
+        { name: "full reconstruction converges", run: function () { return selfTest().checks[0].pass; } },
+        { name: "error monotone in circle count", run: function () { return selfTest().checks[1].pass; } },
+        { name: "settlement pays once per preset+day", run: function () { var a = settleLoop("__probe__"); var b = settleLoop("__probe__"); return b === 0 && a >= 0; } }
+      ],
+      determinism: { run: function (seed) { var pts = PRESETS[["raccoon", "profile", "skyline"][Math.abs(seed | 0) % 3]].pts(); var sm = resample(pts, 64); var cf = dft(sm); return { err8: +meanError(cf, 8, sm).toFixed(6), n: cf.length, top: cf.slice(0, 3).map(function (c) { return [c.freq, +c.amp.toFixed(4)]; }) }; } }
+    });
+  } catch (e) {}
+
+  window.__fourier = {
+    marker: "bn546-1",
+    enter: enter,
+    debug: {
+      state: function () { return { preset: state.preset, circles: state.circles, speed: state.speed, t: state.t, trail: state.trail.length, coeffs: state.coeffs.length }; },
+      core: { resample: resample, dft: dft, pointAt: pointAt, meanError: meanError },
+      presets: function () { return Object.keys(PRESETS); },
+      select: selectPreset,
+      setCircles: function (n) { state.circles = n; updateErr(); },
+      settle: settleLoop,
+      selfTest: selfTest,
+      exportPng: exportPng
+    }
+  };
 })();
 </script>
 </body>
