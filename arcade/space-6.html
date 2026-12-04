@@ -7942,6 +7942,7 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
               <span class="tile-count" data-count-for="chess" hidden></span>
               <button type="button" class="play-btn chess" id="openChess">チェスで遊ぶ</button>
             </section>
+
   <section class="game-tile" aria-label="麻雀" style="--i:1">
               <div class="glyph glyph-mj" aria-hidden="true" data-i18n-skip><span class="mj-card"><span class="mj-front">發</span><span class="mj-back"></span></span></div>
               <h2>麻雀（一人用）</h2>
@@ -8267,6 +8268,7 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
               <span class="tile-count" data-count-for="fourier" hidden></span>
               <button type="button" class="play-btn ft546" id="openFourier">フーリエ劇場で遊ぶ</button>
             </section>
+
   <section class="game-tile" aria-label="ピンボール" style="--i:37">
               <div class="glyph glyph-pinb" aria-hidden="true" data-i18n-skip><svg width="100%" height="100%" viewBox="0 0 38 38" aria-hidden="true"><rect x="0" y="0" width="38" height="38" rx="7" fill="#1d2440"/><circle cx="12" cy="11" r="4.5" fill="#e0483e"/><circle cx="26" cy="9" r="4.5" fill="#f2c53d"/><circle cx="19" cy="17" r="4.5" fill="#38b6ff"/><circle class="pinb-ball" cx="19" cy="26" r="3.4" fill="#f2f4fa"/><path d="M8 31 L15 28 M30 31 L23 28" stroke="#f2f4fa" stroke-width="2.6" stroke-linecap="round"/></svg></div>
               <h2>ピンボール</h2>
@@ -8429,7 +8431,7 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
             </div>
           </section>
           <section class="genre-group" data-genre="learn">
-            <h2 class="genre-head"><span class="genre-name">まなぶ</span><span class="genre-count">12</span></h2>
+            <h2 class="genre-head"><span class="genre-name">まなぶ</span><span class="genre-count">13</span></h2>
             <div class="tile-grid" data-genre-grid="learn">
   <section class="game-tile" aria-label="線画あそび" style="--i:6">
               <div class="glyph glyph-hl" aria-hidden="true" data-i18n-skip><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path pathLength="100" d="M17 3 30 10.5v13L17 31 4 23.5v-13Z"/><path pathLength="100" d="M4 10.5 17 18l13-7.5"/><path pathLength="100" d="M17 18v13"/></svg></div>
@@ -8437,6 +8439,13 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
               <p class="sub">触ると反応する線画フィギュア全33種！</p>
               <span class="tile-count" data-count-for="hairline" hidden></span>
               <button type="button" class="play-btn hl" id="openHairlineGenre">線画で遊ぶ</button>
+            </section>
+<section class="game-tile" aria-label="知識合成工房" style="--i:36">
+              <div class="glyph glyph-sf547" aria-hidden="true" data-i18n-skip><svg width="100%" height="100%" viewBox="0 0 38 38" aria-hidden="true"><rect x="0" y="0" width="38" height="38" rx="7" fill="#0e1a13"/><rect x="5" y="9" width="11" height="14" rx="2" fill="none" stroke="#7ee2a8" stroke-width="1.5"/><rect x="22" y="9" width="11" height="14" rx="2" fill="none" stroke="#a8ffd0" stroke-width="1.5"/><path d="M16 16 H22" stroke="#ffd97a" stroke-width="2"/><circle cx="19" cy="16" r="2.4" fill="#ffd97a"/><path d="M10 27 Q19 22 28 27" fill="none" stroke="#7ee2a8" stroke-width="1.6"/></svg></div>
+              <h2>知識合成工房</h2>
+              <p class="sub">知識カードを合成して発明を作る！</p>
+              <span class="tile-count" data-count-for="synapse" hidden></span>
+              <button type="button" class="play-btn sf547" id="openSynapse">知識合成工房で遊ぶ</button>
             </section>
   <section class="game-tile" aria-label="語学クイズ" style="--i:21">
               <div class="glyph glyph-lq" aria-hidden="true" data-i18n-skip><span class="lq-a">Aa</span><span class="lq-ja">あ</span></div>
@@ -13651,6 +13660,19 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
         </div>
       </div>
 
+      
+      <div class="gameview" id="synapseView" aria-label="知識合成工房画面">
+        <div class="gamebar">
+          <button type="button" class="back-btn" data-back aria-label="ARCADEへ戻る">← ARCADEへ戻る</button>
+          <span class="gname">知識合成工房</span>
+          <span class="gtag">知識カードを合成して発明を作る</span>
+        </div>
+        <div class="stage">
+          <div class="stage-msg" id="synapseMsg" role="alert"></div>
+          <div class="w1-root sf-root" id="synapseRoot"></div>
+        </div>
+      </div>
+
       <div class="gameview" id="kartgpView" aria-label="カートGP画面">
         <div class="gamebar">
           <button type="button" class="back-btn" data-back aria-label="ARCADEへ戻る">← ARCADEへ戻る</button>
@@ -14916,6 +14938,8 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
                    ready: function () { return !!window.__baseball; } },
           fourier: { view: document.getElementById("fourierView"), msg: document.getElementById("fourierMsg"),
                    ready: function () { return !!window.__fourier; } },
+          synapse: { view: document.getElementById("synapseView"), msg: document.getElementById("synapseMsg"),
+                   ready: function () { return !!window.__synapse; } },
           memory: { view: document.getElementById("memoryView"), msg: document.getElementById("memoryMsg"),
                    ready: function () { return !!window.__memory; } },
           sudoku: { view: document.getElementById("sudokuView"), msg: document.getElementById("sudokuMsg"),
@@ -15600,6 +15624,7 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
           if (key === "pacman" && window.__pacman) window.__pacman.enter();
           if (key === "baseball" && window.__baseball) window.__baseball.enter();
           if (key === "fourier" && window.__fourier) window.__fourier.enter();
+          if (key === "synapse" && window.__synapse) window.__synapse.enter();
           if (key === "memory" && window.__memory) window.__memory.enter();
           if (key === "sudoku" && window.__sudoku) window.__sudoku.enter();
           if (key === "blackjack" && window.__blackjack) window.__blackjack.enter();
@@ -15793,6 +15818,7 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
         document.getElementById("openPacman").addEventListener("click", function () { openGame("pacman"); });
         document.getElementById("openBaseball").addEventListener("click", function () { openGame("baseball"); });
         document.getElementById("openFourier").addEventListener("click", function () { openGame("fourier"); });
+        document.getElementById("openSynapse").addEventListener("click", function () { openGame("synapse"); });
         document.getElementById("openMemory").addEventListener("click", function () { openGame("memory"); });
         document.getElementById("openSudoku").addEventListener("click", function () { openGame("sudoku"); });
         document.getElementById("openBlackjack").addEventListener("click", function () { openGame("blackjack"); });
@@ -41584,6 +41610,9 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
        one-stroke loop of each preset per day pays 15, key-guarded
        per preset+day by the caller. */
     fourierDraw: { pts: 15, label: "フーリエ劇場 一筆描き完了" },
+    /* BN-547 (2026-12-04): Synapse Forge — a newly registered
+       invention pays 20, key-guarded per combination by the caller. */
+    synapseForge: { pts: 20, label: "知識合成工房 新しい発明" },
     /* BN-193 (2026-11-19): fishing dex milestones — one-time only,
        gated by the caller's paid flags in arcade-fishing-mile-v1
        (checked before earn, set after) plus the earn key below.
@@ -63661,6 +63690,7 @@ window.__gqData.BANK.push(
       rusharmyView: ["ラッシュアーミーのルール", "3レーンの夜道を軍団で駆け抜けるランナーです。ゲートのペア（+10、×2、−15、÷2…）から良い方を選び、障害物と敵小隊を避けて人数を増やします。ゴールでは敵軍が待ち構え、人数で上回れば最終決戦に勝利です。", "ドラッグで軍団を左右に操ります（←→キーでも移動）。障害物は表示された数だけ、敵小隊との接触は小隊の人数分だけ減りますが、避ければ減りません。ゲートで人数が1未満になることはありません（最低1人生存）。最終の敵の人数は最初から表示されます。", "難易度は かんたん（+と×のみ・×0.5）／ふつう（−と×3追加・×1.0）／むずかしい（÷2の罠・接戦・×1.5）。トラックは良いゲートを選び続ければ必ず勝てるよう生成され、悪いゲートでは必ず負けることが検証されています。", "最終決戦の勝利で 10 コイン（難易度倍率あり）。敗北ではコインは付きません。むずかしいは累計8プレイ、ターボモード（速度1.3倍）は累計25プレイで解放されます。"],
       holesView: ["ホールズのルール", "90秒の飲み込み合戦です。光る黒い穴を街のジオラマで操り、自分より小さい物を飲み込むと面積が増えて育ちます（効率0.55）。赤い縁のライバルも同じ街で育ち、制限時間に質量で上回れば勝利です。", "ドラッグで穴を操ります（WASD・矢印キーでも移動）。飲めるのは物のクラス直径が自分の直径以下の時だけで、物の中心が穴の半径に入ると飲み込まれます。コーン・ベンチ（直径1）→木・看板（2）→車・屋台（3）→小さなビル（4）→大きなビル（5）の順に飲める物が増えます。穴は育つほど重くなり、旋回が鈍ります。", "難易度は かんたん（ライバル速度0.8倍・賢さ0.3・街の密度0.9・×0.5）／ふつう（1.0倍・0.6・1.0・×1.0）／むずかしい（1.08倍・賢さ1.0で高質量優先・密度1.1・×1.5）。難易度で変わるのはライバルと街の密度だけです。", "勝利で 10 コイン、質量差1%未満の引き分けで 5 コイン（どちらも難易度倍率あり）。敗北ではコインは付きません。むずかしいは累計8プレイ、ワイドビュー（広い視界）は累計25プレイで解放されます。"],
       pacmanView: ["パックマンのルール", "原典アーケード版の忠実再現です。迷路のドット240個とエナジャイザー4個を全部食べれば面クリア。ゴーストに触れるとミス、残り3機でゲームオーバー。10,000点で1機追加（1回のみ）。フルーツは70個・170個のドットを食べた時にハウス下へ出現（9.5秒で消滅）。", "操作: スワイプ／画面Dパッド／矢印キー。進みたい方向を早めに入れておく先行入力が効きます（原典の流儀）。曲がり角ではコーナリングで滑らかに曲がります。", "ゴーストAI（The Pac-Man Dossier の原典仕様）: 全ゴーストはタイルごとに『目標タイル』への最短方向を選び、同点なら上→左→下→右の優先で決めます。Blinky（赤）はあなたのタイルへ直行。Pinky（桃）は4タイル先（上向きの時は4上＋4左になる原典バグも再現）。Inky（水色）は2タイル先を中間点に Blinky からベクトルを2倍した点。Clyde（橙）は8タイルより遠ければ直行、近ければ左下の角へ退避します。", "モード: scatter（各自の角へ）7秒→chase 20秒→scatter 7秒→chase 20秒→scatter 5秒→chase 20秒→scatter 5秒→chase 無限、の原典スケジュールで切り替わり、切替時にゴーストは反転します。エナジャイザーを食べると frightened（青）になり形勢逆転: ゴーストは200→400→800→1600点の連鎖。残ドットが減ると Cruise Elroy として Blinky が加速し、scatter 中もあなたを狙います。ハウスからの退出は原典のドットカウンタ（個人／ライフ喪失後は全体 7・17・32）と無食タイマで決まります。", "配布について: 本タイトルはアプリ内ビルド専用です。公開ビルド（github.io）ではタイル自体が表示されません。レベル256では原典のキルスクリーン（右半分が化ける split screen）を再現しています。"],
+      synapseView: ["知識合成工房のルール", "知識ライブラリの実在の知識カードを素材に、2〜3枚を組み合わせて新しい発明を作る工房です。素材は日替わりシードで12枚引かれ、その日は全員同じ12枚です（別の素材を引くボタンで引き直せます）。", "判定は公開式のみで、隠れた確率は一切ありません。合成スコア = ジャンルの相性×0.6（切り上げ）＋共通の言葉（題名に共通する2文字の組1つにつき+5、上限+20）＋ジャンルの広がり（異なるジャンル1つにつき+5）＋3枚ボーナス+5。58点以上で発明として図鑑に登録されます。", "相性の目安: 同じジャンル=65、相性の良いペア（数学×コンピュータ、ゲーム×数学、食×ホスピタリティなど）=85〜90、その他の異なるジャンル=40。失敗した時は、なぜ合わなかったか（ジャンルが遠い／共通の言葉がない／あと少し）を必ず表示します。その理由が学びです。", "新しい発明の初登録で20コイン入ります。同じ組み合わせの再合成では入りません（冪等）。図鑑は端末に保存されます。"],
       fourierView: ["フーリエ劇場のルール", "輪郭をたくさんの回る円（エピサイクル）の連鎖に分解し、最後のペンが一筆で絵を描き直す描画タイトルです。円はフーリエ変換で得た係数どおりに回り、隠れた確率で絵を変えることはありません。", "遊び方: プリセット（タヌキ／横顔／バンクーバーの空）を選ぶと描画が始まります。円の数スライダで使う円を増減でき、多いほど元の輪郭に近づきます（近似の誤差を表示）。速さスライダで描画速度を変えます。", "自分で描く: 「自分で描く」を選んでステージをなぞると、その形がその場で分解され描き直されます。PNGで書き出すと完成絵を壁紙やリール素材として保存できます。", "最初の1周を描き切ると、そのプリセットではその日1回だけ15コインが入ります（同じプリセットの同日再描画では入りません）。"],
       baseballView: ["野球のルール", "AIチームと3イニング制で対戦する投打対決です。表はあなたが打撃、裏はあなたが投球を担当します。3回終了時点で得点が多い方の勝ち、同点なら延長（最大6回、それでも同点なら「規定回を終えて同点」で引き分け）です。", "打撃: 捕手後方視点。左手で画面をドラッグして打撃ゾーン内の狙いを合わせ、右手の大きなスイングボタンをボールが届く瞬間に押します。投球: 球種ボタンを選び、9分割の狙いゾーンをタップし、リリースメーターが真ん中に来た瞬間にもう一度ボタンを押して精度を決めます。", "球種表（速度帯／変化）: ストレート 138-152km/h・変化なし／カーブ 108-122・左下へ大きく／スライダー 122-134・右へ／チェンジアップ 102-116・下へ緩く／フォーク 118-130・真下へ急落（つよい以上）／シンカー 128-140・左下へ（つよい以上）。投手の帽子の色が速度帯（速い=赤系／中間=青・黄系／遅い=緑・紫系）、モーションの傾きが変化方向を1テンポ前に予告します。球種そのものは予告しません。", "判定帯（BN-369公開帯）: ボール到達からのずれ 50ms以内=PERFECT／120ms以内=GOOD／200ms以内=OK／それ以外=空振り。結果表: PERFECT×狙い近い=ホームラン、PERFECT×中間=中心ならツーベース他はヒット、GOOD×近い=ツーベース/ヒット、GOOD×中間=ゴロ/フライ、OK×近い中心=ヒット他はファウル、OK×中間以降=ファウル。早いスイング=引っ張り、遅い=流し打ち方向。長打は飛距離（ft）を数値表示します。", "進塁表: ヒット=走者は2つ進む（2・3塁走者は生還）、ツーベース/スリーベース/本塁打=全走者生還（本塁打は打者も）、四球=押し出しの時だけ進塁。カウントは3ストライクでアウト、4ボールで四球、3アウトで攻守交代。AI打者の公開パラメータ: 選球眼/長打力/弱点球種は難易度表のとおり（ふつう=眼0.55・力0.35・弱点カーブ／つよい=0.70・0.55・スライダー／最強=0.85・0.75・フォーク）。同じ球種・同じコースを繰り返すと適応係数 min(0.6, 0.15×反復回数) で打者のタイミングと狙いの誤差が縮みます。", "勝利で 25 コイン（難易度倍率: ふつう×0.5／つよい×1.0／最強×1.5）。精算は試合ごとに1回だけ（冪等）。アシスト（推奨表示）を使った試合のポイント計上は1日1回まで。試合終了時にコレクションカードを1枚配布します。"],
       patapinView: ["パタピンのルール", "狭い夜のコートで真鍮のバーを操り、ボールを跳ね返し続ける一人キープアップです。連続バウンド回数がスコアで、ボールを落としたらラン終了です。対戦相手はいません。敵は重力と、自分の付けた角度だけです。", "ドラッグでバーを動かします（←/→キーでも移動）。バーは最高速度つきで滑るように追いかけるので、瞬間移動はしません。当たった位置で跳ね返る角度が決まります（中心ほど真上、端ほど最大60°、端の85%より外はコーナーキックでさらに強く跳ねます）。1バウンドごとに速さが+2%ずつ難易度の上限まで上がります。金のリングをくぐるとボーナス（ふつう+5／むずかしい+10）で、リングはボールの軌道から届く場所にだけ現れます。中心に当て続けると「ピタッ」の連続が伸び、音階が上がっていきます。", "難易度は かんたん（遅いボール・広いバー・上限520・×0.5）／ふつう（上限680・×1.0）／むずかしい（速いボール・狭いバー・上限840・リング+10・×1.5）。難易度で変わるのはボールの速さと上限、バーの幅だけです。", "30バウンド到達で 10 コイン（難易度倍率あり、1ランに1回）。ランは落とすまで無限に続きます。むずかしいは累計8プレイ、リング2倍（リングボーナス2倍）は累計25プレイで解放されます。"],
@@ -113998,6 +114028,12 @@ if (typeof module !== "undefined" && module.exports) module.exports = createPata
     patapin: { pal: { a: 0x10131c, b: 0x1a2030, c: 0xc8a24a, w: 0xf7f2df }, parts: [
       ["box", 2.2, 1.2, 1.9, 0, 0.6, 0, "a"], ["box", 2.2, 1.35, 0.25, 0, 1.85, -0.8, "b"], ["box", 2.4, 0.12, 2.1, 0, 1.26, 0, "c"],
       ["tor", 0.55, 0.07, 0, 1.95, 0.2, "c", 0], ["sph", 0.2, 0, 1.2, 0.55, "w", 0], ["win", -0.7, 0.6, 0.99], ["win", 0.7, 0.6, 0.99]] },
+    synapse: { pal: { a: 0x14261c, b: 0x1d3a28, c: 0x7ee2a8, w: 0xf2ead8, d: 0xffd97a }, parts: [
+      ["box", 2.2, 1.4, 1.9, 0, 0.7, 0, "a"], ["box", 2.4, 0.14, 2.1, 0, 1.48, 0, "b"],
+      ["sph", 0.22, -0.5, 1.9, 0.3, "c", 0], ["sph", 0.22, 0.5, 1.9, 0.3, "c", 0],
+      ["cyl", 0.03, 0.03, 0.9, 0, 1.85, 0, "d", 8],
+      ["box", 0.5, 0.6, 0.06, -0.5, 1.05, 0.97, "w"], ["box", 0.5, 0.6, 0.06, 0.5, 1.05, 0.97, "w"],
+      ["win", -0.6, 0.5, 0.99], ["win", 0.6, 0.5, 0.99]] },
     fourier: { pal: { a: 0x141c30, b: 0x1d2a4a, c: 0x78a0ff, w: 0xf2ead8, d: 0xffd97a }, parts: [
       ["cyl", 1.05, 1.18, 0.45, 0, 0.22, 0, "a", 20], ["tor", 0.85, 0.07, 0, 0.85, 0, "c", 0],
       ["tor", 0.5, 0.06, 0.3, 1.35, 0.2, "c", 0], ["sph", 0.1, 0.3, 1.5, 0.2, "d", 0],
@@ -167440,6 +167476,348 @@ window.__libI18nGate = {
       settle: settleLoop,
       selfTest: selfTest,
       exportPng: exportPng
+    }
+  };
+})();
+/* ===== 284-synapse-forge.js — BN-547 / NP-3 SYNAPSE FORGE (module 284) =====
+   A knowledge-combination workshop: material cards are drawn from
+   the real knowledge library (window.__libTopics, lazy-loaded via
+   __libEnsure; the data files themselves are never modified). The
+   player picks 2 or 3 cards and forges them. The verdict is a fully
+   published, deterministic score — genre affinity + shared terms
+   between the card titles + genre diversity + a 3-card bonus — with
+   no hidden probability: at 58+ the combination becomes a registered
+   invention in the player's forge dex; below that, the reason it
+   failed is shown in plain words, and that reason is the lesson.
+   The same cards always score the same (selfTest asserts it).
+   Settlement: a newly registered invention pays synapseForge (20)
+   once, key-guarded per sorted card-index combination.
+   Title Module Contract (BN-543) and acceptance gate (BN-540)
+   registrations live at the bottom. Marker: bn547-1. */
+(function () {
+  "use strict";
+
+  function lang() { try { var l = localStorage.getItem("arcade-lang") || "ja"; return l === "ja" ? "ja" : "en"; } catch (e) { return "ja"; } }
+  var STR = {
+    title: ["知識合成工房", "SYNAPSE FORGE"],
+    pick: ["素材カードを2〜3枚選んでください", "Pick 2 or 3 material cards"],
+    forge: ["合成する", "Forge"],
+    shuffle: ["別の素材を引く", "Draw new materials"],
+    dex: ["発明図鑑", "Invention dex"],
+    found: ["新しい発明が図鑑に登録されました", "A new invention was registered in your dex"],
+    already: ["その組み合わせは登録済みです", "That combination is already registered"],
+    failed: ["合成できませんでした", "The forge did not hold"],
+    earned: ["初登録 +{n} コイン", "First registration +{n} coins"],
+    score: ["合成スコア", "Forge score"],
+    affinity: ["ジャンルの相性", "Genre affinity"],
+    shared: ["共通の言葉", "Shared terms"],
+    diversity: ["ジャンルの広がり", "Genre diversity"],
+    bonus: ["3枚ボーナス", "3-card bonus"],
+    none: ["なし", "none"],
+    loading: ["知識ライブラリを読み込んでいます…", "Loading the knowledge library…"],
+    reasonFar: ["ジャンルが遠すぎます。相性の良い組み合わせ（例: 数学×コンピュータ、仕組み×科学）を試してください。", "The genres are too far apart. Try a pair with known affinity (e.g. math x computers, mechanisms x science)."],
+    reasonNoShared: ["共通の言葉が見つかりません。題名に同じ言葉を含むカード同士は結びつきやすくなります。", "No shared terms were found. Cards whose titles share a word bind more easily."],
+    reasonLow: ["あと少しです。3枚目を足すか、ジャンルの広がりが大きい組み合わせに変えてください。", "Close. Add a third card, or widen the genre spread."],
+    invSuffix: ["装置", " device"],
+    invMid: ["式 ", "-type "]
+  };
+  function S(k) { var a = STR[k]; return a ? (lang() === "ja" ? a[0] : a[1]) : k; }
+
+  var GENRE_JA = { mech: "仕組み・機械", math: "数学", digital: "コンピュータ", science: "科学", nature: "自然と宇宙", body: "体と脳", music: "音楽", food: "食", hosp: "ホスピタリティ", sports: "スポーツ", games: "ゲーム", history: "歴史と文化", city: "街と交通", money: "お金と社会", marketing: "マーケティング", words: "言葉", visual: "写真・映像", other: "その他" };
+  /* Published affinity table (unordered genre pairs). Anything not
+     listed: same genre 65, different genres 40. Rules screen states
+     this table's rule in words. */
+  var AFFINITY = {
+    "math|digital": 90, "games|math": 90, "food|hosp": 90,
+    "digital|mech": 85, "marketing|money": 85, "math|music": 85,
+    "mech|science": 85, "nature|science": 85, "body|sports": 85,
+    "body|science": 80, "food|nature": 80, "digital|music": 80,
+    "body|food": 75, "city|mech": 75, "history|words": 75,
+    "music|visual": 75, "body|digital": 70, "music|words": 70,
+    "digital|science": 80, "math|mech": 80, "digital|games": 85,
+    "city|money": 70, "history|city": 70, "nature|body": 70
+  };
+  var THRESHOLD = 58;
+
+  function pairAffinity(g1, g2) {
+    if (g1 === g2) return 65;
+    var k1 = g1 + "|" + g2, k2 = g2 + "|" + g1;
+    if (AFFINITY[k1] != null) return AFFINITY[k1];
+    if (AFFINITY[k2] != null) return AFFINITY[k2];
+    return 40;
+  }
+  function bigrams(s) {
+    var stop = { "の": 1, "は": 1, "が": 1, "を": 1, "に": 1, "と": 1, "て": 1, "で": 1, "も": 1, "や": 1, "・": 1, " ": 1, "　": 1 };
+    var out = {}, t = String(s || "");
+    for (var i = 0; i + 1 < t.length; i++) { var b = t.substr(i, 2); if (!stop[b[0]] && !stop[b[1]]) out[b] = 1; }
+    return out;
+  }
+  function sharedTerms(cards) {
+    var seen = {}, shared = [];
+    cards.forEach(function (c, idx) {
+      var bg = bigrams(c.t);
+      Object.keys(bg).forEach(function (b) {
+        if (idx === 0) { seen[b] = 1; }
+        else if (seen[b] === idx) { seen[b] = idx + 1; if (idx === cards.length - 1 || cards.length === 2) shared.push(b); }
+      });
+    });
+    /* For 2 cards the loop above collects pairwise overlap; for 3
+       cards require the term in at least 2 cards (counted loosely):
+       fall back to any pairwise overlap, which is the teachable
+       signal. */
+    if (!shared.length && cards.length > 2) {
+      var all = cards.map(function (c) { return bigrams(c.t); });
+      for (var i = 0; i < all.length; i++) for (var j = i + 1; j < all.length; j++) Object.keys(all[i]).forEach(function (b) { if (all[j][b] && shared.indexOf(b) < 0) shared.push(b); });
+    }
+    return shared.slice(0, 6);
+  }
+  function evaluate(cards) {
+    var aff = 0, pairs = 0;
+    for (var i = 0; i < cards.length; i++) for (var j = i + 1; j < cards.length; j++) { aff += pairAffinity(cards[i].g, cards[j].g); pairs++; }
+    aff = pairs ? Math.round(aff / pairs) : 0;
+    var shared = sharedTerms(cards);
+    var sharedPts = Math.min(20, shared.length * 5);
+    var distinct = {};
+    cards.forEach(function (c) { distinct[c.g] = 1; });
+    var divPts = Object.keys(distinct).length * 5;
+    var bonus = cards.length === 3 ? 5 : 0;
+    var total = Math.max(0, Math.min(100, Math.round(aff * 0.6) + sharedPts + divPts + bonus));
+    var ok = total >= THRESHOLD;
+    var reason = "";
+    if (!ok) {
+      if (aff < 50) reason = "far";
+      else if (!shared.length) reason = "noshared";
+      else reason = "low";
+    }
+    return { ok: ok, total: total, affinity: aff, shared: shared, sharedPts: sharedPts, diversity: divPts, bonus: bonus, reason: reason };
+  }
+  function comboKey(cards) { return cards.map(function (c) { return c.n; }).sort(function (a, b) { return a - b; }).join("+"); }
+  function inventionName(cards, ev) {
+    function short(t) { return String(t || "").replace(/[、。・「」『』\s]/g, "").slice(0, 7); }
+    var ja = lang() === "ja";
+    if (ja) return short(cards[0].t) + "式" + short(cards[1].t) + (cards[2] ? "・" + short(cards[2].t) : "") + "装置";
+    return short(cards[0].t) + "-type " + short(cards[1].t) + (cards[2] ? " & " + short(cards[2].t) : "") + " device";
+  }
+
+  /* ---------- fallback material (used only if the library fails) ---------- */
+  var FALLBACK = [
+    { t: "モンティ・ホール問題", g: "math", n: -1, b: "ドアを変えると当たる確率は2/3。" },
+    { t: "ノイズキャンセリングの仕組み", g: "mech", n: -2, b: "逆位相の音で波を打ち消す。" },
+    { t: "フーリエ変換と音", g: "music", n: -3, b: "音を周波数の成分に分解する。" },
+    { t: "ホテルの値段が毎日変わる理由", g: "hosp", n: -4, b: "需要予測で価格を調整する。" },
+    { t: "光合成の仕組み", g: "nature", n: -5, b: "光のエネルギーで糖を作る。" },
+    { t: "チェスの読みの深さ", g: "games", n: -6, b: "先の手を読む探索。" },
+    { t: "心拍とリズム", g: "body", n: -7, b: "体の周期的なリズム。" },
+    { t: "うま味の科学", g: "food", n: -8, b: "グルタミン酸が作る味。" },
+    { t: "暗号と素数", g: "digital", n: -9, b: "大きな素数の積が鍵になる。" },
+    { t: "重力と軌道", g: "science", n: -10, b: "落ち続けることで回る。" },
+    { t: "価格の心理学", g: "marketing", n: -11, b: "数字の見せ方で印象が変わる。" },
+    { t: "橋の構造", g: "city", n: -12, b: "力を分散して支える。" }
+  ];
+
+  /* ---------- deck (daily seed, deterministic) ---------- */
+  function fnv(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function mulberry(seed) { var a = seed >>> 0; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function todayStr() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+  function buildDeck(topics, draw) {
+    var pool = (topics && topics.length >= 12) ? topics : FALLBACK;
+    var rng = mulberry(fnv("synapse-forge:" + todayStr() + ":" + draw));
+    var idx = pool.map(function (_, i) { return i; });
+    for (var i = idx.length - 1; i > 0; i--) { var j = Math.floor(rng() * (i + 1)); var tmp = idx[i]; idx[i] = idx[j]; idx[j] = tmp; }
+    return idx.slice(0, 12).map(function (i) { var t = pool[i]; return { t: t.t, g: t.g || "other", n: (t.n != null ? t.n : i), b: t.b || "" }; });
+  }
+
+  /* ---------- state + dex ---------- */
+  var state = { deck: [], selected: [], draw: 0, built: false, loaded: false, lastResult: null };
+  var dex = {};
+  try { dex = JSON.parse(localStorage.getItem("arcade-synapse-forge-v1") || "{}"); } catch (e) { dex = {}; }
+  if (!dex.found) dex.found = {};
+  function saveDex() { try { localStorage.setItem("arcade-synapse-forge-v1", JSON.stringify(dex)); } catch (e) {} }
+  function settleInvention(key) {
+    if (dex.found[key] && dex.found[key].paid) return 0;
+    var coins = 0;
+    try { if (window.ARCADE_points) coins = window.ARCADE_points.earn("synapseForge", { key: "synapse:" + key }) || 0; } catch (e) { coins = 0; }
+    if (dex.found[key]) { dex.found[key].paid = 1; saveDex(); }
+    return coins;
+  }
+  function forge() {
+    if (state.selected.length < 2) return null;
+    var cards = state.selected.map(function (i) { return state.deck[i]; });
+    var ev = evaluate(cards);
+    var key = comboKey(cards);
+    var result = { ev: ev, key: key, cards: cards, isNew: false, coins: 0 };
+    if (ev.ok) {
+      if (!dex.found[key]) {
+        dex.found[key] = { name: inventionName(cards, ev), score: ev.total, date: todayStr(), cards: cards.map(function (c) { return c.t; }), paid: 0 };
+        saveDex();
+        result.isNew = true;
+        result.coins = settleInvention(key);
+      }
+    }
+    state.lastResult = result;
+    return result;
+  }
+
+  /* ---------- DOM ---------- */
+  var els = {};
+  function injectStyle() {
+    if (document.getElementById("bn547-style")) return;
+    var s = document.createElement("style"); s.id = "bn547-style";
+    s.textContent =
+      ".sf-wrap{max-width:760px;margin:0 auto;padding:10px;display:flex;flex-direction:column;gap:10px}" +
+      ".sf-pick{color:var(--text,#e8ecf3);font-size:15px}" +
+      ".sf-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}" +
+      ".sf-card{min-height:64px;padding:10px;border-radius:12px;border:1px solid var(--border,#2a3242);background:rgba(21,26,35,.85);color:var(--text,#e8ecf3);text-align:left;display:flex;flex-direction:column;gap:4px}" +
+      ".sf-card.on{border-color:#7ee2a8;color:#d9ffe9}" +
+      ".sf-card .sf-g{font-size:12px;color:var(--dim,#98a2b5)}" +
+      ".sf-card .sf-t{font-size:15px;line-height:1.35}" +
+      ".sf-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}" +
+      ".sf-btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--border,#2a3242);background:rgba(21,26,35,.9);color:var(--text,#e8ecf3);font-size:15px}" +
+      ".sf-btn.primary{border-color:#7ee2a8;color:#7ee2a8}" +
+      ".sf-btn:disabled{opacity:.45}" +
+      ".sf-result{padding:12px 14px;border-radius:10px;border:1px solid var(--border,#2a3242);color:var(--text,#e8ecf3);font-size:14px;line-height:1.6}" +
+      ".sf-result.good{border-color:#7ee2a8}" +
+      ".sf-result.bad{border-color:#e2a87e}" +
+      ".sf-dex{color:var(--dim,#98a2b5);font-size:13px;line-height:1.6}";
+    document.head.appendChild(s);
+  }
+  function renderDeck(root) {
+    var grid = root.querySelector("#sfGrid");
+    grid.innerHTML = state.deck.map(function (c, i) {
+      return "<button type='button' class='sf-card' data-card='" + i + "' aria-pressed='false'><span class='sf-g'></span><span class='sf-t'></span></button>";
+    }).join("");
+    grid.querySelectorAll("[data-card]").forEach(function (b, i) {
+      b.querySelector(".sf-g").textContent = GENRE_JA[state.deck[i].g] || state.deck[i].g;
+      b.querySelector(".sf-t").textContent = state.deck[i].t;
+      b.addEventListener("click", function () { toggleCard(root, i); });
+    });
+  }
+  function toggleCard(root, i) {
+    var at = state.selected.indexOf(i);
+    if (at >= 0) state.selected.splice(at, 1);
+    else { if (state.selected.length >= 3) state.selected.shift(); state.selected.push(i); }
+    root.querySelectorAll("[data-card]").forEach(function (b, j) {
+      var on = state.selected.indexOf(j) >= 0;
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    root.querySelector("#sfForge").disabled = state.selected.length < 2;
+  }
+  function renderResult(root) {
+    var box = root.querySelector("#sfResult"), r = state.lastResult;
+    if (!r) { box.hidden = true; return; }
+    box.hidden = false;
+    var ev = r.ev, ja = lang() === "ja";
+    var lines = [];
+    lines.push(S("score") + ": " + ev.total + " / 100 (" + S("affinity") + " " + ev.affinity + " / " + S("shared") + " +" + ev.sharedPts + (ev.shared.length ? " (" + ev.shared.join(" ") + ")" : " (" + S("none") + ")") + " / " + S("diversity") + " +" + ev.diversity + " / " + S("bonus") + " +" + ev.bonus + ")");
+    if (ev.ok) {
+      var name = dex.found[r.key] ? dex.found[r.key].name : inventionName(r.cards, ev);
+      lines.push((r.isNew ? S("found") : S("already")) + ": " + name + (r.coins > 0 ? " — " + S("earned").replace("{n}", r.coins) : ""));
+    } else {
+      lines.push(S("failed") + " — " + S(ev.reason === "far" ? "reasonFar" : ev.reason === "noshared" ? "reasonNoShared" : "reasonLow"));
+    }
+    box.className = "sf-result " + (ev.ok ? "good" : "bad");
+    box.textContent = lines.join("\n");
+    box.style.whiteSpace = "pre-line";
+    void ja;
+    renderDex(root);
+  }
+  function renderDex(root) {
+    var elx = root.querySelector("#sfDex");
+    var keys = Object.keys(dex.found);
+    elx.textContent = S("dex") + ": " + keys.length + (keys.length ? " — " + keys.slice(-5).map(function (k) { return dex.found[k].name; }).join(" / ") : "");
+  }
+  function buildUI(root) {
+    injectStyle();
+    root.innerHTML =
+      "<div class='sf-wrap'>" +
+      "<div class='sf-pick' id='sfPick'>" + S("loading") + "</div>" +
+      "<div class='sf-grid' id='sfGrid'></div>" +
+      "<div class='sf-actions'>" +
+      "<button type='button' class='sf-btn primary' id='sfForge' disabled>" + S("forge") + "</button>" +
+      "<button type='button' class='sf-btn' id='sfShuffle'>" + S("shuffle") + "</button>" +
+      "</div>" +
+      "<div class='sf-result' id='sfResult' hidden></div>" +
+      "<div class='sf-dex' id='sfDex'></div>" +
+      "</div>";
+    root.querySelector("#sfForge").addEventListener("click", function () { forge(); renderResult(root); });
+    root.querySelector("#sfShuffle").addEventListener("click", function () {
+      state.draw++; state.selected = []; state.lastResult = null;
+      state.deck = buildDeck(window.__libTopics ? window.__libTopics() : null, state.draw);
+      renderDeck(root); renderResult(root);
+      root.querySelector("#sfForge").disabled = true;
+    });
+    state.built = true;
+    renderDex(root);
+  }
+  function enter() {
+    var root = document.getElementById("synapseRoot");
+    if (!root) return;
+    if (!state.built) buildUI(root);
+    if (state.loaded) return;
+    var done = function () {
+      state.loaded = true;
+      var topics = [];
+      try { topics = window.__libTopics ? window.__libTopics() : []; } catch (e) { topics = []; }
+      state.deck = buildDeck(topics, state.draw);
+      var pick = root.querySelector("#sfPick");
+      if (pick) pick.textContent = S("pick");
+      renderDeck(root);
+    };
+    if (window.__libTopics && window.__libTopics().length) { done(); return; }
+    if (window.__libEnsure) { window.__libEnsure(function () { done(); }); setTimeout(function () { if (!state.loaded) done(); }, 4000); }
+    else done();
+  }
+
+  /* ---------- contract + gate ---------- */
+  function selfTest() {
+    var checks = [];
+    function ck(name, cond) { checks.push({ name: name, pass: !!cond }); }
+    var a = { t: "数学と暗号", g: "math", n: 1 }, b = { t: "暗号とコンピュータ", g: "digital", n: 2 }, c = { t: "ホテルの値段", g: "hosp", n: 3 };
+    var e1 = evaluate([a, b]), e2 = evaluate([a, b]);
+    ck("determinism: same cards, same verdict", JSON.stringify(e1) === JSON.stringify(e2));
+    ck("score within 0..100", e1.total >= 0 && e1.total <= 100);
+    ck("affinity symmetric", pairAffinity("math", "digital") === pairAffinity("digital", "math"));
+    ck("strong pair passes threshold", e1.ok === true);
+    var weak = evaluate([{ t: "ホテル", g: "hosp", n: 4 }, { t: "価格", g: "money", n: 5 }]);
+    ck("every failure carries a reason", weak.ok || !!weak.reason);
+    ck("combo key order-independent", comboKey([b, a]) === comboKey([a, b]));
+    var d1 = buildDeck(null, 0), d2 = buildDeck(null, 0);
+    ck("deck deterministic for a draw", JSON.stringify(d1) === JSON.stringify(d2) && d1.length === 12);
+    var passed = checks.filter(function (x) { return x.pass; }).length;
+    return { ok: passed === checks.length, passed: passed, total: checks.length, checks: checks };
+  }
+  try {
+    if (window.__titleContract) window.__titleContract.register({
+      id: "synapse", save: { key: "arcade-synapse-forge-v1", version: 1 },
+      i18n: { namespace: "module284 STR (ja/en, en fallback)" },
+      assist: { mode: "none", reason: "The score formula and failure reasons are always shown; that transparency is the guide." },
+      settlement: "synapseForge via ARCADE_points.earn, key synapse:<sorted card numbers>",
+      spectate: { mode: "none", reason: "Single-player workshop; nothing to spectate." },
+      motif: { ref: "synapse forge (two knowledge cards joined by a glowing synapse into one invention)" }
+    });
+  } catch (e) {}
+  try {
+    if (window.__acceptGate) window.__acceptGate.register("synapse", {
+      properties: [
+        { name: "verdict deterministic", run: function () { return selfTest().checks[0].pass; } },
+        { name: "score bounded", run: function () { return selfTest().checks[1].pass; } },
+        { name: "settlement pays once per combination", run: function () { var k = "__probe__"; dex.found[k] = dex.found[k] || { name: "probe", paid: 0 }; var a1 = settleInvention(k); dex.found[k].paid = 1; var b1 = settleInvention(k); delete dex.found[k]; saveDex(); return b1 === 0 && a1 >= 0; } }
+      ],
+      determinism: { run: function (seed) { var d = buildDeck(null, Math.abs(seed | 0) % 5); var ev = evaluate(d.slice(0, 2)); return { deck: d.map(function (x) { return x.n; }), total: ev.total, ok: ev.ok }; } }
+    });
+  } catch (e) {}
+
+  window.__synapse = {
+    marker: "bn547-1",
+    enter: enter,
+    debug: {
+      state: function () { return { deck: state.deck.length, selected: state.selected.slice(), loaded: state.loaded, dex: Object.keys(dex.found).length, last: state.lastResult ? { total: state.lastResult.ev.total, ok: state.lastResult.ev.ok, key: state.lastResult.key } : null }; },
+      core: { evaluate: evaluate, pairAffinity: pairAffinity, sharedTerms: sharedTerms, comboKey: comboKey, buildDeck: buildDeck },
+      deck: function () { return state.deck; },
+      select: function (idxs) { var root = document.getElementById("synapseRoot"); state.selected = []; idxs.forEach(function (i) { toggleCard(root, i); }); },
+      forge: forge,
+      settle: settleInvention,
+      selfTest: selfTest
     }
   };
 })();
