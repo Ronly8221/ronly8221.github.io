@@ -1479,6 +1479,10 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   "viewGraph": {"ja":"2Dグラフ","en":"2D Graph","ko":"2D 그래프","zh":"2D 视图","zht":"2D 圖表","es":"Gráfico 2D","fr":"Graphique 2D","de":"2D-Graph","pt":"Gráfico 2D","it":"Grafico 2D"},
   "arrRings": {"ja":"整列（リング）","en":"Aligned (Rings)","ko":"정렬 (링)","zh":"排列（圆环）","zht":"排列（圓環）","es":"Alineado (Anillos)","fr":"Aligné (Anneaux)","de":"Ausrichtung (Ring)","pt":"Alinhado (Anéis)","it":"Allineato (Anelli)"},
   "arrSphere": {"ja":"3D球体","en":"3D Sphere","ko":"3D 구체","zh":"3D球体","zht":"3D球體","es":"Esfera 3D","fr":"Sphère 3D","de":"3D-Kugel","pt":"Esfera 3D","it":"Sfera 3D"},
+  "shellLabel": {"ja":"皮質シェル","en":"Cortex shell","ko":"피질 셸","zh":"皮层外壳","zht":"皮層外殼","es":"Corteza","fr":"Cortex","de":"Kortex","pt":"Córtex","it":"Corteccia"},
+  "shellGhost": {"ja":"ゴースト","en":"Ghost","ko":"반투명","zh":"半透明","zht":"半透明","es":"Translúcido","fr":"Translucide","de":"Durchscheinend","pt":"Translúcido","it":"Traslucido"},
+  "shellSolid": {"ja":"不透明","en":"Solid","ko":"불투명","zh":"不透明","zht":"不透明","es":"Sólido","fr":"Opaque","de":"Undurchsichtig","pt":"Sólido","it":"Opaco"},
+  "shellOff": {"ja":"なし","en":"Off","ko":"끄기","zh":"关闭","zht":"關閉","es":"Apagado","fr":"Masqué","de":"Aus","pt":"Desligado","it":"Nascosto"},
   "hubTitle": {"ja":"知識ライブラリ","en":"Knowledge Library","ko":"지식 라이브러리","zh":"知识库","zht":"知識庫","es":"Biblioteca de conocimientos","fr":"Bibliothèque de connaissances","de":"Wissensbibliothek","pt":"Biblioteca de conhecimento","it":"Libreria di conoscenze"},
   "hintRings": {"ja":"ドラッグで移動 ・ ピンチ／ホイールでズーム ・ タップで開く（整列表示：棚が角度、項目が格子）","en":"Drag to move · Pinch/scroll to zoom · Tap to open (aligned view: shelves are angles, items are a lattice)","ko":"드래그로 이동 · 핀치/휠로 줌 · 탭으로 열기 (정렬 보기: 선반은 각도, 항목은 격자)","zh":"拖动以移动 · 双指缩放/滚轮缩放 · 点击以打开（排列视图：架子是角度，条目是格子）","zht":"拖曳以移動 · 縮放以放大縮小 · 點擊以開啟（排列檢視：書架是角度，條目是格子）","es":"Arrastra para mover · Pellizca o usa la rueda para hacer zoom · Toca para abrir (vista alineada: los estantes son ángulos, los elementos una retícula)","fr":"Faire glisser pour déplacer · Pincer/molette pour zoomer · Taper pour ouvrir (vue alignée : les rayons sont des angles, les éléments un treillis)","de":"Ziehen zum Verschieben · Zoomen mit Pinch/Rad · Tippen zum Öffnen (Ausrichtungsansicht: Regale sind Winkel, Objekte ein Gitter)","pt":"Arraste para mover · Pinça/Roda para zoom · Toque para abrir (vista alinhada: as estantes são ângulos, os itens uma grade)","it":"Trascina per spostare · Pizzica/rotella per zoomare · Tocca per aprire (vista allineata: gli scaffali sono angoli, gli elementi un reticolo)"},
   "viewList": {"ja":"棚リスト","en":"Shelf List","ko":"선반 리스트","zh":"架子列表","zht":"書架列表","es":"Lista de estantes","fr":"Liste des rayons","de":"Regalliste","pt":"Lista de estantes","it":"Elenco scaffali"},
@@ -1582,9 +1586,10 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   /* Brain round (2026-11-17): phone reader history + cortex shell +
      idle-rotate clock. readerHist is the in-reader back stack;
      savedListScroll is the shelf-list position a fresh reader open
-     came from, restored verbatim on close. The cortex shell renders
-     in ghost mode only (the ghost/opaque/off switch was removed
-     2026-12-01); shellAlpha lerps toward the ghost target so the
+     came from, restored verbatim on close. The cortex shell rendered
+     in ghost mode only from 2026-12-01 (the switch was removed
+     then); BN-545 (B32) restored the ghost/solid/off layer switch,
+     and shellAlpha lerps toward the active mode's target so the
      shell fades instead of popping. */
   var readerHist = [], savedListScroll = null;
   var shellAlpha = 0, shellMesh = null;
@@ -1624,7 +1629,27 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 
   /* DOM refs (assigned in buildSkeleton) */
   var elHint, elRail, elStage, elCanvas, ctx, elLabels, elGLabels, elTip, elBoot, elBootPhase, elList, elPanel, elArticle, elHelix, viewBtns = {}, railBtns = [], labelEls = [], gLabelPool = [];
-  var elSLabels, elRLabels, elHub, elArrange, sLabelEls = [], rLabelPool = [], rLabelBuilt = false, arrBtns = {};
+  var elSLabels, elRLabels, elHub, elArrange, elShell, sLabelEls = [], rLabelPool = [], rLabelBuilt = false, arrBtns = {}, shellBtns = {};
+  /* BN-545 (B32 ghost cortex shell): the layer switch is back —
+     ghost (translucent shell, interior visible) / solid (opaque
+     shell, exterior only) / off (no shell). Default ghost, exactly
+     the pre-BN-545 behaviour; the choice persists per device. */
+  var shellMode = "ghost";
+  try { var shSaved = localStorage.getItem("brain-shell-mode"); if (shSaved === "solid" || shSaved === "off" || shSaved === "ghost") shellMode = shSaved; } catch (e) {}
+  function setShellMode(m) {
+    if (m !== "ghost" && m !== "solid" && m !== "off") return;
+    shellMode = m;
+    try { localStorage.setItem("brain-shell-mode", m); } catch (e) {}
+    syncShellChrome();
+  }
+  function syncShellChrome() {
+    if (!shellBtns.ghost) return;
+    shellBtns.ghost.textContent = L("shellGhost");
+    shellBtns.solid.textContent = L("shellSolid");
+    shellBtns.off.textContent = L("shellOff");
+    Object.keys(shellBtns).forEach(function (k) { shellBtns[k].classList.toggle("on", k === shellMode); });
+    if (elShell) elShell.setAttribute("aria-label", L("shellLabel"));
+  }
   var elFull = null, elFArticle = null, elFTitle = null, elFBack = null, elPanelTab = null, elFPBody = null;
 
   /* ---------- skeleton DOM (built once, lazily on first open) ---------- */
@@ -1639,6 +1664,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
       '<div class="bv-labels"></div><div class="bv-glabels"></div>' +
       '<div class="bv-rlabels"></div><div class="bv-slabels"></div><div class="bv-hub" hidden></div>' +
       '<div class="bv-arrange" hidden><button type="button" data-arr="rings"></button><button type="button" data-arr="sphere"></button></div>' +
+      '<div class="bv-arrange bv-shell" hidden role="group"><button type="button" data-shell="ghost"></button><button type="button" data-shell="solid"></button><button type="button" data-shell="off"></button></div>' +
       '<div class="bv-hint"></div><div class="bv-tip"></div>' +
       '<div class="bv-loading"></div>' +
       '<div class="bv-boot" hidden><div class="bv-boot-card"><div class="bv-boot-name">BRAIN VIEW</div><div class="bv-boot-phase"></div><div class="bv-boot-phase bv-boot-skip"></div></div></div>' +
@@ -1666,6 +1692,12 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
       arrBtns[b.getAttribute("data-arr")] = b;
       b.addEventListener("click", function () { setArrange(b.getAttribute("data-arr")); });
     });
+    elShell = root.querySelector(".bv-shell");
+    elShell.querySelectorAll("[data-shell]").forEach(function (b) {
+      shellBtns[b.getAttribute("data-shell")] = b;
+      b.addEventListener("click", function () { setShellMode(b.getAttribute("data-shell")); });
+    });
+    syncShellChrome();
     elTip = root.querySelector(".bv-tip");
     elBoot = root.querySelector(".bv-boot");
     elBootPhase = root.querySelector(".bv-boot-phase");
@@ -1800,10 +1832,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
        mode, so on first open the rings/sphere buttons never
        appeared until a mode round-trip. Sync visibility here,
        exactly as setMode() does for the current mode. */
-    elArrange.hidden = mode !== "graph";
-    var slotEl0 = root.querySelector(".bv-arrange-slot");
-    if (slotEl0) slotEl0.classList.toggle("on", mode === "graph");
-    placeArrange();
+    syncModeControls(mode);
     var loadEl = root.querySelector(".bv-loading");
     if (loadEl) loadEl.remove();
     dataReady = true;
@@ -2376,8 +2405,10 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     shellMesh = { nv: nv, nf: nf, pos: pos, nrm: nrm, faces: faces, fcol: fcol, fold: fold, foldMin: fMin, foldMax: fMax, sx: new Float32Array(nv), sy: new Float32Array(nv), sd: new Float32Array(nv), snz: new Float32Array(nv), ssh: new Float32Array(nv), sadd: new Float32Array(nv * 3), order: [] };
   }
   var SH_P = { x: 0, y: 0, s: 1, depth: 0 };
-  /* Ghost shell only (2026-12-01): the opaque/off render paths and
-     the mode switch were removed with the toggle UI. */
+  /* Shell render (BN-545 restored the paths the 2026-12-01 pass
+     removed): ghost draws here at alpha ~0.35 over the dust and
+     under the nodes; solid is drawn by the caller AFTER the nodes
+     at full alpha; off skips both (alpha lerps to 0). */
   function drawShellFaces(now) {
     var m = shellMesh; if (!m) return;
     var M = rotMatrix(now);
@@ -2429,10 +2460,11 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     for (i = 0; i < list.length; i++) {
       var fi3 = list[i][1];
       var a2 = m.faces[fi3 * 4], b2 = m.faces[fi3 * 4 + 1], c2 = m.faces[fi3 * 4 + 2], d2 = m.faces[fi3 * 4 + 3];
-      var sh = 0.92;
+      var sh = shellMode === "solid" ? 1 : 0.92;
       /* BN-398: additive rim/spec/subsurface term (ghost keeps a
-         softened share so the sheen still reads through the nodes). */
-      var ad = 0.45;
+         softened share so the sheen still reads through the nodes).
+         BN-545: solid takes the full term — it is the surface. */
+      var ad = shellMode === "solid" ? 1 : 0.45;
       var ar = (m.sadd[a2 * 3] + m.sadd[b2 * 3] + m.sadd[c2 * 3] + m.sadd[d2 * 3]) / 4 * ad;
       var ag = (m.sadd[a2 * 3 + 1] + m.sadd[b2 * 3 + 1] + m.sadd[c2 * 3 + 1] + m.sadd[d2 * 3 + 1]) / 4 * ad;
       var ab = (m.sadd[a2 * 3 + 2] + m.sadd[b2 * 3 + 2] + m.sadd[c2 * 3 + 2] + m.sadd[d2 * 3 + 2]) / 4 * ad;
@@ -2751,6 +2783,17 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     var slot = root.querySelector(".bv-arrange-slot");
     var want = narrowMq.matches ? slot : elStage;
     if (want && elArrange.parentNode !== want) want.appendChild(elArrange);
+    if (elShell && want && elShell.parentNode !== want) want.appendChild(elShell);
+  }
+  /* BN-545: shell switch visibility follows the mode exactly like
+     the arrange switch — brain mode shows the shell switch, graph
+     mode shows arrange; the narrow slot hosts whichever is live. */
+  function syncModeControls(m) {
+    if (elArrange) elArrange.hidden = m !== "graph";
+    if (elShell) elShell.hidden = m !== "brain";
+    var slot = root.querySelector(".bv-arrange-slot");
+    if (slot) slot.classList.toggle("on", m === "graph" || m === "brain");
+    placeArrange();
   }
   function refreshProj(now) {
     var P = { x: 0, y: 0, s: 1, depth: 0 };
@@ -2796,6 +2839,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     root.querySelector(".bv-rail h5").textContent = L("legend");
     elHint.textContent = focusShelf >= 0 ? fmt("focusHint", GENRE_JA[focusShelf]) : (mode === "graph" ? (arrange === "rings" ? L("hintRings") : L("hintSphere")) : L("hintBrain"));
     if (arrBtns.rings) { arrBtns.rings.textContent = L("arrRings"); arrBtns.sphere.textContent = L("arrSphere"); arrBtns.rings.classList.toggle("on", arrange === "rings"); arrBtns.sphere.classList.toggle("on", arrange === "sphere"); }
+    syncShellChrome();
     if (elHub) elHub.innerHTML = "<b>" + esc(L("hubTitle")) + "</b>";
     railBtns.forEach(function (b, i) {
       b.querySelector(".nm").textContent = GENRE_JA[i];
@@ -3347,10 +3391,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     elGLabels.style.display = "none"; /* BN-177: per-node titles abolished */
     elList.hidden = m !== "list";
     elStage.style.display = m === "list" ? "none" : "";
-    elArrange.hidden = m !== "graph";
-    var slotEl = root.querySelector(".bv-arrange-slot");
-    if (slotEl) slotEl.classList.toggle("on", m === "graph");
-    placeArrange();
+    syncModeControls(m);
     if (!(m === "graph" && arrange === "rings")) hideRingLabels();
     elHint.textContent = focusShelf >= 0 ? fmt("focusHint", GENRE_JA[focusShelf]) : (m === "graph" ? (arrange === "rings" ? L("hintRings") : L("hintSphere")) : L("hintBrain"));
     if (m === "list") { buildList(); return; }
@@ -3476,6 +3517,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
          same click-delivery loss class as the board picker. Their
          own click handlers own these targets. */
       if (elArrange && elArrange.contains(ev.target)) return;
+      if (elShell && elShell.contains(ev.target)) return;
       if (ev.target.closest && ev.target.closest(".bv-label")) return;
       lastGrab = performance.now();
       try { elStage.setPointerCapture(ev.pointerId); } catch (err) {}
@@ -3769,11 +3811,11 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     dimLevel += (targetDim - dimLevel) * 0.08;
     var targetFD = focusShelf >= 0 ? 0.30 : 1;
     focusDim += (targetFD - focusDim) * 0.06;
-    /* Cortex shell: alpha eases toward the ghost target so the layer
-       fades instead of popping; idle auto-rotate turns the specimen
+    /* Cortex shell: alpha eases toward the active mode's target so
+       the layer fades instead of popping; idle auto-rotate turns the specimen
        slowly after 5 s with no grab, glide, camera flight or open
        article — any pointer grab resets the clock (bindPointer). */
-    var shTarget = 0.35;
+    var shTarget = shellMode === "ghost" ? 0.35 : shellMode === "solid" ? 1 : 0;
     shellAlpha += (shTarget - shellAlpha) * 0.12;
     if (Math.abs(shTarget - shellAlpha) < 0.005) shellAlpha = shTarget;
     if (mode === "brain" && !reduced && !gesture && !glide.active && !camAnim && selected < 0 && now - lastGrab > 5000) { ensureOri(); oriQ = qNorm(qMul(qAxisAngle(0, 1, 0, -dtF * 0.000045), oriQ)); }
@@ -3911,7 +3953,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
         ctx.fillRect(P.x, P.y, Math.max(1, dd.r * P.s), Math.max(1, dd.r * P.s));
       }
     }
-    if (mode === "brain" && shellMesh) {
+    if (mode === "brain" && shellMesh && shellMode !== "solid") {
       if (shellAlpha > 0.01) drawShellFaces(now);
     }
     /* On the globe the dots are painted back-to-front (painter's
@@ -3989,6 +4031,11 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
       }
     }
 
+    /* BN-545: in solid mode the shell paints AFTER the nodes at
+       full alpha — painter order then puts the front faces over
+       the interior volume, so the exterior reads as one closed
+       surface and the inside is genuinely hidden. */
+    if (mode === "brain" && shellMesh && shellMode === "solid" && shellAlpha > 0.01) drawShellFaces(now);
     if (mode === "graph" && arrange === "sphere") {
       layoutSphereLabels(now);
     } else if (mode === "brain") {
@@ -4157,7 +4204,7 @@ main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
     resetView: resetView, clearSelection: clearSelection, selectNode: selectNode, setMode: setMode, toggleFocus: toggleFocus, setArrange: setArrange, openFull: expandFull, closeFull: closeFull,
     getConnections: function (i) { return { main: (adj[i] || []).map(function (nb) { return { to: nb.to, kind: nb.kind, word: nb.word, title: topicTitle(nb.to) }; }), word: (wordAdj[i] || []).map(function (nb) { return { to: nb.to, kind: nb.kind, word: nb.word, title: topicTitle(nb.to) }; }) }; },
     setAngles: function (yaw, pitch, roll) { oriQ = qFromEuler(yaw, pitch, roll || 0); camAnim = null; stopGlide(); },
-    getShell: function () { var mx = 0; if (shellMesh) { for (var v = 0; v < shellMesh.nv; v++) { var dx = shellMesh.pos[v * 3] - 500, dy = shellMesh.pos[v * 3 + 1] - 247, dz = shellMesh.pos[v * 3 + 2]; var dd = Math.sqrt(dx * dx + dy * dy + dz * dz); if (dd > mx) mx = dd; } } return { mode: "ghost", alpha: +shellAlpha.toFixed(3), verts: shellMesh ? shellMesh.nv : 0, faces: shellMesh ? shellMesh.nf : 0, maxR: Math.round(mx), beauty: { version: "bn433-1", shapeBase: "bn433-glb-profile", lat: SH_LAT, lon: SH_LON, foldOctaves: 3, foldMin: shellMesh ? +shellMesh.foldMin.toFixed(3) : null, foldMax: shellMesh ? +shellMesh.foldMax.toFixed(3) : null, lighting: "wrap-key+rim+spec-crown+sss-warm", ambient: reduced ? "reduced-motion" : "breath+rim-pulse+activation-wave" } }; },
+    getShell: function () { var mx = 0; if (shellMesh) { for (var v = 0; v < shellMesh.nv; v++) { var dx = shellMesh.pos[v * 3] - 500, dy = shellMesh.pos[v * 3 + 1] - 247, dz = shellMesh.pos[v * 3 + 2]; var dd = Math.sqrt(dx * dx + dy * dy + dz * dz); if (dd > mx) mx = dd; } } return { mode: shellMode, alpha: +shellAlpha.toFixed(3), verts: shellMesh ? shellMesh.nv : 0, faces: shellMesh ? shellMesh.nf : 0, maxR: Math.round(mx), beauty: { version: "bn433-1", shapeBase: "bn433-glb-profile", lat: SH_LAT, lon: SH_LON, foldOctaves: 3, foldMin: shellMesh ? +shellMesh.foldMin.toFixed(3) : null, foldMax: shellMesh ? +shellMesh.foldMax.toFixed(3) : null, lighting: "wrap-key+rim+spec-crown+sss-warm", ambient: reduced ? "reduced-motion" : "breath+rim-pulse+activation-wave" } }; },
     getReader: function () { return { hist: readerHist.length, savedScroll: savedListScroll }; },
     getFraming: function () {
       if (!dataReady) return null;
