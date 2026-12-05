@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HANDS — ASL Sign Basics · Christopher Studio</title>
+<meta name="description" content="Fifty famous ASL signs, each broken down into handshape, location and movement — with the ASL gloss and a Japanese meaning. Studio E of Christopher Studio.">
+<meta name="apple-mobile-web-app-title" content="HANDS">
+<style>
+:root{
+  --void:#0B0C0E; --coal:#121317; --rack:#1C1D23; --edge:#33353D;
+  --bone:#EDE8DC; --dim:#A79F8E; --amber:#E8A33D; --rec:#FF3B30;
+  --cream:#FFF8EB; --ink:#17181C;
+  --r-lg:22px; --r-md:14px;
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+  --disp:"Archivo","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scrollbar-color:var(--edge) var(--void)}
+body{
+  background:var(--void);color:var(--bone);
+  font-family:var(--disp);
+  -webkit-font-smoothing:antialiased;
+  padding:18px clamp(14px,3.5vw,40px) 64px;
+  max-width:1180px;margin:0 auto;
+}
+a{color:inherit}
+.back{
+  display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+  font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.14em;
+  border:2px solid var(--edge);border-radius:999px;padding:9px 16px;
+  background:linear-gradient(160deg, rgba(237,232,220,.09), rgba(237,232,220,.04));
+  transition:transform .2s var(--spring);
+}
+.back:active{transform:scale(.96)}
+header{margin-top:26px}
+.kicker{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--amber)}
+.kicker .dot{color:var(--rec)}
+h1{
+  font-size:clamp(40px,8vw,76px);font-weight:900;letter-spacing:.01em;line-height:1.02;
+  margin-top:10px;
+}
+h1 .hand-glyph{display:inline-block;vertical-align:-6px;margin:0 2px}
+.lede{margin-top:14px;font-size:16px;line-height:1.65;color:var(--bone);max-width:640px}
+.lede .ja{display:block;margin-top:6px;font-size:13.5px;color:var(--dim);line-height:1.7}
+.howto{
+  margin-top:22px;border:2px solid var(--edge);border-radius:var(--r-md);
+  background:linear-gradient(160deg, rgba(237,232,220,.06), rgba(237,232,220,.02));
+  padding:14px 16px;font-size:13.5px;line-height:1.7;color:var(--bone);max-width:760px;
+}
+.howto b{color:var(--amber)}
+.howto .ja{display:block;color:var(--dim);font-size:12.5px;margin-top:5px;line-height:1.7}
+.controls{
+  margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  position:sticky;top:0;padding:12px 0;background:linear-gradient(180deg,var(--void) 78%,transparent);z-index:20;
+}
+.search{
+  flex:1 1 200px;min-width:160px;
+  font-family:inherit;font-size:15px;color:var(--bone);
+  background:var(--rack);border:2px solid var(--edge);border-radius:999px;
+  padding:11px 18px;outline:none;
+}
+.search:focus{border-color:var(--amber)}
+.chip{
+  font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.1em;
+  color:var(--dim);background:var(--rack);border:2px solid var(--edge);
+  border-radius:999px;padding:9px 14px;cursor:pointer;
+  transition:transform .18s var(--spring), color .15s, border-color .15s;
+}
+.chip:active{transform:scale(.95)}
+.chip.on{color:var(--void);background:var(--amber);border-color:var(--amber)}
+.count{font-family:var(--mono);font-size:11.5px;color:var(--dim);letter-spacing:.12em;margin:4px 2px 0}
+.grid{
+  margin-top:14px;display:grid;gap:16px;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+}
+.sign{
+  border:2px solid var(--edge);border-radius:var(--r-lg);
+  background:linear-gradient(160deg, rgba(237,232,220,.065), rgba(237,232,220,.025));
+  padding:18px 18px 16px;position:relative;overflow:hidden;
+}
+.sign .no{
+  position:absolute;top:12px;right:16px;font-family:var(--mono);
+  font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--dim);
+}
+.sign .cat{
+  font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.18em;color:var(--amber);
+}
+.sign h2{font-size:27px;font-weight:900;letter-spacing:.02em;margin-top:5px;line-height:1.1}
+.sign .gloss{
+  display:inline-block;margin-top:7px;font-family:var(--mono);font-size:11px;
+  letter-spacing:.1em;color:var(--bone);border:1.5px solid var(--edge);
+  border-radius:6px;padding:3px 8px;
+}
+.sign .gloss b{color:var(--amber);font-weight:700}
+.sign .ja-mean{margin-top:8px;font-size:14.5px;font-weight:700;color:var(--bone)}
+.rows{margin-top:12px;border-top:1.5px dashed var(--edge);padding-top:11px;display:grid;gap:10px}
+.row .lab{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.18em;color:var(--dim)}
+.row .lab .lab-ja{color:var(--amber);letter-spacing:.08em}
+.row p{font-size:13.5px;line-height:1.55;margin-top:2px}
+.row p .ja{display:block;color:var(--dim);font-size:12.5px;line-height:1.6}
+.note{margin-top:11px;font-size:12.5px;line-height:1.6;color:var(--amber)}
+.note .ja{display:block;color:var(--dim)}
+.empty{
+  display:none;margin-top:26px;text-align:center;color:var(--dim);
+  font-size:14px;line-height:1.7;padding:34px 0;
+}
+footer{margin-top:44px;border-top:2px solid var(--edge);padding-top:18px;color:var(--dim);font-size:12.5px;line-height:1.8;max-width:760px}
+footer b{color:var(--bone)}
+footer .ja{display:block}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .sign h2{font-size:24px}
+}
+</style>
+</head>
+<body>
+
+<a class="back" href="../" aria-label="Back to the Christopher Studio entrance">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12 H4 M10 5 L3 12 L10 19"/></svg>
+  STUDIO
+</a>
+
+<header>
+  <div class="kicker">STUDIO <span class="dot">E</span> · SIGN LANGUAGE · <span lang="ja">手話の部屋</span></div>
+  <h1>HANDS
+    <svg class="hand-glyph" width="52" height="62" viewBox="0 0 52 62" aria-hidden="true"><g fill="#EDE8DC"><rect x="6" y="14" width="7.5" height="22" rx="3.75"/><rect x="15.5" y="7" width="7.5" height="29" rx="3.75"/><rect x="25" y="10" width="7.5" height="26" rx="3.75"/><rect x="34.5" y="16" width="7.5" height="20" rx="3.75"/><path d="M6 32 h36 v12 a14 14 0 0 1 -14 14 h-6 a16 16 0 0 1 -16 -16 z"/><rect x="0" y="34" width="8" height="17" rx="4" transform="rotate(38 4 42)"/></g></svg>
+  </h1>
+  <p class="lede">Fifty famous ASL signs, taken apart the way a signer learns them — the <b>handshape</b>, where it happens (<b>location</b>), and how it moves (<b>movement</b>). Each sign also carries its ASL gloss, the written form signers use.
+    <span class="ja" lang="ja">有名なASL（アメリカ手話）のサイン50個を、手の形・位置・動きの3つに分解して並べました。各サインにはASLのグロス（手話の表記法）と日本語の意味つき。あとから追加していける作りになっています。</span>
+  </p>
+  <div class="howto">
+    <b>HOW TO READ —</b> descriptions are written for a right-handed signer; mirror everything if your left hand leads. A sign is never just hands: eyebrows and mouth are grammar too (wh-questions like WHAT and WHERE are signed with furrowed brows and a slight head tilt).
+    <span class="ja" lang="ja">読み方：説明は右利き基準です。左利きの人は左右を反転してください。手話は手だけではなく、眉や口の動きも文法の一部です（WHAT や WHERE のような疑問詞は、眉を寄せて少し首を傾げます）。</span>
+  </div>
+</header>
+
+<div class="controls" role="search">
+  <input class="search" id="search" type="search" placeholder="Search a sign — try “thank”, 「ありがとう」…" aria-label="Search signs">
+  <div id="chips" aria-label="Filter by category"></div>
+</div>
+<p class="count" id="count" aria-live="polite"></p>
+
+<main class="grid" id="grid"></main>
+<p class="empty" id="empty">No sign matches that search yet.<br><span lang="ja">該当するサインはまだありません。</span></p>
+
+<footer>
+  <b>A study aid, honestly labelled.</b> These are text descriptions written to help you start learning and practising; ASL has regional variation, and a Deaf signer's hands on video are always the gold standard. Signs marked as pairs (GOOD / BAD, MOTHER / FATHER) share a starting point on purpose — the difference is the lesson.
+  <span class="ja" lang="ja">このページは学習の入口としての文章説明です。ASLにも地域差があり、最終的にはろうのサイナーの動画が一番確かな手本です。</span>
+  <span class="ja" lang="ja" style="margin-top:8px">Christopher Studio · Studio E — HANDS. More signs are added to the list over time.</span>
+</footer>
+
+<script>
+/* ================================================================
+   THE SIGN LIST — this page is data-driven on purpose.
+   To add a sign, add ONE entry to SIGNS below:
+     en     the English word (card title)
+     gloss  the ASL gloss (how signers write the sign)
+     ja     the Japanese meaning
+     cat    greetings | feelings | people | actions | questions | everyday
+     hand   [EN, JA] handshape
+     place  [EN, JA] location
+     move   [EN, JA] movement
+     note   [EN, JA] optional — omit when empty
+   The grid, the category chips and the search all build themselves
+   from this list. Nothing else needs editing.
+   ================================================================ */
+var CATS = [
+  ["all",       "ALL",       "全部"],
+  ["greetings", "GREETINGS", "あいさつ"],
+  ["feelings",  "FEELINGS",  "気持ち"],
+  ["people",    "PEOPLE",    "人"],
+  ["actions",   "ACTIONS",   "動作"],
+  ["questions", "QUESTIONS", "質問"],
+  ["everyday",  "EVERYDAY",  "日常"]
+];
+var SIGNS = [
+  {en:"HELLO", gloss:"HELLO", ja:"こんにちは", cat:"greetings",
+   hand:["An open flat hand, like the letter B, thumb resting near your temple","平手（Bの形）、親指をこめかみの近くに"],
+   place:["Beside your forehead, at the temple","額の横、こめかみのあたり"],
+   move:["Arc the hand outward, away from your head — like a small salute","頭から外側へ小さく弧を描いて離す（小さな敬礼のような動き）"]},
+  {en:"GOODBYE", gloss:"GOOD-BYE", ja:"さようなら", cat:"greetings",
+   hand:["An open flat hand, palm facing outward","平手、手のひらを外向きに"],
+   place:["Up beside your face","顔の横に上げる"],
+   move:["Bend the fingers down and up twice — waving with the fingers","指を下・上と2回曲げる（指でバイバイする動き）"]},
+  {en:"THANK YOU", gloss:"THANK-YOU", ja:"ありがとう", cat:"greetings",
+   hand:["A flat hand, fingers together","平手、指をそろえる"],
+   place:["Fingertips touch your chin","指先をあごに当てる"],
+   move:["Move the hand forward and slightly down, toward the person you are thanking","感謝する相手に向けて、前へ・少し下へ出す"],
+   note:["The direction matters — the thanks travels toward the person.","向きが大事。感謝は相手に向かって届けます。"]},
+  {en:"PLEASE", gloss:"PLEASE", ja:"お願いします", cat:"greetings",
+   hand:["A flat hand, fingers together","平手、指をそろえる"],
+   place:["Flat against the centre of your chest","胸の真ん中に平らに当てる"],
+   move:["Rub in a small circle, two or three times","小さな円を描くように2〜3回こする"]},
+  {en:"SORRY", gloss:"SORRY", ja:"ごめんなさい", cat:"greetings",
+   hand:["A fist with the thumb resting along the side (an A hand)","こぶし（Aの形、親指は側面に沿える）"],
+   place:["On the centre of your chest","胸の真ん中に"],
+   move:["Rub in a circle — PLEASE with a fist instead of a flat hand","円を描くようにこする（PLEASE のこぶし版）"],
+   note:["Your face carries the apology too — look sorry.","表情も謝罪の一部。申し訳なさそうな顔で。"]},
+  {en:"WELCOME", gloss:"WELCOME", ja:"ようこそ／どういたしまして", cat:"greetings",
+   hand:["An open hand, palm up, fingers pointing out to the side","開いた手、手のひらを上、指は外側へ"],
+   place:["Out to your side, at waist height","体の横、腰の高さ"],
+   move:["Sweep the hand in toward your body in an arc, as if inviting someone in","人を招き入れるように、体へ向けて弧を描いて引き寄せる"],
+   note:["The same sign answers “thank you” — YOU'RE WELCOME.","「ありがとう」への返事（どういたしまして）もこのサインです。"]},
+  {en:"GOOD", gloss:"GOOD", ja:"良い", cat:"greetings",
+   hand:["A flat hand; the other hand waits below, palm up","平手。もう一方の手は手のひらを上にして下で待つ"],
+   place:["Fingertips start at your chin","指先はあごから始める"],
+   move:["Lower the hand down to land flat on the upturned palm","下の手のひらの上に、平らに下ろして置く"]},
+  {en:"BAD", gloss:"BAD", ja:"悪い", cat:"greetings",
+   hand:["A flat hand","平手"],
+   place:["Fingertips start at your chin — the same start as GOOD","指先はあごから（GOOD と同じ出発点）"],
+   move:["Flip the hand sharply down and away; the fingers end pointing down","手首を返して下・外へ鋭く倒す。指は下を向いて終わる"]},
+  {en:"NICE", gloss:"NICE", ja:"素敵・気持ちいい", cat:"greetings",
+   hand:["Two flat hands, one resting above the other palm","平手2つ。1つはもう一方の手のひらの上"],
+   place:["In front of your body, one hand over the other","体の前、手を重ねて"],
+   move:["Slide the top hand smoothly across the palm and off the fingertips","上の手を手のひらの上ですべらせ、指先へ抜く"],
+   note:["Half of the phrase NICE-TO-MEET-YOU.","「はじめまして（NICE TO MEET YOU）」の前半でもあります。"]},
+  {en:"FINE", gloss:"FINE", ja:"元気・大丈夫", cat:"greetings",
+   hand:["An open 5 hand, thumb spread away from the fingers","開いた5の手（親指を離して広げる）"],
+   place:["The thumb touches the centre of your chest","親指を胸の真ん中に当てる"],
+   move:["Tap the thumb lightly on your chest, twice","親指で胸を軽く2回タップする"]},
+  {en:"HAPPY", gloss:"HAPPY", ja:"嬉しい・幸せ", cat:"feelings",
+   hand:["A flat hand, palm against your chest","平手、手のひらを胸に当てる"],
+   place:["The middle of your chest","胸の真ん中"],
+   move:["Brush the hand upward off the chest, twice — joy bubbling up","胸を下から上へ2回はらう（喜びが湧き上がるイメージ）"]},
+  {en:"SAD", gloss:"SAD", ja:"悲しい", cat:"feelings",
+   hand:["Two open 5 hands, palms facing you","開いた5の手2つ、手のひらを自分向きに"],
+   place:["In front of your face","顔の前に"],
+   move:["Lower both hands slowly, as if your whole face is falling","顔全体が落ちていくように、両手をゆっくり下ろす"],
+   note:["Match it with a sad face — the face is part of the sign.","悲しい表情もサインの一部です。"]},
+  {en:"LOVE", gloss:"LOVE", ja:"愛・大好き", cat:"feelings",
+   hand:["Both hands in loose fists","両手とも軽くこぶし"],
+   place:["Arms crossed over your chest","腕を胸の前で交差させる"],
+   move:["Hold the cross and squeeze slightly — a hug you give yourself","交差したまま少し力を入れる（自分を抱きしめる形）"]},
+  {en:"LIKE", gloss:"LIKE", ja:"好き", cat:"feelings",
+   hand:["An open hand that closes to a pinch — thumb meets middle finger","開いた手から、親指と中指をつまむ形へ"],
+   place:["Fingertips start touching your chest","指先は胸に触れた状態から"],
+   move:["Pull the hand away from your chest, pinching thumb to middle finger as it comes","胸から引き離しながら、親指と中指をつまむ"]},
+  {en:"ANGRY", gloss:"ANGRY", ja:"怒っている", cat:"feelings",
+   hand:["A clawed 5 hand — fingers bent like claws","爪のように指を曲げた5の手（クロー）"],
+   place:["In front of your face, palm facing you","顔の前、手のひらを自分向きに"],
+   move:["Pull the hand up toward your face while the fingers curl in tighter","顔へ引き上げながら、指をさらに強く曲げる"]},
+  {en:"TIRED", gloss:"TIRED", ja:"疲れた", cat:"feelings",
+   hand:["Two flat hands, fingertips pointing up","平手2つ、指先を上に向ける"],
+   place:["Fingertips rest on the upper chest, near the shoulders","指先を胸の上部、肩の近くに当てる"],
+   move:["Let both hands droop downward — shoulders slumping","両手をぐったりと垂らす（肩が落ちる様子）"]},
+  {en:"HUNGRY", gloss:"HUNGRY", ja:"お腹が空いた", cat:"feelings",
+   hand:["A C hand — fingers curved like a cup","Cの手（指をカップのように曲げる）"],
+   place:["Curved fingers touch the base of your throat","曲げた指を喉もとに当てる"],
+   move:["Slide the hand straight down the chest to the stomach","胸の上をまっすぐ、お腹まで下ろす"]},
+  {en:"EXCITED", gloss:"EXCITED", ja:"ワクワク・興奮", cat:"feelings",
+   hand:["Two hands with only the middle fingers extended to touch","両手とも中指だけを立てて触れさせる形"],
+   place:["Middle fingertips rest on your chest","中指の先を胸に当てる"],
+   move:["Brush upward alternately — left, right, left — quickly","左右交互に、速く上へはらう"]},
+  {en:"FRIEND", gloss:"FRIEND", ja:"友達", cat:"people",
+   hand:["Two index fingers","人差し指2本"],
+   place:["In front of your chest","胸の前に"],
+   move:["Hook the dominant index over the other one, then swap and hook again — linked together","利き手の人差し指を相手に引っかけ、次に入れ替えてもう一度引っかける（鎖のイメージ）"]},
+  {en:"FAMILY", gloss:"FAMILY", ja:"家族", cat:"people",
+   hand:["Two F hands — thumb and index touching in a circle, other fingers up","Fの手2つ（親指と人差し指で輪を作り、他の指は立てる）"],
+   place:["Start apart, in front of your chest","胸の前、左右に離して構える"],
+   move:["Circle both hands around until the little-finger sides meet — one circle of people","両手を回して小指側同士を合わせる（人の輪のイメージ）"]},
+  {en:"MOTHER", gloss:"MOTHER", ja:"母", cat:"people",
+   hand:["An open 5 hand","開いた5の手"],
+   place:["The thumb taps your chin","親指をあごに当てる"],
+   move:["Tap twice","2回タップする"],
+   note:["Parents live on the face: MOTHER low (chin), FATHER high (forehead).","両親は顔の上が基準。母は下（あご）、父は上（額）です。"]},
+  {en:"FATHER", gloss:"FATHER", ja:"父", cat:"people",
+   hand:["An open 5 hand","開いた5の手"],
+   place:["The thumb taps your forehead","親指を額に当てる"],
+   move:["Tap twice","2回タップする"]},
+  {en:"TEACHER", gloss:"TEACHER", ja:"先生", cat:"people",
+   hand:["Fingertips of both hands pinched together; then two flat hands","両手の指先をつまんだ形。続いて平手2つ"],
+   place:["Start at your temples","こめかみから始める"],
+   move:["Pull both hands forward from your head (taking knowledge out), then press flat hands down at your sides — the second part marks a PERSON","両手を頭から前へ引き出す（知識を取り出す）→ 平手を体の横で下へ押さえる（後半は「人」を表す部分）"]},
+  {en:"DEAF", gloss:"DEAF", ja:"ろう（耳が聞こえない）", cat:"people",
+   hand:["One index finger","人差し指1本"],
+   place:["Touch your cheek beside your ear","耳の横の頬に触れる"],
+   move:["Move the finger forward along the cheek to beside your mouth — ear to mouth","頬の上を前へ動かし、口の横に触れる（耳→口）"]},
+  {en:"EAT", gloss:"EAT", ja:"食べる", cat:"actions",
+   hand:["Fingertips pinched together — a flattened O","指先を全部つまんだ形（平らなO）"],
+   place:["In front of your mouth","口の前に"],
+   move:["Tap the fingertips to your lips, twice","指先を唇に2回タップする"]},
+  {en:"DRINK", gloss:"DRINK", ja:"飲む", cat:"actions",
+   hand:["A C hand, as if holding a cup","Cの手（コップを持つ形）"],
+   place:["In front of your mouth","口の前に"],
+   move:["Tip the hand up to your lips, as if taking a sip","一口飲むように、手を口へ傾ける"]},
+  {en:"GO", gloss:"GO", ja:"行く", cat:"actions",
+   hand:["Two index fingers pointing forward","人差し指2本、前を指す"],
+   place:["In front of your body, pointing away from you","体の前、自分から離れる向き"],
+   move:["Roll both hands forward, arcing away from you","両手を前へ転がすように弧を描いて出す"]},
+  {en:"COME", gloss:"COME", ja:"来る", cat:"actions",
+   hand:["Two index fingers pointing forward","人差し指2本、前を指す"],
+   place:["Pointing away from your body","体から離れた向きに指す"],
+   move:["Curl the fingers in toward yourself twice — beckoning","指を自分の方へ2回、手招きするように曲げる"]},
+  {en:"HELP", gloss:"HELP", ja:"助ける・手伝う", cat:"actions",
+   hand:["A fist with the thumb up, resting on a flat palm","親指を立てたこぶしを、平らな手のひらに載せる"],
+   place:["The fist sits on the other hand's open palm","こぶしは開いた手のひらの上"],
+   move:["Lift both hands up together — the flat hand lifts the fist","両手を一緒に持ち上げる（下の手がこぶしを持ち上げる）"]},
+  {en:"WANT", gloss:"WANT", ja:"欲しい・したい", cat:"actions",
+   hand:["Two clawed hands, palms up","爪手2つ、手のひらを上に"],
+   place:["Reached out in front of you","体の前へ差し出す"],
+   move:["Pull both hands toward your body while the fingers curl in — grabbing at the air","指を曲げながら両手を体へ引き寄せる（空をつかむ動き）"]},
+  {en:"NEED", gloss:"NEED", ja:"必要・〜しなければならない", cat:"actions",
+   hand:["An X hand — the index finger bent like a hook","Xの手（人差し指をフックのように曲げる）"],
+   place:["In front of your chest","胸の前に"],
+   move:["Bend the wrist down sharply, twice — firm, not casual","手首を下へ鋭く2回倒す（軽くではなく、しっかりと）"]},
+  {en:"KNOW", gloss:"KNOW", ja:"知っている", cat:"actions",
+   hand:["A flat hand, fingertips together","平手、指先をそろえる"],
+   place:["Fingertips tap the side of your forehead","指先を額の横に当てる"],
+   move:["Tap once or twice — it is in your head","1〜2回タップする（頭の中にある、のイメージ）"]},
+  {en:"UNDERSTAND", gloss:"UNDERSTAND", ja:"分かる・理解する", cat:"actions",
+   hand:["The index finger, folded down against your forehead","人差し指を折りたたんだ状態"],
+   place:["The knuckle rests at your forehead","関節を額に当てる"],
+   move:["Flick the index finger straight up — a light bulb switching on","人差し指を上へはじく（電球がつくイメージ）"]},
+  {en:"LEARN", gloss:"LEARN", ja:"学ぶ", cat:"actions",
+   hand:["Fingers spread open over a flat palm, then gathered together","平らな手のひらの上で指を開き、次に指先を集める"],
+   place:["Start with the fingertips on the other upturned palm","指先は上向きの手のひらに置いた状態から"],
+   move:["Lift the hand, closing the fingers, and raise them to your forehead — putting it into your head","指を閉じながら持ち上げ、額へ運ぶ（頭に入れるイメージ）"]},
+  {en:"WHAT", gloss:"WHAT", ja:"何？", cat:"questions",
+   hand:["Two open hands, palms up","開いた手2つ、手のひらを上に"],
+   place:["Held out in front of you","体の前へ差し出す"],
+   move:["Shake both hands gently side to side","両手を軽く左右に振る"],
+   note:["Wh-question face: brows furrowed, head tilted slightly.","疑問詞の表情：眉を寄せて、少し首を傾げます。"]},
+  {en:"WHERE", gloss:"WHERE", ja:"どこ？", cat:"questions",
+   hand:["One index finger pointing up","人差し指1本を上に向ける"],
+   place:["Up in front of your shoulder","肩の前、上向きに"],
+   move:["Shake the finger side to side, two or three times","指を左右に2〜3回振る"]},
+  {en:"WHEN", gloss:"WHEN", ja:"いつ？", cat:"questions",
+   hand:["Two index fingers — one stands still pointing up","人差し指2本。1本は立てたまま固定"],
+   place:["Fingertips close together in front of you","体の前で指先同士を近づける"],
+   move:["Circle the moving fingertip around the standing one and land on it — a point on the clock","動かす指先を固定した指の周りに一周させて着地させる（時計の針のイメージ）"]},
+  {en:"WHO", gloss:"WHO", ja:"誰？", cat:"questions",
+   hand:["The thumb rests on your chin; the index finger is bent","親指をあごに当て、人差し指は曲げた状態"],
+   place:["At your chin","あごの位置"],
+   move:["Bend the index finger down and up, twice","人差し指を下・上と2回曲げる"]},
+  {en:"WHY", gloss:"WHY", ja:"なぜ？", cat:"questions",
+   hand:["Fingertips touch your forehead; the middle finger then bends","指先を額に当て、次に中指を曲げる"],
+   place:["Start at your forehead","額から始める"],
+   move:["Pull the hand away from your head; as it leaves, the middle finger bends down","手を頭から離しながら、中指を下へ曲げる"]},
+  {en:"HOW", gloss:"HOW", ja:"どうやって？", cat:"questions",
+   hand:["Two fists with thumbs up, knuckles touching","親指を立てたこぶし2つ、関節同士をくっつける"],
+   place:["In front of your chest","胸の前に"],
+   move:["Roll the dominant hand forward and over until it lies palm-up","利き手を前へ転がして、手のひらが上を向く形にする"]},
+  {en:"HOME", gloss:"HOME", ja:"家", cat:"everyday",
+   hand:["Fingertips pinched together — a flattened O","指先をつまんだ形（平らなO）"],
+   place:["Touch your cheek beside your mouth","口の横の頬に触れる"],
+   move:["Lift and touch the cheek again beside your ear — where you eat and where you sleep","持ち上げて、耳の横の頬にもう一度触れる（食べる場所と寝る場所）"]},
+  {en:"SCHOOL", gloss:"SCHOOL", ja:"学校", cat:"everyday",
+   hand:["Two flat hands, one above the other","平手2つ、上下に重ねる"],
+   place:["In front of your chest","胸の前に"],
+   move:["Clap the top hand down onto the lower palm, twice — a teacher calling for attention","上の手を下の手のひらに2回打ち下ろす（先生が注意を引く拍手）"]},
+  {en:"WORK", gloss:"WORK", ja:"仕事・働く", cat:"everyday",
+   hand:["Two fists (S hands)","こぶし2つ（Sの手）"],
+   place:["One wrist rests on top of the other","一方の手首をもう一方の上に載せる"],
+   move:["Tap the top wrist down onto the other, twice","上の手首を下の手首に2回タップする"]},
+  {en:"TIME", gloss:"TIME", ja:"時間・何時", cat:"everyday",
+   hand:["One bent index finger","曲げた人差し指1本"],
+   place:["Tap the back of the other wrist — where a watch sits","もう一方の手首の甲（腕時計の位置）をタップ"],
+   move:["Tap twice","2回タップする"]},
+  {en:"TODAY", gloss:"TODAY / NOW", ja:"今日・今", cat:"everyday",
+   hand:["Two Y hands — thumb and little finger out","Yの手2つ（親指と小指を出す）"],
+   place:["At your sides, at waist height","体の横、腰の高さ"],
+   move:["Bounce both hands downward, twice — right here, today","両手を下へ2回軽く落とす（まさに今日、のイメージ）"]},
+  {en:"NAME", gloss:"NAME", ja:"名前", cat:"everyday",
+   hand:["Two H hands — index and middle fingers held together","Hの手2つ（人差し指と中指をそろえる）"],
+   place:["One hand held still with the fingers horizontal","一方の手は指を横向きに固定"],
+   move:["Tap the fingers of the top hand down onto the other hand's fingers, twice — like pinning on a name tag","上の手の指を下の手の指に2回タップする（名札を留めるイメージ）"]},
+  {en:"SIGN", gloss:"SIGN", ja:"手話（する）", cat:"everyday",
+   hand:["Two index fingers pointing up","人差し指2本を上に向ける"],
+   place:["In front of your chest","胸の前に"],
+   move:["Circle the hands alternately — one toward you, one away — the motion of signing itself","両手を交互に円を描く（手話をしている動きそのもの）"],
+   note:["This is the sign for signing / sign language.","「手話をする・手話そのもの」を表すサインです。"]},
+  {en:"BEAUTIFUL", gloss:"BEAUTIFUL", ja:"美しい", cat:"everyday",
+   hand:["An open 5 hand","開いた5の手"],
+   place:["In front of your face","顔の前に"],
+   move:["Circle the hand around your face, ending with the fingers gathered together — opening like a flower","顔の周りを一周させ、最後に指先を集めて終わる（花が開くイメージ）"]},
+  {en:"MORE", gloss:"MORE", ja:"もっと", cat:"everyday",
+   hand:["Two hands with the fingertips pinched together — two flattened O's","指先をつまんだ手2つ（平らなOが2つ）"],
+   place:["In front of your chest","胸の前に"],
+   move:["Tap the fingertips of both hands together, twice","両手の指先同士を2回タップする"]},
+  {en:"AGAIN", gloss:"AGAIN", ja:"もう一度", cat:"everyday",
+   hand:["The dominant hand bent at the fingers (a bent B); the other hand flat, palm up","利き手は指を曲げた形（曲げたB）。もう一方は平手、手のひらを上"],
+   place:["The bent hand starts above the waiting palm","曲げた手は手のひらの上から始める"],
+   move:["Arc the bent hand down so its fingertips land in the open palm","弧を描いて下ろし、指先を開いた手のひらに着地させる"]}
+];
+
+var grid = document.getElementById("grid");
+var emptyEl = document.getElementById("empty");
+var countEl = document.getElementById("count");
+var chipsEl = document.getElementById("chips");
+var searchEl = document.getElementById("search");
+var activeCat = "all";
+
+function catLabel(id){
+  for (var i=0;i<CATS.length;i++) if (CATS[i][0]===id) return CATS[i][1];
+  return id.toUpperCase();
+}
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+function rowHTML(labEn, labJa, pair){
+  return '<div class="row"><div class="lab">'+labEn+' · <span class="lab-ja" lang="ja">'+labJa+'</span></div>'+
+         '<p>'+esc(pair[0])+'<span class="ja" lang="ja">'+esc(pair[1])+'</span></p></div>';
+}
+function cardHTML(s, idx){
+  var h = '<article class="sign" data-cat="'+s.cat+'">';
+  h += '<span class="no">No.'+String(idx+1).padStart(2,"0")+'</span>';
+  h += '<div class="cat">'+catLabel(s.cat)+'</div>';
+  h += '<h2>'+esc(s.en)+'</h2>';
+  h += '<span class="gloss">GLOSS <b>'+esc(s.gloss)+'</b></span>';
+  h += '<div class="ja-mean" lang="ja">'+esc(s.ja)+'</div>';
+  h += '<div class="rows">';
+  h += rowHTML("HANDSHAPE","手の形", s.hand);
+  h += rowHTML("LOCATION","位置", s.place);
+  h += rowHTML("MOVEMENT","動き", s.move);
+  h += '</div>';
+  if (s.note) h += '<p class="note">'+esc(s.note[0])+'<span class="ja" lang="ja">'+esc(s.note[1])+'</span></p>';
+  h += '</article>';
+  return h;
+}
+
+function render(){
+  var q = (searchEl.value || "").trim().toLowerCase();
+  var shown = 0, html = "";
+  SIGNS.forEach(function(s, i){
+    if (activeCat !== "all" && s.cat !== activeCat) return;
+    if (q){
+      var hay = (s.en+" "+s.gloss+" "+s.ja+" "+s.hand[0]+" "+s.hand[1]).toLowerCase();
+      if (hay.indexOf(q) === -1) return;
+    }
+    html += cardHTML(s, i); shown++;
+  });
+  grid.innerHTML = html;
+  emptyEl.style.display = shown ? "none" : "block";
+  countEl.textContent = "SHOWING " + shown + " / " + SIGNS.length + " SIGNS";
+}
+
+CATS.forEach(function(c){
+  var b = document.createElement("button");
+  b.type = "button";
+  b.className = "chip" + (c[0]==="all" ? " on" : "");
+  b.textContent = c[1];
+  b.setAttribute("aria-label", c[1] + " (" + c[2] + ")");
+  b.addEventListener("click", function(){
+    activeCat = c[0];
+    chipsEl.querySelectorAll(".chip").forEach(function(x){ x.classList.remove("on"); });
+    b.classList.add("on");
+    render();
+  });
+  chipsEl.appendChild(b);
+});
+searchEl.addEventListener("input", render);
+render();
+</script>
+</body>
+</html>
