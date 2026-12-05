@@ -36870,6 +36870,42 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
       var state = "idle"; // idle | showing | input | between | paused | over
       var ovMode = "start", timers = [];
 
+      /* BN-550: SimonCoreV2 delegation. When the delayed core
+         (assets/simon/simon-core-v2.js, loaded by module 287) is
+         ready, the sequence is drawn from its seeded stream, the
+         playback follows its pre-generated plan, inputs are judged
+         by the core and every show/input/completion/failure is
+         recorded as an event for the core's summarize(). The
+         legacy paths below stay as the fallback. The best is the
+         longest COMPLETED sequence (legacy bumped it the moment
+         the sequence grew, one ahead of the completed count) and
+         persists on its own key (arcade-simon-best-v1) instead of
+         dying with the run save. */
+      var BEST_KEY550 = "arcade-simon-best-v1";
+      var runSeed550 = 0, stream550 = null, evts550 = null, completed550 = 0;
+      function simCore() { return window.SimonCoreV2 || null; }
+      function simNote(k) { try { if (window.__bn550) window.__bn550.noteHit(k); } catch (e) {} }
+      function loadBest550() {
+        try {
+          var b = JSON.parse(localStorage.getItem(BEST_KEY550) || "null");
+          if (b && typeof b.best === "number" && b.best > best) best = b.best;
+        } catch (e) {}
+      }
+      function saveBest550() {
+        try { localStorage.setItem(BEST_KEY550, JSON.stringify({ v: 1, best: best })); } catch (e) {}
+      }
+      loadBest550();
+      /* Lazily (re)build the core stream for the current run and
+         fast-forward it past the pads already in seq, so a run
+         restored from a save (possibly before the core arrived)
+         continues the same seeded sequence. */
+      function ensureStream550() {
+        var C = simCore();
+        if (!C || stream550 || !runSeed550) return;
+        stream550 = C.createStream(runSeed550);
+        for (var k = 0; k < seq.length; k++) stream550.nextPad();
+      }
+
       /* In-progress run persistence (2026-11-14): survives the
          webview reloading the page mid-game; restored paused below
          (resuming replays the sequence, as a normal resume does).
@@ -36878,7 +36914,7 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
       function saveRun() {
         try {
           if (!seq.length || (state !== "showing" && state !== "input" && state !== "between" && state !== "paused")) { localStorage.removeItem(RUN_KEY); return; }
-          localStorage.setItem(RUN_KEY, JSON.stringify({ seq: seq, best: best }));
+          localStorage.setItem(RUN_KEY, JSON.stringify({ seq: seq, best: best, seed: runSeed550, evts: evts550, completed: completed550 }));
         } catch (e) {}
       }
       function loadRun() {
@@ -36907,6 +36943,21 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
         state = "showing";
         statusEl.textContent = "よく見て覚えて…";
         hud();
+        if (evts550) evts550.push({ type: "show", len: seq.length, diff: simDiff });
+        /* BN-550: the core plan pre-generates every light's timing
+           (same skeleton as legacy: 480 lead-in, step x 0.62 on). */
+        var C = simCore(), plan550 = null;
+        if (C) { plan550 = C.plan(seq, simDiff); simNote("plan"); }
+        if (plan550) {
+          plan550.entries.forEach(function (e) {
+            later(function () { lightPad(e.pad, e.onMs); }, e.at);
+          });
+          later(function () {
+            state = "input"; inputIdx = 0;
+            statusEl.textContent = "あなたの番！ 順番どおりに押してね";
+          }, plan550.totalMs);
+          return;
+        }
         var stepMs = Math.max(230, Math.round((620 - seq.length * 24) * SIM_MUL));
         var onMs = Math.round(stepMs * 0.62);
         seq.forEach(function (padIdx, k) {
@@ -36918,35 +36969,66 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
         }, 480 + seq.length * stepMs + 120);
       }
       function nextRound() {
-        seq.push(Math.floor(Math.random() * 4));
-        if (seq.length > best) { best = seq.length; }
+        /* BN-550: on a core run the next pad comes from the seeded
+           stream (no runtime Math.random); the best no longer
+           moves here -- it grows only when a round is completed. */
+        ensureStream550();
+        if (stream550) { seq.push(stream550.nextPad()); simNote("seq"); }
+        else seq.push(Math.floor(Math.random() * 4));
         showSequence();
         saveRun();
       }
-      function gameOver() {
+      function gameOver(fail550) {
         state = "over";
         clearRun();
         sfx("err");
         statusEl.textContent = "ざんねん… そこでストップ";
-        if (window.ARCADE_points) window.ARCADE_points.earnScore("simon", seq.length - 1, simDiff);
-        showOverlay("end", "ゲームオーバー",
-          "ラウンド " + seq.length + " まで到達しました。ベストは ラウンド " + best + " です。",
-          "もう一度");
+        /* BN-550: settlement is unchanged in shape (game-over
+           earnScore once) and its argument is now the same
+           completed count the HUD best and the result text use. */
+        if (window.ARCADE_points) window.ARCADE_points.earnScore("simon", completed550, simDiff);
+        /* BN-550: the lab's staircase record is finally connected:
+           every finished run is recorded once, idempotently, under
+           an id derived from the run seed (legacy runs use their
+           sequence). The rescue itself stays lab-only. */
+        try {
+          if (window.__simonLab409) window.__simonLab409.recordRun({ id: "simon-" + (runSeed550 ? runSeed550 : "legacy-" + seq.join("")) + "-" + completed550, reached: completed550, rescued: false });
+        } catch (e) {}
+        /* BN-550 (spec 6 ii): the pad that should have been
+           pressed lights once, quietly -- no sound, no text. */
+        if (fail550 && typeof fail550.expected === "number" && window.__bn550) { try { window.__bn550.flashExpected(fail550.expected); } catch (e) {} }
+        var ovText550 = completed550 + " ラウンドをクリアしました。ベストは ラウンド " + best + " です。";
+        /* BN-550 (spec 6 i): education mode lists the run's
+           sequence as note names on the result screen. */
+        if (window.__bn550) { try { var names550 = window.__bn550.eduNames(seq); if (names550) ovText550 += " 列の音: " + names550; } catch (e) {} }
+        showOverlay("end", "ゲームオーバー", ovText550, "もう一度");
         syncPause(); hud();
       }
       function onPad(i) {
         if (state !== "input") return;
         lightPad(i, 210);
-        if (i === seq[inputIdx]) {
+        /* BN-550: the core judges (keeping position / expected /
+           got for the record); the legacy comparison is the
+           fallback and produces the same shape. */
+        var C = simCore(), j = null;
+        if (C) { j = C.judge(seq, inputIdx, i); simNote("judge"); }
+        if (!j || j.reason) j = { ok: i === seq[inputIdx], position: inputIdx, expected: seq[inputIdx], got: i, complete: i === seq[inputIdx] && inputIdx + 1 >= seq.length };
+        if (evts550) evts550.push({ type: "input", pad: i, ok: !!j.ok, position: inputIdx });
+        if (j.ok) {
           inputIdx++;
-          if (inputIdx >= seq.length) {
+          if (j.complete) {
             state = "between";
+            completed550 = seq.length;
+            if (evts550) evts550.push({ type: "complete", len: seq.length });
+            if (completed550 > best) { best = completed550; saveBest550(); }
             statusEl.textContent = "正解！ 次のラウンドへ…";
             sfx("point");
+            saveRun();
             later(function () { nextRound(); }, 950);
           }
         } else {
-          gameOver();
+          if (evts550) evts550.push({ type: "fail", position: j.position, expected: j.expected, got: j.got });
+          gameOver(j);
         }
       }
       pads.forEach(function (pad, i) {
@@ -36963,6 +37045,13 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
         clearTimers();
         clearRun();
         seq = []; inputIdx = 0;
+        /* BN-550: a fresh run gets a fresh seed; the core stream,
+           the event log and the completed count start with it
+           (without the core the run stays on the legacy path). */
+        completed550 = 0; evts550 = simCore() ? [] : null;
+        runSeed550 = (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0;
+        stream550 = null; ensureStream550();
+        if (!simCore()) { runSeed550 = 0; evts550 = null; }
         overlay.classList.add("off");
         sfx("tap");
         statusEl.textContent = "スタート！";
@@ -37007,12 +37096,33 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
       if (simBoot) {
         seq = simBoot.seq.slice();
         best = Math.max(best, simBoot.best | 0);
+        /* BN-550: a seeded save restores its stream, events and
+           completed count (old saves have none of these and stay
+           on the legacy path, as before). The restored run was
+           mid-round, so its completed count is seq.length - 1. */
+        if (typeof simBoot.seed === "number" && simBoot.seed) {
+          runSeed550 = simBoot.seed;
+          evts550 = Array.isArray(simBoot.evts) ? simBoot.evts : [];
+          completed550 = (typeof simBoot.completed === "number") ? simBoot.completed : Math.max(0, seq.length - 1);
+          if (completed550 > best) { best = completed550; saveBest550(); }
+        }
         inputIdx = 0;
         state = "input";
         hud();
         setPaused(true);
       }
-      window.__simon = { enter: function () {} };
+      window.__simon = {
+        enter: function () {},
+        /* BN-550: the once-empty public face now exposes the core
+           run state so probes verify sequence / plan / summary
+           without reading HUD DOM. */
+        state: function () {
+          return { state: state, seqLen: seq.length, seq: seq.slice(), completed: completed550, best: best, seed: runSeed550, core: !!simCore(), diff: simDiff };
+        },
+        summary: function () { var C = simCore(); if (C && evts550) { simNote("summary"); return C.summarize(evts550); } return null; },
+        plan: function () { var C = simCore(); return C ? C.plan(seq, simDiff) : null; },
+        start: function () { start(); }
+      };
     })();
 
     /* ================= FLAPPY （フラップ) ================= */
@@ -142045,16 +142155,28 @@ window.__bn355 = {
   function round3(x) { return Math.round(x * 1000) / 1000; }
   function isPad(p) { return typeof p === "number" && Math.floor(p) === p && p >= 0 && p <= 3; }
   function isSeq(s) { return Array.isArray(s) && s.length >= 1 && s.length <= 256 && s.every(isPad); }
-  function diffMul(diff) { return diff === "easy" ? 1.3 : diff === "hard" ? 0.75 : 1; }
+  /* BN-550: the copied formulas now delegate to SimonCoreV2 when
+     the core is loaded (module 287 loads it); the copies below
+     stay as the fallback. The lab's own extensions -- the phrase
+     composition rules (no three-in-a-row, tonic ending) and the
+     one-more rescue -- stay lab-only and never enter the shipped
+     game's sequences (asserted by probe). The staircase record
+     (recordRun below) is now connected from the game's game-over
+     path in module 17. */
+  function core173() { return window.SimonCoreV2 || null; }
+  function diffMul(diff) { var C = core173(); return C ? C.diffMul(diff) : (diff === "easy" ? 1.3 : diff === "hard" ? 0.75 : 1); }
 
   /* ---------- 1. sequence = melody ---------- */
   function noteOf(pad) {
     if (!isPad(pad)) return { ok: false, reason: "bad-pad" };
     var n = NOTES[pad];
-    return { ok: true, pad: n.pad, name: n.name, freq: n.freq, color: n.color, tonic: pad === TONIC };
+    var C = core173();
+    return { ok: true, pad: n.pad, name: n.name, freq: C ? C.FREQS[pad] : n.freq, color: n.color, tonic: pad === TONIC };
   }
   function stepMs(len, diff) {
     if (typeof len !== "number" || Math.floor(len) !== len || len < 1) return { ok: false, reason: "bad-length" };
+    var C = core173();
+    if (C) { var t = C.tempo(len, diff); return { ok: true, stepMs: t.stepMs, onMs: t.onMs, leadMs: LEAD_MS }; }
     var step = Math.max(230, Math.round((620 - len * 24) * diffMul(diff)));
     return { ok: true, stepMs: step, onMs: Math.round(step * 0.62), leadMs: LEAD_MS };
   }
@@ -142073,6 +142195,11 @@ window.__bn355 = {
   }
   function playbackPlan(seq, diff) {
     if (!isSeq(seq)) return { ok: false, reason: "bad-seq" };
+    var C = core173();
+    if (C) {
+      var cp = C.plan(seq, diff);
+      return { ok: true, stepMs: cp.stepMs, onMs: cp.onMs, plan: cp.entries.map(function (e) { return { at: e.at, pad: e.pad, name: e.name, onMs: e.onMs }; }), totalMs: cp.totalMs };
+    }
     var st = stepMs(seq.length, diff);
     var plan = seq.map(function (p, k) { return { at: LEAD_MS + k * st.stepMs, pad: p, name: NOTES[p].name, onMs: st.onMs }; });
     return { ok: true, stepMs: st.stepMs, onMs: st.onMs, plan: plan, totalMs: LEAD_MS + seq.length * st.stepMs + 120 };
@@ -168262,6 +168389,126 @@ window.__bn549 = {
   dust: dust,
   noteHit: function (k) { if (hits[k] !== undefined) hits[k]++; },
   hits: function () { return { plan: hits.plan, clock: hits.clock, judge: hits.judge, summary: hits.summary }; }
+};
+addStyle();
+ensureCore(function () { registerGate(); });
+try { injectEdu(); setInterval(injectEdu, 3000); } catch (e) {}
+})();
+/* ===== BN-550: Simon rebuild connection (SimonCoreV2) =====
+   The Simon pure logic is rebuilt in the delayed bundle
+   assets/simon/simon-core-v2.js: SimonCoreV2 (the sequence as a
+   seeded stream, the playback plan pre-generated, one canonical
+   tempo table, judging that keeps the failure position, event
+   recording + pure summarize, and the best-score key). This
+   module connects it:
+   - module 17's SIMON section delegates sequence / plan / judging
+     / summary to the core when it is ready (legacy paths stay as
+     the fallback);
+   - the best (longest COMPLETED sequence) persists under
+     arcade-simon-best-v1, separate from the in-progress run save
+     (legacy: bumped one ahead when the sequence grew, and reset
+     to 0 on every fresh boot);
+   - the shell-side visuals from spec section 6 (two points only):
+     (i) in education mode (toggle below the board, default OFF,
+     stored in arcade-simon-edu-v1) the result screen lists the
+     run's sequence as note names (the core's names are canonical);
+     (ii) on game over the pad that should have been pressed
+     lights once, quietly (no sound, no text).
+   Rules, the pad tones, the playback skeleton, the tempo formula
+   and its 230 ms floor, settlement (game-over earnScore once
+   with the completed count) and the run save key are unchanged.
+   Public face: window.__bn550. Marker: bn550-1. */
+(function () {
+"use strict";
+var loaded = false, loading = false, waiters = [];
+var hits = { seq: 0, plan: 0, judge: 0, summary: 0 };
+function eng() { return window.SimonCoreV2 || null; }
+function loadScript(src, done) {
+  try {
+    var s = document.createElement("script");
+    s.src = src;
+    s.onload = function () { done(true); };
+    s.onerror = function () { done(false); };
+    document.head.appendChild(s);
+  } catch (e) { done(false); }
+}
+function ensureCore(cb) {
+  if (window.SimonCoreV2) { loaded = true; if (cb) cb(true); return; }
+  if (cb) waiters.push(cb);
+  if (loading) return;
+  loading = true;
+  loadScript("assets/simon/simon-core-v2.js", function () {
+    loaded = !!window.SimonCoreV2;
+    var w = waiters; waiters = []; w.forEach(function (f) { try { f(loaded); } catch (e) {} });
+  });
+}
+function eduOn() { try { return localStorage.getItem("arcade-simon-edu-v1") === "1"; } catch (e) { return false; } }
+var styleDone = false;
+function addStyle() {
+  if (styleDone) return; styleDone = true;
+  var s = document.createElement("style");
+  s.id = "bn550Styles";
+  s.textContent = "#bn550Edu{display:block;margin:8px auto 0}";
+  document.head.appendChild(s);
+}
+var eduBtn = null;
+function injectEdu() {
+  var view = document.getElementById("simonView");
+  if (!view) return;
+  if (eduBtn && eduBtn.parentNode) { syncEduBtn(); return; }
+  var board = document.getElementById("simBoard");
+  if (!board || !board.parentNode) return;
+  eduBtn = document.createElement("button");
+  eduBtn.type = "button"; eduBtn.id = "bn550Edu"; eduBtn.className = "w1-hbtn";
+  eduBtn.addEventListener("click", function () {
+    try { localStorage.setItem("arcade-simon-edu-v1", eduOn() ? "0" : "1"); } catch (e) {}
+    syncEduBtn();
+  });
+  board.parentNode.insertBefore(eduBtn, board.nextSibling);
+  syncEduBtn();
+}
+function syncEduBtn() { if (eduBtn) { var on = eduOn(); eduBtn.textContent = on ? "教育モード（音名） ON" : "教育モード（音名） OFF"; eduBtn.setAttribute("aria-pressed", on ? "true" : "false"); } }
+function eduNames(seq) {
+  var C = eng();
+  if (!eduOn() || !C || !seq || !seq.length) return "";
+  return C.namesOf(seq).join(" → ");
+}
+function flashExpected(i) {
+  try {
+    var board = document.getElementById("simBoard");
+    if (!board) return;
+    var pads = board.querySelectorAll(".sim-pad");
+    var pad = pads && pads[i];
+    if (!pad) return;
+    pad.classList.add("lit");
+    setTimeout(function () { pad.classList.remove("lit"); }, 650);
+  } catch (e) {}
+}
+function registerGate() {
+  try {
+    if (window.__acceptGate && eng()) window.__acceptGate.register("simon", {
+      properties: [
+        { name: "sequence sanity (0..3, exact length)", run: function () { var C = eng(); var s = C.sequence(7, 64); return s.length === 64 && s.every(function (p) { return p >= 0 && p <= 3; }); } },
+        { name: "plan monotonic, lights never overlap", run: function () { var C = eng(); var diffs = ["easy", "normal", "hard"]; for (var d = 0; d < 3; d++) for (var L = 1; L <= 64; L++) { var pl = C.plan(C.sequence(7, L), diffs[d]); if (!(pl.onMs < pl.stepMs)) return false; for (var k = 1; k < pl.entries.length; k++) if (pl.entries[k].at <= pl.entries[k - 1].at) return false; } return true; } },
+        { name: "tempo floor 230ms at every length and difficulty", run: function () { var C = eng(); var diffs = ["easy", "normal", "hard"]; for (var d = 0; d < 3; d++) for (var L = 1; L <= 64; L++) if (C.tempo(L, diffs[d]).stepMs < C.STEP_FLOOR) return false; return true; } },
+        { name: "summarize counts completions only, fail keeps position/expected/got", run: function () { var C = eng(); var s = C.summarize([{ type: "input", ok: true }, { type: "complete", len: 1 }, { type: "input", ok: false }, { type: "fail", position: 1, expected: 2, got: 3 }]); return s.completed === 1 && s.bestCompleted === 1 && s.lastFail.position === 1 && s.lastFail.expected === 2 && s.lastFail.got === 3; } },
+        { name: "best grows only on completion (mergeBest)", run: function () { var C = eng(); return C.mergeBest(4, 2) === 4 && C.mergeBest(4, 6) === 6 && C.mergeBest(0, 0) === 0; } }
+      ],
+      determinism: { run: function (seed) { var C = eng(); var seq = C.sequence(seed | 0, 16); var pl = C.plan(seq, "normal"); return { seq: seq.join(","), totalMs: pl.totalMs, sig: pl.entries.map(function (e) { return e.at + ":" + e.pad; }).join(",") }; } }
+    });
+  } catch (e) {}
+}
+window.__bn550 = {
+  marker: "bn550-1",
+  ensure: ensureCore,
+  ready: function () { return !!eng(); },
+  core: function () { return eng(); },
+  edu: function () { return eduOn(); },
+  setEdu: function (on) { try { localStorage.setItem("arcade-simon-edu-v1", on ? "1" : "0"); } catch (e) {} syncEduBtn(); },
+  eduNames: eduNames,
+  flashExpected: flashExpected,
+  noteHit: function (k) { if (hits[k] !== undefined) hits[k]++; },
+  hits: function () { return { seq: hits.seq, plan: hits.plan, judge: hits.judge, summary: hits.summary }; }
 };
 addStyle();
 ensureCore(function () { registerGate(); });
