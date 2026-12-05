@@ -30315,6 +30315,21 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
       var fxNoteEl = document.getElementById("brkFxNote");
       var DROP_KINDS = ["wide", "multi", "pierce", "sticky", "laser", "shield", "slow", "life", "bomb"];
       var DROP_LETTER = { wide: "W", multi: "M", pierce: "P", sticky: "S", laser: "L", shield: "H", slow: "T", life: "1", bomb: "B" };
+      /* BN-548: BreakoutCoreV2 delegation. The pure core (delayed
+         bundle assets/breakout/breakout-core-v2.js, loaded by
+         module 285) owns level generation (seeded), the one
+         SPEED_CAP speed source, the weighted drop lottery and
+         circle-vs-AABB collision. When the core is not loaded yet
+         the legacy paths below run unchanged as the fallback,
+         except the speed cap, which is unified in every path. */
+      var runSeed = 0, lastGenSeed = 0;
+      function brkCore() { return window.BreakoutCoreV2 || null; }
+      function brkNote(k) { try { if (window.__bn548) window.__bn548.noteHit(k); } catch (e) {} }
+      function maybeDrop(x, y) {
+        var C = brkCore();
+        if (C) { brkNote("drop"); var k = C.rollDrop(Math.random); if (k) drops.push({ x: x, y: y, kind: k }); }
+        else if (Math.random() < 0.18) spawnDrop(x, y);
+      }
       function fxNote(txt) {
         if (!fxNoteEl) return;
         fxNoteEl.hidden = false; fxNoteEl.textContent = txt;
@@ -30331,7 +30346,7 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
       function destroyBrick(b, byBlast) {
         if (!b.on) return;
         b.on = false; alive--; score += 10; hud(); sfx("brick");
-        if (Math.random() < 0.18) spawnDrop(b.x + b.w / 2, b.y + b.h / 2);
+        maybeDrop(b.x + b.w / 2, b.y + b.h / 2);
         if (b.boom && !byBlast) blast(b);
         if (alive <= 0 && state === "playing" && !bossAlive()) levelClear();
       }
@@ -30358,7 +30373,7 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
         var now = performance.now() / 1000;
         if (k === "wide") { fx.wide = now + 12; fxNote("アイテム： パドル拡大（12秒）"); }
         else if (k === "multi") {
-          var sp0 = Math.max(230, Math.hypot(ball.vx, ball.vy)) || ballSpeed();
+          var sp0 = Math.min(580, Math.max(230, Math.hypot(ball.vx, ball.vy)) || ballSpeed());
           [-0.55, 0.55].forEach(function (a) { ballsX.push({ x: ball.x, y: ball.y, vx: Math.sin(a) * sp0, vy: -Math.cos(a) * sp0, r: 7 }); });
           fxNote("アイテム： マルチボール（3つに分裂）");
         }
@@ -30380,7 +30395,7 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
         try {
           if (state !== "playing" && state !== "paused" && state !== "clear") { localStorage.removeItem(RUN_KEY); return; }
           localStorage.setItem(RUN_KEY, JSON.stringify({
-            score: score, lives: lives, level: level,
+            score: score, lives: lives, level: level, runSeed: lastGenSeed,
             bricksOn: state === "clear" ? null : bricks.map(function (b) { return b.on ? 1 : 0; })
           }));
         } catch (e) {}
@@ -30398,6 +30413,14 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
       }
 
       function buildLevel() {
+        var C = brkCore();
+        if (C) {
+          brkNote("gen");
+          var g = C.generate(runSeed, level);
+          bricks = g.bricks; alive = g.alive; boss = g.boss; lastGenSeed = g.seed;
+          return;
+        }
+        lastGenSeed = 0;
         var bossLv = isBossLevel();
         var rows = bossLv ? 2 : Math.min(7, 4 + level), cols = 8, m = 14, gap = 5, top = 54, bh = 18;
         var bw = (LW - m * 2 - gap * (cols - 1)) / cols, r, c;
@@ -30412,7 +30435,7 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
         boss = bossLv ? { x: LW / 2, y: 128, w: 118, h: 26, hp: 10 + level * 2, maxhp: 10 + level * 2, dir: 1, flash: 0, t: 0 } : null;
       }
       function resetBall() { ball.stuck = true; ball.x = paddle.x; ball.y = LH - 44; ball.vx = 0; ball.vy = 0; ballGone = false; }
-      function resetGame() { score = 0; lives = 3; level = 1; paddle.x = paddle.target = LW / 2; drops = []; bolts = []; ballsX = []; fx = { wide: 0, laser: 0, pierce: 0, slow: 0, sticky: false, shield: false, bomb: false, laserT: 0 }; buildLevel(); resetBall(); hud(); }
+      function resetGame() { score = 0; lives = 3; level = 1; runSeed = (Math.random() * 2147483646 + 1) | 0; paddle.x = paddle.target = LW / 2; drops = []; bolts = []; ballsX = []; fx = { wide: 0, laser: 0, pierce: 0, slow: 0, sticky: false, shield: false, bomb: false, laserT: 0 }; buildLevel(); resetBall(); hud(); }
       function hud() {
         scoreEl.textContent = score; levelEl.textContent = level;
         livesEl.innerHTML = "";
@@ -30437,7 +30460,7 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
         ctx.setTransform(dpr * k, 0, 0, dpr * k, 0, 0);
         draw();
       }
-      function ballSpeed() { return (295 + (level - 1) * 32 + Math.min(60, score * 0.05)) * BRK_SPD; }
+      function ballSpeed() { var C = brkCore(); if (C) return C.speedFor(level, score, BRK_SPD); return Math.min(580, (295 + (level - 1) * 32 + Math.min(60, score * 0.05)) * BRK_SPD); }
       function launch() {
         if (!ball.stuck || state !== "playing") return;
         var a = (0.3 + Math.random() * 0.45) * (Math.random() < 0.5 ? -1 : 1), sp = ballSpeed();
@@ -30545,33 +30568,54 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
           for (var i = 0; i < bricks.length; i++) {
             var bk = bricks[i];
             if (!bk.on) continue;
-            if (b.x + b.r > bk.x && b.x - b.r < bk.x + bk.w && b.y + b.r > bk.y && b.y - b.r < bk.y + bk.h) {
+            var bkHit = null, bkC = brkCore();
+            if (bkC) bkHit = bkC.resolveCircleRect(b, bk);
+            if (bkHit || (!bkC && b.x + b.r > bk.x && b.x - b.r < bk.x + bk.w && b.y + b.r > bk.y && b.y - b.r < bk.y + bk.h)) {
               var pierce = performance.now() / 1000 < fx.pierce;
               hitBrick(bk, b);
               if (state !== "playing") return "ok";
               if (!pierce) {
-                var oL = (b.x + b.r) - bk.x, oR = (bk.x + bk.w) - (b.x - b.r);
-                var oT = (b.y + b.r) - bk.y, oB = (bk.y + bk.h) - (b.y - b.r);
-                if (Math.min(oL, oR) < Math.min(oT, oB)) b.vx = oL < oR ? -Math.abs(b.vx) : Math.abs(b.vx);
-                else b.vy = oT < oB ? -Math.abs(b.vy) : Math.abs(b.vy);
+                if (bkC && bkHit) {
+                  brkNote("hit");
+                  var rf = bkC.reflect(b, bkHit);
+                  b.vx = rf.vx; b.vy = rf.vy;
+                  b.x += bkHit.nx * bkHit.depth; b.y += bkHit.ny * bkHit.depth;
+                } else {
+                  var oL = (b.x + b.r) - bk.x, oR = (bk.x + bk.w) - (b.x - b.r);
+                  var oT = (b.y + b.r) - bk.y, oB = (bk.y + bk.h) - (b.y - b.r);
+                  if (Math.min(oL, oR) < Math.min(oT, oB)) b.vx = oL < oR ? -Math.abs(b.vx) : Math.abs(b.vx);
+                  else b.vy = oT < oB ? -Math.abs(b.vy) : Math.abs(b.vy);
+                }
               }
               saveRun();
               break;
             }
           }
-          if (bossAlive() && b.x + b.r > boss.x - boss.w / 2 && b.x - b.r < boss.x + boss.w / 2 && b.y + b.r > boss.y - boss.h / 2 && b.y - b.r < boss.y + boss.h / 2) {
+          var bossRect = bossAlive() ? { x: boss.x - boss.w / 2, y: boss.y - boss.h / 2, w: boss.w, h: boss.h } : null;
+          var bossHit = null, boC = brkCore();
+          if (bossRect && boC) bossHit = boC.resolveCircleRect(b, bossRect);
+          if (bossRect && (bossHit || (!boC && b.x + b.r > bossRect.x && b.x - b.r < bossRect.x + bossRect.w && b.y + b.r > bossRect.y && b.y - b.r < bossRect.y + bossRect.h))) {
             hitBoss();
             if (state !== "playing") return "ok";
-            var bL = (b.x + b.r) - (boss.x - boss.w / 2), bR = (boss.x + boss.w / 2) - (b.x - b.r);
-            var bT = (b.y + b.r) - (boss.y - boss.h / 2), bB = (boss.y + boss.h / 2) - (b.y - b.r);
-            if (Math.min(bL, bR) < Math.min(bT, bB)) b.vx = bL < bR ? -Math.abs(b.vx) : Math.abs(b.vx);
-            else b.vy = bT < bB ? -Math.abs(b.vy) : Math.abs(b.vy);
+            if (boC && bossHit) {
+              var brf = boC.reflect(b, bossHit);
+              b.vx = brf.vx; b.vy = brf.vy;
+              b.x += bossHit.nx * bossHit.depth; b.y += bossHit.ny * bossHit.depth;
+            } else {
+              var bL = (b.x + b.r) - (boss.x - boss.w / 2), bR = (boss.x + boss.w / 2) - (b.x - b.r);
+              var bT = (b.y + b.r) - (boss.y - boss.h / 2), bB = (boss.y + boss.h / 2) - (b.y - b.r);
+              if (Math.min(bL, bR) < Math.min(bT, bB)) b.vx = bL < bR ? -Math.abs(b.vx) : Math.abs(b.vx);
+              else b.vy = bT < bB ? -Math.abs(b.vy) : Math.abs(b.vy);
+            }
           }
         }
         return "ok";
       }
       function update(dt) {
-        if (bossAlive() && state === "playing") {
+        var bossC = brkCore();
+        if (bossAlive() && state === "playing" && bossC) {
+          boss = bossC.bossStep(boss, level, dt);
+        } else if (bossAlive() && state === "playing") {
           boss.t += dt;
           var enrage = 1 + (1 - boss.hp / boss.maxhp) * 0.9;
           boss.x += boss.dir * (46 + level * 3) * enrage * dt;
@@ -30683,6 +30727,7 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
       resetGame();
       if (brkBoot) {
         score = brkBoot.score | 0; lives = Math.max(1, Math.min(3, brkBoot.lives | 0)); level = Math.max(1, brkBoot.level | 0);
+        if (typeof brkBoot.runSeed === "number") runSeed = brkBoot.runSeed | 0;
         buildLevel();
         if (brkBoot.bricksOn && brkBoot.bricksOn.length === bricks.length) {
           alive = 0;
@@ -30702,7 +30747,10 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
       window.__breakout = { enter: function () { fit(); requestAnimationFrame(fit); } };
       /* WAVE 3 probe surface for the boss stage. */
       window.__breakoutW3 = {
-        state: function () { return { level: level, state: state, boss: boss ? { hp: boss.hp, maxhp: boss.maxhp, x: Math.round(boss.x) } : null, alive: alive, score: score }; },
+        state: function () { return { level: level, state: state, boss: boss ? { hp: boss.hp, maxhp: boss.maxhp, x: Math.round(boss.x) } : null, alive: alive, score: score, ball: { x: ball.x, y: ball.y, vx: ball.vx, vy: ball.vy, speed: Math.hypot(ball.vx, ball.vy), stuck: ball.stuck }, runSeed: lastGenSeed, coreReady: !!brkCore(), lives: lives }; },
+        bricks: function () { return bricks.filter(function (b) { return b.on; }).map(function (b) { return { x: b.x, y: b.y, w: b.w, h: b.h, on: true }; }); },
+        setLevel: function (lv, seed) { level = Math.max(1, lv | 0); if (typeof seed === "number") runSeed = seed | 0; buildLevel(); resetBall(); hud(); draw(); },
+        ballSpeed: function () { return ballSpeed(); },
         toBossLevel: function () { level = 5; buildLevel(); resetBall(); state = "playing"; overlay.classList.add("off"); hud(); draw(); },
         hitBoss: function () { hitBoss(); draw(); }
       };
@@ -36544,6 +36592,29 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
       var score = 0, best = 0, hits = 0, goldHits = 0;
       var clock = 0, nextSpawn = 0, lastTs = 0;
 
+      /* BN-549: MoleCoreV2 delegation. When the delayed core
+         (assets/mole/mole-core-v2.js, loaded by module 286) is
+         ready, spawns come from its deterministic seed plan, the
+         clock is dt-clamped by the core, hits are judged by the
+         core and every spawn/hit/miss is recorded as an event for
+         the core's summarize(). The legacy paths below stay as the
+         fallback. The best score also persists on its own key
+         (arcade-mole-best-v1) instead of dying with the run. */
+      var BEST_KEY549 = "arcade-mole-best-v1";
+      var runSeed = 0, planArr = null, planIdx = 0, evts = null;
+      function moleCore() { return window.MoleCoreV2 || null; }
+      function moleNote(k) { try { if (window.__bn549) window.__bn549.noteHit(k); } catch (e) {} }
+      function loadBest549() {
+        try {
+          var b = JSON.parse(localStorage.getItem(BEST_KEY549) || "null");
+          if (b && typeof b.best === "number" && b.best > best) best = b.best;
+        } catch (e) {}
+      }
+      function saveBest549() {
+        try { localStorage.setItem(BEST_KEY549, JSON.stringify({ v: 1, best: best })); } catch (e) {}
+      }
+      loadBest549();
+
       /* In-progress run persistence (2026-11-14): survives the
          webview reloading the page mid-run; restored paused below.
          See the sudoku module for the full note. */
@@ -36551,7 +36622,7 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
       function saveRun() {
         try {
           if (state !== "playing" && state !== "paused") { localStorage.removeItem(RUN_KEY); return; }
-          localStorage.setItem(RUN_KEY, JSON.stringify({ score: score, hits: hits, goldHits: goldHits, best: best, clock: clock }));
+          localStorage.setItem(RUN_KEY, JSON.stringify({ score: score, hits: hits, goldHits: goldHits, best: best, clock: clock, seed: runSeed, diff: mogDiff, planIdx: planIdx, evts: evts }));
         } catch (e) {}
       }
       function loadRun() {
@@ -36573,7 +36644,7 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
           "<span class=\"eye l\"></span><span class=\"eye r\"></span><span class=\"nose\"></span><span class=\"tooth\"></span></div>";
         field.appendChild(hole);
         holes.push(hole);
-        slots.push({ up: false, gold: false, hideAt: 0, el: hole.querySelector(".mog-mole"), hole: hole });
+        slots.push({ up: false, gold: false, hideAt: 0, spawnAt: 0, entry: null, el: hole.querySelector(".mog-mole"), hole: hole });
       }
       slots.forEach(function (s) {
         s.el.addEventListener("pointerdown", function (e) {
@@ -36581,8 +36652,15 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
           if (state !== "playing" || !s.up) return;
           s.up = false;
           var pts = s.gold ? 50 : 10;
+          /* BN-549: core judging + event record (reaction time). */
+          if (evts && s.entry) {
+            var C = moleCore(), j = C ? C.judgeHit(s.entry, clock) : null;
+            if (j && j.ok) { moleNote("judge"); evts.push({ type: "hit", gold: !!s.gold, reaction: j.reaction }); if (window.__bn549) window.__bn549.showReaction(s.hole, j.reaction); }
+            else evts.push({ type: "hit", gold: !!s.gold, reaction: Math.max(0, Math.round(clock - s.spawnAt)) });
+            s.entry = null;
+          }
           score += pts; hits++; if (s.gold) goldHits++;
-          if (score > best) best = score;
+          if (score > best) { best = score; saveBest549(); }
           sfx(s.gold ? "gold" : "whack");
           s.el.classList.add("bonk");
           var pop = document.createElement("span");
@@ -36603,7 +36681,7 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
         barEl.classList.toggle("low", remain <= 10000 && state === "playing");
       }
       function hideAll() {
-        slots.forEach(function (s) { s.up = false; s.el.classList.remove("up"); s.el.classList.remove("gold"); });
+        slots.forEach(function (s) { s.up = false; s.entry = null; s.el.classList.remove("up"); s.el.classList.remove("gold"); });
       }
       function spawn() {
         var p = clock / GAME_MS;
@@ -36618,6 +36696,21 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
         s.el.classList.toggle("gold", s.gold);
         s.el.classList.add("up");
       }
+      /* BN-549: activate the next planned spawn(s) from the core
+         plan. The plan enforces the simultaneous cap at generation
+         time, so activation never skips. */
+      function planSpawn() {
+        while (planArr && planIdx < planArr.length && planArr[planIdx].at <= clock) {
+          var e = planArr[planIdx++];
+          var s = slots[e.hole];
+          if (!s || s.up) continue;
+          s.up = true; s.gold = !!e.gold; s.hideAt = e.hideAt; s.spawnAt = e.at; s.entry = e;
+          s.el.classList.remove("bonk");
+          s.el.classList.toggle("gold", s.gold);
+          s.el.classList.add("up");
+          if (evts) evts.push({ type: "spawn", gold: !!e.gold });
+        }
+      }
       function showOverlay(mode, title, text, btnText) {
         ovMode = mode;
         overlay.classList.toggle("bn295-end", mode === "end" || mode === "over" || mode === "win");
@@ -36626,6 +36719,16 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
       }
       function start() {
         score = 0; hits = 0; goldHits = 0; clock = 0; nextSpawn = 350;
+        /* BN-549: a core run is planned from a fresh seed; the seed
+           rides in the run save so a restored run replays the same
+           plan (old saves without a seed restore on the legacy
+           path, as before). */
+        var C = moleCore();
+        if (C) {
+          runSeed = (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0;
+          planArr = C.plan(runSeed, mogDiff); planIdx = 0; evts = [];
+          moleNote("plan");
+        } else { runSeed = 0; planArr = null; planIdx = 0; evts = null; }
         hideAll();
         clearRun();
         state = "playing";
@@ -36636,12 +36739,22 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
         state = "over";
         clearRun();
         hideAll();
+        saveBest549();
         var newBest = score >= best && score > 0;
         if (newBest) { sfx("win"); celebrate(); }
         else sfx("clear");
         if (window.ARCADE_points) window.ARCADE_points.earnScore("mole", score, mogDiff);
+        /* BN-549: the result line gains the core summary (hit rate,
+           average reaction, misses) on core runs. The result screen
+           is not the play screen, so the simplicity gate is kept. */
+        var sumText = "";
+        var C = moleCore();
+        if (C && evts) {
+          var sm = C.summarize(evts); moleNote("summary");
+          sumText = "命中率 " + sm.hitRate + "%・平均反応 " + (sm.avgReaction === null ? "—" : sm.avgReaction + "ms") + "・見逃し " + sm.misses + " 匹。";
+        }
         showOverlay("end", "タイムアップ！",
-          "スコア " + score + " 点（" + hits + " 匹ヒット" + (goldHits ? "・金モグラ " + goldHits + " 匹" : "") + "）。ベストは " + best + " 点です。",
+          "スコア " + score + " 点（" + hits + " 匹ヒット" + (goldHits ? "・金モグラ " + goldHits + " 匹" : "") + "）。" + sumText + "ベストは " + best + " 点です。",
           "もう一度");
         syncPause(); hud();
       }
@@ -36669,16 +36782,25 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
         if (!lastTs) lastTs = ts;
         var dt = ts - lastTs; lastTs = ts;
         if (state !== "playing") return;
-        clock += dt;
+        /* BN-549: the core clock clamps dt (100 ms), so a background
+           return can no longer jump the clock to instant time-up. */
+        var C549 = moleCore();
+        if (C549) { var sc = C549.stepClock(clock, dt, true); clock = sc.t; moleNote("clock"); }
+        else clock += dt;
         if (clock - lastSaveClock >= 1000) { lastSaveClock = clock; saveRun(); }
         if (clock >= GAME_MS) { clock = GAME_MS; hud(); gameOver(); return; }
         var p = clock / GAME_MS, j;
-        if (clock >= nextSpawn) {
+        if (planArr) planSpawn();
+        else if (clock >= nextSpawn) {
           spawn();
           nextSpawn = clock + (900 - 520 * p) * (0.7 + Math.random() * 0.6);
         }
         for (j = 0; j < 9; j++) {
-          if (slots[j].up && clock >= slots[j].hideAt) { slots[j].up = false; slots[j].el.classList.remove("up"); }
+          if (slots[j].up && clock >= slots[j].hideAt) {
+            slots[j].up = false; slots[j].el.classList.remove("up");
+            /* BN-549: a duck-away is a recorded miss + a dust puff. */
+            if (evts && slots[j].entry) { evts.push({ type: "miss", gold: !!slots[j].gold }); slots[j].entry = null; if (window.__bn549) window.__bn549.dust(slots[j].hole); }
+          }
         }
         hud();
       }
@@ -36698,12 +36820,33 @@ html[data-mjtile="mjt-night"] #tileGrid .mj-front { background: linear-gradient(
       if (mogBoot) {
         score = mogBoot.score | 0; hits = mogBoot.hits | 0; goldHits = mogBoot.goldHits | 0;
         best = Math.max(best, mogBoot.best | 0);
+        /* BN-549: restore the core plan from the saved seed (old
+           saves have no seed and stay on the legacy path). Moles
+           that were up at save time stay down, as legacy. */
+        var Cboot = moleCore();
+        if (Cboot && typeof mogBoot.seed === "number" && mogBoot.seed) {
+          runSeed = mogBoot.seed;
+          planArr = Cboot.plan(runSeed, mogBoot.diff || mogDiff);
+          planIdx = (typeof mogBoot.planIdx === "number") ? mogBoot.planIdx : 0;
+          evts = Array.isArray(mogBoot.evts) ? mogBoot.evts : [];
+        }
         clock = mogBoot.clock; nextSpawn = clock + 300;
         hideAll();
         state = "playing"; hud();
         setPaused(true);
       }
-      window.__mole = { enter: function () {} };
+      window.__mole = {
+        enter: function () {},
+        /* BN-549: the once-empty public face now exposes the core
+           run state so probes verify plan / clock / summary without
+           reading HUD DOM. */
+        state: function () {
+          return { state: state, score: score, best: best, hits: hits, goldHits: goldHits, clock: Math.round(clock), seed: runSeed, planLen: planArr ? planArr.length : 0, planIdx: planIdx, core: !!moleCore() };
+        },
+        summary: function () { var C = moleCore(); return (C && evts) ? C.summarize(evts) : null; },
+        start: function () { start(); },
+        plan: function () { return planArr; }
+      };
       requestAnimationFrame(loop);
     })();
 
@@ -54775,7 +54918,7 @@ Object.assign(D, {
   "モグラたたきのルール": __i9(4418),
   "穴から出てきたモグラを、引っ込む前に素早くたたきます。": __i9(4419),
   "モグラをタップ（クリック）します。": __i9(4420),
-  "金モグラは高得点です。難易度で出ている時間と出現ペースが変わります。": __i9(4421),
+  "金モグラは高得点です。難易度で出ている時間が変わります。": __i9(4421),
   "スコア90点ごとに 1 コイン（最大30 コイン、難易度倍率あり）。": __i9(4422),
   "サイモンのルール": __i9(4423),
   "光ったパネルの順番を覚えて、その通りに再現します。": __i9(4424),
@@ -63708,7 +63851,7 @@ window.__gqData.BANK.push(
       memoryView: ["神経衰弱のルール", "伏せたカードをめくり、同じ絵柄のペアを全部見つけます。", "カードをタップしてめくります。", "難易度ではずれのカードが戻るまでの時間が変わります（1.2秒／0.85秒／0.5秒）。", "クリアで 15 コイン（難易度倍率あり）。"],
       sudokuView: ["数独のルール", "9×9のマスに、タテ・ヨコ・3×3ブロックのどれでも1〜9が重ならないように数字を入れます。", "マスを選んで数字パッドで入力します。メモも使えます。", "行・列・ブロックのどれかで残り1つになったマスから埋めると速く進みます。", "クリアで 40 コイン入ります。"],
       blackjackView: ["ブラックジャックのルール", "カードの合計を21に近づけ、ディーラーより大きく、21を超えないようにします。", "ヒット（もう1枚）／スタンド（止める）／ダブル（賭けを2倍にして1枚だけ）／スプリット（ペアを2つの手に分ける）。コインベットと、仮想チップのフリーベットが選べます。", "スプリット： 最初の2枚がペア（同じ数字。10・J・Q・Kは混ぜてもペア扱い）のとき、本ベットと同額を追加して2つの手に分けられます。各手は順番にヒット／スタンド／ダブルでき（ダブルアフタースプリット可）、最大4ハンドまで再分割できます。ただしAのスプリットは各手1枚だけで確定し、再分割もできません。スプリット後の21はブラックジャックではなく通常の勝ち（1:1）です。サイドベットは元のハンドだけに付きます。", "「前回と同じ賭け」ボタン： 前のハンドとまったく同じ賭け方（本ベット＋サイドベット）を、残高が足りるときに1タップで置き直せます。自動では置かれません。", "配当： 勝利で賭け金＋同額の利益、ブラックジャックは利益1.5倍。フリーベット中はコインが増減しません。", "コインベットの配当のみです。勝利やブラックジャックでの固定コインはありません。", "6デッキのシューを使う実物テーブルです（残り少なくなるとシャッフル）。ディーラーは17で停止します。サイドベットは初手で決まります： パーフェクトペア（初手2枚のペア／還元率約86.2%）、21+3（自分の2枚＋ディーラーの表札のポーカー役／約95.4%）、ラッキーレディース（初手合計20／約82.4%）。ディーラーの表札がAのときはインシュランス（本ベットの半額まで、的中で利益2倍）も置けます。", "チップは置いた瞬間に残高から引かれます。置いたチップはタップで1枚外せます。サイドベットは本ベットが必要です。"],
-      moleView: ["モグラたたきのルール", "穴から出てきたモグラを、引っ込む前に素早くたたきます。", "モグラをタップ（クリック）します。", "金モグラは高得点です。難易度で出ている時間と出現ペースが変わります。", "スコア90点ごとに 1 コイン（最大30 コイン、難易度倍率あり）。"],
+      moleView: ["モグラたたきのルール", "穴から出てきたモグラを、引っ込む前に素早くたたきます。", "モグラをタップ（クリック）します。", "金モグラは高得点です。難易度で出ている時間が変わります。", "スコア90点ごとに 1 コイン（最大30 コイン、難易度倍率あり）。"],
       simonView: ["サイモンのルール", "光ったパネルの順番を覚えて、その通りに再現します。", "パネルを順番にタップします。", "難易度で光る速さが変わります。ラウンドが進むほど列は長くなります。", "1ラウンドごとに 1 コイン（最大30 コイン、難易度倍率あり）。"],
       flappyView: ["フラップのルール", "鳥を羽ばたかせて、パイプの隙間を通り抜け続けます。", "タップ（クリック）で羽ばたきます。", "難易度でパイプの隙間の広さが変わります（150／124／104）。", "スコア2点ごとに 1 コイン（最大30 コイン、難易度倍率あり）。"],
       shooterView: ["宇宙シューティングのルール", "宇宙船を操って敵を撃ち、できるだけ長く生き残ります。", "ドラッグ／矢印キーで移動します。ショットは自動です。", "難易度で敵の出現ペースと弾の速さが変わります。", "スコア25点ごとに 1 コイン（最大30 コイン、難易度倍率あり）。"],
@@ -141597,13 +141740,19 @@ window.__bn355 = {
   function isProg(p) { return typeof p === "number" && p >= 0 && p <= 1; }
 
   /* ---------- the game's own formulas (module 17) ---------- */
-  function maxUp(p) { if (!isProg(p)) return { ok: false, reason: "bad-progress" }; return { ok: true, maxUp: p < 0.34 ? 1 : (p < 0.67 ? 2 : 3) }; }
+  /* BN-549: the copied formulas now delegate to MoleCoreV2 when
+     the core is loaded (module 286 loads it); the copies below stay
+     as the fallback. The feint/taunt multipliers further down are
+     lab-only extensions and never enter the shipped game's plan. */
+  function core172() { return window.MoleCoreV2 || null; }
+  function maxUp(p) { if (!isProg(p)) return { ok: false, reason: "bad-progress" }; var C = core172(); return { ok: true, maxUp: C ? C.maxUp(p) : (p < 0.34 ? 1 : (p < 0.67 ? 2 : 3)) }; }
   function spawnGap(p, jitter) {
     if (!isProg(p)) return { ok: false, reason: "bad-progress" };
     if (typeof jitter !== "number" || jitter < 0 || jitter >= 1) return { ok: false, reason: "bad-jitter" };
-    return { ok: true, gapMs: round3((900 - 520 * p) * (0.7 + 0.6 * jitter)) };
+    var C = core172();
+    return { ok: true, gapMs: C ? round3(C.gapMs(p, jitter, "normal")) : round3((900 - 520 * p) * (0.7 + 0.6 * jitter)) };
   }
-  function diffMul(diff) { return diff === "easy" ? 1.3 : diff === "hard" ? 0.72 : 1; }
+  function diffMul(diff) { var C = core172(); if (C && C.DIFFS[diff]) return C.DIFFS[diff].upMul; return diff === "easy" ? 1.3 : diff === "hard" ? 0.72 : 1; }
   function kindOf(roll) {
     if (typeof roll !== "number" || roll < 0 || roll >= 1) return { ok: false, reason: "bad-roll" };
     var kind = roll < GOLD_UNTIL ? "gold" : roll < FEINT_UNTIL ? "feint" : roll < TAUNT_UNTIL ? "taunt" : "normal";
@@ -141613,7 +141762,8 @@ window.__bn355 = {
     if (!isProg(p)) return { ok: false, reason: "bad-progress" };
     if (typeof jitter !== "number" || jitter < 0 || jitter >= 1) return { ok: false, reason: "bad-jitter" };
     if (!POINTS.hasOwnProperty(kind)) return { ok: false, reason: "bad-kind" };
-    var base = (1150 - 480 * p) * diffMul(diff) * (0.85 + 0.3 * jitter);
+    var C = core172();
+    var base = C ? C.upMs(p, jitter, diff) : (1150 - 480 * p) * diffMul(diff) * (0.85 + 0.3 * jitter);
     var mul = kind === "feint" ? FEINT_UP_MUL : kind === "taunt" ? TAUNT_UP_MUL : 1;
     return { ok: true, upMs: round3(base * mul), baseMs: round3(base), kindMul: mul };
   }
@@ -167820,6 +167970,302 @@ window.__libI18nGate = {
       selfTest: selfTest
     }
   };
+})();
+/* ===== BN-548: Breakout rebuild connection (BreakoutCoreV2) =====
+   The Breakout pure logic is rebuilt clean-room in the delayed
+   bundle assets/breakout/breakout-core-v2.js: BreakoutCoreV2
+   (seeded level generation whose phase 0 is exactly the legacy
+   layout, one shared SPEED_CAP 580 for launch / multi / paddle
+   growth, a weighted drop table that makes the 1UP rare again at
+   the frozen 18% rate, and circle-vs-AABB collision as the
+   canonical hit test, plus a pure boss step).
+   This module connects it:
+   - module 14's BREAKOUT section delegates generation, ballSpeed,
+     the drop lottery, brick/boss collision and boss motion to the
+     core when it is ready (the legacy paths stay as the fallback,
+     with the speed cap unified in every path);
+   - the run seed is stored in the existing save key
+     arcade-breakout-run-v1 (absent in old saves = phase 0, the
+     legacy layout, so old runs restore exactly);
+   - the shell-side visuals from spec section 6 (two points only):
+     (i) in education mode (toggle below the stage, default OFF,
+     stored in arcade-breakout-edu-v1) the launch cone's boundary
+     rays are drawn dashed on an overlay, traced with the core's
+     own step so the lines are the real physics for the extreme
+     launch angles (the actual launch angle is random inside the
+     cone, as frozen); (ii) while the ball is faster than 85% of
+     SPEED_CAP a short fading trail is drawn on the same overlay.
+   Rules, score, settlement (game-over earnScore only), the nine
+   item effects and their interactions, hard/boom bricks, the boss
+   and its enrage, difficulty factors and the save key are
+   unchanged. Public face: window.__bn548. Marker: bn548-1. */
+(function () {
+"use strict";
+var loaded = false, loading = false, waiters = [];
+var hits = { gen: 0, drop: 0, hit: 0 };
+function eng() { return window.BreakoutCoreV2 || null; }
+function loadScript(src, done) {
+  try {
+    var s = document.createElement("script");
+    s.src = src;
+    s.onload = function () { done(true); };
+    s.onerror = function () { done(false); };
+    document.head.appendChild(s);
+  } catch (e) { done(false); }
+}
+function ensureCore(cb) {
+  if (window.BreakoutCoreV2) { loaded = true; if (cb) cb(true); return; }
+  if (cb) waiters.push(cb);
+  if (loading) return;
+  loading = true;
+  loadScript("assets/breakout/breakout-core-v2.js", function () {
+    loaded = !!window.BreakoutCoreV2;
+    var w = waiters; waiters = []; w.forEach(function (f) { try { f(loaded); } catch (e) {} });
+  });
+}
+function eduOn() { try { return localStorage.getItem("arcade-breakout-edu-v1") === "1"; } catch (e) { return false; } }
+var styleDone = false;
+function addStyle() {
+  if (styleDone) return; styleDone = true;
+  var s = document.createElement("style");
+  s.id = "bn548Styles";
+  s.textContent =
+    "#bn548Edu{display:block;margin:8px auto 0}" +
+    "#bn548Overlay{position:absolute;pointer-events:none;z-index:5}";
+  document.head.appendChild(s);
+}
+var eduBtn = null, overlay = null, octx = null, trail = [];
+function injectEdu() {
+  var view = document.getElementById("breakoutView");
+  if (!view) return;
+  if (eduBtn && eduBtn.parentNode) { syncEduBtn(); return; }
+  var stage = document.getElementById("brkStage");
+  if (!stage || !stage.parentNode) return;
+  eduBtn = document.createElement("button");
+  eduBtn.type = "button"; eduBtn.id = "bn548Edu"; eduBtn.className = "w2-chip";
+  eduBtn.addEventListener("click", function () {
+    try { localStorage.setItem("arcade-breakout-edu-v1", eduOn() ? "0" : "1"); } catch (e) {}
+    syncEduBtn(); tick();
+  });
+  stage.parentNode.insertBefore(eduBtn, stage.nextSibling);
+  syncEduBtn();
+}
+function syncEduBtn() { if (eduBtn) { var on = eduOn(); eduBtn.textContent = on ? "教育モード（狙い線） ON" : "教育モード（狙い線） OFF"; eduBtn.setAttribute("aria-pressed", on ? "true" : "false"); } }
+function ensureOverlay() {
+  var stage = document.getElementById("brkStage");
+  var canvas = document.getElementById("brkCanvas");
+  if (!stage || !canvas) return null;
+  if (!overlay || !overlay.parentNode) {
+    overlay = document.createElement("canvas");
+    overlay.id = "bn548Overlay";
+    stage.appendChild(overlay);
+    octx = overlay.getContext("2d");
+  }
+  var sr = stage.getBoundingClientRect(), cr = canvas.getBoundingClientRect();
+  if (cr.width < 10) return null;
+  overlay.style.left = (cr.left - sr.left) + "px";
+  overlay.style.top = (cr.top - sr.top) + "px";
+  overlay.style.width = cr.width + "px";
+  overlay.style.height = cr.height + "px";
+  var dpr = window.devicePixelRatio || 1;
+  overlay.width = Math.round(cr.width * dpr); overlay.height = Math.round(cr.height * dpr);
+  octx.setTransform(dpr * cr.width / 420, 0, 0, dpr * cr.height / 500, 0, 0);
+  return { w: cr.width, h: cr.height };
+}
+function tick() {
+  try {
+    var view = document.getElementById("breakoutView");
+    if (!view || view.classList.contains("off") || !view.offsetParent) return;
+    injectEdu();
+    var C = eng(), W = window.__breakoutW3;
+    if (!C || !W || !W.state) return;
+    var st = W.state();
+    var need = eduOn() || (st.ball && !st.ball.stuck && st.ball.speed > C.SPEED_CAP * 0.85);
+    if (!need) { if (overlay && octx) octx.clearRect(0, 0, 420, 500); trail = []; return; }
+    if (!ensureOverlay()) return;
+    octx.clearRect(0, 0, 420, 500);
+    /* (ii) high-speed trail */
+    if (st.ball && !st.ball.stuck && st.ball.speed > C.SPEED_CAP * 0.85 && st.state === "playing") {
+      trail.push({ x: st.ball.x, y: st.ball.y });
+      if (trail.length > 8) trail.shift();
+      trail.forEach(function (pt, i) {
+        octx.fillStyle = "rgba(239,93,96," + (0.05 + 0.16 * (i + 1) / trail.length) + ")";
+        octx.beginPath(); octx.arc(pt.x, pt.y, 7 * (0.4 + 0.6 * (i + 1) / trail.length), 0, Math.PI * 2); octx.fill();
+      });
+    } else trail = [];
+    /* (i) education launch cone */
+    if (eduOn() && st.ball && st.ball.stuck && st.state === "playing") {
+      var bricks = W.bricks ? W.bricks() : [];
+      var sp = W.ballSpeed ? W.ballSpeed() : C.speedFor(st.level, st.score, 1);
+      [-0.75, -0.30, 0.30, 0.75].forEach(function (a, ai) {
+        var ray = C.predictRay(st.ball.x, st.ball.y, a, sp, bricks);
+        octx.strokeStyle = (ai === 0 || ai === 3) ? "rgba(47,111,208,0.55)" : "rgba(47,111,208,0.9)";
+        octx.lineWidth = 1.6; octx.setLineDash([6, 5]);
+        octx.beginPath();
+        ray.points.forEach(function (pt, i) { if (i === 0) octx.moveTo(pt.x, pt.y); else octx.lineTo(pt.x, pt.y); });
+        octx.stroke(); octx.setLineDash([]);
+        var last = ray.points[ray.points.length - 1];
+        if (ray.hit >= 0 && last) { octx.fillStyle = "#e0483e"; octx.beginPath(); octx.arc(last.x, last.y, 4, 0, Math.PI * 2); octx.fill(); }
+      });
+    }
+  } catch (e) {}
+}
+var timer = null;
+function startWatch() { if (timer) return; timer = setInterval(tick, 90); }
+function registerGate() {
+  try {
+    if (window.__acceptGate && eng()) window.__acceptGate.register("breakout", {
+      properties: [
+        { name: "speed bounded by SPEED_CAP on every path", run: function () { var C = eng(); return C.speedFor(10, 2000, 1.15) === C.SPEED_CAP && C.growSpeed(579) <= C.SPEED_CAP && C.capSpeed(900, 900).speed === C.SPEED_CAP; } },
+        { name: "no tunnelling at cap speed", run: function () { var C = eng(); var st = C.stepBall({ x: 210, y: 250, vx: 0, vy: -C.SPEED_CAP, r: 7 }, 0.5, [{ x: 186, y: 54, w: 44.6, h: 18, on: true }], {}); return st.hits.length === 1; } },
+        { name: "every generated level is sound", run: function () { var C = eng(); for (var s = 0; s < 20; s++) for (var L = 1; L <= 10; L++) { var g = C.generate(s * 131 + 1, L); if (g.alive <= 0) return false; for (var i = 0; i < g.bricks.length; i++) if (g.bricks[i].on && g.bricks[i].hp < 1) return false; if (L % 5 === 0 && (!g.boss || g.boss.hp !== 10 + L * 2)) return false; } return true; } },
+        { name: "phase 0 equals the legacy layout", run: function () { var C = eng(); return C.generate(0, 1).alive === 40 && C.generate(0, 3).alive === 49 && C.generate(0, 5).alive === 16 && C.generate(0, 10).alive === 14; } },
+        { name: "1UP drop is rare (weight 1 of 100 at 18%)", run: function () { var C = eng(); return C.DROP_WEIGHTS.life === 1 && C.DROP_RATE === 0.18; } }
+      ],
+      determinism: { run: function (seed) { var C = eng(); var g = C.generate(seed | 0, 3); return { alive: g.alive, sig: g.bricks.map(function (b) { return b.on ? (b.boom ? "2" : String(b.hp)) : "0"; }).join("") }; } }
+    });
+  } catch (e) {}
+}
+window.__bn548 = {
+  marker: "bn548-1",
+  ensure: ensureCore,
+  ready: function () { return !!eng(); },
+  core: function () { return eng(); },
+  edu: function () { return eduOn(); },
+  setEdu: function (on) { try { localStorage.setItem("arcade-breakout-edu-v1", on ? "1" : "0"); } catch (e) {} syncEduBtn(); tick(); },
+  noteHit: function (k) { if (hits[k] !== undefined) hits[k]++; },
+  hits: function () { return { gen: hits.gen, drop: hits.drop, hit: hits.hit }; },
+  tick: tick
+};
+addStyle();
+ensureCore(function () { registerGate(); startWatch(); });
+if (document.readyState === "complete" || document.readyState === "interactive") startWatch();
+else document.addEventListener("DOMContentLoaded", startWatch);
+})();
+/* ===== BN-549: Mole rebuild connection (MoleCoreV2) =====
+   The mole pure logic is rebuilt in the delayed bundle
+   assets/mole/mole-core-v2.js: MoleCoreV2 (deterministic spawn
+   plan from a seed, a dt-clamped honest clock, one canonical
+   difficulty table, event recording + pure summarize, and the
+   best-score key). This module connects it:
+   - module 17's MOLE section delegates plan / clock / judging /
+     summary to the core when it is ready (legacy paths stay as
+     the fallback, byte-for-byte in behaviour bands);
+   - the best score persists under arcade-mole-best-v1, separate
+     from the in-progress run save (legacy: best reset to 0 on
+     every fresh boot);
+   - the shell-side visuals from spec section 6 (two points only):
+     (i) in education mode (toggle below the field, default OFF,
+     stored in arcade-mole-edu-v1) a hit mole shows its reaction
+     time in ms (the core's judge record is canonical);
+     (ii) a mole that ducks away unhit leaves a small dust puff
+     (motion only -- no sound, no text).
+   Rules, score (10 / gold 50), gold rate 8%, the progress ladder,
+   settlement (game-over earnScore once) and the run save key are
+   unchanged. Public face: window.__bn549. Marker: bn549-1. */
+(function () {
+"use strict";
+var loaded = false, loading = false, waiters = [];
+var hits = { plan: 0, clock: 0, judge: 0, summary: 0 };
+function eng() { return window.MoleCoreV2 || null; }
+function loadScript(src, done) {
+  try {
+    var s = document.createElement("script");
+    s.src = src;
+    s.onload = function () { done(true); };
+    s.onerror = function () { done(false); };
+    document.head.appendChild(s);
+  } catch (e) { done(false); }
+}
+function ensureCore(cb) {
+  if (window.MoleCoreV2) { loaded = true; if (cb) cb(true); return; }
+  if (cb) waiters.push(cb);
+  if (loading) return;
+  loading = true;
+  loadScript("assets/mole/mole-core-v2.js", function () {
+    loaded = !!window.MoleCoreV2;
+    var w = waiters; waiters = []; w.forEach(function (f) { try { f(loaded); } catch (e) {} });
+  });
+}
+function eduOn() { try { return localStorage.getItem("arcade-mole-edu-v1") === "1"; } catch (e) { return false; } }
+var styleDone = false;
+function addStyle() {
+  if (styleDone) return; styleDone = true;
+  var s = document.createElement("style");
+  s.id = "bn549Styles";
+  s.textContent =
+    "#bn549Edu{display:block;margin:8px auto 0}" +
+    ".mog-react{position:absolute;left:50%;top:2px;transform:translateX(-50%);font-size:11px;font-weight:700;color:#2f6fd0;background:rgba(255,255,255,.85);border-radius:8px;padding:1px 6px;pointer-events:none;z-index:6}" +
+    ".mog-dust{position:absolute;left:50%;bottom:6px;width:34px;height:12px;transform:translateX(-50%);pointer-events:none;z-index:5}" +
+    ".mog-dust i{position:absolute;bottom:0;border-radius:50%;background:rgba(160,128,84,.55);animation:bn549dust .45s ease-out forwards}" +
+    "@keyframes bn549dust{from{opacity:.8;transform:translateY(0) scale(.6)}to{opacity:0;transform:translateY(-10px) scale(1.25)}}";
+  document.head.appendChild(s);
+}
+var eduBtn = null;
+function injectEdu() {
+  var view = document.getElementById("moleView");
+  if (!view) return;
+  if (eduBtn && eduBtn.parentNode) { syncEduBtn(); return; }
+  var field = document.getElementById("mogField");
+  if (!field || !field.parentNode) return;
+  eduBtn = document.createElement("button");
+  eduBtn.type = "button"; eduBtn.id = "bn549Edu"; eduBtn.className = "w2-chip";
+  eduBtn.addEventListener("click", function () {
+    try { localStorage.setItem("arcade-mole-edu-v1", eduOn() ? "0" : "1"); } catch (e) {}
+    syncEduBtn();
+  });
+  field.parentNode.insertBefore(eduBtn, field.nextSibling);
+  syncEduBtn();
+}
+function syncEduBtn() { if (eduBtn) { var on = eduOn(); eduBtn.textContent = on ? "教育モード（反応時間） ON" : "教育モード（反応時間） OFF"; eduBtn.setAttribute("aria-pressed", on ? "true" : "false"); } }
+function showReaction(holeEl, ms) {
+  if (!eduOn() || !holeEl) return;
+  try {
+    var el = document.createElement("span");
+    el.className = "mog-react"; el.textContent = Math.round(ms) + "ms";
+    holeEl.appendChild(el);
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 650);
+  } catch (e) {}
+}
+function dust(holeEl) {
+  if (!holeEl) return;
+  try {
+    var d = document.createElement("span");
+    d.className = "mog-dust";
+    d.innerHTML = "<i style='left:2px;width:12px;height:8px'></i><i style='left:12px;width:15px;height:10px;animation-delay:.05s'></i><i style='left:24px;width:11px;height:7px;animation-delay:.1s'></i>";
+    holeEl.appendChild(d);
+    setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 560);
+  } catch (e) {}
+}
+function registerGate() {
+  try {
+    if (window.__acceptGate && eng()) window.__acceptGate.register("mole", {
+      properties: [
+        { name: "simultaneous cap respected in plan", run: function () { var C = eng(); var pl = C.plan(7, "normal"); for (var i = 0; i < pl.length; i++) { var up = 0; for (var j = 0; j < pl.length; j++) if (pl[j].at <= pl[i].at && pl[i].at < pl[j].hideAt) up++; if (up > C.maxUp(pl[i].at / C.GAME_MS)) return false; } return true; } },
+        { name: "up-time floor 400ms", run: function () { var C = eng(); return C.plan(7, "hard").every(function (e) { return e.upMs >= 400; }); } },
+        { name: "clock clamped and pausable", run: function () { var C = eng(); return C.stepClock(0, 9999, true).applied === C.DT_CLAMP && C.stepClock(500, 50, false).t === 500 && C.stepClock(59999, 100, true).ended; } },
+        { name: "summarize balances hits+misses=spawns", run: function () { var C = eng(); var s = C.summarize([{ type: "spawn" }, { type: "spawn" }, { type: "hit", reaction: 250 }, { type: "miss" }]); return s.hits + s.misses === s.spawns && s.avgReaction === 250; } },
+        { name: "difficulty table frozen (gap has no diff multiplier)", run: function () { var C = eng(); return C.DIFFS.easy.upMul === 1.3 && C.DIFFS.hard.upMul === 0.72 && C.DIFFS.hard.gapMul === 1; } }
+      ],
+      determinism: { run: function (seed) { var C = eng(); var pl = C.plan(seed | 0, "normal"); return { count: pl.length, sig: pl.map(function (e) { return e.at + ":" + e.hole + (e.gold ? "g" : ""); }).join(",") }; } }
+    });
+  } catch (e) {}
+}
+window.__bn549 = {
+  marker: "bn549-1",
+  ensure: ensureCore,
+  ready: function () { return !!eng(); },
+  core: function () { return eng(); },
+  edu: function () { return eduOn(); },
+  setEdu: function (on) { try { localStorage.setItem("arcade-mole-edu-v1", on ? "1" : "0"); } catch (e) {} syncEduBtn(); },
+  showReaction: showReaction,
+  dust: dust,
+  noteHit: function (k) { if (hits[k] !== undefined) hits[k]++; },
+  hits: function () { return { plan: hits.plan, clock: hits.clock, judge: hits.judge, summary: hits.summary }; }
+};
+addStyle();
+ensureCore(function () { registerGate(); });
+try { injectEdu(); setInterval(injectEdu, 3000); } catch (e) {}
 })();
 </script>
 </body>
